@@ -1,6 +1,7 @@
 export type LayerId =
   | 'bones'
   | 'ligaments'
+  | 'cartilage'
   | 'muscles'
   | 'arteries'
   | 'veins'

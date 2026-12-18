@@ -4,7 +4,7 @@ A free, open-source 3D surgical anatomy web application designed for postgraduat
 
 ## Highlights
 
-- **Whole-body 3D viewer (`2,713` structures, `10.37 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `0.84 MB`, followed by the full body) across **8 layers** (*Bones, Ligaments & joints, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
+- **Whole-body 3D viewer (`2,713` structures, `10.37 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `0.84 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
 - **12 isolated region views:** Whole body, Left upper limb, Right upper limb, Left hand, Head & neck, Brain & cranial cavity, Thorax, Abdomen & pelvis, Pelvis & perineum, Back & spine, Lower limbs, and Left foot.
 - **Bidirectional highlighting & deep-nerve X-ray:** Selecting a muscle illuminates all of its heads and its innervating nerve(s) — rendering deep occluded nerve segments as dashed gold behind muscle tissue. Selecting a nerve illuminates every muscle it supplies.
 - **Curated MRCS Facts (`274` structures / `652` facts):** Cross-linked surgical anatomy notes across all regions with dual-innervation support, textbook citations, search by English/Latin name or abbreviation, and shareable URLs.

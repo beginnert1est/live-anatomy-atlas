@@ -16,6 +16,7 @@ import {
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import {
   ALL_LAYERS,
+  CARTILAGE_HOST_LAYERS,
   getForwardRelations,
   getMatchingAttachmentBases,
   getStructureById,
@@ -23,6 +24,7 @@ import {
   HighlightResolution,
   isMeshInScope,
   MANIFEST,
+  resolveLayer,
   stripSide,
 } from '../lib/anatomyGraph';
 import type { CameraSnapshot, LayerId, ViewScope } from '../types/anatomy';
@@ -34,6 +36,11 @@ function resolveAssetUrl(path: string): string {
 }
 
 const DRACO_PATH = resolveAssetUrl('draco/');
+
+/** A layer's file is also needed when it is hidden but carries visible cartilage. */
+function isLayerFileNeeded(layer: LayerId, visibleLayers: Record<LayerId, boolean>): boolean {
+  return visibleLayers[layer] || (visibleLayers.cartilage && CARTILAGE_HOST_LAYERS.includes(layer));
+}
 
 export type CameraPreset = 'front' | 'back' | 'left' | 'right' | ViewScope;
 
@@ -96,6 +103,7 @@ interface OverlaySpec {
 const LAYER_BASE_COLORS: Record<LayerId, string> = {
   bones: '#DDD2BC',
   ligaments: '#C6BBA5',
+  cartilage: '#B9CDD6',
   muscles: '#B05B5C',
   arteries: '#C53644',
   veins: '#2F65AA',
@@ -107,6 +115,7 @@ const LAYER_BASE_COLORS: Record<LayerId, string> = {
 const LAYER_HIGHLIGHT_COLORS: Record<LayerId, string> = {
   bones: '#E8DEC8',
   ligaments: '#D9CEB8',
+  cartilage: '#A9CBDA',
   muscles: '#C8474B',
   arteries: '#D82E3E',
   veins: '#2962B8',
@@ -114,6 +123,28 @@ const LAYER_HIGHLIGHT_COLORS: Record<LayerId, string> = {
   lymphatics: '#439640',
   organs: '#BD6B5C',
 };
+
+function useOpacityMaterial(layer: LayerId, opacity: number): THREE.MeshStandardMaterial | null {
+  const material = useMemo(() => {
+    if (opacity >= 0.99) return null;
+    return new THREE.MeshStandardMaterial({
+      color: new THREE.Color(LAYER_BASE_COLORS[layer]),
+      roughness: 0.62,
+      metalness: 0.03,
+      transparent: true,
+      opacity: Math.max(0.06, opacity),
+      depthWrite: opacity > 0.75,
+    });
+  }, [layer, opacity]);
+
+  useEffect(() => {
+    return () => {
+      material?.dispose();
+    };
+  }, [material]);
+
+  return material;
+}
 
 function createAtlasMaterials() {
   const mkStd = (color: string, opts: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
@@ -199,7 +230,7 @@ function createAtlasMaterials() {
 
   for (const l of ALL_LAYERS) {
     base[l] = mkStd(LAYER_BASE_COLORS[l], {
-      roughness: l === 'bones' || l === 'ligaments' ? 0.65 : l === 'nerves' ? 0.36 : 0.52,
+      roughness: l === 'bones' || l === 'ligaments' || l === 'cartilage' ? 0.65 : l === 'nerves' ? 0.36 : 0.52,
       emissive: l === 'nerves' ? '#3D2500' : '#000000',
       emissiveIntensity: l === 'nerves' ? 0.14 : 0,
     });
@@ -340,6 +371,8 @@ const LayerMeshBatch: React.FC<{
   scope: ViewScope;
   visible: boolean;
   opacity: number;
+  cartilageVisible: boolean;
+  cartilageOpacity: number;
   isolated: boolean;
   hiddenMeshes: Set<string>;
   highlight: HighlightResolution;
@@ -357,6 +390,8 @@ const LayerMeshBatch: React.FC<{
   scope,
   visible,
   opacity,
+  cartilageVisible,
+  cartilageOpacity,
   isolated,
   hiddenMeshes,
   highlight,
@@ -388,7 +423,8 @@ const LayerMeshBatch: React.FC<{
       const base = (obj.userData?.baseName as string | undefined) || stripSide(orig);
       obj.userData.originalName = orig;
       obj.userData.baseName = base;
-      obj.userData.layer = layer;
+      const meshLayer = resolveLayer(base, layer);
+      obj.userData.layer = meshLayer;
       obj.userData.tier = tier;
 
       const geom = obj.geometry;
@@ -404,7 +440,7 @@ const LayerMeshBatch: React.FC<{
         mesh: obj,
         originalName: orig,
         baseName: base,
-        layer,
+        layer: meshLayer,
         tier,
         geometry: geom,
         matrixWorld: obj.matrixWorld.clone(),
@@ -419,37 +455,22 @@ const LayerMeshBatch: React.FC<{
     onEntriesLoaded(batchKey, entries);
   }, [batchKey, entries, onEntriesLoaded]);
 
-  const customOpacityMat = useMemo(() => {
-    if (opacity >= 0.99) return null;
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(LAYER_BASE_COLORS[layer]),
-      roughness: 0.62,
-      metalness: 0.03,
-      transparent: true,
-      opacity: Math.max(0.06, opacity),
-      depthWrite: opacity > 0.75,
-    });
-  }, [layer, opacity]);
-
-  useEffect(() => {
-    return () => {
-      customOpacityMat?.dispose();
-    };
-  }, [customOpacityMat]);
+  const customOpacityMat = useOpacityMaterial(layer, opacity);
+  const cartilageOpacityMat = useOpacityMaterial('cartilage', cartilageOpacity);
 
   // Imperatively sync visibility, material, renderOrder, and minimal rim/x-ray overlays
   useEffect(() => {
-    rootGroup.visible = visible;
-    if (!visible) {
-      setOverlays((prev) => (prev.length === 0 ? prev : []));
-      return;
-    }
-
     const nextOverlays: OverlaySpec[] = [];
     const hasAnyHover = hoveredBases.size > 0;
 
     for (const entry of entries) {
       const mesh = entry.mesh;
+      const layer = entry.layer;
+      const isCartilage = layer === 'cartilage';
+      if (!(isCartilage ? cartilageVisible : visible)) {
+        mesh.visible = false;
+        continue;
+      }
       if (hiddenMeshes.has(entry.originalName)) {
         mesh.visible = false;
         continue;
@@ -476,7 +497,7 @@ const LayerMeshBatch: React.FC<{
       const rec = getStructureForMesh(entry.originalName, entry.baseName);
       const recId = rec?.id ?? null;
 
-      let material: THREE.Material = customOpacityMat ?? materials.base[layer];
+      let material: THREE.Material = (isCartilage ? cartilageOpacityMat : customOpacityMat) ?? materials.base[layer];
       let renderOrder = 0;
 
       if (quizVisual.active) {
@@ -516,7 +537,7 @@ const LayerMeshBatch: React.FC<{
           } else if (hasAnyHover) {
             material = materials.quizHoverDimmed;
             renderOrder = 1;
-          } else if (layer === 'bones' || layer === 'ligaments') {
+          } else if (layer === 'bones' || layer === 'ligaments' || isCartilage) {
             material = materials.quizNeutralBone;
           } else if (layer === 'muscles') {
             material = materials.quizNeutralMuscle;
@@ -607,20 +628,21 @@ const LayerMeshBatch: React.FC<{
       mesh.renderOrder = renderOrder;
     }
 
-    setOverlays(nextOverlays);
+    setOverlays((prev) => (prev.length === 0 && nextOverlays.length === 0 ? prev : nextOverlays));
   }, [
     rootGroup,
     entries,
     scope,
     visible,
+    cartilageVisible,
     customOpacityMat,
+    cartilageOpacityMat,
     isolated,
     hiddenMeshes,
     highlight,
     hoveredBases,
     quizVisual,
     materials,
-    layer,
   ]);
 
   const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
@@ -1255,7 +1277,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   const needsWholeBody = scope !== 'upper-limb';
   const activeBodyRestLayers = useMemo(() => {
     if (!needsWholeBody) return [];
-    return ALL_LAYERS.filter((l) => visibleLayers[l] && MANIFEST.tiers['body-rest'].layers[l]);
+    return ALL_LAYERS.filter((l) => isLayerFileNeeded(l, visibleLayers) && MANIFEST.tiers['body-rest'].layers[l]);
   }, [needsWholeBody, visibleLayers]);
 
   useEffect(() => {
@@ -1529,6 +1551,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               scope={scope}
               visible={visibleLayers[layer]}
               opacity={layerOpacity[layer]}
+              cartilageVisible={visibleLayers.cartilage}
+              cartilageOpacity={layerOpacity.cartilage}
               isolated={isolated}
               hiddenMeshes={hiddenMeshes}
               highlight={highlight}
@@ -1557,7 +1581,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         {/* Tier 2: Whole Body Rest — streams progressively per visible layer so upper limb renders first */}
         {needsWholeBody &&
           restLayers.map((layer) =>
-            visibleLayers[layer] ? (
+            isLayerFileNeeded(layer, visibleLayers) ? (
               <React.Suspense key={`rest-${layer}`} fallback={null}>
                 <LayerMeshBatch
                   tier="body-rest"
@@ -1566,6 +1590,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   scope={scope}
                   visible={visibleLayers[layer]}
                   opacity={layerOpacity[layer]}
+                  cartilageVisible={visibleLayers.cartilage}
+                  cartilageOpacity={layerOpacity.cartilage}
                   isolated={isolated}
                   hiddenMeshes={hiddenMeshes}
                   highlight={highlight}

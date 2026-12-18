@@ -25,6 +25,7 @@ export const MANIFEST = rawManifest as unknown as BodyManifest;
 export const ALL_LAYERS: LayerId[] = [
   'bones',
   'ligaments',
+  'cartilage',
   'muscles',
   'arteries',
   'veins',
@@ -32,6 +33,20 @@ export const ALL_LAYERS: LayerId[] = [
   'lymphatics',
   'organs',
 ];
+
+/**
+ * Cartilage has no model file of its own: the source model files it under bones, ligaments and
+ * organs. These names pull it into one layer, including the fibrocartilage discs, menisci and labra.
+ */
+export const CARTILAGE_HOST_LAYERS: LayerId[] = ['bones', 'ligaments', 'organs'];
+const CARTILAGE_NAME =
+  /\bcartilage\b|\blabrum$|^(Lateral|Medial) meniscus$|^(Articular|Intervertebral|Interpubic) disc\b|^Nucleus pulposus\b|^Epiglottis$/;
+
+export function resolveLayer(baseName: string, fileLayer: LayerId): LayerId {
+  return CARTILAGE_HOST_LAYERS.includes(fileLayer) && CARTILAGE_NAME.test(baseName)
+    ? 'cartilage'
+    : fileLayer;
+}
 
 export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
   ...(bonesRaw as AnatomyStructureRecord[]),
@@ -90,6 +105,7 @@ function emptyLayerCountMap(): Record<LayerId, number> {
   return {
     bones: 0,
     ligaments: 0,
+    cartilage: 0,
     muscles: 0,
     arteries: 0,
     veins: 0,
@@ -99,8 +115,14 @@ function emptyLayerCountMap(): Record<LayerId, number> {
   };
 }
 
+const originalNamesByBase = new Map<string, string[]>();
+
 for (const mesh of MANIFEST.structures) {
+  mesh.layer = resolveLayer(mesh.baseName, mesh.layer);
   meshInfoByOriginalName.set(mesh.originalName, mesh);
+  const sameBase = originalNamesByBase.get(mesh.baseName);
+  if (sameBase) sameBase.push(mesh.originalName);
+  else originalNamesByBase.set(mesh.baseName, [mesh.originalName]);
   const regs = new Set<ViewScope>(mesh.regions ?? (mesh.tier === 'upper-limb-left' ? ['upper-limb'] : []));
   regionsByOriginalName.set(mesh.originalName, regs);
 
@@ -129,6 +151,11 @@ export function getLayerCountsForScope(scope: ViewScope): Record<LayerId, number
 export function stripSide(name: string): string {
   if (name.endsWith('.l') || name.endsWith('.r')) return name.slice(0, -2);
   return name;
+}
+
+/** Every mesh sharing a base name: left, right and midline. */
+export function getMeshesForBase(baseName: string): string[] {
+  return originalNamesByBase.get(baseName) ?? [];
 }
 
 export function getStructureById(id: string | null | undefined): AnatomyStructureRecord | null {

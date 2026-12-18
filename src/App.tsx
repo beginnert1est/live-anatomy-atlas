@@ -26,10 +26,13 @@ import {
   resolveRegionalLesionHighlights,
 } from './data/regionalNerveMaps';
 import {
+  getMeshesForBase,
+  getMeshInfo,
   getStructureById,
   getStructureForMesh,
   normalizeRecordRegion,
   resolveHighlights,
+  stripSide,
 } from './lib/anatomyGraph';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
@@ -49,6 +52,7 @@ type MobileSheetSnap = 'peek' | 'half' | 'full';
 const DEFAULT_VISIBLE: Record<LayerId, boolean> = {
   bones: true,
   ligaments: true,
+  cartilage: true,
   muscles: true,
   arteries: true,
   veins: true,
@@ -60,6 +64,7 @@ const DEFAULT_VISIBLE: Record<LayerId, boolean> = {
 const DEFAULT_OPACITY: Record<LayerId, number> = {
   bones: 1,
   ligaments: 1,
+  cartilage: 1,
   muscles: 1,
   arteries: 1,
   veins: 1,
@@ -312,7 +317,10 @@ export default function App() {
           lymph: 'lymphatics',
           organ: 'organs',
         };
-        const targetLayer = layerMap[rec.type];
+        const isCartilage = rec.meshes.some((base) =>
+          getMeshesForBase(base).some((name) => getMeshInfo(name)?.layer === 'cartilage')
+        );
+        const targetLayer = isCartilage ? 'cartilage' : layerMap[rec.type];
         if (targetLayer) {
           setVisibleLayers((prev) => (prev[targetLayer] ? prev : { ...prev, [targetLayer]: true }));
         }
@@ -430,12 +438,11 @@ export default function App() {
     if (selectedStructureId) {
       const rec = getStructureById(selectedStructureId);
       if (rec) {
-        for (const base of rec.meshes) {
-          toHide.push(`${base}.l`, `${base}.r`, base);
-        }
+        for (const base of rec.meshes) toHide.push(...getMeshesForBase(base));
       }
     } else if (selectedRawMeshName) {
-      toHide.push(selectedRawMeshName);
+      // Both sides are highlighted together, so hide both
+      toHide.push(...getMeshesForBase(stripSide(selectedRawMeshName)));
     }
     if (toHide.length === 0) return;
 
@@ -610,6 +617,7 @@ export default function App() {
     setVisibleLayers((prev) => ({
       ...prev,
       bones: true,
+      cartilage: true,
       muscles: true,
       arteries: true,
       veins: true,
@@ -640,17 +648,21 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'Escape') handleClearSelection();
       else if (e.key === '1') triggerPreset('front');
       else if (e.key === '2') triggerPreset('back');
       else if (e.key === '3') triggerPreset('left');
       else if (e.key === '4') triggerPreset('right');
+      else if (e.repeat || creditsOpen) return;
+      else if (e.key.toLowerCase() === 'h' && activeTab === 'facts') handleHideCurrent();
+      else if (e.key.toLowerCase() === 'u' && activeTab !== 'quiz') handleUndo();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleClearSelection, triggerPreset]);
+  }, [activeTab, creditsOpen, handleClearSelection, handleHideCurrent, handleUndo, triggerPreset]);
 
   const hoveredLabel = useMemo(() => {
     if (!hoveredMeshName) return null;

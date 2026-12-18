@@ -23,6 +23,7 @@ interface LayersPanelProps {
 const LAYER_META: Array<{ id: LayerId; label: string; dotColor: string }> = [
   { id: 'bones', label: 'Bones', dotColor: '#C8BA9D' },
   { id: 'ligaments', label: 'Ligaments & joints', dotColor: '#ABA08A' },
+  { id: 'cartilage', label: 'Cartilage', dotColor: '#9DBAC6' },
   { id: 'muscles', label: 'Muscles', dotColor: '#B05B5C' },
   { id: 'arteries', label: 'Arteries', dotColor: '#C53644' },
   { id: 'veins', label: 'Veins', dotColor: '#2F65AA' },
@@ -152,7 +153,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         </span>
       </button>
 
-      {/* 8 Anatomical Layers & Opacity */}
+      {/* Anatomical Layers & Opacity */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <span className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
@@ -270,6 +271,17 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
               Q / E
             </kbd>
+          </div>
+          <div className="flex items-center justify-between gap-1.5">
+            <span>Hide · Undo</span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
+                H
+              </kbd>
+              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
+                U
+              </kbd>
+            </span>
           </div>
           <div className="flex items-center justify-between gap-1.5">
             <span>Views · Clear</span>

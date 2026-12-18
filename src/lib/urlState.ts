@@ -35,6 +35,9 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
     for (const l of ALL_LAYERS) {
       map[l] = enabled.has(l);
     }
+    // Links made before the cartilage layer existed have no `cart`: cartilage followed bones and ligaments
+    const cart = params.get('cart');
+    map.cartilage = cart === null ? map.bones || map.ligaments : cart === '1';
     out.visibleLayers = map;
   }
 
@@ -74,8 +77,9 @@ export function buildShareableUrl(opts: {
 
   params.set('scope', opts.scope);
 
-  const activeLayers = ALL_LAYERS.filter((l) => opts.visibleLayers[l]);
+  const activeLayers = ALL_LAYERS.filter((l) => l !== 'cartilage' && opts.visibleLayers[l]);
   params.set('layers', activeLayers.join(','));
+  params.set('cart', opts.visibleLayers.cartilage ? '1' : '0');
 
   if (opts.showAttachments) params.set('att', '1');
   if (opts.isolated) params.set('iso', '1');

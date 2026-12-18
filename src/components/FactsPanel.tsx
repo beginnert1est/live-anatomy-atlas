@@ -309,7 +309,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
               type="button"
               onClick={onHideCurrent}
               className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title="Hide structure"
+              title="Hide structure (H)"
               aria-label="Hide structure"
             >
               <EyeOff className="w-3.5 h-3.5" />
@@ -406,7 +406,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
               type="button"
               onClick={onHideCurrent}
               className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title={`Hide ${rec.name}`}
+              title={`Hide ${rec.name} (H)`}
               aria-label={`Hide ${rec.name}`}
             >
               <EyeOff className="w-3.5 h-3.5" />
