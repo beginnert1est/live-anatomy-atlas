@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f0e6;
+    color: #1e1c18;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9c5e05;
+    outline-offset: 2px;
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+}
+
+.atlas-canvas-bg {
+  background: radial-gradient(circle at 50% 38%, #fbf9f4 0%, #f3eee3 58%, #e8e0cf 100%);
+}
+
+/* Custom subtle scrollbars for side panels */
+.atlas-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.atlas-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.atlas-scroll::-webkit-scrollbar-thumb {
+  background: #d3cab8;
+  border-radius: 9999px;
+}
+.atlas-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b8ad99;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
