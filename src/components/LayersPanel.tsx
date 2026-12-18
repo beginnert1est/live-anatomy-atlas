@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Search, Undo2, X } from 'lucide-react';
 import { getLayerCountsForScope, searchStructures } from '../lib/anatomyGraph';
-import { REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
+import { getLimbView, keepSide } from '../lib/limbViews';
+import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
 
 interface LayersPanelProps {
   scope: ViewScope;
@@ -52,6 +53,8 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   const results = useMemo(() => searchStructures(query), [query]);
 
   const layerCounts = useMemo(() => getLayerCountsForScope(scope), [scope]);
+  const limbView = getLimbView(scope);
+  const menuValue = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
   const getLayerCount = (id: LayerId) => layerCounts[id] ?? 0;
 
   const totalParts = useMemo(
@@ -72,8 +75,8 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         <div className="relative">
           <select
             id="region-view-select"
-            value={scope}
-            onChange={(e) => onChangeScope(e.target.value as ViewScope)}
+            value={menuValue}
+            onChange={(e) => onChangeScope(keepSide(e.target.value as ViewScope, scope))}
             style={{ WebkitAppearance: 'none', appearance: 'none' }}
             className="w-full appearance-none rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-8 py-1.5 text-xs font-medium text-atlas-ink hover:border-atlas-ochre cursor-pointer transition-colors"
           >
@@ -85,6 +88,32 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
           </select>
           <ChevronDown className="w-3.5 h-3.5 text-atlas-muted pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
         </div>
+        {limbView && (
+          <div
+            role="group"
+            aria-label={`${limbView.limb.label} side`}
+            className="grid grid-cols-3 gap-0.5 rounded-md border border-atlas-border bg-atlas-panel p-0.5"
+          >
+            {LIMB_SIDES.map((side) => {
+              const active = side === limbView.side;
+              return (
+                <button
+                  key={side}
+                  type="button"
+                  onClick={() => onChangeScope(limbView.limb.scopes[side])}
+                  aria-pressed={active}
+                  className={`rounded px-2 py-1.5 text-xs font-medium capitalize transition-colors ${
+                    active
+                      ? 'bg-atlas-ink text-atlas-panel'
+                      : 'text-atlas-muted hover:text-atlas-ink'
+                  }`}
+                >
+                  {side}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Search box */}
@@ -270,6 +299,12 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             <span>Zoom in / out</span>
             <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
               Q / E
+            </kbd>
+          </div>
+          <div className="flex items-center justify-between gap-1.5">
+            <span>Select several</span>
+            <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
+              Shift+click
             </kbd>
           </div>
           <div className="flex items-center justify-between gap-1.5">

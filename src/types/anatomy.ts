@@ -9,33 +9,79 @@ export type LayerId =
   | 'lymphatics'
   | 'organs';
 
+/** One selected structure: a curated record, or a model part without a facts page. */
+export type SelectedItem =
+  | { kind: 'structure'; id: string }
+  | { kind: 'mesh'; name: string };
+
 export type ViewScope =
   | 'whole-body'
-  | 'upper-limb'
+  | 'upper-limb' // left; the id predates the side switch and is used in old share links
+  | 'both-upper-limbs'
   | 'right-upper-limb'
   | 'left-hand'
+  | 'both-hands'
+  | 'right-hand'
   | 'head-neck'
   | 'brain'
   | 'thorax'
   | 'abdomen-pelvis'
   | 'pelvis-perineum'
   | 'back-spine'
-  | 'lower-limbs'
-  | 'left-foot';
+  | 'left-lower-limb'
+  | 'lower-limbs' // both
+  | 'right-lower-limb'
+  | 'left-foot'
+  | 'both-feet'
+  | 'right-foot';
 
+export type LimbSide = 'left' | 'both' | 'right';
+
+export interface LimbRegion {
+  label: string;
+  defaultSide: LimbSide;
+  scopes: Record<LimbSide, ViewScope>;
+}
+
+/** Regions that can be viewed on the left, the right or both sides. */
+export const LIMB_REGIONS: LimbRegion[] = [
+  {
+    label: 'Upper limb',
+    defaultSide: 'left',
+    scopes: { left: 'upper-limb', both: 'both-upper-limbs', right: 'right-upper-limb' },
+  },
+  {
+    label: 'Hand',
+    defaultSide: 'left',
+    scopes: { left: 'left-hand', both: 'both-hands', right: 'right-hand' },
+  },
+  {
+    label: 'Lower limb',
+    defaultSide: 'both',
+    scopes: { left: 'left-lower-limb', both: 'lower-limbs', right: 'right-lower-limb' },
+  },
+  {
+    label: 'Foot',
+    defaultSide: 'left',
+    scopes: { left: 'left-foot', both: 'both-feet', right: 'right-foot' },
+  },
+];
+
+export const LIMB_SIDES: LimbSide[] = ['left', 'both', 'right'];
+
+/** Region menu entries. Limb entries use their default side as the id. */
 export const REGION_OPTIONS: Array<{ id: ViewScope; label: string }> = [
   { id: 'whole-body', label: 'Whole body' },
-  { id: 'upper-limb', label: 'Left upper limb' },
-  { id: 'right-upper-limb', label: 'Right upper limb' },
-  { id: 'left-hand', label: 'Left hand' },
+  { id: 'upper-limb', label: 'Upper limb' },
+  { id: 'left-hand', label: 'Hand' },
   { id: 'head-neck', label: 'Head & neck' },
   { id: 'brain', label: 'Brain & cranial cavity' },
   { id: 'thorax', label: 'Thorax' },
   { id: 'abdomen-pelvis', label: 'Abdomen & pelvis' },
   { id: 'pelvis-perineum', label: 'Pelvis & perineum' },
   { id: 'back-spine', label: 'Back & spine' },
-  { id: 'lower-limbs', label: 'Lower limbs' },
-  { id: 'left-foot', label: 'Left foot' },
+  { id: 'lower-limbs', label: 'Lower limb' },
+  { id: 'left-foot', label: 'Foot' },
 ];
 
 export type CuratedRegionId =
@@ -52,9 +98,9 @@ export type CuratedRegionId =
 
 export const CURATED_REGIONS: Array<{ id: CuratedRegionId; label: string; shortLabel: string }> = [
   { id: 'upper-limb', label: 'Upper limb', shortLabel: 'Upper limb' },
-  { id: 'left-hand', label: 'Left hand', shortLabel: 'Left hand' },
+  { id: 'left-hand', label: 'Hand', shortLabel: 'Hand' },
   { id: 'lower-limbs', label: 'Lower limb', shortLabel: 'Lower limb' },
-  { id: 'left-foot', label: 'Left foot', shortLabel: 'Left foot' },
+  { id: 'left-foot', label: 'Foot', shortLabel: 'Foot' },
   { id: 'head-neck', label: 'Head & neck', shortLabel: 'Head & neck' },
   { id: 'brain', label: 'Brain & cranial cavity', shortLabel: 'Brain' },
   { id: 'thorax', label: 'Thorax', shortLabel: 'Thorax' },

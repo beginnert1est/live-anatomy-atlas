@@ -26,12 +26,19 @@ import {
   CURATED_REGIONS,
   type CuratedRegionId,
   type DetailField,
+  type SelectedItem,
 } from '../types/anatomy';
 import { RichText } from './RichText';
+import { SelectionBar } from './SelectionBar';
 
 interface FactsPanelProps {
   selectedStructureId: string | null;
   selectedRawMeshName: string | null;
+  selection: SelectedItem[];
+  selectSeveral: boolean;
+  onToggleSelectSeveral: () => void;
+  onActivateSelected: (item: SelectedItem) => void;
+  onRemoveSelected: (item: SelectedItem) => void;
   isolated: boolean;
   showAttachments: boolean;
   onSelectStructure: (structureId: string) => void;
@@ -64,6 +71,11 @@ const REGION_LABELS = new Map(CURATED_REGIONS.map((r) => [r.id, r.label]));
 export const FactsPanel: React.FC<FactsPanelProps> = ({
   selectedStructureId,
   selectedRawMeshName,
+  selection,
+  selectSeveral,
+  onToggleSelectSeveral,
+  onActivateSelected,
+  onRemoveSelected,
   isolated,
   showAttachments,
   onSelectStructure,
@@ -274,12 +286,24 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
     );
   }
 
+  const groupSize = selection.length;
+  const selectionBar = (
+    <SelectionBar
+      selection={selection}
+      selectSeveral={selectSeveral}
+      onToggleSelectSeveral={onToggleSelectSeveral}
+      onActivate={onActivateSelected}
+      onRemove={onRemoveSelected}
+    />
+  );
+
   // Fallback for additional Z-Anatomy meshes outside the 261 curated MRCS records
   if (!record && selectedRawMeshName) {
     const info = getMeshInfo(selectedRawMeshName);
     const displayName = stripSide(selectedRawMeshName);
     return (
       <div className="space-y-4">
+        {selectionBar}
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className="inline-block text-xs uppercase tracking-wider font-medium text-atlas-muted">
@@ -300,8 +324,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                   ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
                   : 'border-atlas-border text-atlas-muted hover:text-atlas-ink'
               }`}
-              title={isolated ? 'Exit isolate' : 'Isolate structure'}
-              aria-label={isolated ? 'Exit isolate' : 'Isolate structure'}
+              title={isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'}
+              aria-label={isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'}
             >
               <Crosshair className="w-3.5 h-3.5" />
             </button>
@@ -309,8 +333,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
               type="button"
               onClick={onHideCurrent}
               className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title="Hide structure (H)"
-              aria-label="Hide structure"
+              title={groupSize > 1 ? `Hide ${groupSize} structures (H)` : 'Hide structure (H)'}
+              aria-label={groupSize > 1 ? `Hide ${groupSize} structures` : 'Hide structure'}
             >
               <EyeOff className="w-3.5 h-3.5" />
             </button>
@@ -379,6 +403,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
   return (
     <div className="space-y-4">
+      {selectionBar}
       {/* Header */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
@@ -397,8 +422,16 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                   ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
                   : 'border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre'
               }`}
-              title={isolated ? 'Exit isolate view' : `Isolate ${rec.name} and linked structures`}
-              aria-label={isolated ? 'Exit isolate view' : `Isolate ${rec.name}`}
+              title={
+                isolated
+                  ? 'Exit isolate view'
+                  : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name} and linked structures`
+              }
+              aria-label={
+                isolated
+                  ? 'Exit isolate view'
+                  : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name}`
+              }
             >
               <Crosshair className="w-3.5 h-3.5" />
             </button>
@@ -406,8 +439,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
               type="button"
               onClick={onHideCurrent}
               className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title={`Hide ${rec.name} (H)`}
-              aria-label={`Hide ${rec.name}`}
+              title={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name} (H)`}
+              aria-label={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name}`}
             >
               <EyeOff className="w-3.5 h-3.5" />
             </button>

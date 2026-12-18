@@ -8,6 +8,7 @@ import thoraxRaw from '../data/structures/thorax-structures.json';
 import abdomenPelvisRaw from '../data/structures/abdomen-pelvis-structures.json';
 import brainSpineRaw from '../data/structures/brain-spine-structures.json';
 import rawManifest from '../data/generated/body-manifest.json';
+import { getLimbView, keepSide } from './limbViews';
 import type {
   AnatomyStructureRecord,
   BodyManifest,
@@ -17,6 +18,7 @@ import type {
   LayerId,
   RelationFact,
   RelationKind,
+  SelectedItem,
   ViewScope,
 } from '../types/anatomy';
 
@@ -117,6 +119,35 @@ function emptyLayerCountMap(): Record<LayerId, number> {
 
 const originalNamesByBase = new Map<string, string[]>();
 
+// The export tags hands and feet on the left only, so their right-hand twins are matched by base name
+const exportedNames = new Set(MANIFEST.structures.map((m) => m.originalName));
+const basesInRegion = (region: ViewScope) =>
+  new Set(MANIFEST.structures.filter((m) => m.regions?.includes(region)).map((m) => m.baseName));
+const handBases = basesInRegion('left-hand');
+const footBases = basesInRegion('left-foot');
+
+/** A few right-sided parts were exported without a suffix: their `.l` twin gives them away. */
+function getMeshSide(mesh: ExportedStructureEntry): ExportedStructureEntry['side'] {
+  if (mesh.side !== 'midline') return mesh.side;
+  if (exportedNames.has(`${mesh.baseName}.l`)) return 'right';
+  if (exportedNames.has(`${mesh.baseName}.r`)) return 'left';
+  return 'midline';
+}
+
+function addSideRegions(mesh: ExportedStructureEntry, regs: Set<ViewScope>): void {
+  const side = getMeshSide(mesh);
+  if (side === 'right' && handBases.has(mesh.baseName)) regs.add('right-hand');
+  if (side === 'right' && footBases.has(mesh.baseName)) regs.add('right-foot');
+  if (regs.has('lower-limbs')) {
+    // Midline parts such as the sacrum belong to either leg
+    if (side !== 'right') regs.add('left-lower-limb');
+    if (side !== 'left') regs.add('right-lower-limb');
+  }
+  if (regs.has('upper-limb') || regs.has('right-upper-limb')) regs.add('both-upper-limbs');
+  if (regs.has('left-hand') || regs.has('right-hand')) regs.add('both-hands');
+  if (regs.has('left-foot') || regs.has('right-foot')) regs.add('both-feet');
+}
+
 for (const mesh of MANIFEST.structures) {
   mesh.layer = resolveLayer(mesh.baseName, mesh.layer);
   meshInfoByOriginalName.set(mesh.originalName, mesh);
@@ -124,6 +155,7 @@ for (const mesh of MANIFEST.structures) {
   if (sameBase) sameBase.push(mesh.originalName);
   else originalNamesByBase.set(mesh.baseName, [mesh.originalName]);
   const regs = new Set<ViewScope>(mesh.regions ?? (mesh.tier === 'upper-limb-left' ? ['upper-limb'] : []));
+  addSideRegions(mesh, regs);
   regionsByOriginalName.set(mesh.originalName, regs);
 
   // Tally whole-body + per-region layer counts
@@ -142,6 +174,18 @@ export function isMeshInScope(originalName: string, scope: ViewScope): boolean {
   if (scope === 'whole-body') return true;
   const regs = regionsByOriginalName.get(originalName);
   return regs ? regs.has(scope) : false;
+}
+
+/** Where to show a record: stay put if the current view already contains it. */
+export function getScopeForRecord(rec: AnatomyStructureRecord, current: ViewScope): ViewScope {
+  if (current === 'whole-body') return current;
+  if (
+    getLimbView(current) &&
+    rec.meshes.some((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, current)))
+  ) {
+    return current;
+  }
+  return keepSide(normalizeRecordRegion(rec.region), current);
 }
 
 export function getLayerCountsForScope(scope: ViewScope): Record<LayerId, number> {
@@ -166,6 +210,25 @@ export function getStructureById(id: string | null | undefined): AnatomyStructur
 export function getStructureForMesh(originalName: string, baseName?: string): AnatomyStructureRecord | null {
   const b = baseName ?? stripSide(originalName);
   return recordByMeshBaseName.get(b) ?? recordByMeshBaseName.get(originalName) ?? null;
+}
+
+export function isSameSelection(a: SelectedItem, b: SelectedItem): boolean {
+  if (a.kind === 'structure') return b.kind === 'structure' && a.id === b.id;
+  // Left and right are highlighted together, so either side counts as the same selection
+  return b.kind === 'mesh' && stripSide(a.name) === stripSide(b.name);
+}
+
+export function getSelectionLabel(item: SelectedItem): string {
+  return item.kind === 'structure'
+    ? getStructureById(item.id)?.name ?? item.id
+    : stripSide(item.name);
+}
+
+/** Every mesh belonging to a selected item, on both sides. */
+export function getSelectionMeshes(item: SelectedItem): string[] {
+  const bases =
+    item.kind === 'structure' ? getStructureById(item.id)?.meshes ?? [] : [stripSide(item.name)];
+  return bases.flatMap(getMeshesForBase);
 }
 
 export function getMeshInfo(originalName: string): ExportedStructureEntry | null {
@@ -279,6 +342,21 @@ export function resolveHighlights(
     primaryMeshBases,
     relatedMeshBases,
     xrayNerveMeshBases,
+    hasFocus: primaryMeshBases.size > 0,
+  };
+}
+
+export function resolveSelectionHighlights(selection: SelectedItem[]): HighlightResolution {
+  const parts = selection.map((item) =>
+    item.kind === 'structure' ? resolveHighlights(item.id, null) : resolveHighlights(null, item.name)
+  );
+  const union = (pick: (h: HighlightResolution) => Set<string>) =>
+    new Set(parts.flatMap((h) => [...pick(h)]));
+  const primaryMeshBases = union((h) => h.primaryMeshBases);
+  return {
+    primaryMeshBases,
+    relatedMeshBases: union((h) => h.relatedMeshBases),
+    xrayNerveMeshBases: union((h) => h.xrayNerveMeshBases),
     hasFocus: primaryMeshBases.size > 0,
   };
 }

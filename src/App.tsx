@@ -28,13 +28,15 @@ import {
 import {
   getMeshesForBase,
   getMeshInfo,
+  getSelectionMeshes,
   getStructureById,
   getStructureForMesh,
-  normalizeRecordRegion,
-  resolveHighlights,
-  stripSide,
+  getScopeForRecord,
+  isSameSelection,
+  resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
+import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
 import {
   type CameraSnapshot,
@@ -43,6 +45,7 @@ import {
   type QuizCategoryFilter,
   type QuizModeFilter,
   type QuizRegionFilter,
+  type SelectedItem,
   type ViewScope,
 } from './types/anatomy';
 
@@ -136,12 +139,12 @@ export default function App() {
   const [hiddenMeshes, setHiddenMeshes] = useState<Set<string>>(() => new Set());
   const [hiddenHistory, setHiddenHistory] = useState<string[][]>([]);
 
-  const [selectedStructureId, setSelectedStructureId] = useState<string | null>(
-    initialUrlState.selectedStructureId ?? null
-  );
-  const [selectedRawMeshName, setSelectedRawMeshName] = useState<string | null>(
-    initialUrlState.selectedRawMeshName ?? null
-  );
+  // Selected structures in click order. The last one is active: it drives the facts, label and camera.
+  const [selection, setSelection] = useState<SelectedItem[]>(initialUrlState.selection ?? []);
+  const [selectSeveral, setSelectSeveral] = useState(false);
+  const activeItem = selection[selection.length - 1];
+  const selectedStructureId = activeItem?.kind === 'structure' ? activeItem.id : null;
+  const selectedRawMeshName = activeItem?.kind === 'mesh' ? activeItem.name : null;
   const [hoveredMeshName, setHoveredMeshName] = useState<string | null>(null);
   const [hoveredAttachmentLabel, setHoveredAttachmentLabel] = useState<string | null>(null);
 
@@ -235,8 +238,8 @@ export default function App() {
     if (activeTab === 'nerve-map') {
       return resolveRegionalLesionHighlights(selectedLesionId);
     }
-    return resolveHighlights(selectedStructureId, selectedRawMeshName);
-  }, [activeTab, selectedLesionId, selectedStructureId, selectedRawMeshName]);
+    return resolveSelectionHighlights(selection);
+  }, [activeTab, selectedLesionId, selection]);
 
   const quizVisual = useMemo<QuizVisualState>(() => {
     if (activeTab !== 'quiz' || !currentQuestion) {
@@ -283,31 +286,29 @@ export default function App() {
   const handleChangeScope = useCallback(
     (next: ViewScope) => {
       setScope(next);
-      setIsolated(false);
-      // Clear selection when jumping into a different isolated region so stale panels don't linger
-      if (next !== 'whole-body' && next !== 'upper-limb') {
-        setSelectedStructureId(null);
-        setSelectedRawMeshName(null);
+      // Switching side shows the same structures, so keep them selected
+      if (!isSameLimb(next, scope)) {
+        setIsolated(false);
+        // Clear selection when jumping into a different isolated region so stale panels don't linger
+        if (next !== 'whole-body' && next !== 'upper-limb') {
+          setSelection([]);
+          setSelectSeveral(false);
+        }
       }
+      // An earlier zoom to a structure must not override the new region's framing
+      setFocusRequest(null);
       triggerPreset(next);
     },
-    [triggerPreset]
+    [scope, triggerPreset]
   );
 
   const selectStructureById = useCallback(
     (structureId: string, shouldFocus = true) => {
       setActiveTab('facts');
-      setSelectedStructureId(structureId);
-      setSelectedRawMeshName(null);
+      setSelection([{ kind: 'structure', id: structureId }]);
       const rec = getStructureById(structureId);
       if (rec) {
-        const recRegion = normalizeRecordRegion(rec.region);
-        setScope((curr) => {
-          if (curr !== 'whole-body' && curr !== recRegion) {
-            return recRegion;
-          }
-          return curr;
-        });
+        setScope((curr) => getScopeForRecord(rec, curr));
         const layerMap: Record<string, LayerId> = {
           bone: 'bones',
           muscle: 'muscles',
@@ -386,8 +387,27 @@ export default function App() {
     setQuizAnswers({});
   }, []);
 
+  const handleClearSelection = useCallback(() => {
+    setSelection([]);
+    setSelectSeveral(false);
+    setIsolated(false);
+  }, []);
+
+  const handleRemoveFromSelection = useCallback(
+    (item: SelectedItem) => {
+      const rest = selection.filter((x) => !isSameSelection(x, item));
+      if (rest.length === 0) handleClearSelection();
+      else setSelection(rest);
+    },
+    [selection, handleClearSelection]
+  );
+
+  const handleActivateSelected = useCallback((item: SelectedItem) => {
+    setSelection((prev) => [...prev.filter((x) => !isSameSelection(x, item)), item]);
+  }, []);
+
   const handleSelectMesh = useCallback(
-    (originalName: string, baseName: string) => {
+    (originalName: string, baseName: string, additive: boolean) => {
       const rec = getStructureForMesh(originalName, baseName);
 
       if (activeTab === 'quiz' && currentQuestion) {
@@ -411,39 +431,41 @@ export default function App() {
         }
       }
 
+      const item: SelectedItem = rec
+        ? { kind: 'structure', id: rec.id }
+        : { kind: 'mesh', name: originalName };
+      if (activeTab === 'facts' && (additive || selectSeveral)) {
+        if (selection.some((x) => isSameSelection(x, item))) {
+          handleRemoveFromSelection(item);
+          return;
+        }
+        setSelection([...selection, item]);
+      } else {
+        setSelection([item]);
+      }
+
       if (rec) {
-        setSelectedStructureId(rec.id);
-        setSelectedRawMeshName(null);
         if (rec.type === 'muscle') {
           setVisibleLayers((prev) => (prev.nerves ? prev : { ...prev, nerves: true }));
         } else if (rec.type === 'nerve') {
           setVisibleLayers((prev) => (prev.muscles ? prev : { ...prev, muscles: true }));
         }
-      } else {
-        setSelectedStructureId(null);
-        setSelectedRawMeshName(originalName);
       }
     },
-    [activeTab, currentQuestion, quizAttempt, handleSubmitQuizAnswer]
+    [
+      activeTab,
+      currentQuestion,
+      quizAttempt,
+      handleSubmitQuizAnswer,
+      selection,
+      selectSeveral,
+      handleRemoveFromSelection,
+    ]
   );
 
-  const handleClearSelection = useCallback(() => {
-    setSelectedStructureId(null);
-    setSelectedRawMeshName(null);
-    setIsolated(false);
-  }, []);
-
   const handleHideCurrent = useCallback(() => {
-    const toHide: string[] = [];
-    if (selectedStructureId) {
-      const rec = getStructureById(selectedStructureId);
-      if (rec) {
-        for (const base of rec.meshes) toHide.push(...getMeshesForBase(base));
-      }
-    } else if (selectedRawMeshName) {
-      // Both sides are highlighted together, so hide both
-      toHide.push(...getMeshesForBase(stripSide(selectedRawMeshName)));
-    }
+    // Both sides are highlighted together, so hide both. A group is one undo step.
+    const toHide = selection.flatMap(getSelectionMeshes);
     if (toHide.length === 0) return;
 
     setHiddenMeshes((prev) => {
@@ -453,7 +475,7 @@ export default function App() {
     });
     setHiddenHistory((prev) => [...prev, toHide]);
     handleClearSelection();
-  }, [selectedStructureId, selectedRawMeshName, handleClearSelection]);
+  }, [selection, handleClearSelection]);
 
   const handleUndo = useCallback(() => {
     setHiddenHistory((prev) => {
@@ -494,8 +516,7 @@ export default function App() {
 
   const handleShareView = useCallback(async () => {
     const url = buildShareableUrl({
-      selectedStructureId,
-      selectedRawMeshName,
+      selection,
       scope,
       visibleLayers,
       showAttachments,
@@ -510,7 +531,7 @@ export default function App() {
     }
     setShareCopied(true);
     window.setTimeout(() => setShareCopied(false), 2000);
-  }, [selectedStructureId, selectedRawMeshName, scope, visibleLayers, showAttachments, isolated]);
+  }, [selection, scope, visibleLayers, showAttachments, isolated]);
 
   const handleSearchSelect = useCallback(
     (kind: 'record' | 'mesh', id: string) => {
@@ -518,8 +539,7 @@ export default function App() {
         selectStructureById(id, true);
       } else {
         setActiveTab('facts');
-        setSelectedStructureId(null);
-        setSelectedRawMeshName(id);
+        setSelection([{ kind: 'mesh', name: id }]);
         setFocusRequest((prev) => ({ structureId: null, rawMeshName: id, seq: (prev?.seq ?? 0) + 1 }));
       }
       setMobileLayersOpen(false);
@@ -534,7 +554,8 @@ export default function App() {
       setNerveMapRegion(nextRegion);
       setSelectedLesionId(meta.defaultLesionId);
       setIsolated(false);
-      setScope(nextRegion);
+      const nextScope = keepSide(nextRegion, scope);
+      setScope(nextScope);
       setVisibleLayers((prev) => ({
         ...prev,
         bones: true,
@@ -542,15 +563,18 @@ export default function App() {
         nerves: true,
         organs: nextRegion === 'thorax' || nextRegion === 'abdomen-pelvis' ? true : prev.organs,
       }));
-      triggerPreset(nextRegion);
+      triggerPreset(nextScope);
     },
-    [triggerPreset]
+    [scope, triggerPreset]
   );
 
   const handleEnterNerveMap = useCallback(() => {
     setActiveTab('nerve-map');
     setIsolated(false);
     let targetRegion: CuratedRegionId = nerveMapRegion;
+    // Treat every side of a limb like its main view
+    const limbView = getLimbView(scope);
+    const region = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
     if (selectedStructureId) {
       const mapped = mapStructureToRegionalLesion(selectedStructureId);
       if (mapped) {
@@ -559,38 +583,39 @@ export default function App() {
         setSelectedLesionId(mapped.lesionId);
       }
     } else if (
-      scope === 'upper-limb' ||
-      scope === 'lower-limbs' ||
-      scope === 'head-neck' ||
-      scope === 'thorax' ||
-      scope === 'abdomen-pelvis' ||
-      scope === 'back-spine'
+      region === 'upper-limb' ||
+      region === 'lower-limbs' ||
+      region === 'head-neck' ||
+      region === 'thorax' ||
+      region === 'abdomen-pelvis' ||
+      region === 'back-spine'
     ) {
-      targetRegion = scope;
-      const meta = getNerveMapRegionMeta(scope);
-      setNerveMapRegion(scope);
+      targetRegion = region;
+      const meta = getNerveMapRegionMeta(region);
+      setNerveMapRegion(region);
       setSelectedLesionId(meta.defaultLesionId);
-    } else if (scope === 'brain') {
+    } else if (region === 'brain') {
       targetRegion = 'head-neck';
       const meta = getNerveMapRegionMeta('head-neck');
       setNerveMapRegion('head-neck');
       setSelectedLesionId(meta.defaultLesionId);
-    } else if (scope === 'pelvis-perineum') {
+    } else if (region === 'pelvis-perineum') {
       targetRegion = 'abdomen-pelvis';
       setNerveMapRegion('abdomen-pelvis');
       setSelectedLesionId('pudendal-nerve');
-    } else if (scope === 'left-hand') {
+    } else if (region === 'left-hand') {
       targetRegion = 'upper-limb';
       setNerveMapRegion('upper-limb');
       setSelectedLesionId('ulnar-nerve');
-    } else if (scope === 'left-foot') {
+    } else if (region === 'left-foot') {
       targetRegion = 'lower-limbs';
       setNerveMapRegion('lower-limbs');
       setSelectedLesionId('tibial-nerve');
     }
-    setScope(targetRegion);
+    const nextScope = keepSide(targetRegion, scope);
+    setScope(nextScope);
     setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
-    triggerPreset(targetRegion);
+    triggerPreset(nextScope);
   }, [nerveMapRegion, scope, selectedStructureId, triggerPreset]);
 
   const handleSelectLesion = useCallback(
@@ -599,9 +624,10 @@ export default function App() {
       const targetRegion = node?.region ?? nerveMapRegion;
       setNerveMapRegion(targetRegion);
       setSelectedLesionId(lesionId);
-      if (scope !== targetRegion) {
-        setScope(targetRegion);
-        triggerPreset(targetRegion);
+      const nextScope = keepSide(targetRegion, scope);
+      if (scope !== nextScope) {
+        setScope(nextScope);
+        triggerPreset(nextScope);
       }
       setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
     },
@@ -612,8 +638,8 @@ export default function App() {
   const handleEnterQuiz = useCallback(() => {
     setActiveTab('quiz');
     setIsolated(false);
-    const targetRegion: CuratedRegionId = currentQuestion?.region ?? 'upper-limb';
-    setScope(targetRegion);
+    const targetScope = keepSide(currentQuestion?.region ?? 'upper-limb', scope);
+    setScope(targetScope);
     setVisibleLayers((prev) => ({
       ...prev,
       bones: true,
@@ -625,14 +651,16 @@ export default function App() {
       lymphatics: true,
       organs: true,
     }));
-    triggerPreset(targetRegion);
-  }, [currentQuestion?.region, triggerPreset]);
+    triggerPreset(targetScope);
+  }, [currentQuestion?.region, scope, triggerPreset]);
 
   // Keep the 3D scene framed on the active Quiz question's body region & auto-focus Name-It/Link-It targets
   useEffect(() => {
     if (activeTab !== 'quiz' || !currentQuestion) return;
-    const desiredScope: ViewScope =
-      quizRegionFilter !== 'all' ? quizRegionFilter : currentQuestion.region;
+    const desiredScope = keepSide(
+      quizRegionFilter !== 'all' ? quizRegionFilter : currentQuestion.region,
+      scope
+    );
     if (scope !== desiredScope) {
       setScope(desiredScope);
       triggerPreset(desiredScope);
@@ -834,6 +862,7 @@ export default function App() {
               showCalloutLabel={
                 showCalloutLabel && activeTab === 'facts' && !mobileLayersOpen && !creditsOpen
               }
+              selectSeveral={selectSeveral && activeTab === 'facts'}
               onSelectMesh={handleSelectMesh}
               onHoverMesh={setHoveredMeshName}
               onUnhoverMesh={(name) => setHoveredMeshName((prev) => (prev === name ? null : prev))}
@@ -1066,6 +1095,11 @@ export default function App() {
                 <FactsPanel
                   selectedStructureId={selectedStructureId}
                   selectedRawMeshName={selectedRawMeshName}
+                  selection={selection}
+                  selectSeveral={selectSeveral}
+                  onToggleSelectSeveral={() => setSelectSeveral((v) => !v)}
+                  onActivateSelected={handleActivateSelected}
+                  onRemoveSelected={handleRemoveFromSelection}
                   isolated={isolated}
                   showAttachments={showAttachments}
                   onSelectStructure={(id) => selectStructureById(id, true)}
@@ -1161,6 +1195,11 @@ export default function App() {
               <FactsPanel
                 selectedStructureId={selectedStructureId}
                 selectedRawMeshName={selectedRawMeshName}
+                selection={selection}
+                selectSeveral={selectSeveral}
+                onToggleSelectSeveral={() => setSelectSeveral((v) => !v)}
+                onActivateSelected={handleActivateSelected}
+                onRemoveSelected={handleRemoveFromSelection}
                 isolated={isolated}
                 showAttachments={showAttachments}
                 onSelectStructure={(id) => selectStructureById(id, true)}
@@ -1226,7 +1265,8 @@ export default function App() {
               canUndo={hiddenHistory.length > 0}
               onChangeScope={(next) => {
                 handleChangeScope(next);
-                setMobileLayersOpen(false);
+                // Stay open after picking a limb, so its side switch can be used
+                if (!getLimbView(next) || isSameLimb(next, scope)) setMobileLayersOpen(false);
               }}
               onToggleLayer={(layer) =>
                 setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] }))

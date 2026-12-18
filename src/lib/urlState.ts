@@ -1,11 +1,14 @@
-import { ALL_LAYERS } from './anatomyGraph';
-import { REGION_OPTIONS, type CameraSnapshot, type LayerId, type ViewScope } from '../types/anatomy';
+import { ALL_LAYERS, getMeshInfo, getStructureById, isSameSelection } from './anatomyGraph';
+import { LIMB_REGIONS, REGION_OPTIONS, type CameraSnapshot, type LayerId, type SelectedItem, type ViewScope } from '../types/anatomy';
 
-const VALID_SCOPES = new Set<string>(REGION_OPTIONS.map((r) => r.id));
+const VALID_SCOPES = new Set<string>([
+  ...REGION_OPTIONS.map((r) => r.id),
+  ...LIMB_REGIONS.flatMap((l) => Object.values(l.scopes)),
+]);
 
 export interface ParsedUrlState {
-  selectedStructureId?: string;
-  selectedRawMeshName?: string;
+  /** Selected structures in click order; the last one is the active one. */
+  selection?: SelectedItem[];
   scope?: ViewScope;
   visibleLayers?: Record<LayerId, boolean>;
   showAttachments?: boolean;
@@ -17,11 +20,28 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
   const params = new URLSearchParams(search);
   const out: ParsedUrlState = {};
 
+  // `s` or `m` is the active structure; repeated `also` entries are the rest of a group
   const s = params.get('s');
-  if (s) out.selectedStructureId = s;
-
   const m = params.get('m');
-  if (m && !s) out.selectedRawMeshName = m;
+  const active: SelectedItem | null = s
+    ? { kind: 'structure', id: s }
+    : m
+    ? { kind: 'mesh', name: m }
+    : null;
+  if (active) {
+    const selection: SelectedItem[] = [];
+    for (const entry of params.getAll('also')) {
+      const value = entry.slice(2);
+      const item: SelectedItem | null =
+        entry.startsWith('s:') && getStructureById(value)
+          ? { kind: 'structure', id: value }
+          : entry.startsWith('m:') && getMeshInfo(value)
+          ? { kind: 'mesh', name: value }
+          : null;
+      if (item && ![...selection, active].some((x) => isSameSelection(x, item))) selection.push(item);
+    }
+    out.selection = [...selection, active];
+  }
 
   const scope = params.get('scope');
   if (scope && VALID_SCOPES.has(scope)) {
@@ -63,8 +83,7 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
 }
 
 export function buildShareableUrl(opts: {
-  selectedStructureId: string | null;
-  selectedRawMeshName: string | null;
+  selection: SelectedItem[];
   scope: ViewScope;
   visibleLayers: Record<LayerId, boolean>;
   showAttachments: boolean;
@@ -72,8 +91,12 @@ export function buildShareableUrl(opts: {
   camera: CameraSnapshot | null;
 }): string {
   const params = new URLSearchParams();
-  if (opts.selectedStructureId) params.set('s', opts.selectedStructureId);
-  else if (opts.selectedRawMeshName) params.set('m', opts.selectedRawMeshName);
+  const active = opts.selection[opts.selection.length - 1];
+  if (active?.kind === 'structure') params.set('s', active.id);
+  else if (active?.kind === 'mesh') params.set('m', active.name);
+  for (const item of opts.selection.slice(0, -1)) {
+    params.append('also', item.kind === 'structure' ? `s:${item.id}` : `m:${item.name}`);
+  }
 
   params.set('scope', opts.scope);
 

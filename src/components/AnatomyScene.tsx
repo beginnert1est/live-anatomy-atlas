@@ -28,6 +28,7 @@ import {
   stripSide,
 } from '../lib/anatomyGraph';
 import type { CameraSnapshot, LayerId, ViewScope } from '../types/anatomy';
+import { getLimbView } from '../lib/limbViews';
 
 function resolveAssetUrl(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
@@ -70,7 +71,9 @@ interface AnatomySceneProps {
   initialCamera: CameraSnapshot | null;
   cameraSnapshotRef: React.MutableRefObject<CameraSnapshot | null>;
   showCalloutLabel: boolean;
-  onSelectMesh: (originalName: string, baseName: string) => void;
+  /** Phone-friendly group mode: taps add or remove, and a stray tap on empty space clears nothing */
+  selectSeveral: boolean;
+  onSelectMesh: (originalName: string, baseName: string, additive: boolean) => void;
   onHoverMesh: (originalName: string | null) => void;
   onUnhoverMesh: (originalName: string) => void;
   onHoverAttachment: (label: string | null) => void;
@@ -316,6 +319,18 @@ function createAtlasMaterials() {
   };
 }
 
+/** Width in pixels taken by the on-screen Move / Rotate pad, including its margin. */
+const NAV_PAD_WIDTH = 108;
+
+/** Entries of the given structures to label or zoom to: in the current view, left arm first. */
+function findEntriesToFrame(entries: MeshEntry[], bases: Set<string>, scope: ViewScope): MeshEntry[] {
+  const all = entries.filter((e) => bases.has(e.baseName));
+  const inView = all.filter((e) => isMeshInScope(e.originalName, scope));
+  const pool = inView.length > 0 ? inView : all;
+  const leftArm = pool.filter((e) => e.tier === 'upper-limb-left');
+  return leftArm.length > 0 ? leftArm : pool;
+}
+
 function findNearestSurfacePoint(entries: MeshEntry[]): THREE.Vector3 {
   const mean = new THREE.Vector3();
   const tmp = new THREE.Vector3();
@@ -380,7 +395,7 @@ const LayerMeshBatch: React.FC<{
   quizVisual: QuizVisualState;
   materials: ReturnType<typeof createAtlasMaterials>;
   onEntriesLoaded: (batchKey: string, entries: MeshEntry[]) => void;
-  onSelectMesh: (originalName: string, baseName: string) => void;
+  onSelectMesh: (originalName: string, baseName: string, additive: boolean) => void;
   onHoverMesh: (originalName: string | null) => void;
   onUnhoverMesh: (originalName: string) => void;
 }> = ({
@@ -661,7 +676,7 @@ const LayerMeshBatch: React.FC<{
     if (Math.hypot(dx, dy) > 7) return;
     const orig = e.object.userData.originalName as string | undefined;
     const base = e.object.userData.baseName as string | undefined;
-    if (orig && base) onSelectMesh(orig, base);
+    if (orig && base) onSelectMesh(orig, base, e.nativeEvent.shiftKey);
   };
 
   const handlePointerMove = (e: ThreeEvent<PointerEvent>) => {
@@ -923,7 +938,7 @@ const CameraRigAndPerf: React.FC<{
   onManualCameraMove,
   onFpsUpdate,
 }) => {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const desiredPos = useRef<THREE.Vector3 | null>(null);
   const desiredTarget = useRef<THREE.Vector3 | null>(null);
   const initialized = useRef(false);
@@ -942,6 +957,30 @@ const CameraRigAndPerf: React.FC<{
 
   const prefersReducedMotion = () =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  /**
+   * Distance and sideways shift that frame a region. Both arms, hands or feet are wide, so they are
+   * fitted to the width left of the on-screen Move / Rotate pad.
+   */
+  const getFraming = (bounds: RegionBound, framedScope: ViewScope | null) => {
+    const isPair =
+      framedScope === 'both-upper-limbs' ||
+      framedScope === 'both-hands' ||
+      framedScope === 'both-feet';
+    if (!isPair || !(camera instanceof THREE.PerspectiveCamera)) {
+      return { distance: bounds.fitDistance, shift: 0 };
+    }
+    const padWidth = window.matchMedia('(min-width: 640px)').matches ? NAV_PAD_WIDTH : 0;
+    const width = bounds.box.max.x - bounds.box.min.x;
+    const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+    const usableAspect = Math.max(size.width - padWidth, 1) / size.height;
+    const distance = Math.max(
+      bounds.fitDistance,
+      ((width * 0.5) / (tanHalfFov * usableAspect)) * 1.14
+    );
+    const worldPerPixel = (2 * distance * tanHalfFov) / size.height;
+    return { distance, shift: padWidth * 0.5 * worldPerPixel };
+  };
 
   const activeBounds =
     regionBounds[scope] ?? regionBounds['whole-body'] ?? regionBounds['upper-limb'] ?? null;
@@ -1004,7 +1043,8 @@ const CameraRigAndPerf: React.FC<{
       initialScopeFitted.current = true;
       initialized.current = true;
       const target = exactBounds.center.clone();
-      const d = exactBounds.fitDistance;
+      const { distance: d, shift } = getFraming(exactBounds, scope);
+      target.x += shift;
       const pos = target.clone().add(new THREE.Vector3(d * 0.04, d * 0.02, d));
       camera.position.copy(pos);
       if (controlsRef.current) {
@@ -1036,20 +1076,26 @@ const CameraRigAndPerf: React.FC<{
       preset.preset === 'back' ||
       preset.preset === 'left' ||
       preset.preset === 'right';
+    const isSideOn = preset.preset === 'left' || preset.preset === 'right';
+    // The outer side of a right limb faces the other way, so Lateral and Medial swap
+    const lateral = getLimbView(scope)?.side === 'right' ? -1 : 1;
     const bounds = isCardinal ? activeBounds : regionBounds[preset.preset as ViewScope] ?? null;
     // If switching to a region whose meshes are still streaming in, wait until its exact bounds arrive
     if (!bounds) return;
 
     appliedPresetSeq.current = preset.seq;
     const t = bounds.center.clone();
-    const d = bounds.fitDistance;
+    const { distance: d, shift } = getFraming(bounds, isSideOn ? null : scope);
+    t.x += preset.preset === 'back' ? -shift : shift;
     let offset = new THREE.Vector3(d * 0.05, d * 0.03, d);
     if (preset.preset === 'back') offset = new THREE.Vector3(d * 0.04, d * 0.03, -d);
-    else if (preset.preset === 'left') offset = new THREE.Vector3(d, d * 0.03, d * 0.08);
-    else if (preset.preset === 'right') offset = new THREE.Vector3(-d, d * 0.03, d * 0.08);
+    else if (preset.preset === 'left') offset = new THREE.Vector3(d * lateral, d * 0.03, d * 0.08);
+    else if (preset.preset === 'right') offset = new THREE.Vector3(-d * lateral, d * 0.03, d * 0.08);
     else if (preset.preset === 'back-spine') offset = new THREE.Vector3(d * 0.14, d * 0.04, -d);
     else if (preset.preset === 'brain') offset = new THREE.Vector3(d * 0.55, d * 0.15, d * 0.82);
     else if (preset.preset === 'left-foot') offset = new THREE.Vector3(d * 0.5, d * 0.38, d * 0.82);
+    else if (preset.preset === 'right-foot') offset = new THREE.Vector3(-d * 0.5, d * 0.38, d * 0.82);
+    else if (preset.preset === 'both-feet') offset = new THREE.Vector3(0, d * 0.45, d * 0.9);
 
     const nextPos = t.clone().add(offset);
     if (prefersReducedMotion()) {
@@ -1064,7 +1110,7 @@ const CameraRigAndPerf: React.FC<{
       desiredTarget.current = t;
       desiredPos.current = nextPos;
     }
-  }, [preset, activeBounds, regionBounds, camera, controlsRef]);
+  }, [preset, scope, activeBounds, regionBounds, camera, controlsRef]);
 
   // Focus on selected structure smoothly
   useEffect(() => {
@@ -1209,6 +1255,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   initialCamera,
   cameraSnapshotRef,
   showCalloutLabel,
+  selectSeveral,
   onSelectMesh,
   onHoverMesh,
   onUnhoverMesh,
@@ -1355,6 +1402,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
       const scopes: ViewScope[] = [
         'right-upper-limb',
+        'both-upper-limbs',
+        'right-hand',
+        'both-hands',
         'head-neck',
         'brain',
         'thorax',
@@ -1362,7 +1412,11 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         'pelvis-perineum',
         'back-spine',
         'lower-limbs',
+        'left-lower-limb',
+        'right-lower-limb',
         'left-foot',
+        'right-foot',
+        'both-feet',
       ];
       for (const s of scopes) {
         let bonesInScope = allBones.filter((e) => isMeshInScope(e.originalName, s));
@@ -1386,11 +1440,16 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             ? 1.42
             : s === 'brain'
             ? 1.48
-            : s === 'left-foot'
+            : s === 'right-hand' || s === 'both-hands'
+            ? 1.42
+            : s === 'left-foot' || s === 'right-foot' || s === 'both-feet'
             ? 1.46
             : s === 'back-spine'
             ? 1.26
-            : s === 'lower-limbs' || s === 'head-neck'
+            : s === 'lower-limbs' ||
+              s === 'left-lower-limb' ||
+              s === 'right-lower-limb' ||
+              s === 'head-neck'
             ? 1.32
             : 1.24;
         const b = computeBounds(pool, pad);
@@ -1427,13 +1486,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       targetBases.add(label);
     }
 
-    // Prefer left upper limb meshes when both left & right exist in whole-body view
-    let matching = allEntries.filter(
-      (e) => targetBases.has(e.baseName) && e.tier === 'upper-limb-left'
-    );
-    if (matching.length === 0) {
-      matching = allEntries.filter((e) => targetBases.has(e.baseName));
-    }
+    const matching = findEntriesToFrame(allEntries, targetBases, scope);
     if (matching.length === 0) return null;
 
     const box = new THREE.Box3();
@@ -1445,7 +1498,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     }
     const surfacePoint = findNearestSurfacePoint(matching);
     return { position: surfacePoint, box, label, sublabel };
-  }, [allEntries, selectedStructureId, selectedRawMeshName, showCalloutLabel, quizVisual.active]);
+  }, [allEntries, scope, selectedStructureId, selectedRawMeshName, showCalloutLabel, quizVisual.active]);
 
   const hoveredBases = useMemo(() => {
     const set = new Set<string>();
@@ -1465,12 +1518,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     } else if (focusRequest.rawMeshName) {
       bases.add(stripSide(focusRequest.rawMeshName));
     }
-    let matching = allEntries.filter(
-      (e) => bases.has(e.baseName) && e.tier === 'upper-limb-left'
-    );
-    if (matching.length === 0) {
-      matching = allEntries.filter((e) => bases.has(e.baseName));
-    }
+    const matching = findEntriesToFrame(allEntries, bases, scope);
     if (matching.length === 0) return null;
 
     const box = new THREE.Box3();
@@ -1487,7 +1535,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const maxDim = Math.max(size.x, size.y, size.z, 0.16);
     const distance = Math.max(0.82, maxDim * 2.65);
     return { center, distance, seq: focusRequest.seq };
-  }, [focusRequest, allEntries]);
+  }, [focusRequest, allEntries, scope]);
 
   const startVirtualKey = (code: string) => (e: React.PointerEvent) => {
     e.preventDefault();
@@ -1526,13 +1574,13 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   const restLayers = ALL_LAYERS.filter((l) => Boolean(MANIFEST.tiers['body-rest'].layers[l]));
 
   return (
-    <div className="w-full h-full relative atlas-canvas-bg touch-none overflow-hidden">
+    <div className="w-full h-full relative atlas-canvas-bg touch-none select-none overflow-hidden">
       <Canvas
         dpr={[1, 1.75]}
         camera={{ fov: 36, near: 0.02, far: 30, position: [0.1, 1.15, 2.7] }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
-        onPointerMissed={() => {
-          if (!quizVisual.active) onClearSelection();
+        onPointerMissed={(e) => {
+          if (!quizVisual.active && !selectSeveral && !e.shiftKey) onClearSelection();
         }}
       >
         <hemisphereLight args={['#FFFDF8', '#D8CDBE', 1.15]} />
@@ -1568,7 +1616,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         </React.Suspense>
 
         {/* Muscle Attachment Sites (.ol / .el) — lazy-loaded when toggled on (left upper limb) */}
-        {showAttachments && !quizVisual.active && (scope === 'whole-body' || scope === 'upper-limb') && (
+        {showAttachments && !quizVisual.active && (scope === 'whole-body' || scope === 'upper-limb' || scope === 'both-upper-limbs') && (
           <React.Suspense fallback={null}>
             <AttachmentsOverlay
               selectedStructureId={selectedStructureId}
