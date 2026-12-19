@@ -351,6 +351,12 @@ const NAV_PAD_WIDTH = 108;
  */
 const getSliceControlsHeight = (viewWidth: number) => (viewWidth < 600 ? 124 : 96);
 
+/** Furthest the camera can be, in metres: enough for the whole body between the bars on a short phone. */
+const MAX_CAMERA_DISTANCE = 6;
+
+/** Height in pixels taken by the view buttons at the bottom, including their margin. */
+const VIEW_BUTTONS_HEIGHT = 52;
+
 /** Entries of the given structures to label or zoom to: in the current view, left arm first. */
 function findEntriesToFrame(entries: MeshEntry[], bases: Set<string>, scope: ViewScope): MeshEntry[] {
   const all = entries.filter((e) => bases.has(e.baseName));
@@ -985,6 +991,11 @@ const CameraRigAndPerf: React.FC<{
   const initialized = useRef(false);
   const initialScopeFitted = useRef(false);
   const appliedPresetSeq = useRef(-1);
+  /** Camera position set for a link that opens on a slice; kept up to date while the region loads. */
+  const openingSlice = useRef<{ pending: boolean; position: THREE.Vector3 | null }>({
+    pending: preset?.preset === 'slice-facing',
+    position: null,
+  });
   const pressedKeys = useRef<Set<string>>(new Set());
 
   const offsetVec = useMemo(() => new THREE.Vector3(), []);
@@ -1048,20 +1059,68 @@ const CameraRigAndPerf: React.FC<{
     const width = extent.max[u] - extent.min[u];
     const height = extent.max[v] - extent.min[v];
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
-    // The slice stays centred, so the room kept clear for the controls is the same on both sides
-    const usableWidth = Math.max(size.width - NAV_PAD_WIDTH * 2, size.width * 0.5) / Math.max(size.height, 1);
-    const usableHeight = Math.max(1 - (getSliceControlsHeight(size.width) * 2) / Math.max(size.height, 1), 0.5);
-    const distance =
-      (Math.max(width / usableWidth, height / usableHeight, 0.12) * 0.5 * 1.06) / Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    const isNarrow = size.width < 600;
+    const top = getSliceControlsHeight(size.width);
+    // In wide views the slice stays centred; small ones use all the room between the two bars
+    const bottom = isNarrow ? VIEW_BUTTONS_HEIGHT : top;
+    const usableWidth = getUsableWidth() / Math.max(size.height, 1);
+    const usableHeight = Math.max(1 - (top + bottom) / Math.max(size.height, 1), 0.3);
+    const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    const distance = Math.min(
+      MAX_CAMERA_DISTANCE,
+      Math.max(0.3, (Math.max(width / usableWidth, height / usableHeight, 0.12) * 0.5 * 1.06) / tanHalfFov)
+    );
     const direction = new THREE.Vector3().setComponent(normal, -cut.keep);
     if (cut.axis === 'axial') direction.z = facing ? 0.002 : 0.95;
     if (!facing) direction.add(new THREE.Vector3(0.3, cut.axis === 'axial' ? 0 : 0.25, 0));
     if (!facing && cut.axis === 'sagittal') direction.z = 0.55;
     direction.normalize();
-    return {
-      target,
-      position: target.clone().addScaledVector(direction, Math.min(4.3, Math.max(0.3, distance))),
-    };
+    shiftBelowBar(target, direction, distance, tanHalfFov, top - bottom);
+    return { target, position: target.clone().addScaledVector(direction, distance) };
+  };
+
+  /** Width in pixels clear of the Move / Rotate pad (which phones do not show) on both sides. */
+  const getUsableWidth = () => {
+    const hasPad = window.matchMedia('(min-width: 640px)').matches;
+    return hasPad ? Math.max(size.width - NAV_PAD_WIDTH * 2, size.width * 0.5) : size.width * 0.94;
+  };
+
+  /** Moves the aim up the screen, so what is looked at sits midway between the top and bottom bars. */
+  const shiftBelowBar = (
+    target: THREE.Vector3,
+    direction: THREE.Vector3,
+    distance: number,
+    tanHalfFov: number,
+    difference: number
+  ) => {
+    const right = new THREE.Vector3(0, 1, 0).cross(direction).normalize();
+    const screenUp = direction.clone().cross(right);
+    const worldPerPixel = (2 * distance * tanHalfFov) / Math.max(size.height, 1);
+    target.addScaledVector(screenUp, (difference / 2) * worldPerPixel);
+  };
+
+  /** Front, Back, Lateral or Medial while cutting: frames the half that is left, clear of the bar. */
+  const getCutBodyView = (cut: ActiveSlice, extent: SliceExtent, offset: THREE.Vector3) => {
+    const { normal } = SLICE_AXES[cut.axis];
+    const box = new THREE.Box3(new THREE.Vector3(...extent.min), new THREE.Vector3(...extent.max));
+    (cut.keep === 1 ? box.min : box.max).setComponent(normal, cut.height);
+    const target = box.getCenter(new THREE.Vector3());
+    const extentSize = box.getSize(new THREE.Vector3());
+    const direction = offset.clone().normalize();
+    const isSideOn = Math.abs(direction.x) > Math.abs(direction.z);
+    const width = isSideOn ? extentSize.z : extentSize.x;
+    const depth = isSideOn ? extentSize.x : extentSize.z;
+    const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
+    const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    const top = getSliceControlsHeight(size.width);
+    const usableWidth = getUsableWidth() / Math.max(size.height, 1);
+    const usableHeight = Math.max(1 - (top + VIEW_BUTTONS_HEIGHT) / Math.max(size.height, 1), 0.3);
+    const distance = Math.min(
+      MAX_CAMERA_DISTANCE,
+      Math.max(0.3, (Math.max(width / usableWidth, extentSize.y / usableHeight, 0.12) * 0.5 * 1.06) / tanHalfFov + depth / 2)
+    );
+    shiftBelowBar(target, direction, distance, tanHalfFov, top - VIEW_BUTTONS_HEIGHT);
+    return { target, position: target.clone().addScaledVector(direction, distance) };
   };
 
   const activeBounds =
@@ -1123,6 +1182,9 @@ const CameraRigAndPerf: React.FC<{
       return;
     }
 
+    // Already opened on a slice: the region must not be framed over it
+    if (openingSlice.current.position) return;
+
     const exactBounds = regionBounds[scope];
     if (exactBounds && !initialScopeFitted.current && !focusTarget) {
       initialScopeFitted.current = true;
@@ -1155,10 +1217,28 @@ const CameraRigAndPerf: React.FC<{
 
   // Camera presets (Front/Back/Lateral/Medial or jumping to any anatomical region)
   useEffect(() => {
-    if (!preset || preset.seq === appliedPresetSeq.current) return;
+    if (!preset) return;
+    const opening = openingSlice.current;
+    if (preset.seq === appliedPresetSeq.current) {
+      // The region grows while it loads, so keep the opening view fitted until the camera is moved
+      const moved = !opening.position || desiredPos.current || camera.position.distanceTo(opening.position) > 1e-3;
+      if (!opening.pending || moved) return;
+    }
     if (preset.preset === 'slice-angled' || preset.preset === 'slice-facing') {
       if (!slice || !sliceExtent) return;
+      const isOpening = opening.pending && (appliedPresetSeq.current === -1 || preset.seq === appliedPresetSeq.current);
       appliedPresetSeq.current = preset.seq;
+      if (isOpening) {
+        const view = getSliceView(slice, sliceExtent, true);
+        camera.position.copy(view.position);
+        if (controlsRef.current) {
+          controlsRef.current.target.copy(view.target);
+          controlsRef.current.update();
+        }
+        opening.position = camera.position.clone();
+        return;
+      }
+      opening.pending = false;
       const view = getSliceView(slice, sliceExtent, preset.preset === 'slice-facing');
       moveCameraTo(view.position, view.target);
       return;
@@ -1176,6 +1256,7 @@ const CameraRigAndPerf: React.FC<{
     if (!bounds) return;
 
     appliedPresetSeq.current = preset.seq;
+    opening.pending = false;
     const t = bounds.center.clone();
     const { distance: d, shift } = getFraming(bounds, isSideOn ? null : scope);
     t.x += preset.preset === 'back' ? -shift : shift;
@@ -1189,6 +1270,11 @@ const CameraRigAndPerf: React.FC<{
     else if (preset.preset === 'right-foot') offset = new THREE.Vector3(-d * 0.5, d * 0.38, d * 0.82);
     else if (preset.preset === 'both-feet') offset = new THREE.Vector3(0, d * 0.45, d * 0.9);
 
+    if (isCardinal && slice && sliceExtent) {
+      const view = getCutBodyView(slice, sliceExtent, offset);
+      moveCameraTo(view.position, view.target);
+      return;
+    }
     moveCameraTo(t.clone().add(offset), t);
   }, [preset, scope, slice, sliceExtent, activeBounds, regionBounds, camera, controlsRef]);
 
@@ -1273,7 +1359,7 @@ const CameraRigAndPerf: React.FC<{
             spherical.radius = THREE.MathUtils.clamp(
               spherical.radius * Math.exp(zoomDir * 1.15 * dt),
               0.2,
-              4.2
+              MAX_CAMERA_DISTANCE
             );
           }
 
@@ -1827,7 +1913,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           zoomSpeed={0.9}
           panSpeed={0.8}
           minDistance={0.2}
-          maxDistance={4.4}
+          maxDistance={MAX_CAMERA_DISTANCE}
           onStart={() => onManualCameraMove?.()}
         />
 

@@ -165,11 +165,13 @@ export default function App() {
   });
 
   const cameraSnapshotRef = useRef<CameraSnapshot | null>(null);
+  // A link with a cut but no saved camera opens looking straight at the slice
+  const opensOnSlice = Boolean(initialUrlState.slice && !initialUrlState.camera);
   const [activeViewPreset, setActiveViewPreset] = useState<'front' | 'back' | 'left' | 'right' | null>(
-    initialUrlState.camera ? null : 'front'
+    initialUrlState.camera || opensOnSlice ? null : 'front'
   );
   const [cameraPreset, setCameraPreset] = useState<{ preset: CameraPreset; seq: number } | null>(
-    null
+    opensOnSlice ? { preset: 'slice-facing', seq: 1 } : null
   );
   const [focusRequest, setFocusRequest] = useState<{
     structureId: string | null;
