@@ -27,8 +27,11 @@ import {
   resolveLayer,
   stripSide,
 } from '../lib/anatomyGraph';
-import type { CameraSnapshot, LayerId, ViewScope } from '../types/anatomy';
+import type { CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
+import { SLICE_AXES } from '../lib/crossSection';
+import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
+import type { SliceExtent } from './SliceControls';
 
 function resolveAssetUrl(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
@@ -43,7 +46,14 @@ function isLayerFileNeeded(layer: LayerId, visibleLayers: Record<LayerId, boolea
   return visibleLayers[layer] || (visibleLayers.cartilage && CARTILAGE_HOST_LAYERS.includes(layer));
 }
 
-export type CameraPreset = 'front' | 'back' | 'left' | 'right' | ViewScope;
+export type CameraPreset =
+  | 'front'
+  | 'back'
+  | 'left'
+  | 'right'
+  | 'slice-angled'
+  | 'slice-facing'
+  | ViewScope;
 
 export interface QuizVisualState {
   active: boolean;
@@ -73,6 +83,9 @@ interface AnatomySceneProps {
   showCalloutLabel: boolean;
   /** Phone-friendly group mode: taps add or remove, and a stray tap on empty space clears nothing */
   selectSeveral: boolean;
+  slice: SliceState | null;
+  onSliceExtentChange: (extent: SliceExtent | null) => void;
+  onSliceMove: (position: number) => void;
   onSelectMesh: (originalName: string, baseName: string, additive: boolean) => void;
   onHoverMesh: (originalName: string | null) => void;
   onUnhoverMesh: (originalName: string) => void;
@@ -160,6 +173,7 @@ function createAtlasMaterials() {
     });
 
   const xrayOccludedNerve = new THREE.ShaderMaterial({
+    clipping: true,
     transparent: true,
     depthTest: true,
     depthFunc: THREE.GreaterDepth,
@@ -172,13 +186,15 @@ function createAtlasMaterials() {
       varying vec3 vWorldPos;
       varying vec3 vNormalView;
       varying vec3 vViewDir;
+      #include <clipping_planes_pars_vertex>
       void main() {
         vec4 wp = modelMatrix * vec4(position, 1.0);
         vWorldPos = wp.xyz;
-        vec4 mvPos = viewMatrix * wp;
+        vec4 mvPosition = viewMatrix * wp;
         vNormalView = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mvPos.xyz);
-        gl_Position = projectionMatrix * mvPos;
+        vViewDir = normalize(-mvPosition.xyz);
+        gl_Position = projectionMatrix * mvPosition;
+        #include <clipping_planes_vertex>
       }
     `,
     fragmentShader: `
@@ -187,7 +203,9 @@ function createAtlasMaterials() {
       varying vec3 vWorldPos;
       varying vec3 vNormalView;
       varying vec3 vViewDir;
+      #include <clipping_planes_pars_fragment>
       void main() {
+        #include <clipping_planes_fragment>
         float stripe = sin((vWorldPos.y * 520.0) + (vWorldPos.x * 160.0));
         float isDash = step(-0.15, stripe);
         float rim = 1.0 - abs(dot(normalize(vNormalView), normalize(vViewDir)));
@@ -199,6 +217,7 @@ function createAtlasMaterials() {
   });
 
   const primaryRimOverlay = new THREE.ShaderMaterial({
+    clipping: true,
     transparent: true,
     depthTest: true,
     depthWrite: false,
@@ -208,18 +227,22 @@ function createAtlasMaterials() {
     vertexShader: `
       varying vec3 vNormalView;
       varying vec3 vViewDir;
+      #include <clipping_planes_pars_vertex>
       void main() {
-        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
         vNormalView = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mvPos.xyz);
-        gl_Position = projectionMatrix * mvPos;
+        vViewDir = normalize(-mvPosition.xyz);
+        gl_Position = projectionMatrix * mvPosition;
+        #include <clipping_planes_vertex>
       }
     `,
     fragmentShader: `
       uniform vec3 uColor;
       varying vec3 vNormalView;
       varying vec3 vViewDir;
+      #include <clipping_planes_pars_fragment>
       void main() {
+        #include <clipping_planes_fragment>
         float fresnel = pow(1.0 - clamp(abs(dot(normalize(vNormalView), normalize(vViewDir))), 0.0, 1.0), 2.2);
         gl_FragColor = vec4(uColor, fresnel * 0.65);
       }
@@ -321,6 +344,12 @@ function createAtlasMaterials() {
 
 /** Width in pixels taken by the on-screen Move / Rotate pad, including its margin. */
 const NAV_PAD_WIDTH = 108;
+
+/**
+ * Height in pixels taken by the cross-section controls at the top, including their margin. Views
+ * narrower than 600 px get the taller single box (the same breakpoint as in index.css).
+ */
+const getSliceControlsHeight = (viewWidth: number) => (viewWidth < 600 ? 124 : 96);
 
 /** Entries of the given structures to label or zoom to: in the current view, left arm first. */
 function findEntriesToFrame(entries: MeshEntry[], bases: Set<string>, scope: ViewScope): MeshEntry[] {
@@ -469,6 +498,14 @@ const LayerMeshBatch: React.FC<{
   useEffect(() => {
     onEntriesLoaded(batchKey, entries);
   }, [batchKey, entries, onEntriesLoaded]);
+
+  // A layer that is switched off is unmounted: its parts must not linger in the cross-section
+  useEffect(
+    () => () => {
+      for (const entry of entries) entry.mesh.visible = false;
+    },
+    [entries]
+  );
 
   const customOpacityMat = useOpacityMaterial(layer, opacity);
   const cartilageOpacityMat = useOpacityMaterial('cartilage', cartilageOpacity);
@@ -921,6 +958,8 @@ const CameraRigAndPerf: React.FC<{
   regionBounds: Partial<Record<ViewScope, RegionBound>>;
   preset: { preset: CameraPreset; seq: number } | null;
   focusTarget: { center: THREE.Vector3; distance: number; seq: number } | null;
+  slice: ActiveSlice | null;
+  sliceExtent: SliceExtent | null;
   initialCamera: CameraSnapshot | null;
   cameraSnapshotRef: React.MutableRefObject<CameraSnapshot | null>;
   virtualKeysRef: React.MutableRefObject<Set<string>>;
@@ -932,6 +971,8 @@ const CameraRigAndPerf: React.FC<{
   regionBounds,
   preset,
   focusTarget,
+  slice,
+  sliceExtent,
   initialCamera,
   cameraSnapshotRef,
   virtualKeysRef,
@@ -982,6 +1023,47 @@ const CameraRigAndPerf: React.FC<{
     return { distance, shift: padWidth * 0.5 * worldPerPixel };
   };
 
+  const moveCameraTo = (position: THREE.Vector3, target: THREE.Vector3) => {
+    if (prefersReducedMotion()) {
+      camera.position.copy(position);
+      if (controlsRef.current) {
+        controlsRef.current.target.copy(target);
+        controlsRef.current.update();
+      }
+      desiredPos.current = null;
+      desiredTarget.current = null;
+    } else {
+      desiredTarget.current = target;
+      desiredPos.current = position;
+    }
+  };
+
+  /** Straight on, slices read like a scan: axial from the feet, so the patient's right is on the left. */
+  const getSliceView = (cut: ActiveSlice, extent: SliceExtent, facing: boolean) => {
+    const { normal, u, v } = SLICE_AXES[cut.axis];
+    const target = new THREE.Vector3()
+      .addVectors(new THREE.Vector3(...extent.min), new THREE.Vector3(...extent.max))
+      .multiplyScalar(0.5)
+      .setComponent(normal, cut.height);
+    const width = extent.max[u] - extent.min[u];
+    const height = extent.max[v] - extent.min[v];
+    const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
+    // The slice stays centred, so the room kept clear for the controls is the same on both sides
+    const usableWidth = Math.max(size.width - NAV_PAD_WIDTH * 2, size.width * 0.5) / Math.max(size.height, 1);
+    const usableHeight = Math.max(1 - (getSliceControlsHeight(size.width) * 2) / Math.max(size.height, 1), 0.5);
+    const distance =
+      (Math.max(width / usableWidth, height / usableHeight, 0.12) * 0.5 * 1.06) / Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
+    const direction = new THREE.Vector3().setComponent(normal, -cut.keep);
+    if (cut.axis === 'axial') direction.z = facing ? 0.002 : 0.95;
+    if (!facing) direction.add(new THREE.Vector3(0.3, cut.axis === 'axial' ? 0 : 0.25, 0));
+    if (!facing && cut.axis === 'sagittal') direction.z = 0.55;
+    direction.normalize();
+    return {
+      target,
+      position: target.clone().addScaledVector(direction, Math.min(4.3, Math.max(0.3, distance))),
+    };
+  };
+
   const activeBounds =
     regionBounds[scope] ?? regionBounds['whole-body'] ?? regionBounds['upper-limb'] ?? null;
 
@@ -1005,7 +1087,10 @@ const CameraRigAndPerf: React.FC<{
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      // Arrow keys belong to a slider that has the focus; the letter keys still move the camera
+      const onSlider =
+        e.target instanceof HTMLInputElement && e.target.type === 'range' && !e.code.startsWith('Arrow');
+      if ((tag === 'INPUT' && !onSlider) || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (!handledCodes.has(e.code)) return;
       if (e.code.startsWith('Arrow')) e.preventDefault();
       pressedKeys.current.add(e.code);
@@ -1071,6 +1156,13 @@ const CameraRigAndPerf: React.FC<{
   // Camera presets (Front/Back/Lateral/Medial or jumping to any anatomical region)
   useEffect(() => {
     if (!preset || preset.seq === appliedPresetSeq.current) return;
+    if (preset.preset === 'slice-angled' || preset.preset === 'slice-facing') {
+      if (!slice || !sliceExtent) return;
+      appliedPresetSeq.current = preset.seq;
+      const view = getSliceView(slice, sliceExtent, preset.preset === 'slice-facing');
+      moveCameraTo(view.position, view.target);
+      return;
+    }
     const isCardinal =
       preset.preset === 'front' ||
       preset.preset === 'back' ||
@@ -1097,20 +1189,8 @@ const CameraRigAndPerf: React.FC<{
     else if (preset.preset === 'right-foot') offset = new THREE.Vector3(-d * 0.5, d * 0.38, d * 0.82);
     else if (preset.preset === 'both-feet') offset = new THREE.Vector3(0, d * 0.45, d * 0.9);
 
-    const nextPos = t.clone().add(offset);
-    if (prefersReducedMotion()) {
-      camera.position.copy(nextPos);
-      if (controlsRef.current) {
-        controlsRef.current.target.copy(t);
-        controlsRef.current.update();
-      }
-      desiredPos.current = null;
-      desiredTarget.current = null;
-    } else {
-      desiredTarget.current = t;
-      desiredPos.current = nextPos;
-    }
-  }, [preset, scope, activeBounds, regionBounds, camera, controlsRef]);
+    moveCameraTo(t.clone().add(offset), t);
+  }, [preset, scope, slice, sliceExtent, activeBounds, regionBounds, camera, controlsRef]);
 
   // Focus on selected structure smoothly
   useEffect(() => {
@@ -1256,6 +1336,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   cameraSnapshotRef,
   showCalloutLabel,
   selectSeveral,
+  slice,
+  onSliceExtentChange,
+  onSliceMove,
   onSelectMesh,
   onHoverMesh,
   onUnhoverMesh,
@@ -1375,6 +1458,44 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     if (box.isEmpty()) return null;
     return computeBoundsFromBox(box, padding);
   };
+
+  const sliceExtent = useMemo<SliceExtent | null>(() => {
+    if (!slice) return null;
+    const total = new THREE.Box3();
+    const box = new THREE.Box3();
+    for (const e of allEntries) {
+      if (!isMeshInScope(e.originalName, scope) || !e.geometry.boundingBox) continue;
+      box.copy(e.geometry.boundingBox).applyMatrix4(e.matrixWorld);
+      // Same guard as the region framing: ignore stray curves that leave the body
+      if (box.max.x - box.min.x > 1.5 || box.max.y - box.min.y > 1.85 || box.max.z - box.min.z > 1.5) continue;
+      if (box.min.y < -0.2 || box.max.y > 2.0) continue;
+      if (Math.abs(box.min.x) > 1 || Math.abs(box.max.x) > 1 || Math.abs(box.min.z) > 1 || Math.abs(box.max.z) > 1) continue;
+      total.union(box);
+    }
+    if (total.isEmpty()) return null;
+    const start = total.getCenter(new THREE.Vector3());
+    // Halfway between two arms or legs there is nothing to cut, so start on the left one
+    if (getLimbView(scope)?.side === 'both') start.x = (start.x + total.max.x) / 2;
+    return {
+      min: total.min.toArray() as [number, number, number],
+      max: total.max.toArray() as [number, number, number],
+      start: start.toArray() as [number, number, number],
+    };
+  }, [Boolean(slice), allEntries, scope]);
+
+  useEffect(() => onSliceExtentChange(sliceExtent), [sliceExtent, onSliceExtentChange]);
+
+  const activeSlice = useMemo<ActiveSlice | null>(() => {
+    if (!slice || !sliceExtent) return null;
+    const axis = SLICE_AXES[slice.axis].normal;
+    const min = sliceExtent.min[axis];
+    const max = sliceExtent.max[axis];
+    const height = Math.min(max, Math.max(min, slice.position ?? sliceExtent.start[axis]));
+    const scanSide = slice.axis === 'axial' ? 1 : -1;
+    return { axis: slice.axis, height, keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1 };
+  }, [slice, sliceExtent]);
+
+  const [sliceCenters, setSliceCenters] = useState<Map<string, THREE.Vector3> | null>(null);
 
   const regionBounds = useMemo<Partial<Record<ViewScope, RegionBound>>>(() => {
     const out: Partial<Record<ViewScope, RegionBound>> = {};
@@ -1496,9 +1617,15 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld));
       }
     }
-    const surfacePoint = findNearestSurfacePoint(matching);
+    let surfacePoint = findNearestSurfacePoint(matching);
+    if (activeSlice) {
+      // Point at the cut surface, and never at a part that has been cut away
+      const cut = matching.find((m) => sliceCenters?.has(m.originalName));
+      if (cut) surfacePoint = sliceCenters!.get(cut.originalName)!;
+      else if (!isOnKeptSide(activeSlice, surfacePoint)) return null;
+    }
     return { position: surfacePoint, box, label, sublabel };
-  }, [allEntries, scope, selectedStructureId, selectedRawMeshName, showCalloutLabel, quizVisual.active]);
+  }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, showCalloutLabel, quizVisual.active]);
 
   const hoveredBases = useMemo(() => {
     const set = new Set<string>();
@@ -1536,6 +1663,25 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const distance = Math.max(0.82, maxDim * 2.65);
     return { center, distance, seq: focusRequest.seq };
   }, [focusRequest, allEntries, scope]);
+
+  // Opening a structure from search or a link brings the cut to it, so it is never in the removed half
+  const slicedFocus = useRef<typeof focusRequest>(null);
+  useEffect(() => {
+    if (!focusTarget || !focusRequest || !slice || slicedFocus.current === focusRequest) return;
+    slicedFocus.current = focusRequest;
+    // A structure can be several parts: aim for the one its name mentions first, so the plane meets it
+    const record = focusRequest.structureId ? getStructureById(focusRequest.structureId) : null;
+    const bases = new Set(record ? record.meshes : [stripSide(focusRequest.rawMeshName ?? '')]);
+    const parts = findEntriesToFrame(allEntries, bases, scope);
+    const name = record?.name.toLowerCase() ?? '';
+    const mention = (e: MeshEntry) => name.indexOf(e.baseName.toLowerCase());
+    const part =
+      parts.filter((e) => mention(e) >= 0).sort((a, b) => mention(a) - mention(b))[0] ??
+      [...parts].sort(
+        (a, b) => a.center.distanceToSquared(focusTarget.center) - b.center.distanceToSquared(focusTarget.center)
+      )[0];
+    onSliceMove((part?.center ?? focusTarget.center).getComponent(SLICE_AXES[slice.axis].normal));
+  }, [focusTarget, focusRequest, slice, allEntries, scope, onSliceMove]);
 
   const startVirtualKey = (code: string) => (e: React.PointerEvent) => {
     e.preventDefault();
@@ -1655,6 +1801,17 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             ) : null
           )}
 
+        {activeSlice && (
+          <CrossSection
+            slice={activeSlice}
+            entries={allEntries}
+            onCentersChange={setSliceCenters}
+            onSelectMesh={onSelectMesh}
+            onHoverMesh={onHoverMesh}
+            onUnhoverMesh={onUnhoverMesh}
+          />
+        )}
+
         <CalloutProjector
           anchor={selectedAnchor}
           limbBox={(regionBounds[scope]?.box ?? regionBounds['upper-limb']?.box ?? regionBounds['whole-body']?.box) ?? null}
@@ -1680,6 +1837,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           regionBounds={regionBounds}
           preset={effectivePreset}
           focusTarget={focusTarget}
+          slice={activeSlice}
+          sliceExtent={sliceExtent}
           initialCamera={initialCamera}
           cameraSnapshotRef={cameraSnapshotRef}
           virtualKeysRef={virtualKeysRef}

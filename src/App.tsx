@@ -16,6 +16,7 @@ import {
 import { AnatomyScene, CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { CreditsModal } from './components/CreditsModal';
 import { FactsPanel } from './components/FactsPanel';
+import { SliceControls, type SliceExtent } from './components/SliceControls';
 import { LayersPanel } from './components/LayersPanel';
 import { NerveMapPanel } from './components/NerveMapPanel';
 import { QuizPanel } from './components/QuizPanel';
@@ -46,6 +47,7 @@ import {
   type QuizModeFilter,
   type QuizRegionFilter,
   type SelectedItem,
+  type SliceState,
   type ViewScope,
 } from './types/anatomy';
 
@@ -153,6 +155,8 @@ export default function App() {
   const [mobileLayersOpen, setMobileLayersOpen] = useState(false);
   const [mobileSheetSnap, setMobileSheetSnap] = useState<MobileSheetSnap>('half');
   const [showCalloutLabel, setShowCalloutLabel] = useState(true);
+  const [slice, setSlice] = useState<SliceState | null>(initialUrlState.slice ?? null);
+  const [sliceExtent, setSliceExtent] = useState<SliceExtent | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [bodyProgress, setBodyProgress] = useState<{ loaded: number; total: number }>({
@@ -272,6 +276,8 @@ export default function App() {
     setCameraPreset((prev) => ({ preset, seq: (prev?.seq ?? 0) + 1 }));
     if (preset === 'front' || preset === 'back' || preset === 'left' || preset === 'right') {
       setActiveViewPreset(preset);
+    } else if (preset === 'slice-angled' || preset === 'slice-facing') {
+      setActiveViewPreset(null);
     } else if (preset === 'back-spine') {
       setActiveViewPreset('back');
     } else {
@@ -297,10 +303,33 @@ export default function App() {
       }
       // An earlier zoom to a structure must not override the new region's framing
       setFocusRequest(null);
-      triggerPreset(next);
+      // Heights belong to the old region, so start from the middle of the new one
+      setSlice((prev) => prev && { ...prev, position: null });
+      triggerPreset(slice ? 'slice-angled' : next);
     },
-    [scope, triggerPreset]
+    [scope, slice, triggerPreset]
   );
+
+  const handleChangeSlice = useCallback(
+    (next: SliceState | null) => {
+      setSlice(next);
+      const turned = next?.axis !== slice?.axis || next?.flipped !== slice?.flipped;
+      if (turned) {
+        setFocusRequest(null);
+        triggerPreset(next ? 'slice-angled' : scope);
+      }
+    },
+    [slice, scope, triggerPreset]
+  );
+
+  const handleMoveSlice = useCallback((position: number) => {
+    setSlice((prev) => prev && { ...prev, position });
+  }, []);
+
+  const handleToggleSlice = useCallback(() => {
+    handleChangeSlice(slice ? null : { axis: 'axial', position: null, flipped: false });
+    setMobileLayersOpen(false);
+  }, [slice, handleChangeSlice]);
 
   const selectStructureById = useCallback(
     (structureId: string, shouldFocus = true) => {
@@ -497,6 +526,7 @@ export default function App() {
     setIsolated(false);
     setHiddenMeshes(new Set());
     setHiddenHistory([]);
+    setSlice(null);
     handleClearSelection();
     triggerPreset(scope);
   }, [handleClearSelection, triggerPreset, scope]);
@@ -521,6 +551,7 @@ export default function App() {
       visibleLayers,
       showAttachments,
       isolated,
+      slice,
       camera: cameraSnapshotRef.current,
     });
     window.history.replaceState(null, '', url);
@@ -531,7 +562,7 @@ export default function App() {
     }
     setShareCopied(true);
     window.setTimeout(() => setShareCopied(false), 2000);
-  }, [selection, scope, visibleLayers, showAttachments, isolated]);
+  }, [selection, scope, visibleLayers, showAttachments, isolated, slice]);
 
   const handleSearchSelect = useCallback(
     (kind: 'record' | 'mesh', id: string) => {
@@ -678,7 +709,9 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      // Sliders keep the focus after a drag, but nothing is typed into them
+      const onSlider = e.target instanceof HTMLInputElement && e.target.type === 'range';
+      if ((tag === 'INPUT' && !onSlider) || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'Escape') handleClearSelection();
       else if (e.key === '1') triggerPreset('front');
       else if (e.key === '2') triggerPreset('back');
@@ -819,6 +852,9 @@ export default function App() {
               visibleLayers={visibleLayers}
               layerOpacity={layerOpacity}
               showAttachments={showAttachments}
+              sliceOn={slice !== null}
+              sliceAvailable={activeTab !== 'quiz'}
+              onToggleSlice={handleToggleSlice}
               hiddenCount={hiddenMeshes.size}
               isolated={isolated}
               canUndo={hiddenHistory.length > 0}
@@ -842,7 +878,7 @@ export default function App() {
 
         {/* Center 3D Viewport */}
         <main className="flex-1 min-w-0 relative flex flex-col">
-          <div className="flex-1 relative min-h-0">
+          <div className="scene-area flex-1 relative min-h-0">
             <AnatomyScene
               scope={scope}
               visibleLayers={visibleLayers}
@@ -863,6 +899,9 @@ export default function App() {
                 showCalloutLabel && activeTab === 'facts' && !mobileLayersOpen && !creditsOpen
               }
               selectSeveral={selectSeveral && activeTab === 'facts'}
+              slice={activeTab === 'quiz' ? null : slice}
+              onSliceExtentChange={setSliceExtent}
+              onSliceMove={handleMoveSlice}
               onSelectMesh={handleSelectMesh}
               onHoverMesh={setHoveredMeshName}
               onUnhoverMesh={(name) => setHoveredMeshName((prev) => (prev === name ? null : prev))}
@@ -872,10 +911,22 @@ export default function App() {
               onBodyTierStatus={handleBodyTierStatus}
             />
 
+            {slice && activeTab !== 'quiz' && (
+              <div className="pointer-events-none absolute top-3 inset-x-3 z-20">
+                <SliceControls
+                  slice={slice}
+                  extent={sliceExtent}
+                  onChange={handleChangeSlice}
+                  onFaceSlice={() => triggerPreset('slice-facing')}
+                  onClose={() => handleChangeSlice(null)}
+                />
+              </div>
+            )}
+
             {/* Hover Name Pill (hidden while answering Quiz so hovering never spoils Find-It / Name-It) */}
             {(hoveredAttachmentLabel || hoveredLabel) && !(activeTab === 'quiz' && !quizAttempt) && (
               <div
-                className={`pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-10 rounded-full border bg-atlas-panel/95 px-3 py-1 text-xs font-medium text-atlas-ink shadow-sm flex items-center gap-1.5 ${
+                className={`pointer-events-none absolute ${slice && activeTab !== 'quiz' ? 'below-slice-bar' : 'top-3'} left-1/2 -translate-x-1/2 z-10 rounded-full border bg-atlas-panel/95 px-3 py-1 text-xs font-medium text-atlas-ink shadow-sm flex items-center gap-1.5 ${
                   hoveredAttachmentLabel ? 'border-atlas-ochre/60' : 'border-[#8B3FA8]/40'
                 }`}
               >
@@ -890,7 +941,7 @@ export default function App() {
 
             {/* Isolate Mode Active Banner */}
             {isolated && highlight.hasFocus && !quizVisual.active && (
-              <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm">
+              <div className={`absolute ${slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
                 <Crosshair className="w-3.5 h-3.5 text-atlas-ochre" />
                 <span className="font-medium">Isolated</span>
                 <button
@@ -1260,6 +1311,9 @@ export default function App() {
               visibleLayers={visibleLayers}
               layerOpacity={layerOpacity}
               showAttachments={showAttachments}
+              sliceOn={slice !== null}
+              sliceAvailable={activeTab !== 'quiz'}
+              onToggleSlice={handleToggleSlice}
               hiddenCount={hiddenMeshes.size}
               isolated={isolated}
               canUndo={hiddenHistory.length > 0}

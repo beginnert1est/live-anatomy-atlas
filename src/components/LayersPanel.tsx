@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Search, Undo2, X } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Search, Scissors, Undo2, X } from 'lucide-react';
 import { getLayerCountsForScope, searchStructures } from '../lib/anatomyGraph';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
@@ -9,6 +9,9 @@ interface LayersPanelProps {
   visibleLayers: Record<LayerId, boolean>;
   layerOpacity: Record<LayerId, number>;
   showAttachments: boolean;
+  sliceOn: boolean;
+  /** Cross-sections would give away quiz answers' positions, so they are off there */
+  sliceAvailable: boolean;
   hiddenCount: number;
   isolated: boolean;
   canUndo: boolean;
@@ -16,6 +19,7 @@ interface LayersPanelProps {
   onToggleLayer: (layer: LayerId) => void;
   onChangeOpacity: (layer: LayerId, value: number) => void;
   onToggleAttachments: () => void;
+  onToggleSlice: () => void;
   onSelectSearchResult: (kind: 'record' | 'mesh', id: string) => void;
   onUndo: () => void;
   onResetAll: () => void;
@@ -38,6 +42,8 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   visibleLayers,
   layerOpacity,
   showAttachments,
+  sliceOn,
+  sliceAvailable,
   hiddenCount,
   isolated,
   canUndo,
@@ -45,6 +51,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   onToggleLayer,
   onChangeOpacity,
   onToggleAttachments,
+  onToggleSlice,
   onSelectSearchResult,
   onUndo,
   onResetAll,
@@ -181,6 +188,25 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
           {showAttachments ? 'ON' : 'OFF'}
         </span>
       </button>
+
+      {sliceAvailable && (
+        <button
+          type="button"
+          onClick={onToggleSlice}
+          aria-pressed={sliceOn}
+          className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-xs font-medium transition-colors ${
+            sliceOn
+              ? 'border-atlas-ochre bg-amber-50/70 text-atlas-ink'
+              : 'border-atlas-border bg-atlas-panel text-atlas-ink hover:border-atlas-ochre'
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            <Scissors className="w-3.5 h-3.5 text-atlas-ochre shrink-0" />
+            <span>Cross-section</span>
+          </span>
+          <span className="font-mono text-xs text-atlas-muted">{sliceOn ? 'ON' : 'OFF'}</span>
+        </button>
+      )}
 
       {/* Anatomical Layers & Opacity */}
       <div className="space-y-1.5">

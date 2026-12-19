@@ -35,6 +35,16 @@ export type ViewScope =
   | 'both-feet'
   | 'right-foot';
 
+export type SliceAxis = 'axial' | 'coronal' | 'sagittal';
+
+export interface SliceState {
+  axis: SliceAxis;
+  /** Height of the plane along its axis in metres, or null for the region's starting point. */
+  position: number | null;
+  /** Keep the other half. By default slices are seen as on a scan: from the feet, front or left. */
+  flipped: boolean;
+}
+
 export type LimbSide = 'left' | 'both' | 'right';
 
 export interface LimbRegion {

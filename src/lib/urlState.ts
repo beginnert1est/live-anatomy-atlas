@@ -1,5 +1,5 @@
 import { ALL_LAYERS, getMeshInfo, getStructureById, isSameSelection } from './anatomyGraph';
-import { LIMB_REGIONS, REGION_OPTIONS, type CameraSnapshot, type LayerId, type SelectedItem, type ViewScope } from '../types/anatomy';
+import { LIMB_REGIONS, REGION_OPTIONS, type CameraSnapshot, type LayerId, type SelectedItem, type SliceAxis, type SliceState, type ViewScope } from '../types/anatomy';
 
 const VALID_SCOPES = new Set<string>([
   ...REGION_OPTIONS.map((r) => r.id),
@@ -13,6 +13,7 @@ export interface ParsedUrlState {
   visibleLayers?: Record<LayerId, boolean>;
   showAttachments?: boolean;
   isolated?: boolean;
+  slice?: SliceState;
   camera?: CameraSnapshot;
 }
 
@@ -68,6 +69,19 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
   const iso = params.get('iso');
   if (iso === '1') out.isolated = true;
 
+  const cut = params.get('cut');
+  if (cut) {
+    const [axis, position, side] = cut.split(',');
+    if (axis === 'axial' || axis === 'coronal' || axis === 'sagittal') {
+      const height = position ? Number(position) : NaN;
+      out.slice = {
+        axis: axis as SliceAxis,
+        position: Number.isFinite(height) ? height : null,
+        flipped: side === '1',
+      };
+    }
+  }
+
   const cam = params.get('cam');
   if (cam) {
     const nums = cam.split(',').map(Number);
@@ -88,6 +102,7 @@ export function buildShareableUrl(opts: {
   visibleLayers: Record<LayerId, boolean>;
   showAttachments: boolean;
   isolated: boolean;
+  slice: SliceState | null;
   camera: CameraSnapshot | null;
 }): string {
   const params = new URLSearchParams();
@@ -106,6 +121,11 @@ export function buildShareableUrl(opts: {
 
   if (opts.showAttachments) params.set('att', '1');
   if (opts.isolated) params.set('iso', '1');
+
+  if (opts.slice) {
+    const { axis, position, flipped } = opts.slice;
+    params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}`);
+  }
 
   if (opts.camera) {
     const fmt = (n: number) => Number(n.toFixed(3));

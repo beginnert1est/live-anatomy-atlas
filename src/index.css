@@ -54,3 +54,74 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Cross-section controls. They follow the width of the 3D view, not of the window, because the side
+   panels take a varying share of it. Narrow: one box with the body map on the left. */
+.scene-area {
+  container-type: inline-size;
+}
+.slice-controls {
+  @apply pointer-events-auto mx-auto flex max-w-[25rem] items-center gap-2 rounded-lg border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
+}
+.slice-map {
+  @apply w-[38px] shrink-0;
+}
+.slice-bar {
+  @apply min-w-0 flex-1 space-y-2.5;
+}
+.slice-direction {
+  @apply px-1.5;
+}
+.slice-word {
+  display: none;
+}
+.below-slice-bar,
+.below-slice-map {
+  top: 128px;
+}
+
+/* Wide: the bar stays in the middle and a larger body map sits in the corner. */
+@container (min-width: 600px) {
+  .slice-controls {
+    @apply pointer-events-none relative block max-w-none border-0 bg-transparent p-0 shadow-none;
+  }
+  .slice-map,
+  .slice-bar {
+    @apply pointer-events-auto rounded-lg border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
+  }
+  .slice-map {
+    @apply absolute left-0 top-0 w-[82px];
+  }
+  .slice-bar {
+    @apply mx-auto w-[22rem] space-y-2;
+  }
+  .slice-direction {
+    @apply px-2;
+  }
+  .slice-icon {
+    display: none;
+  }
+  .slice-word {
+    display: inline;
+  }
+  .below-slice-bar {
+    top: 100px;
+  }
+  .below-slice-map {
+    top: 184px;
+  }
+}
+
+/* Very narrow, such as a tablet with both side panels open: stack the directions. */
+@container (max-width: 280px) {
+  .slice-directions {
+    @apply flex-col;
+  }
+  .slice-controls {
+    @apply items-start;
+  }
+  .below-slice-bar,
+  .below-slice-map {
+    top: 184px;
+  }
+}
