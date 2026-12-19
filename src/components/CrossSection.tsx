@@ -17,6 +17,8 @@ export interface ActiveSlice {
   height: number;
   /** +1 keeps everything above the height on that axis, -1 everything below. */
   keep: 1 | -1;
+  /** How much of the kept side to show, in metres, or null for all of it. */
+  depth: number | null;
 }
 
 export interface SliceEntry {
@@ -53,7 +55,8 @@ function drawInFront(material: THREE.Material) {
 
 export function isOnKeptSide(slice: ActiveSlice, point: THREE.Vector3): boolean {
   const offset = point.getComponent(SLICE_AXES[slice.axis].normal) - slice.height;
-  return offset * slice.keep >= -1e-4;
+  const behind = offset * slice.keep;
+  return behind >= -1e-4 && (slice.depth === null || behind <= slice.depth + 1e-4);
 }
 
 /** Cuts the model with a plane and fills in the cut surfaces. */
@@ -70,6 +73,8 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   const hoveredName = useRef<string | null>(null);
 
   const plane = useMemo(() => new THREE.Plane(), []);
+  const backPlane = useMemo(() => new THREE.Plane(), []);
+  const hasBack = slice.depth !== null;
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
   const sliceRef = useRef(slice);
   sliceRef.current = slice;
@@ -113,7 +118,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   );
 
   useEffect(() => {
-    gl.clippingPlanes = [plane];
+    gl.clippingPlanes = hasBack ? [plane, backPlane] : [plane];
     // Clicks must not land on the half that has been cut away
     setEvents({
       filter: (hits) =>
@@ -125,7 +130,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       if (hoveredName.current) onUnhoverMesh(hoveredName.current);
       document.body.style.cursor = 'auto';
     };
-  }, [gl, plane, fill, setEvents, onUnhoverMesh]);
+  }, [gl, plane, backPlane, hasBack, fill, setEvents, onUnhoverMesh]);
 
   const boxes = useMemo(() => {
     const out = new Float32Array(entries.length * 6);
@@ -147,10 +152,13 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   // Runs before drawing. Follows each part's live visibility and colour, so layers, highlights,
   // hiding and isolating all apply to the cut surface too.
   useFrame(() => {
-    const { axis, height, keep } = sliceRef.current;
+    const { axis, height, keep, depth: shown } = sliceRef.current;
     const { normal, u, v } = SLICE_AXES[axis];
     plane.normal.set(0, 0, 0).setComponent(normal, keep);
     plane.constant = -keep * height;
+    // Never less than the gap the cut surface is drawn at, or it would be clipped away too
+    backPlane.normal.copy(plane.normal).negate();
+    backPlane.constant = keep * height + Math.max(shown ?? 0, 5e-5);
 
     const key = `${axis}:${height}`;
     if (cuts.current.key !== key) cuts.current = { key, byMesh: new Map() };

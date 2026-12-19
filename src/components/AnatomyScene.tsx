@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, useGLTF } from '@react-three/drei';
+import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
   ArrowLeft,
@@ -51,7 +51,6 @@ export type CameraPreset =
   | 'back'
   | 'left'
   | 'right'
-  | 'slice-angled'
   | 'slice-facing'
   | ViewScope;
 
@@ -349,7 +348,18 @@ const NAV_PAD_WIDTH = 108;
  * Height in pixels taken by the cross-section controls at the top, including their margin. Views
  * narrower than 600 px get the taller single box (the same breakpoint as in index.css).
  */
-const getSliceControlsHeight = (viewWidth: number) => (viewWidth < 600 ? 124 : 96);
+const getSliceControlsHeight = (viewWidth: number) => (viewWidth < 600 ? 138 : 136);
+
+/** Body shown behind the cut by the flat view's thick option, in metres. */
+const SLAB_THICKNESS = 0.005;
+
+/** Slice movement in metres per pixel of scrolling: one notch of a mouse wheel is about 5 mm. */
+const SCROLL_STEP = 0.00005;
+
+const TURN_BUTTONS = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+const PAN_BUTTONS = { ...TURN_BUTTONS, LEFT: THREE.MOUSE.PAN };
+const TURN_TOUCHES = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+const PAN_TOUCHES = { ...TURN_TOUCHES, ONE: THREE.TOUCH.PAN };
 
 /** Furthest the camera can be, in metres: enough for the whole body between the bars on a short phone. */
 const MAX_CAMERA_DISTANCE = 6;
@@ -997,6 +1007,11 @@ const CameraRigAndPerf: React.FC<{
     position: null,
   });
   const pressedKeys = useRef<Set<string>>(new Set());
+  /** Where the camera pointed in the last frame, or null when it was placed rather than turned. */
+  const lastTurn = useRef<THREE.Quaternion | null>(null);
+  const turn = useMemo(() => new THREE.Quaternion(), []);
+  const pivotArm = useMemo(() => new THREE.Vector3(), []);
+  const turnedArm = useMemo(() => new THREE.Vector3(), []);
 
   const offsetVec = useMemo(() => new THREE.Vector3(), []);
   const spherical = useMemo(() => new THREE.Spherical(), []);
@@ -1036,6 +1051,7 @@ const CameraRigAndPerf: React.FC<{
 
   const moveCameraTo = (position: THREE.Vector3, target: THREE.Vector3) => {
     if (prefersReducedMotion()) {
+      lastTurn.current = null;
       camera.position.copy(position);
       if (controlsRef.current) {
         controlsRef.current.target.copy(target);
@@ -1050,7 +1066,7 @@ const CameraRigAndPerf: React.FC<{
   };
 
   /** Straight on, slices read like a scan: axial from the feet, so the patient's right is on the left. */
-  const getSliceView = (cut: ActiveSlice, extent: SliceExtent, facing: boolean) => {
+  const getSliceView = (cut: ActiveSlice, extent: SliceExtent) => {
     const { normal, u, v } = SLICE_AXES[cut.axis];
     const target = new THREE.Vector3()
       .addVectors(new THREE.Vector3(...extent.min), new THREE.Vector3(...extent.max))
@@ -1071,9 +1087,7 @@ const CameraRigAndPerf: React.FC<{
       Math.max(0.3, (Math.max(width / usableWidth, height / usableHeight, 0.12) * 0.5 * 1.06) / tanHalfFov)
     );
     const direction = new THREE.Vector3().setComponent(normal, -cut.keep);
-    if (cut.axis === 'axial') direction.z = facing ? 0.002 : 0.95;
-    if (!facing) direction.add(new THREE.Vector3(0.3, cut.axis === 'axial' ? 0 : 0.25, 0));
-    if (!facing && cut.axis === 'sagittal') direction.z = 0.55;
+    if (cut.axis === 'axial') direction.z = 0.002;
     direction.normalize();
     shiftBelowBar(target, direction, distance, tanHalfFov, top - bottom);
     return { target, position: target.clone().addScaledVector(direction, distance) };
@@ -1174,6 +1188,7 @@ const CameraRigAndPerf: React.FC<{
       if (initialized.current) return;
       initialized.current = true;
       initialScopeFitted.current = true;
+      lastTurn.current = null;
       camera.position.set(...initialCamera.pos);
       if (controlsRef.current) {
         controlsRef.current.target.set(...initialCamera.target);
@@ -1224,12 +1239,13 @@ const CameraRigAndPerf: React.FC<{
       const moved = !opening.position || desiredPos.current || camera.position.distanceTo(opening.position) > 1e-3;
       if (!opening.pending || moved) return;
     }
-    if (preset.preset === 'slice-angled' || preset.preset === 'slice-facing') {
+    if (preset.preset === 'slice-facing') {
       if (!slice || !sliceExtent) return;
       const isOpening = opening.pending && (appliedPresetSeq.current === -1 || preset.seq === appliedPresetSeq.current);
       appliedPresetSeq.current = preset.seq;
       if (isOpening) {
-        const view = getSliceView(slice, sliceExtent, true);
+        const view = getSliceView(slice, sliceExtent);
+        lastTurn.current = null;
         camera.position.copy(view.position);
         if (controlsRef.current) {
           controlsRef.current.target.copy(view.target);
@@ -1239,7 +1255,7 @@ const CameraRigAndPerf: React.FC<{
         return;
       }
       opening.pending = false;
-      const view = getSliceView(slice, sliceExtent, preset.preset === 'slice-facing');
+      const view = getSliceView(slice, sliceExtent);
       moveCameraTo(view.position, view.target);
       return;
     }
@@ -1289,6 +1305,7 @@ const CameraRigAndPerf: React.FC<{
     const nextPos = focusTarget.center.clone().addScaledVector(dir, focusTarget.distance);
 
     if (prefersReducedMotion()) {
+      lastTurn.current = null;
       camera.position.copy(nextPos);
       if (ctrl) {
         ctrl.target.copy(focusTarget.center);
@@ -1328,8 +1345,10 @@ const CameraRigAndPerf: React.FC<{
     const hasKey = (code: string) => keys.has(code) || vKeys.has(code);
 
     if (ctrl && (keys.size > 0 || vKeys.size > 0)) {
-      const orbitYaw = (hasKey('ArrowRight') ? 1 : 0) - (hasKey('ArrowLeft') ? 1 : 0);
-      const orbitPitch = (hasKey('ArrowDown') ? 1 : 0) - (hasKey('ArrowUp') ? 1 : 0);
+      // A flat slice is always seen straight on
+      const canTurn = slice?.depth == null;
+      const orbitYaw = canTurn ? (hasKey('ArrowRight') ? 1 : 0) - (hasKey('ArrowLeft') ? 1 : 0) : 0;
+      const orbitPitch = canTurn ? (hasKey('ArrowDown') ? 1 : 0) - (hasKey('ArrowUp') ? 1 : 0) : 0;
       const panX = (hasKey('KeyD') ? 1 : 0) - (hasKey('KeyA') ? 1 : 0);
       const panY = (hasKey('KeyW') ? 1 : 0) - (hasKey('KeyS') ? 1 : 0);
       const zoomDir =
@@ -1385,6 +1404,17 @@ const CameraRigAndPerf: React.FC<{
       }
     }
 
+    if (slice && slice.depth !== null && ctrl) {
+      // Scrolling through a flat slice carries the camera along, so it keeps its size and place
+      const { normal } = SLICE_AXES[slice.axis];
+      const aim = desiredTarget.current ?? ctrl.target;
+      const eye = desiredPos.current ?? camera.position;
+      const step = slice.height - aim.getComponent(normal);
+      aim.setComponent(normal, slice.height);
+      eye.setComponent(normal, eye.getComponent(normal) + step);
+    }
+
+    const isMoving = Boolean(desiredPos.current);
     if (desiredPos.current && desiredTarget.current && ctrl) {
       const t = 1 - Math.exp(-7 * dt);
       camera.position.lerp(desiredPos.current, t);
@@ -1399,9 +1429,79 @@ const CameraRigAndPerf: React.FC<{
         desiredTarget.current = null;
       }
     }
+
+    // The controls turn around the point the camera aims at. While cutting in 3D, turn around the
+    // middle of the cut instead, by moving the camera and its aim the rest of the way.
+    if (ctrl && slice && sliceExtent && slice.depth === null && !isMoving && lastTurn.current) {
+      turn.copy(camera.quaternion).multiply(lastTurn.current.invert());
+      if (Math.abs(turn.w) < 1 - 1e-12) {
+        pivotArm
+          .set(
+            (sliceExtent.min[0] + sliceExtent.max[0]) / 2,
+            (sliceExtent.min[1] + sliceExtent.max[1]) / 2,
+            (sliceExtent.min[2] + sliceExtent.max[2]) / 2
+          )
+          .setComponent(SLICE_AXES[slice.axis].normal, slice.height)
+          .sub(ctrl.target);
+        turnedArm.copy(pivotArm).applyQuaternion(turn);
+        pivotArm.sub(turnedArm);
+        camera.position.add(pivotArm);
+        ctrl.target.add(pivotArm);
+      }
+    }
+    lastTurn.current = (lastTurn.current ?? new THREE.Quaternion()).copy(camera.quaternion);
   });
 
   return null;
+};
+
+/** Letters naming the sides of a flat slice, beside the body or at the edge when zoomed in. */
+const SliceSides: React.FC<{ slice: ActiveSlice; extent: SliceExtent }> = ({ slice, extent }) => {
+  const isSideOn = slice.axis === 'sagittal';
+  const across = isSideOn ? 2 : 0;
+  const centre = new THREE.Vector3(
+    (extent.min[0] + extent.max[0]) / 2,
+    (extent.min[1] + extent.max[1]) / 2,
+    (extent.min[2] + extent.max[2]) / 2
+  ).setComponent(SLICE_AXES[slice.axis].normal, slice.height);
+  // Seen as on a scan: from the feet, the front, or the left
+  const sides = isSideOn
+    ? [
+        { letter: 'A', name: 'Anterior', at: extent.max[across], isLeft: true },
+        { letter: 'P', name: 'Posterior', at: extent.min[across], isLeft: false },
+      ]
+    : [
+        { letter: 'R', name: "Patient's right", at: extent.min[across], isLeft: true },
+        { letter: 'L', name: "Patient's left", at: extent.max[across], isLeft: false },
+      ];
+  return (
+    <>
+      {sides.map(({ letter, name, at, isLeft }) => (
+        <Html
+          key={letter}
+          center
+          position={centre.clone().setComponent(across, at)}
+          zIndexRange={[5, 5]}
+          style={{ pointerEvents: 'none' }}
+          calculatePosition={(object, camera, size) => {
+            const point = new THREE.Vector3().setFromMatrixPosition(object.matrixWorld).project(camera);
+            const padWidth = window.matchMedia('(min-width: 640px)').matches ? NAV_PAD_WIDTH : 0;
+            const top = getSliceControlsHeight(size.width) + 16;
+            const x = ((point.x + 1) / 2) * size.width + (isLeft ? -18 : 18);
+            const y = ((1 - point.y) / 2) * size.height;
+            return [
+              Math.min(size.width - padWidth - 16, Math.max(16, x)),
+              Math.min(size.height - VIEW_BUTTONS_HEIGHT - 12, Math.max(top, y)),
+            ];
+          }}
+        >
+          <span data-slice-side={letter} title={name} className="text-base font-medium text-atlas-muted">
+            {letter}
+          </span>
+        </Html>
+      ))}
+    </>
+  );
 };
 
 export const AnatomyScene: React.FC<AnatomySceneProps> = ({
@@ -1578,8 +1678,35 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const max = sliceExtent.max[axis];
     const height = Math.min(max, Math.max(min, slice.position ?? sliceExtent.start[axis]));
     const scanSide = slice.axis === 'axial' ? 1 : -1;
-    return { axis: slice.axis, height, keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1 };
+    return {
+      axis: slice.axis,
+      height,
+      keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1,
+      depth: slice.flat ? (slice.thick ? SLAB_THICKNESS : 0) : null,
+    };
   }, [slice, sliceExtent]);
+
+  // Scrolling moves through a flat slice; with Ctrl or Cmd, and when pinching a trackpad, it zooms
+  const viewRef = useRef<HTMLDivElement | null>(null);
+  const isFlat = Boolean(slice?.flat && activeSlice);
+  const scrollHeight = useRef(0);
+  if (activeSlice) scrollHeight.current = activeSlice.height;
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view || !isFlat || !slice || !sliceExtent) return;
+    const axis = SLICE_AXES[slice.axis].normal;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const pixels = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+      const next = scrollHeight.current - pixels * SCROLL_STEP;
+      scrollHeight.current = Math.min(sliceExtent.max[axis], Math.max(sliceExtent.min[axis], next));
+      onSliceMove(scrollHeight.current);
+    };
+    view.addEventListener('wheel', onWheel, { capture: true, passive: false });
+    return () => view.removeEventListener('wheel', onWheel, { capture: true });
+  }, [isFlat, slice?.axis, sliceExtent, onSliceMove]);
 
   const [sliceCenters, setSliceCenters] = useState<Map<string, THREE.Vector3> | null>(null);
 
@@ -1806,7 +1933,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   const restLayers = ALL_LAYERS.filter((l) => Boolean(MANIFEST.tiers['body-rest'].layers[l]));
 
   return (
-    <div className="w-full h-full relative atlas-canvas-bg touch-none select-none overflow-hidden">
+    <div ref={viewRef} className="w-full h-full relative atlas-canvas-bg touch-none select-none overflow-hidden">
       <Canvas
         dpr={[1, 1.75]}
         camera={{ fov: 36, near: 0.02, far: 30, position: [0.1, 1.15, 2.7] }}
@@ -1898,6 +2025,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           />
         )}
 
+        {isFlat && activeSlice && sliceExtent && <SliceSides slice={activeSlice} extent={sliceExtent} />}
+
         <CalloutProjector
           anchor={selectedAnchor}
           limbBox={(regionBounds[scope]?.box ?? regionBounds['upper-limb']?.box ?? regionBounds['whole-body']?.box) ?? null}
@@ -1914,6 +2043,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           panSpeed={0.8}
           minDistance={0.2}
           maxDistance={MAX_CAMERA_DISTANCE}
+          enableRotate={!isFlat}
+          mouseButtons={isFlat ? PAN_BUTTONS : TURN_BUTTONS}
+          touches={isFlat ? PAN_TOUCHES : TURN_TOUCHES}
           onStart={() => onManualCameraMove?.()}
         />
 
@@ -1975,7 +2107,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               type="button"
               onClick={() =>
                 setLocalPreset((prev) => ({
-                  preset: scope,
+                  preset: isFlat ? 'slice-facing' : scope,
                   seq: Math.max(prev?.seq ?? 0, cameraPreset?.seq ?? 0) + 1,
                 }))
               }
@@ -2044,7 +2176,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         </div>
 
         {/* Rotate 3D (Arrow keys equivalent) */}
-        <div className="rounded-lg border border-atlas-border bg-atlas-panel/95 p-1.5 shadow-sm">
+        {!isFlat && <div className="rounded-lg border border-atlas-border bg-atlas-panel/95 p-1.5 shadow-sm">
           <div className="text-[10px] uppercase tracking-wider font-semibold text-atlas-muted text-center mb-1">
             Rotate
           </div>
@@ -2105,7 +2237,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             </button>
             <div />
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Surgical Atlas lateral leader-line + arrowhead overlay */}

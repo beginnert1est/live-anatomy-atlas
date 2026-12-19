@@ -43,6 +43,10 @@ export interface SliceState {
   position: number | null;
   /** Keep the other half. By default slices are seen as on a scan: from the feet, front or left. */
   flipped: boolean;
+  /** Show only the slice, straight on, with nothing of the body behind it. */
+  flat: boolean;
+  /** In the flat view, show 5 mm of the body instead of a single cut. */
+  thick: boolean;
 }
 
 export type LimbSide = 'left' | 'both' | 'right';

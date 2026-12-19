@@ -67,17 +67,14 @@
   @apply w-[38px] shrink-0;
 }
 .slice-bar {
-  @apply min-w-0 flex-1 space-y-2.5;
+  @apply min-w-0 flex-1 space-y-2;
 }
 .slice-direction {
   @apply px-1.5;
 }
-.slice-word {
-  display: none;
-}
 .below-slice-bar,
 .below-slice-map {
-  top: 128px;
+  top: 142px;
 }
 
 /* Wide: the bar stays in the middle and a larger body map sits in the corner. */
@@ -98,30 +95,27 @@
   .slice-direction {
     @apply px-2;
   }
-  .slice-icon {
-    display: none;
-  }
-  .slice-word {
-    display: inline;
-  }
   .below-slice-bar {
-    top: 100px;
+    top: 140px;
   }
   .below-slice-map {
     top: 184px;
   }
 }
 
-/* Very narrow, such as a tablet with both side panels open: stack the directions. */
+/* Very narrow, such as a tablet with both side panels open: stack the directions and leave out the map. */
 @container (max-width: 280px) {
   .slice-directions {
     @apply flex-col;
   }
   .slice-controls {
-    @apply items-start;
+    @apply px-1.5;
+  }
+  .slice-map {
+    display: none;
   }
   .below-slice-bar,
   .below-slice-map {
-    top: 184px;
+    top: 226px;
   }
 }

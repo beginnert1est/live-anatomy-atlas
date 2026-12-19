@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlipHorizontal2, ScanLine, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { SLICE_AXES } from '../lib/crossSection';
 import { BodyMap } from './BodyMap';
 import type { SliceAxis, SliceState } from '../types/anatomy';
@@ -40,7 +40,11 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
   const max = extent?.max[axis] ?? 1;
   const value = Math.min(max, Math.max(min, slice.position ?? extent?.start[axis] ?? min));
   const button =
-    'inline-flex items-center justify-center rounded border border-atlas-border px-1.5 py-1.5 font-medium text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre';
+    'inline-flex items-center justify-center whitespace-nowrap rounded border border-atlas-border px-1.5 py-1.5 font-medium text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre';
+  const choice = (isOn: boolean, onColour = 'bg-atlas-ink text-atlas-panel') =>
+    `slice-direction rounded py-1 font-medium transition-colors ${
+      isOn ? onColour : 'text-atlas-muted hover:text-atlas-ink'
+    }`;
   const moveTo = (position: number) => onChange({ ...slice, position });
 
   // Wide views give the map its own corner; narrow ones put it in the box (see index.css)
@@ -51,45 +55,57 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
       </div>
       <div className="slice-bar">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <div className="slice-directions inline-flex rounded-md border border-atlas-border p-0.5">
-            {DIRECTIONS.map((d) => (
+          <div role="group" aria-label="View" className="inline-flex rounded-md border border-atlas-border p-0.5">
+            {[false, true].map((flat) => (
               <button
-                key={d.id}
+                key={String(flat)}
                 type="button"
-                aria-pressed={d.id === slice.axis}
-                onClick={() => onChange({ axis: d.id, position: null, flipped: false })}
-                className={`slice-direction rounded py-1 font-medium transition-colors ${
-                  d.id === slice.axis
-                    ? 'bg-atlas-ink text-atlas-panel'
-                    : 'text-atlas-muted hover:text-atlas-ink'
-                }`}
+                aria-pressed={slice.flat === flat}
+                title={flat ? 'Show only the slice, as on a scan' : 'Show the slice in the body'}
+                onClick={() => slice.flat !== flat && onChange({ ...slice, flat, flipped: false })}
+                className={choice(slice.flat === flat, 'bg-atlas-ochreLink text-white')}
               >
-                {d.label}
+                {flat ? 'Slice' : '3D'}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onFaceSlice}
-              title="Look straight at the slice"
-              aria-label="Look straight at the slice"
-              className={button}
-            >
-              <ScanLine className="slice-icon w-3.5 h-3.5" />
-              <span className="slice-word leading-[14px]">Face</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onChange({ ...slice, flipped: !slice.flipped })}
-              aria-pressed={slice.flipped}
-              title="Show the other half"
-              aria-label="Show the other half"
-              className={button}
-            >
-              <FlipHorizontal2 className="slice-icon w-3.5 h-3.5" />
-              <span className="slice-word leading-[14px]">Flip</span>
-            </button>
+            {slice.flat ? (
+              <div role="group" aria-label="Thickness" className="inline-flex rounded-md border border-atlas-border p-0.5">
+                {[false, true].map((thick) => (
+                  <button
+                    key={String(thick)}
+                    type="button"
+                    aria-pressed={slice.thick === thick}
+                    title={thick ? 'Show 5 mm of the body' : 'Show a single cut'}
+                    onClick={() => onChange({ ...slice, thick })}
+                    className={choice(slice.thick === thick)}
+                  >
+                    {thick ? '5 mm' : 'Flat'}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onFaceSlice}
+                  title="Look straight at the slice"
+                  className={button}
+                >
+                  Re-orient
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChange({ ...slice, flipped: !slice.flipped })}
+                  aria-pressed={slice.flipped}
+                  title="Show the other half, from the other side"
+                  className={button}
+                >
+                  Flip
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -100,6 +116,19 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
+        </div>
+        <div role="group" aria-label="Direction" className="slice-directions inline-flex rounded-md border border-atlas-border p-0.5">
+          {DIRECTIONS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              aria-pressed={d.id === slice.axis}
+              onClick={() => onChange({ ...slice, axis: d.id, position: null, flipped: false })}
+              className={choice(d.id === slice.axis)}
+            >
+              {d.label}
+            </button>
+          ))}
         </div>
         <div className="flex items-center gap-2 text-atlas-muted">
           <span>{direction.low}</span>

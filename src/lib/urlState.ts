@@ -71,13 +71,17 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
 
   const cut = params.get('cut');
   if (cut) {
-    const [axis, position, side] = cut.split(',');
+    const [axis, position, side, view] = cut.split(',');
     if (axis === 'axial' || axis === 'coronal' || axis === 'sagittal') {
       const height = position ? Number(position) : NaN;
+      // Links made before the flat view existed have no `view` and open in 3D
+      const flat = view === 'flat' || view === '5mm';
       out.slice = {
         axis: axis as SliceAxis,
         position: Number.isFinite(height) ? height : null,
-        flipped: side === '1',
+        flipped: side === '1' && !flat,
+        flat,
+        thick: view === '5mm',
       };
     }
   }
@@ -123,8 +127,9 @@ export function buildShareableUrl(opts: {
   if (opts.isolated) params.set('iso', '1');
 
   if (opts.slice) {
-    const { axis, position, flipped } = opts.slice;
-    params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}`);
+    const { axis, position, flipped, flat, thick } = opts.slice;
+    const view = flat ? (thick ? ',5mm' : ',flat') : '';
+    params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}${view}`);
   }
 
   if (opts.camera) {

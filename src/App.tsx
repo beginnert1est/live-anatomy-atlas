@@ -156,6 +156,8 @@ export default function App() {
   const [mobileSheetSnap, setMobileSheetSnap] = useState<MobileSheetSnap>('half');
   const [showCalloutLabel, setShowCalloutLabel] = useState(true);
   const [slice, setSlice] = useState<SliceState | null>(initialUrlState.slice ?? null);
+  /** The flat slice is always seen straight on, so there is nothing to turn. */
+  const showsFlatSlice = Boolean(slice?.flat) && activeTab !== 'quiz';
   const [sliceExtent, setSliceExtent] = useState<SliceExtent | null>(null);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
@@ -278,7 +280,7 @@ export default function App() {
     setCameraPreset((prev) => ({ preset, seq: (prev?.seq ?? 0) + 1 }));
     if (preset === 'front' || preset === 'back' || preset === 'left' || preset === 'right') {
       setActiveViewPreset(preset);
-    } else if (preset === 'slice-angled' || preset === 'slice-facing') {
+    } else if (preset === 'slice-facing') {
       setActiveViewPreset(null);
     } else if (preset === 'back-spine') {
       setActiveViewPreset('back');
@@ -307,7 +309,7 @@ export default function App() {
       setFocusRequest(null);
       // Heights belong to the old region, so start from the middle of the new one
       setSlice((prev) => prev && { ...prev, position: null });
-      triggerPreset(slice ? 'slice-angled' : next);
+      triggerPreset(slice ? 'slice-facing' : next);
     },
     [scope, slice, triggerPreset]
   );
@@ -315,10 +317,12 @@ export default function App() {
   const handleChangeSlice = useCallback(
     (next: SliceState | null) => {
       setSlice(next);
-      const turned = next?.axis !== slice?.axis || next?.flipped !== slice?.flipped;
+      // Going back to 3D keeps the view, so the body appears around the slice being looked at
+      const turned =
+        next?.axis !== slice?.axis || next?.flipped !== slice?.flipped || (next?.flat && !slice?.flat);
       if (turned) {
         setFocusRequest(null);
-        triggerPreset(next ? 'slice-angled' : scope);
+        triggerPreset(next ? 'slice-facing' : scope);
       }
     },
     [slice, scope, triggerPreset]
@@ -329,7 +333,7 @@ export default function App() {
   }, []);
 
   const handleToggleSlice = useCallback(() => {
-    handleChangeSlice(slice ? null : { axis: 'axial', position: null, flipped: false });
+    handleChangeSlice(slice ? null : { axis: 'axial', position: null, flipped: false, flat: false, thick: false });
     setMobileLayersOpen(false);
   }, [slice, handleChangeSlice]);
 
@@ -1001,7 +1005,7 @@ export default function App() {
 
               <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
-                <div
+                {!showsFlatSlice && <div
                   className="pointer-events-auto inline-flex items-center rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm"
                   role="group"
                   aria-label="Camera views"
@@ -1031,15 +1035,15 @@ export default function App() {
                       </button>
                     );
                   })}
-                </div>
+                </div>}
 
                 {/* Desktop / tablet keyboard navigation hint */}
                 <div className="hidden sm:flex items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm">
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] leading-none text-atlas-ink">
-                      ←↑↓→
+                      {showsFlatSlice ? 'Scroll' : '←↑↓→'}
                     </kbd>
-                    <span>Rotate 3D</span>
+                    <span>{showsFlatSlice ? 'Change slice' : 'Rotate 3D'}</span>
                   </span>
                   <span aria-hidden="true" className="text-atlas-border">
                     |
