@@ -998,6 +998,8 @@ const CameraRigAndPerf: React.FC<{
   const { camera, size } = useThree();
   const desiredPos = useRef<THREE.Vector3 | null>(null);
   const desiredTarget = useRef<THREE.Vector3 | null>(null);
+  /** Swing around the body instead of moving in a straight line, so the view ends level. */
+  const swings = useRef(false);
   const initialized = useRef(false);
   const initialScopeFitted = useRef(false);
   const appliedPresetSeq = useRef(-1);
@@ -1015,6 +1017,7 @@ const CameraRigAndPerf: React.FC<{
 
   const offsetVec = useMemo(() => new THREE.Vector3(), []);
   const spherical = useMemo(() => new THREE.Spherical(), []);
+  const goal = useMemo(() => new THREE.Spherical(), []);
   const rightVec = useMemo(() => new THREE.Vector3(), []);
   const upVec = useMemo(() => new THREE.Vector3(), []);
   const panDelta = useMemo(() => new THREE.Vector3(), []);
@@ -1049,7 +1052,8 @@ const CameraRigAndPerf: React.FC<{
     return { distance, shift: padWidth * 0.5 * worldPerPixel };
   };
 
-  const moveCameraTo = (position: THREE.Vector3, target: THREE.Vector3) => {
+  const moveCameraTo = (position: THREE.Vector3, target: THREE.Vector3, swing = false) => {
+    swings.current = swing;
     if (prefersReducedMotion()) {
       lastTurn.current = null;
       camera.position.copy(position);
@@ -1256,7 +1260,7 @@ const CameraRigAndPerf: React.FC<{
       }
       opening.pending = false;
       const view = getSliceView(slice, sliceExtent);
-      moveCameraTo(view.position, view.target);
+      moveCameraTo(view.position, view.target, true);
       return;
     }
     const isCardinal =
@@ -1302,6 +1306,7 @@ const CameraRigAndPerf: React.FC<{
     if (ctrl) dir.subVectors(camera.position, ctrl.target);
     if (dir.lengthSq() < 0.0001) dir.set(0.08, 0.05, 1);
     dir.normalize();
+    swings.current = false;
     const nextPos = focusTarget.center.clone().addScaledVector(dir, focusTarget.distance);
 
     if (prefersReducedMotion()) {
@@ -1417,14 +1422,35 @@ const CameraRigAndPerf: React.FC<{
     const isMoving = Boolean(desiredPos.current);
     if (desiredPos.current && desiredTarget.current && ctrl) {
       const t = 1 - Math.exp(-7 * dt);
-      camera.position.lerp(desiredPos.current, t);
-      ctrl.target.lerp(desiredTarget.current, t);
+      let hasArrived: boolean;
+      if (swings.current) {
+        // Seen from straight below or above, the last few millimetres decide which way is up, so
+        // turn by angles and finish exactly on the goal
+        spherical.setFromVector3(offsetVec.subVectors(camera.position, ctrl.target));
+        goal.setFromVector3(offsetVec.subVectors(desiredPos.current, desiredTarget.current));
+        const theta = THREE.MathUtils.euclideanModulo(goal.theta - spherical.theta + Math.PI, 2 * Math.PI) - Math.PI;
+        const phi = goal.phi - spherical.phi;
+        const radius = goal.radius - spherical.radius;
+        ctrl.target.lerp(desiredTarget.current, t);
+        spherical.set(spherical.radius + radius * t, spherical.phi + phi * t, spherical.theta + theta * t);
+        camera.position.copy(ctrl.target).add(offsetVec.setFromSpherical(spherical));
+        hasArrived =
+          Math.max(Math.abs(theta), Math.abs(phi), Math.abs(radius)) < 0.002 &&
+          ctrl.target.distanceTo(desiredTarget.current) < 0.002;
+        if (hasArrived) {
+          camera.position.copy(desiredPos.current);
+          ctrl.target.copy(desiredTarget.current);
+        }
+      } else {
+        camera.position.lerp(desiredPos.current, t);
+        ctrl.target.lerp(desiredTarget.current, t);
+        hasArrived =
+          camera.position.distanceTo(desiredPos.current) < 0.004 &&
+          ctrl.target.distanceTo(desiredTarget.current) < 0.004;
+      }
       ctrl.update();
 
-      if (
-        camera.position.distanceTo(desiredPos.current) < 0.004 &&
-        ctrl.target.distanceTo(desiredTarget.current) < 0.004
-      ) {
+      if (hasArrived) {
         desiredPos.current = null;
         desiredTarget.current = null;
       }
