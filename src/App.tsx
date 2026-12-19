@@ -289,6 +289,15 @@ export default function App() {
     }
   }, []);
 
+  /** Show a whole region. An earlier zoom to a structure must not override its framing. */
+  const frameRegion = useCallback(
+    (next: ViewScope) => {
+      setFocusRequest(null);
+      triggerPreset(next);
+    },
+    [triggerPreset]
+  );
+
   const handleManualCameraMove = useCallback(() => {
     setActiveViewPreset((prev) => (prev === null ? prev : null));
   }, []);
@@ -600,9 +609,9 @@ export default function App() {
         nerves: true,
         organs: nextRegion === 'thorax' || nextRegion === 'abdomen-pelvis' ? true : prev.organs,
       }));
-      triggerPreset(nextScope);
+      frameRegion(nextScope);
     },
-    [scope, triggerPreset]
+    [scope, frameRegion]
   );
 
   const handleEnterNerveMap = useCallback(() => {
@@ -652,8 +661,8 @@ export default function App() {
     const nextScope = keepSide(targetRegion, scope);
     setScope(nextScope);
     setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
-    triggerPreset(nextScope);
-  }, [nerveMapRegion, scope, selectedStructureId, triggerPreset]);
+    frameRegion(nextScope);
+  }, [nerveMapRegion, scope, selectedStructureId, frameRegion]);
 
   const handleSelectLesion = useCallback(
     (lesionId: string) => {
@@ -664,11 +673,11 @@ export default function App() {
       const nextScope = keepSide(targetRegion, scope);
       if (scope !== nextScope) {
         setScope(nextScope);
-        triggerPreset(nextScope);
+        frameRegion(nextScope);
       }
       setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
     },
-    [nerveMapRegion, scope, triggerPreset]
+    [nerveMapRegion, scope, frameRegion]
   );
 
   // Enter Quiz and automatically frame the active question's body region
@@ -688,8 +697,8 @@ export default function App() {
       lymphatics: true,
       organs: true,
     }));
-    triggerPreset(targetScope);
-  }, [currentQuestion?.region, scope, triggerPreset]);
+    frameRegion(targetScope);
+  }, [currentQuestion?.region, scope, frameRegion]);
 
   // Keep the 3D scene framed on the active Quiz question's body region & auto-focus Name-It/Link-It targets
   useEffect(() => {
@@ -700,7 +709,7 @@ export default function App() {
     );
     if (scope !== desiredScope) {
       setScope(desiredScope);
-      triggerPreset(desiredScope);
+      frameRegion(desiredScope);
     }
     if (currentQuestion.markedIds && currentQuestion.markedIds.length > 0 && !quizAttempt) {
       setFocusRequest((prev) => ({
@@ -709,7 +718,7 @@ export default function App() {
         seq: (prev?.seq ?? 0) + 1,
       }));
     }
-  }, [activeTab, currentQuestion, quizAttempt, quizRegionFilter, scope, triggerPreset]);
+  }, [activeTab, currentQuestion, quizAttempt, quizRegionFilter, scope, frameRegion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
