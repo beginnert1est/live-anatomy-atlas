@@ -47,6 +47,8 @@ export interface SliceState {
   flat: boolean;
   /** In the flat view, show 5 mm of the body instead of a single cut. */
   thick: boolean;
+  /** Show a real CT scan beside the flat slice. */
+  ct?: boolean;
 }
 
 export type LimbSide = 'left' | 'both' | 'right';

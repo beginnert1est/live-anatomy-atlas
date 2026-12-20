@@ -12,7 +12,10 @@ import {
   Tag,
 } from 'lucide-react';
 import { AnatomyScene, CameraPreset, QuizVisualState } from './components/AnatomyScene';
+import { BodyMap } from './components/BodyMap';
+import { CompareBar, type ComparePane } from './components/CompareBar';
 import { CreditsModal } from './components/CreditsModal';
+import { CtPane } from './components/CtPane';
 import { FactsPanel } from './components/FactsPanel';
 import { SliceControls, type SliceExtent } from './components/SliceControls';
 import { LayersPanel, type LayersPanelProps } from './components/LayersPanel';
@@ -29,13 +32,18 @@ import {
 import {
   getMeshesForBase,
   getMeshInfo,
+  getSelectionLabel,
   getSelectionMeshes,
   getStructureById,
   getStructureForMesh,
   getScopeForRecord,
   isSameSelection,
+  stripSide,
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
+import { SLICE_AXES } from './lib/crossSection';
+import { loadCtScan, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
+import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
@@ -177,6 +185,11 @@ export default function App() {
   /** The flat slice is always seen straight on, so there is nothing to turn. */
   const showsFlatSlice = Boolean(slice?.flat) && activeTab !== 'quiz';
   const [sliceExtent, setSliceExtent] = useState<SliceExtent | null>(null);
+  /** The scan sits beside the flat slice, with one set of controls for both. */
+  const comparesCt = Boolean(slice?.ct) && activeTab !== 'quiz';
+  const [comparePane, setComparePane] = useState<ComparePane>('both');
+  const [ctScan, setCtScan] = useState<CtScan | null>(null);
+  const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [bodyProgress, setBodyProgress] = useState<{ loaded: number; total: number }>({
@@ -348,7 +361,7 @@ export default function App() {
       setSlice(next);
       // Going back to 3D keeps the view, so the body appears around the slice being looked at
       const turned =
-        next?.axis !== slice?.axis || next?.flipped !== slice?.flipped || (next?.flat && !slice?.flat);
+        next?.ct !== slice?.ct || next?.axis !== slice?.axis || next?.flipped !== slice?.flipped || (next?.flat && !slice?.flat);
       if (turned) {
         setFocusRequest(null);
         triggerPreset(next ? 'slice-facing' : scope);
@@ -449,6 +462,72 @@ export default function App() {
     setQuizAttempt(null);
     setQuizAnswers({});
   }, []);
+
+  useEffect(() => {
+    if (!comparesCt || ctScan || ctFailed) return;
+    let wanted = true;
+    loadCtScan().then(
+      (scan) => wanted && setCtScan(scan),
+      () => wanted && setCtFailed(true)
+    );
+    return () => {
+      wanted = false;
+    };
+  }, [comparesCt, ctScan, ctFailed]);
+
+  const sliceAxis = slice?.axis ?? 'axial';
+  const sliceNormal = SLICE_AXES[sliceAxis].normal;
+  const slicePosition = sliceExtent
+    ? Math.min(
+        sliceExtent.max[sliceNormal],
+        Math.max(sliceExtent.min[sliceNormal], slice?.position ?? sliceExtent.start[sliceNormal])
+      )
+    : null;
+  /** Null where naming a vertebra means nothing: other slice directions, the limbs and the brain. */
+  const spineLevel =
+    sliceAxis === 'axial' && slicePosition !== null && scope !== 'brain' && !getLimbView(scope)
+      ? getSpineLevel(slicePosition)
+      : null;
+  const ctIndex =
+    ctScan && slicePosition !== null ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition)) : -1;
+  const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
+  const selectedLabel = selection.length === 1 ? getSelectionLabel(selection[0]) : null;
+  const [ctGroupName, setCtGroupName] = useState<{ name: string; selection: SelectedItem[] } | null>(null);
+  const selectedName =
+    selectedLabel ??
+    (ctGroupName?.selection === selection
+      ? ctGroupName.name
+      : selection.length > 0
+      ? `${selection.length} structures`
+      : null);
+
+  /** Nearest cut through the selection on the model when the current slice misses it, otherwise null. */
+  const missedOnModel = useMemo(() => {
+    if (!comparesCt || !ctScan || slicePosition === null) return null;
+    const parts = findCtLabels(ctScan, selectedMeshes)
+      .flatMap((l) => ctScan.labels[l - 1]!.parts)
+      .filter((p) => selectedMeshes.has(p.mesh));
+    if (parts.length === 0 || parts.some((p) => partReaches(p, sliceAxis, slicePosition))) return null;
+    const cuts = parts.map((part) => ({ part, cut: nearestCut(part, sliceAxis, slicePosition) }));
+    return cuts.sort((a, b) => Math.abs(a.cut - slicePosition) - Math.abs(b.cut - slicePosition))[0];
+  }, [comparesCt, ctScan, slicePosition, selectedMeshes, sliceAxis]);
+
+  const elsewhereOnModel =
+    spineLevel && missedOnModel
+      ? levelRange(getSpineLevel(missedOnModel.part.hi[1]), getSpineLevel(missedOnModel.part.lo[1]), spineLevel)
+      : '';
+
+  /** The model and the scan always stay at the same level. */
+  const moveBothTo = (next: number) => {
+    if (!sliceExtent) return;
+    const position = Math.min(sliceExtent.max[sliceNormal], Math.max(sliceExtent.min[sliceNormal], next));
+    setSlice((prev) => prev && { ...prev, position });
+  };
+  const goToCtSlice = (index: number) => ctScan && moveBothTo(fromCtSlice(ctScan, sliceAxis, index));
+
+  const handleScrollCt = (pixels: number) => {
+    if (slicePosition !== null) moveBothTo(slicePosition - pixels * 0.00005);
+  };
 
   const handleClearSelection = useCallback(() => {
     setSelection([]);
@@ -597,6 +676,29 @@ export default function App() {
     setShareCopied(true);
     window.setTimeout(() => setShareCopied(false), 2000);
   }, [selection, scope, visibleLayers, showAttachments, isolated, slice]);
+
+  /** Tapping the scan selects the same structure in the atlas. */
+  const handlePickCt = (label: CtLabel, additive: boolean) => {
+    let { parts } = label;
+    if (label.byLevel && slicePosition !== null) {
+      const distance = (p: CtLabel['parts'][number]) =>
+        partReaches(p, sliceAxis, slicePosition) ? 0 : Math.abs(partCentre(p, sliceAxis) - slicePosition);
+      parts = [[...parts].sort((a, b) => distance(a) - distance(b))[0]];
+    }
+    if (parts.length === 1) {
+      handleSelectMesh(parts[0].mesh, stripSide(parts[0].mesh), additive);
+      return;
+    }
+    const items: SelectedItem[] = [];
+    for (const { mesh } of parts) {
+      const rec = getStructureForMesh(mesh);
+      const item: SelectedItem = rec ? { kind: 'structure', id: rec.id } : { kind: 'mesh', name: mesh };
+      if (!items.some((x) => isSameSelection(x, item))) items.push(item);
+    }
+    setActiveTab('facts');
+    setSelection(items);
+    setCtGroupName({ name: label.name.replace(/^(Left|Right) (.)/, (_, _side, c: string) => c.toUpperCase()), selection: items });
+  };
 
   const handleSearchSelect = useCallback(
     (result: SearchResult) => {
@@ -960,7 +1062,21 @@ export default function App() {
 
         {/* Center 3D Viewport */}
         <main className="flex-1 min-w-0 relative flex flex-col">
-          <div className="scene-area flex-1 relative min-h-0">
+          {comparesCt && slice && (
+            <CompareBar
+              slice={slice}
+              extent={sliceExtent}
+              pane={comparePane}
+              onChangePane={setComparePane}
+              onChange={handleChangeSlice}
+            />
+          )}
+          <div className={comparesCt ? 'flex-1 min-h-0 flex flex-col md:flex-row' : 'contents'}>
+          <div
+            className={`scene-area flex-1 relative min-h-0 ${
+              comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'max-md:hidden' : ''}` : ''
+            }`}
+          >
             <AnatomyScene
               scope={scope}
               visibleLayers={visibleLayers}
@@ -993,11 +1109,52 @@ export default function App() {
               onBodyTierStatus={handleBodyTierStatus}
             />
 
-            {slice && activeTab !== 'quiz' && (
+            {comparesCt && (
+              <>
+                <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 text-xs font-medium">
+                  Atlas model
+                  {spineLevel && <span className="font-normal">{levelCaption(spineLevel)}</span>}
+                </div>
+                {slicePosition !== null && (
+                  <div
+                    className={`absolute left-2.5 top-8 z-10 w-16 rounded-md border border-atlas-border bg-atlas-panel/95 p-1.5 ${
+                      comparePane === 'both' ? 'max-md:hidden' : ''
+                    }`}
+                  >
+                    <BodyMap
+                      axis={sliceAxis}
+                      position={slicePosition}
+                      extent={sliceExtent}
+                      onMove={handleMoveSlice}
+                      className="block w-full"
+                    />
+                  </div>
+                )}
+                {missedOnModel !== null && selectedName && (
+                  <div className="absolute bottom-2 left-2.5 right-2.5 z-20 text-xs">
+                    <span className="inline-block rounded border border-atlas-border bg-atlas-panel px-2 py-1 shadow-sm">
+                      {elsewhereOnModel
+                        ? `${selectedName} is at ${elsewhereOnModel} on the model.`
+                        : `${selectedName} is not on this model slice.`}{' '}
+                      <button
+                        type="button"
+                        onClick={() => moveBothTo(missedOnModel.cut)}
+                        className="font-medium text-atlas-ochreLink underline underline-offset-2"
+                      >
+                        Show it
+                      </button>
+                    </span>
+                  </div>
+                )}
+              </>
+            )}
+
+            {slice && !comparesCt && activeTab !== 'quiz' && (
               <div className="pointer-events-none absolute top-3 inset-x-3 z-20">
                 <SliceControls
                   slice={slice}
                   extent={sliceExtent}
+                  level={spineLevel}
                   onChange={handleChangeSlice}
                   onFaceSlice={() => triggerPreset('slice-facing')}
                   onClose={() => handleChangeSlice(null)}
@@ -1008,7 +1165,7 @@ export default function App() {
             {/* Hover Name Pill (hidden while answering Quiz so hovering never spoils Find-It / Name-It) */}
             {(hoveredAttachmentLabel || hoveredLabel) && !(activeTab === 'quiz' && !quizAttempt) && (
               <div
-                className={`pointer-events-none absolute ${slice && activeTab !== 'quiz' ? 'below-slice-bar' : 'top-3'} left-1/2 -translate-x-1/2 z-10 rounded-full border bg-atlas-panel/95 px-3 py-1 text-xs font-medium text-atlas-ink shadow-sm flex items-center gap-1.5 ${
+                className={`pointer-events-none absolute ${slice && !comparesCt && activeTab !== 'quiz' ? 'below-slice-bar' : 'top-3'} left-1/2 -translate-x-1/2 z-10 rounded-full border bg-atlas-panel/95 px-3 py-1 text-xs font-medium text-atlas-ink shadow-sm flex items-center gap-1.5 ${
                   hoveredAttachmentLabel ? 'border-atlas-ochre/60' : 'border-[#8B3FA8]/40'
                 }`}
               >
@@ -1023,7 +1180,7 @@ export default function App() {
 
             {/* Isolate Mode Active Banner */}
             {isolated && highlight.hasFocus && !quizVisual.active && (
-              <div className={`absolute ${slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
+              <div className={`absolute ${comparesCt ? 'top-9 max-md:left-3 md:left-[5.5rem]' : slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
                 <Crosshair className="w-3.5 h-3.5 text-atlas-ochre" />
                 <span className="font-medium">Isolated</span>
                 <button
@@ -1116,7 +1273,7 @@ export default function App() {
                 </div>}
 
                 {/* Desktop / tablet keyboard navigation hint */}
-                <div className="hidden sm:flex items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm">
+                <div className={`hidden ${comparesCt ? '' : 'sm:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] leading-none text-atlas-ink">
                       {showsFlatSlice ? 'Scroll' : '←↑↓→'}
@@ -1144,6 +1301,26 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {comparesCt && (
+            <CtPane
+              scan={ctScan}
+              failed={ctFailed}
+              onRetry={() => setCtFailed(false)}
+              axis={sliceAxis}
+              index={ctIndex}
+              selectedMeshes={selectedMeshes}
+              selectedName={selectedName}
+              hoveredMesh={hoveredMeshName}
+              onPick={handlePickCt}
+              onHover={setHoveredMeshName}
+              onGoTo={goToCtSlice}
+              onScroll={handleScrollCt}
+              onGoToAbdomen={() => handleChangeScope('abdomen-pelvis')}
+              className={comparePane === 'model' ? 'max-md:hidden' : ''}
+            />
+          )}
           </div>
 
           {/* Mobile Bottom Sheet */}

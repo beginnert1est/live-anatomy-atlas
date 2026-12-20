@@ -350,6 +350,9 @@ const NAV_PAD_WIDTH = 108;
  */
 const getSliceControlsHeight = (viewWidth: number) => (viewWidth < 600 ? 138 : 136);
 
+/** Room for the labels above and below the slice when a CT scan is shown beside it. */
+const COMPARE_MARGIN = 34;
+
 /** Body shown behind the cut by the flat view's thick option, in metres. */
 const SLAB_THICKNESS = 0.005;
 
@@ -419,6 +422,10 @@ function findNearestSurfacePoint(entries: MeshEntry[]): THREE.Vector3 {
   return bestPoint;
 }
 
+/** Regions holding only part of the spine. Beside a CT scan they show all of it, so levels can be compared. */
+const TORSO_SCOPES = new Set<ViewScope>(['thorax', 'abdomen-pelvis', 'pelvis-perineum']);
+const SPINE_PART = /^(Vertebra |Intervertebral disc |Sacrum$|Coccyx$)/;
+
 /**
  * High-performance imperative layer batch renderer:
  * Mounts an entire GLB scene via a single `<primitive>` node instead of hundreds of
@@ -429,6 +436,7 @@ const LayerMeshBatch: React.FC<{
   layer: LayerId;
   url: string;
   scope: ViewScope;
+  showsWholeSpine: boolean;
   visible: boolean;
   opacity: number;
   cartilageVisible: boolean;
@@ -448,6 +456,7 @@ const LayerMeshBatch: React.FC<{
   layer,
   url,
   scope,
+  showsWholeSpine,
   visible,
   opacity,
   cartilageVisible,
@@ -545,7 +554,11 @@ const LayerMeshBatch: React.FC<{
       }
 
       // Region isolation: when viewing a specific anatomical region, hide meshes outside that region
-      if (scope !== 'whole-body' && !isMeshInScope(entry.originalName, scope)) {
+      if (
+        scope !== 'whole-body' &&
+        !isMeshInScope(entry.originalName, scope) &&
+        !(showsWholeSpine && SPINE_PART.test(entry.originalName))
+      ) {
         mesh.visible = false;
         continue;
       }
@@ -701,6 +714,7 @@ const LayerMeshBatch: React.FC<{
     rootGroup,
     entries,
     scope,
+    showsWholeSpine,
     visible,
     cartilageVisible,
     customOpacityMat,
@@ -1080,10 +1094,10 @@ const CameraRigAndPerf: React.FC<{
     const height = extent.max[v] - extent.min[v];
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
     const isNarrow = size.width < 600;
-    const top = getSliceControlsHeight(size.width);
+    const top = cut.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width);
     // In wide views the slice stays centred; small ones use all the room between the two bars
-    const bottom = isNarrow ? VIEW_BUTTONS_HEIGHT : top;
-    const usableWidth = getUsableWidth() / Math.max(size.height, 1);
+    const bottom = isNarrow && !cut.ct ? VIEW_BUTTONS_HEIGHT : top;
+    const usableWidth = (cut.ct ? size.width - 48 : getUsableWidth()) / Math.max(size.height, 1);
     const usableHeight = Math.max(1 - (top + bottom) / Math.max(size.height, 1), 0.3);
     const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
     const distance = Math.min(
@@ -1233,6 +1247,26 @@ const CameraRigAndPerf: React.FC<{
       controlsRef.current.update();
     }
   }, [activeBounds, regionBounds, scope, initialCamera, focusTarget, camera, controlsRef]);
+
+  // The view changes shape when the scan opens, closes or takes the whole phone screen
+  const isBesideScan = Boolean(slice?.ct);
+  const fitted = useRef({ width: size.width, height: size.height, isBesideScan });
+  useEffect(() => {
+    const before = fitted.current;
+    if (before.width === size.width && before.height === size.height) return;
+    if (size.width === 0 || size.height === 0) return;
+    fitted.current = { width: size.width, height: size.height, isBesideScan };
+    if (!slice || !sliceExtent || slice.depth === null || !(isBesideScan || before.isBesideScan)) return;
+    const view = getSliceView(slice, sliceExtent);
+    desiredPos.current = null;
+    desiredTarget.current = null;
+    camera.position.copy(view.position);
+    if (controlsRef.current) {
+      controlsRef.current.target.copy(view.target);
+      controlsRef.current.update();
+    }
+    if (openingSlice.current.position) openingSlice.current.position = camera.position.clone();
+  }, [size.width, size.height, isBesideScan, slice, sliceExtent]);
 
   // Camera presets (Front/Back/Lateral/Medial or jumping to any anatomical region)
   useEffect(() => {
@@ -1511,8 +1545,8 @@ const SliceSides: React.FC<{ slice: ActiveSlice; extent: SliceExtent }> = ({ sli
           style={{ pointerEvents: 'none' }}
           calculatePosition={(object, camera, size) => {
             const point = new THREE.Vector3().setFromMatrixPosition(object.matrixWorld).project(camera);
-            const padWidth = window.matchMedia('(min-width: 640px)').matches ? NAV_PAD_WIDTH : 0;
-            const top = getSliceControlsHeight(size.width) + 16;
+            const padWidth = !slice.ct && window.matchMedia('(min-width: 640px)').matches ? NAV_PAD_WIDTH : 0;
+            const top = (slice.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width)) + 16;
             const x = ((point.x + 1) / 2) * size.width + (isLeft ? -18 : 18);
             const y = ((1 - point.y) / 2) * size.height;
             return [
@@ -1709,6 +1743,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       height,
       keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1,
       depth: slice.flat ? (slice.thick ? SLAB_THICKNESS : 0) : null,
+      ct: Boolean(slice.ct),
     };
   }, [slice, sliceExtent]);
 
@@ -1984,6 +2019,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               layer={layer}
               url={resolveAssetUrl(MANIFEST.tiers['upper-limb-left'].layers[layer]!.file)}
               scope={scope}
+              showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
               visible={visibleLayers[layer]}
               opacity={layerOpacity[layer]}
               cartilageVisible={visibleLayers.cartilage}
@@ -2023,6 +2059,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   layer={layer}
                   url={resolveAssetUrl(MANIFEST.tiers['body-rest'].layers[layer]!.file)}
                   scope={scope}
+                  showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
                   visible={visibleLayers[layer]}
                   opacity={layerOpacity[layer]}
                   cartilageVisible={visibleLayers.cartilage}
@@ -2082,7 +2119,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           scope={scope}
           regionBounds={regionBounds}
           preset={effectivePreset}
-          focusTarget={focusTarget}
+          // Beside a scan the slice moves to the structure, but both pictures keep their size
+          focusTarget={slice?.ct ? null : focusTarget}
           slice={activeSlice}
           sliceExtent={sliceExtent}
           initialCamera={initialCamera}
@@ -2095,7 +2133,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
       {/* On-screen clickable/holdable mouse navigation pad on the right side of the 3D viewport (desktop/tablet) */}
       <div
-        className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 flex-col items-center gap-2 select-none"
+        className={`hidden ${slice?.ct ? '' : 'sm:flex'} absolute right-3 top-1/2 -translate-y-1/2 z-10 flex-col items-center gap-2 select-none`}
         aria-label="On-screen navigation controls"
       >
         {/* Move (WASD equivalent) D-Pad */}

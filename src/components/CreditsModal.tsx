@@ -48,6 +48,19 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
           </div>
 
           <div>
+            <div className="font-semibold">CT Scan</div>
+            <p className="text-atlas-muted mt-0.5">
+              Scan s0739 from the <strong>TotalSegmentator dataset v3</strong> (Jakob Wasserthal, University Hospital
+              Basel), CC BY 4.0, via{' '}
+              <a href="https://zenodo.org/records/22688904" target="_blank" rel="noreferrer" className="underline">
+                Zenodo
+              </a>
+              . Compressed for the web, with outlines renamed and linked to the atlas. An anonymised 37-year-old man
+              with no disease recorded. The outlines were not drawn for teaching and can be wrong at the edges.
+            </p>
+          </div>
+
+          <div>
             <div className="font-semibold">MRCS Curated Dataset</div>
             <p className="text-atlas-muted mt-0.5">
               <strong>{stats.totalRecords}</strong> curated structures across all body regions containing{' '}

@@ -16,5 +16,11 @@ The code and the 3D models have separate licences. The code may be used commerci
   - "Kidney", Lissie Cowley: **CC BY-NC 4.0**
 - **BodyParts3D**, © The Database Center for Life Science (DBCLS), attributed via Z-Anatomy.
 
+## CT Scan
+- **TotalSegmentator dataset v3** (https://zenodo.org/records/22688904), Jakob Wasserthal, University Hospital Basel
+  - Scan: `s0739`, anonymised, in `public/ct/`
+  - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
+  - Adapted for this atlas: reoriented, compressed to 8-bit images, outlines merged into one volume, renamed and linked to atlas parts.
+
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later**: version 3 of the GNU General Public License (full text in `LICENSE`) or, at your option, any later version.

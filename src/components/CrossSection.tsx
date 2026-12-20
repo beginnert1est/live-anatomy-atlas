@@ -19,6 +19,8 @@ export interface ActiveSlice {
   keep: 1 | -1;
   /** How much of the kept side to show, in metres, or null for all of it. */
   depth: number | null;
+  /** Shown beside a CT scan, with the controls outside the view. */
+  ct: boolean;
 }
 
 export interface SliceEntry {

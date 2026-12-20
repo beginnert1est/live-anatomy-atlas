@@ -12,7 +12,7 @@ export interface SliceExtent {
   start: [number, number, number];
 }
 
-const DIRECTIONS: Array<{ id: SliceAxis; label: string; low: string; high: string }> = [
+export const SLICE_DIRECTIONS: Array<{ id: SliceAxis; label: string; low: string; high: string }> = [
   { id: 'axial', label: 'Axial', low: 'Lower', high: 'Upper' },
   { id: 'coronal', label: 'Coronal', low: 'Back', high: 'Front' },
   { id: 'sagittal', label: 'Sagittal', low: 'Right', high: 'Left' },
@@ -21,6 +21,8 @@ const DIRECTIONS: Array<{ id: SliceAxis; label: string; low: string; high: strin
 interface SliceControlsProps {
   slice: SliceState;
   extent: SliceExtent | null;
+  /** Vertebra the slice passes through, or null where that means nothing, such as in a hand. */
+  level: string | null;
   onChange: (next: SliceState) => void;
   onFaceSlice: () => void;
   onClose: () => void;
@@ -30,11 +32,12 @@ interface SliceControlsProps {
 export const SliceControls: React.FC<SliceControlsProps> = ({
   slice,
   extent,
+  level,
   onChange,
   onFaceSlice,
   onClose,
 }) => {
-  const direction = DIRECTIONS.find((d) => d.id === slice.axis)!;
+  const direction = SLICE_DIRECTIONS.find((d) => d.id === slice.axis)!;
   const axis = SLICE_AXES[slice.axis].normal;
   const min = extent?.min[axis] ?? 0;
   const max = extent?.max[axis] ?? 1;
@@ -52,6 +55,11 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
     <div role="group" aria-label="Cross-section" className="slice-controls text-xs">
       <div className="slice-map">
         <BodyMap axis={slice.axis} position={value} extent={extent} onMove={moveTo} className="block w-full" />
+        {level !== null && (
+          <div data-slice-level className="mt-0.5 h-4 whitespace-nowrap text-center text-[11px] leading-4 font-medium capitalize">
+            {level}
+          </div>
+        )}
       </div>
       <div className="slice-bar">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -68,6 +76,15 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
                 {flat ? 'Slice' : '3D'}
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={false}
+              title="Compare with a real CT scan"
+              onClick={() => onChange({ ...slice, flat: true, thick: false, flipped: false, ct: true })}
+              className={choice(false)}
+            >
+              CT
+            </button>
           </div>
           <div className="flex items-center gap-1">
             {slice.flat ? (
@@ -118,7 +135,7 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
           </div>
         </div>
         <div role="group" aria-label="Direction" className="slice-directions inline-flex rounded-md border border-atlas-border p-0.5">
-          {DIRECTIONS.map((d) => (
+          {SLICE_DIRECTIONS.map((d) => (
             <button
               key={d.id}
               type="button"
