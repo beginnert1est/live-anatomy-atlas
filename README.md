@@ -35,4 +35,5 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - Application code: **GPL-3.0-or-later** (see `LICENSE`).
 - 3D models: **Z-Anatomy** (**CC BY-SA 4.0**; inner ear meshes **CC BY-NC-SA 4.0**, kidney meshes **CC BY-NC 4.0**) and **BodyParts3D** (DBCLS) — see `LICENSES/CREDITS.md`.
 - The code may be used commercially under the GPL. The inner ear and kidney meshes may not, so remove or replace them before any commercial use of the whole atlas.
+- Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome.
 - For education only, not for clinical decision-making.
