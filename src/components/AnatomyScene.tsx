@@ -76,7 +76,7 @@ interface AnatomySceneProps {
   hoveredMeshName: string | null;
   quizVisual: QuizVisualState;
   cameraPreset: { preset: CameraPreset; seq: number } | null;
-  focusRequest: { structureId: string | null; rawMeshName: string | null; seq: number } | null;
+  focusRequest: { structureId: string | null; rawMeshName: string | null; bases?: string[]; seq: number } | null;
   initialCamera: CameraSnapshot | null;
   cameraSnapshotRef: React.MutableRefObject<CameraSnapshot | null>;
   showCalloutLabel: boolean;
@@ -1877,8 +1877,10 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
   const focusTarget = useMemo(() => {
     if (!focusRequest || allEntries.length === 0) return null;
-    const bases = new Set<string>();
-    if (focusRequest.structureId) {
+    const bases = new Set<string>(focusRequest.bases);
+    if (focusRequest.bases) {
+      // The request says exactly which parts to frame
+    } else if (focusRequest.structureId) {
       const rec = getStructureById(focusRequest.structureId);
       rec?.meshes.forEach((m) => bases.add(m));
     } else if (focusRequest.rawMeshName) {
@@ -1910,7 +1912,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     slicedFocus.current = focusRequest;
     // A structure can be several parts: aim for the one its name mentions first, so the plane meets it
     const record = focusRequest.structureId ? getStructureById(focusRequest.structureId) : null;
-    const bases = new Set(record ? record.meshes : [stripSide(focusRequest.rawMeshName ?? '')]);
+    const bases = new Set(focusRequest.bases ?? record?.meshes ?? [stripSide(focusRequest.rawMeshName ?? '')]);
     const parts = findEntriesToFrame(allEntries, bases, scope);
     const name = record?.name.toLowerCase() ?? '';
     const mention = (e: MeshEntry) => name.indexOf(e.baseName.toLowerCase());

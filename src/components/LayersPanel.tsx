@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
-import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Search, Scissors, Undo2, X } from 'lucide-react';
-import { getLayerCountsForScope, searchStructures } from '../lib/anatomyGraph';
+import React, { useMemo } from 'react';
+import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
+import { getLayerCountsForScope } from '../lib/anatomyGraph';
+import { LAYER_COLORS } from '../data/layerColors';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
 
@@ -20,21 +21,20 @@ interface LayersPanelProps {
   onChangeOpacity: (layer: LayerId, value: number) => void;
   onToggleAttachments: () => void;
   onToggleSlice: () => void;
-  onSelectSearchResult: (kind: 'record' | 'mesh', id: string) => void;
   onUndo: () => void;
   onResetAll: () => void;
 }
 
-const LAYER_META: Array<{ id: LayerId; label: string; dotColor: string }> = [
-  { id: 'bones', label: 'Bones', dotColor: '#C8BA9D' },
-  { id: 'ligaments', label: 'Ligaments & joints', dotColor: '#ABA08A' },
-  { id: 'cartilage', label: 'Cartilage', dotColor: '#9DBAC6' },
-  { id: 'muscles', label: 'Muscles', dotColor: '#B05B5C' },
-  { id: 'arteries', label: 'Arteries', dotColor: '#C53644' },
-  { id: 'veins', label: 'Veins', dotColor: '#2F65AA' },
-  { id: 'nerves', label: 'Nerves', dotColor: '#C98508' },
-  { id: 'lymphatics', label: 'Lymphatics', dotColor: '#5C8D5A' },
-  { id: 'organs', label: 'Organs', dotColor: '#A77266' },
+const LAYER_META: Array<{ id: LayerId; label: string }> = [
+  { id: 'bones', label: 'Bones' },
+  { id: 'ligaments', label: 'Ligaments & joints' },
+  { id: 'cartilage', label: 'Cartilage' },
+  { id: 'muscles', label: 'Muscles' },
+  { id: 'arteries', label: 'Arteries' },
+  { id: 'veins', label: 'Veins' },
+  { id: 'nerves', label: 'Nerves' },
+  { id: 'lymphatics', label: 'Lymphatics' },
+  { id: 'organs', label: 'Organs' },
 ];
 
 export const LayersPanel: React.FC<LayersPanelProps> = ({
@@ -52,13 +52,9 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   onChangeOpacity,
   onToggleAttachments,
   onToggleSlice,
-  onSelectSearchResult,
   onUndo,
   onResetAll,
 }) => {
-  const [query, setQuery] = useState('');
-  const results = useMemo(() => searchStructures(query), [query]);
-
   const layerCounts = useMemo(() => getLayerCountsForScope(scope), [scope]);
   const limbView = getLimbView(scope);
   const menuValue = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
@@ -123,52 +119,6 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         )}
       </div>
 
-      {/* Search box */}
-      <div className="relative">
-        <label htmlFor="anatomy-search" className="sr-only">
-          Search structures by English name, Latin name, or abbreviation
-        </label>
-        <Search className="w-3.5 h-3.5 text-atlas-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-        <input
-          id="anatomy-search"
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search (e.g. biceps, PIN, scaphoid)…"
-          className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-8 pr-7 py-1.5 text-xs text-atlas-ink placeholder:text-atlas-muted/80"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery('')}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-atlas-muted hover:text-atlas-ink"
-            aria-label="Clear search"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        )}
-
-        {results.length > 0 && (
-          <ul className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-md border border-atlas-border bg-atlas-panel shadow-md divide-y divide-atlas-border/60">
-            {results.map((r) => (
-              <li key={`${r.kind}-${r.id}`}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectSearchResult(r.kind, r.id);
-                    setQuery('');
-                  }}
-                  className="w-full text-left px-2.5 py-2 hover:bg-atlas-panelSoft transition-colors"
-                >
-                  <div className="text-xs font-medium text-atlas-ink">{r.label}</div>
-                  <div className="text-xs text-atlas-muted">{r.sublabel}</div>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
       {/* Muscle Attachment Sites toggle */}
       <button
         type="button"
@@ -220,7 +170,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          {LAYER_META.map(({ id, label, dotColor }) => {
+          {LAYER_META.map(({ id, label }) => {
             const count = getLayerCount(id);
             if (count === 0) return null;
             const on = visibleLayers[id];
@@ -240,7 +190,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
-                      style={{ backgroundColor: dotColor, opacity: on ? 1 : 0.3 }}
+                      style={{ backgroundColor: LAYER_COLORS[id], opacity: on ? 1 : 0.3 }}
                     />
                     <span className={`truncate ${on ? '' : 'line-through text-atlas-muted'}`}>
                       {label}

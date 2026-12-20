@@ -18,6 +18,7 @@ import { CreditsModal } from './components/CreditsModal';
 import { FactsPanel } from './components/FactsPanel';
 import { SliceControls, type SliceExtent } from './components/SliceControls';
 import { LayersPanel } from './components/LayersPanel';
+import { PhoneSearch, TopBarSearch } from './components/StructureSearch';
 import { NerveMapPanel } from './components/NerveMapPanel';
 import { QuizPanel } from './components/QuizPanel';
 import {
@@ -38,6 +39,7 @@ import {
 } from './lib/anatomyGraph';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
+import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
 import {
   type CameraSnapshot,
@@ -178,6 +180,8 @@ export default function App() {
   const [focusRequest, setFocusRequest] = useState<{
     structureId: string | null;
     rawMeshName: string | null;
+    /** Zoom to exactly these parts, e.g. one tendon of a muscle */
+    bases?: string[];
     seq: number;
   } | null>(null);
 
@@ -580,17 +584,48 @@ export default function App() {
   }, [selection, scope, visibleLayers, showAttachments, isolated, slice]);
 
   const handleSearchSelect = useCallback(
-    (kind: 'record' | 'mesh', id: string) => {
-      if (kind === 'record') {
-        selectStructureById(id, true);
-      } else {
-        setActiveTab('facts');
-        setSelection([{ kind: 'mesh', name: id }]);
-        setFocusRequest((prev) => ({ structureId: null, rawMeshName: id, seq: (prev?.seq ?? 0) + 1 }));
+    (result: SearchResult) => {
+      setMobileSheetSnap((snap) => (snap === 'full' ? 'half' : snap));
+      if (result.region) {
+        handleChangeScope(keepSide(result.region, scope));
+        return;
       }
-      setMobileLayersOpen(false);
+      const meshes = result.items.flatMap(getSelectionMeshes);
+      setActiveTab('facts');
+      setSelectSeveral(false);
+      setIsolated(false);
+      // The facts panel shows the last item, so put a group's main structure there
+      setSelection([...result.items.slice(1), result.items[0]]);
+
+      const single = result.items.length === 1 ? result.items[0] : null;
+      const record = single?.kind === 'structure' ? getStructureById(single.id) : null;
+      setScope(record ? getScopeForRecord(record, scope) : getScopeForMeshes(meshes, scope));
+
+      // Whatever was searched for must be visible: turn its layers on and bring back hidden parts
+      setVisibleLayers((prev) => {
+        const next = { ...prev };
+        for (const name of meshes) {
+          const layer = getMeshInfo(name)?.layer;
+          if (layer) next[layer] = true;
+        }
+        if (record?.type === 'muscle') next.nerves = true;
+        if (record?.type === 'nerve') next.muscles = true;
+        return next;
+      });
+      setHiddenMeshes((prev) => {
+        if (!meshes.some((name) => prev.has(name))) return prev;
+        const next = new Set(prev);
+        meshes.forEach((name) => next.delete(name));
+        return next;
+      });
+      setFocusRequest((prev) => ({
+        structureId: record?.id ?? null,
+        rawMeshName: null,
+        bases: result.focus ?? meshes.map((name) => getMeshInfo(name)?.baseName ?? name),
+        seq: (prev?.seq ?? 0) + 1,
+      }));
     },
-    [selectStructureById]
+    [scope, handleChangeScope]
   );
 
   // Switch to the active nerve map's body region when opening or switching Nerve Map
@@ -763,7 +798,7 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-atlas-paper text-atlas-ink">
       {/* Top Header */}
-      <header className="h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-20">
+      <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -802,8 +837,12 @@ export default function App() {
           )}
         </div>
 
+        {/* Hidden in the quiz, where it would give answers away */}
+        {activeTab !== 'quiz' && <TopBarSearch onSelect={handleSearchSelect} />}
+
         {/* Top-Right Tools */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
+          {activeTab !== 'quiz' && <PhoneSearch onSelect={handleSearchSelect} />}
           <button
             type="button"
             onClick={handleShareView}
@@ -856,10 +895,10 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 flex relative overflow-hidden">
-        {/* Desktop Left Rail: Scope + Search + Attachments + 8 Layers */}
+        {/* Desktop Left Rail: Scope + Attachments + 8 Layers */}
         {desktopLayersOpen && (
           <aside
-            aria-label="Layers and search"
+            aria-label="Layers"
             className="hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border bg-atlas-panelSoft/55 p-3.5 overflow-y-auto atlas-scroll justify-between gap-4"
           >
             <LayersPanel
@@ -881,7 +920,6 @@ export default function App() {
                 setLayerOpacity((prev) => ({ ...prev, [layer]: value }))
               }
               onToggleAttachments={() => setShowAttachments((v) => !v)}
-              onSelectSearchResult={handleSearchSelect}
               onUndo={handleUndo}
               onResetAll={handleResetAll}
             />
@@ -1311,7 +1349,7 @@ export default function App() {
           <div className="fixed inset-0 bg-black/35" onClick={() => setMobileLayersOpen(false)} />
           <div className="relative z-10 w-72 max-w-[82vw] h-full bg-atlas-panel border-r border-atlas-border p-4 overflow-y-auto atlas-scroll space-y-4">
             <div className="flex items-center justify-between border-b border-atlas-border pb-2.5">
-              <span className="font-serif font-semibold text-base">Layers &amp; Search</span>
+              <span className="font-serif font-semibold text-base">Layers</span>
               <button
                 type="button"
                 onClick={() => setMobileLayersOpen(false)}
@@ -1344,7 +1382,6 @@ export default function App() {
                 setLayerOpacity((prev) => ({ ...prev, [layer]: value }))
               }
               onToggleAttachments={() => setShowAttachments((v) => !v)}
-              onSelectSearchResult={handleSearchSelect}
               onUndo={handleUndo}
               onResetAll={handleResetAll}
             />
