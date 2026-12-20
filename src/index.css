@@ -120,7 +120,10 @@
   }
 }
 
-/* Phones have room beside the legs, so the camera views stack there and leave the feet clear. */
+/*
+ * Phones have room beside the legs, so the camera views stack there and leave the feet clear.
+ * With a cross-section on they stay in a row: the view is framed to leave the bottom edge free.
+ */
 @media (max-width: 767px) and (min-height: 501px) {
   .camera-views {
     @apply flex-col items-stretch;

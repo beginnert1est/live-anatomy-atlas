@@ -1082,7 +1082,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
                 {!showsFlatSlice && <div
-                  className={`camera-views pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
+                  className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
                     mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden md:inline-flex' : 'inline-flex'
                   }`}
                   role="group"
