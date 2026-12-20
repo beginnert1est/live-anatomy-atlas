@@ -1253,10 +1253,14 @@ const CameraRigAndPerf: React.FC<{
   const fitted = useRef({ width: size.width, height: size.height, isBesideScan });
   useEffect(() => {
     const before = fitted.current;
-    if (before.width === size.width && before.height === size.height) return;
+    if (before.width === size.width && before.height === size.height) {
+      // The scan closes before the view widens, so remember that this size was fitted beside it
+      before.isBesideScan ||= isBesideScan;
+      return;
+    }
     if (size.width === 0 || size.height === 0) return;
     fitted.current = { width: size.width, height: size.height, isBesideScan };
-    if (!slice || !sliceExtent || slice.depth === null || !(isBesideScan || before.isBesideScan)) return;
+    if (!slice || !sliceExtent || !(isBesideScan || before.isBesideScan)) return;
     const view = getSliceView(slice, sliceExtent);
     desiredPos.current = null;
     desiredTarget.current = null;
