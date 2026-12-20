@@ -190,6 +190,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
     shown.every((l) => outlines!.get(l)!.area < 0.35 * scan!.labels[l - 1]!.area[CT_AXIS[axis]]);
 
   const hasMessage = isSliver || (selectedName !== null && shown.length === 0);
+  // Small phone panes have room for one line below the scan
+  const isSmall = size.height < 260;
   const level = scan && axis === 'axial' && isInside ? scan.level[index] : '';
   const elsewhere =
     level && nearest ? levelRange(scan!.level[nearest.hi[2]] ?? '', scan!.level[nearest.lo[2]] ?? '', level) : '';
@@ -319,8 +321,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
       )}
 
       <div className="pointer-events-none absolute inset-x-2.5 bottom-1.5 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
-        {/* Small phone panes have room for one line: what to do next comes first */}
-        <span className={`text-[11px] text-[#C9C1B2] ${size.height < 260 && hasMessage ? 'hidden' : ''}`}>
+        {/* With one line only, what to do next comes first, then a note on the outline, then the beta line */}
+        <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
           {main && note && outlineMode !== 'none' ? note : 'A different person from the model'}
         </span>
         {scan && selectedName && selected.length === 0 && (
@@ -336,6 +338,13 @@ export const CtPane: React.FC<CtPaneProps> = ({
             >
               {shown.length === 0 ? 'Show it' : 'Show more'}
             </button>
+          </span>
+        )}
+        {scan && !(isSmall && (hasMessage || (main && note && outlineMode !== 'none'))) && (
+          <span data-ct-beta className="basis-full text-[11px] text-[#C9C1B2]">
+            {isSmall
+              ? 'Beta: a different person, and outlines may be wrong.'
+              : 'Beta: outlines were drawn by software and may be wrong in places.'}
           </span>
         )}
       </div>

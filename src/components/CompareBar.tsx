@@ -1,5 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { BetaTag } from './BetaTag';
 import { SLICE_AXES } from '../lib/crossSection';
 import { SLICE_DIRECTIONS, type SliceExtent } from './SliceControls';
 import type { SliceState } from '../types/anatomy';
@@ -41,6 +42,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, pane, onC
         </button>
         <button type="button" aria-pressed className={choice(true, 'bg-atlas-ochreLink text-white')}>
           CT
+          <BetaTag isOn />
         </button>
       </div>
       <div role="group" aria-label="Pictures" className={`${group} md:hidden`}>

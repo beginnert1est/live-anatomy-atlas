@@ -1,6 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { SLICE_AXES } from '../lib/crossSection';
+import { BetaTag } from './BetaTag';
 import { BodyMap } from './BodyMap';
 import type { SliceAxis, SliceState } from '../types/anatomy';
 
@@ -84,6 +85,7 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
               className={choice(false)}
             >
               CT
+              <BetaTag />
             </button>
           </div>
           <div className="flex items-center gap-1">
