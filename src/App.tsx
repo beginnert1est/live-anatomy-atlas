@@ -5,19 +5,18 @@ import {
   ChevronUp,
   Crosshair,
   Info,
-  Layers,
   Loader2,
   PanelLeftClose,
   PanelLeftOpen,
   Share2,
   Tag,
-  X,
 } from 'lucide-react';
 import { AnatomyScene, CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { CreditsModal } from './components/CreditsModal';
 import { FactsPanel } from './components/FactsPanel';
 import { SliceControls, type SliceExtent } from './components/SliceControls';
-import { LayersPanel } from './components/LayersPanel';
+import { LayersPanel, type LayersPanelProps } from './components/LayersPanel';
+import { PhoneLayersPanel } from './components/PhoneLayersPanel';
 import { PhoneSearch, TopBarSearch } from './components/StructureSearch';
 import { NerveMapPanel } from './components/NerveMapPanel';
 import { QuizPanel } from './components/QuizPanel';
@@ -55,6 +54,15 @@ import {
 
 type SidebarTab = 'facts' | 'nerve-map' | 'quiz';
 type MobileSheetSnap = 'peek' | 'half' | 'full';
+type PhoneTab = 'layers' | SidebarTab;
+
+/** Tabs of the phone's bottom panel: id, label and colours when open. */
+const PHONE_TABS: Array<[PhoneTab, string, string]> = [
+  ['layers', 'Layers', 'bg-atlas-ink text-atlas-panel'],
+  ['facts', 'Facts', 'bg-atlas-ink text-atlas-panel'],
+  ['nerve-map', 'Nerve map', 'bg-atlas-ochre text-white'],
+  ['quiz', 'Quiz', 'bg-atlas-teal text-white'],
+];
 
 const DEFAULT_VISIBLE: Record<LayerId, boolean> = {
   bones: true,
@@ -154,7 +162,15 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('facts');
   const [desktopLayersOpen, setDesktopLayersOpen] = useState(true);
-  const [mobileLayersOpen, setMobileLayersOpen] = useState(false);
+  /** On phones Layers and Facts share the 'facts' tab, so the rest of the app treats them alike */
+  const [phoneLayersTab, setPhoneLayersTab] = useState(() => selection.length === 0);
+  const phoneDragStart = useRef<number | null>(null);
+  const hadSelection = useRef(selection.length > 0);
+  useEffect(() => {
+    // Selecting opens the facts; clearing goes back to Layers
+    if (selection.length > 0 || hadSelection.current) setPhoneLayersTab(selection.length === 0);
+    hadSelection.current = selection.length > 0;
+  }, [selection]);
   const [mobileSheetSnap, setMobileSheetSnap] = useState<MobileSheetSnap>('half');
   const [showCalloutLabel, setShowCalloutLabel] = useState(true);
   const [slice, setSlice] = useState<SliceState | null>(initialUrlState.slice ?? null);
@@ -347,7 +363,6 @@ export default function App() {
 
   const handleToggleSlice = useCallback(() => {
     handleChangeSlice(slice ? null : { axis: 'axial', position: null, flipped: false, flat: false, thick: false });
-    setMobileLayersOpen(false);
   }, [slice, handleChangeSlice]);
 
   const selectStructureById = useCallback(
@@ -788,15 +803,59 @@ export default function App() {
   const isStreamingBody =
     scope !== 'upper-limb' && bodyProgress.total > 0 && bodyProgress.loaded < bodyProgress.total;
 
-  const mobileSheetHeightClass =
-    mobileSheetSnap === 'peek'
-      ? 'h-[118px]'
-      : mobileSheetSnap === 'half'
-      ? 'h-[44vh]'
-      : 'h-[76vh]';
+  const layersProps: LayersPanelProps = {
+    scope,
+    visibleLayers,
+    layerOpacity,
+    showAttachments,
+    sliceOn: slice !== null,
+    sliceAvailable: activeTab !== 'quiz',
+    hiddenCount: hiddenMeshes.size,
+    isolated,
+    canUndo: hiddenHistory.length > 0,
+    onChangeScope: handleChangeScope,
+    onToggleLayer: (layer) => setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] })),
+    onChangeOpacity: (layer, value) => setLayerOpacity((prev) => ({ ...prev, [layer]: value })),
+    onToggleAttachments: () => setShowAttachments((v) => !v),
+    onToggleSlice: handleToggleSlice,
+    onUndo: handleUndo,
+    onResetAll: handleResetAll,
+  };
+
+  const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;
+  const phoneTab: PhoneTab = showsPhoneLayers ? 'layers' : activeTab;
+  // Layers fits its contents, so it opens no further than half
+  const phoneSnap = showsPhoneLayers && mobileSheetSnap === 'full' ? 'half' : mobileSheetSnap;
+
+  const openPhoneTab = (tab: PhoneTab) => {
+    if (tab === 'nerve-map') handleEnterNerveMap();
+    else if (tab === 'quiz') handleEnterQuiz();
+    else {
+      setActiveTab('facts');
+      setPhoneLayersTab(tab === 'layers');
+    }
+    if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
+  };
+
+  const resizePhonePanel = (direction: 'up' | 'down') => {
+    const snaps: MobileSheetSnap[] = showsPhoneLayers ? ['peek', 'half'] : ['peek', 'half', 'full'];
+    const next = snaps[snaps.indexOf(phoneSnap) + (direction === 'up' ? 1 : -1)];
+    if (next) setMobileSheetSnap(next);
+  };
+  const phonePanelOpensFurther = phoneSnap === 'peek' || (phoneSnap === 'half' && !showsPhoneLayers);
+
+  const mobileSheetHeightClass = showsPhoneLayers
+    ? 'max-h-[50%]'
+    : phoneSnap === 'peek'
+    ? 'h-[118px]'
+    : phoneSnap === 'full'
+    ? 'h-[80%]'
+    : activeTab === 'facts'
+    ? 'h-[max(38%,min(290px,50%))]'
+    : 'h-[46%]';
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-atlas-paper text-atlas-ink">
+    <div className="h-screen supports-[height:100dvh]:h-dvh w-screen flex flex-col overflow-hidden bg-atlas-paper text-atlas-ink">
       {/* Top Header */}
       <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -812,15 +871,6 @@ export default function App() {
             ) : (
               <PanelLeftOpen className="w-4 h-4" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileLayersOpen(true)}
-            className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-atlas-border bg-atlas-panelSoft text-xs font-medium text-atlas-ink"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            Layers
           </button>
 
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
@@ -901,28 +951,7 @@ export default function App() {
             aria-label="Layers"
             className="hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border bg-atlas-panelSoft/55 p-3.5 overflow-y-auto atlas-scroll justify-between gap-4"
           >
-            <LayersPanel
-              scope={scope}
-              visibleLayers={visibleLayers}
-              layerOpacity={layerOpacity}
-              showAttachments={showAttachments}
-              sliceOn={slice !== null}
-              sliceAvailable={activeTab !== 'quiz'}
-              onToggleSlice={handleToggleSlice}
-              hiddenCount={hiddenMeshes.size}
-              isolated={isolated}
-              canUndo={hiddenHistory.length > 0}
-              onChangeScope={handleChangeScope}
-              onToggleLayer={(layer) =>
-                setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] }))
-              }
-              onChangeOpacity={(layer, value) =>
-                setLayerOpacity((prev) => ({ ...prev, [layer]: value }))
-              }
-              onToggleAttachments={() => setShowAttachments((v) => !v)}
-              onUndo={handleUndo}
-              onResetAll={handleResetAll}
-            />
+            <LayersPanel {...layersProps} />
             <div className="pt-3 border-t border-atlas-border text-xs text-atlas-muted leading-relaxed">
               Model: Z-Anatomy (CC BY-SA 4.0) &amp; BodyParts3D.
             </div>
@@ -949,7 +978,7 @@ export default function App() {
               initialCamera={initialUrlState.camera ?? null}
               cameraSnapshotRef={cameraSnapshotRef}
               showCalloutLabel={
-                showCalloutLabel && activeTab === 'facts' && !mobileLayersOpen && !creditsOpen
+                showCalloutLabel && activeTab === 'facts' && !creditsOpen
               }
               selectSeveral={selectSeveral && activeTab === 'facts'}
               slice={activeTab === 'quiz' ? null : slice}
@@ -1053,7 +1082,9 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
                 {!showsFlatSlice && <div
-                  className="pointer-events-auto inline-flex items-center rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm"
+                  className={`camera-views pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
+                    mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden md:inline-flex' : 'inline-flex'
+                  }`}
                   role="group"
                   aria-label="Camera views"
                 >
@@ -1072,7 +1103,7 @@ export default function App() {
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => triggerPreset(preset)}
-                        className={`px-2 py-1 rounded transition-colors font-medium ${
+                        className={`px-2 py-2 md:py-1 rounded transition-colors font-medium ${
                           isActive
                             ? 'bg-atlas-ink text-atlas-panel shadow-xs'
                             : 'text-atlas-ink/85 hover:bg-atlas-panelSoft hover:text-atlas-ink'
@@ -1118,84 +1149,61 @@ export default function App() {
           {/* Mobile Bottom Sheet */}
           <section
             aria-label="Anatomy details and quiz"
-            className={`md:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col transition-all duration-200 ${mobileSheetHeightClass}`}
+            className={`md:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${mobileSheetHeightClass}`}
           >
-            <div className="shrink-0 px-3 pt-1.5 pb-2 border-b border-atlas-border flex items-center justify-between gap-2">
+            <div
+              className="shrink-0 touch-none px-3 py-1.5 border-b border-atlas-border flex items-center justify-between gap-2"
+              onPointerDown={(e) => {
+                phoneDragStart.current = e.clientY;
+              }}
+              onPointerUp={(e) => {
+                const moved = phoneDragStart.current === null ? 0 : e.clientY - phoneDragStart.current;
+                phoneDragStart.current = null;
+                if (Math.abs(moved) > 24) resizePhonePanel(moved < 0 ? 'up' : 'down');
+              }}
+              onPointerCancel={() => {
+                phoneDragStart.current = null;
+              }}
+            >
               <div className="flex items-center gap-1" role="tablist">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'facts'}
-                  onClick={() => {
-                    setActiveTab('facts');
-                    if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                    activeTab === 'facts'
-                      ? 'bg-atlas-ink text-atlas-panel'
-                      : 'text-atlas-muted bg-atlas-panelSoft'
-                  }`}
-                >
-                  Facts
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'nerve-map'}
-                  onClick={() => {
-                    handleEnterNerveMap();
-                    if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                    activeTab === 'nerve-map'
-                      ? 'bg-atlas-ochre text-white'
-                      : 'text-atlas-muted bg-atlas-panelSoft'
-                  }`}
-                >
-                  Nerve map
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'quiz'}
-                  onClick={() => {
-                    handleEnterQuiz();
-                    if (mobileSheetSnap === 'peek') setMobileSheetSnap('half');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1 ${
-                    activeTab === 'quiz'
-                      ? 'bg-atlas-teal text-white'
-                      : 'text-atlas-muted bg-atlas-panelSoft'
-                  }`}
-                >
-                  <span>Quiz</span>
-                </button>
+                {PHONE_TABS.map(([tab, label, activeClass]) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={phoneTab === tab}
+                    onClick={() => openPhoneTab(tab)}
+                    className={`h-9 px-2.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                      phoneTab === tab ? activeClass : 'text-atlas-muted bg-atlas-panelSoft'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
 
               <button
                 type="button"
-                onClick={() =>
-                  setMobileSheetSnap((s) => (s === 'peek' ? 'half' : s === 'half' ? 'full' : 'peek'))
-                }
-                aria-label="Resize panel"
-                className="inline-flex items-center gap-1 rounded border border-atlas-border px-2 py-1 text-xs text-atlas-muted"
+                onClick={() => (phonePanelOpensFurther ? resizePhonePanel('up') : setMobileSheetSnap('peek'))}
+                aria-label={phonePanelOpensFurther ? 'Expand panel' : 'Minimise panel'}
+                className="h-9 w-9 shrink-0 inline-flex items-center justify-center rounded border border-atlas-border text-atlas-muted"
               >
-                {mobileSheetSnap === 'full' ? (
-                  <>
-                    <ChevronDown className="w-3.5 h-3.5" />
-                    <span>Minimise</span>
-                  </>
-                ) : (
-                  <>
-                    <ChevronUp className="w-3.5 h-3.5" />
-                    <span>{mobileSheetSnap === 'peek' ? 'Open' : 'Expand'}</span>
-                  </>
-                )}
+                {phonePanelOpensFurther ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3.5 atlas-scroll">
-              {activeTab === 'facts' ? (
+            <div
+              className={`flex-1 min-h-0 overflow-y-auto atlas-scroll ${
+                showsPhoneLayers ? (phoneSnap === 'peek' ? 'hidden' : 'px-3.5 py-2.5') : 'p-3.5'
+              }`}
+            >
+              {showsPhoneLayers ? (
+                <PhoneLayersPanel
+                  {...layersProps}
+                  onSelectStructure={(id) => selectStructureById(id, true)}
+                  onBrowseAll={() => setPhoneLayersTab(false)}
+                />
+              ) : activeTab === 'facts' ? (
                 <FactsPanel
                   selectedStructureId={selectedStructureId}
                   selectedRawMeshName={selectedRawMeshName}
@@ -1342,52 +1350,6 @@ export default function App() {
           </div>
         </aside>
       </div>
-
-      {/* Mobile Layers Slide-Over Drawer */}
-      {mobileLayersOpen && (
-        <div className="md:hidden fixed inset-0 z-40 flex">
-          <div className="fixed inset-0 bg-black/35" onClick={() => setMobileLayersOpen(false)} />
-          <div className="relative z-10 w-72 max-w-[82vw] h-full bg-atlas-panel border-r border-atlas-border p-4 overflow-y-auto atlas-scroll space-y-4">
-            <div className="flex items-center justify-between border-b border-atlas-border pb-2.5">
-              <span className="font-serif font-semibold text-base">Layers</span>
-              <button
-                type="button"
-                onClick={() => setMobileLayersOpen(false)}
-                aria-label="Close layers"
-                className="p-1 rounded border border-atlas-border text-atlas-muted"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <LayersPanel
-              scope={scope}
-              visibleLayers={visibleLayers}
-              layerOpacity={layerOpacity}
-              showAttachments={showAttachments}
-              sliceOn={slice !== null}
-              sliceAvailable={activeTab !== 'quiz'}
-              onToggleSlice={handleToggleSlice}
-              hiddenCount={hiddenMeshes.size}
-              isolated={isolated}
-              canUndo={hiddenHistory.length > 0}
-              onChangeScope={(next) => {
-                handleChangeScope(next);
-                // Stay open after picking a limb, so its side switch can be used
-                if (!getLimbView(next) || isSameLimb(next, scope)) setMobileLayersOpen(false);
-              }}
-              onToggleLayer={(layer) =>
-                setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] }))
-              }
-              onChangeOpacity={(layer, value) =>
-                setLayerOpacity((prev) => ({ ...prev, [layer]: value }))
-              }
-              onToggleAttachments={() => setShowAttachments((v) => !v)}
-              onUndo={handleUndo}
-              onResetAll={handleResetAll}
-            />
-          </div>
-        </div>
-      )}
 
       <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
     </div>

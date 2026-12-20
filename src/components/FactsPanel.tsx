@@ -3,6 +3,7 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
+  CopyPlus,
   Crosshair,
   EyeOff,
   Focus,
@@ -28,6 +29,7 @@ import {
   type DetailField,
   type SelectedItem,
 } from '../types/anatomy';
+import { MRCS_STARTERS } from '../data/mrcsStarters';
 import { RichText } from './RichText';
 import { SelectionBar } from './SelectionBar';
 
@@ -164,18 +166,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             High-yield MRCS starting points
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {[
-              ['biceps-brachii', 'Biceps brachii'],
-              ['scaphoid', 'Scaphoid (hand)'],
-              ['sciatic-nerve', 'Sciatic nerve'],
-              ['circle-of-willis', 'Circle of Willis'],
-              ['facial-nerve', 'Facial nerve (CN VII)'],
-              ['spinal-cord-tracts', 'Spinal cord tracts'],
-              ['aortic-arch', 'Aortic arch'],
-              ['kidney', 'Kidney'],
-              ['gallbladder', 'Gallbladder'],
-              ['pudendal-nerve', 'Pudendal nerve'],
-            ].map(([id, label]) => (
+            {MRCS_STARTERS.map(([id, label]) => (
               <button
                 key={id}
                 type="button"
@@ -287,14 +278,29 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   }
 
   const groupSize = selection.length;
+  // With one structure the bar holds only its button, which phones show as an icon beside the name instead
+  const barIsOnlyButton = groupSize <= 1 && !selectSeveral;
   const selectionBar = (
-    <SelectionBar
-      selection={selection}
-      selectSeveral={selectSeveral}
-      onToggleSelectSeveral={onToggleSelectSeveral}
-      onActivate={onActivateSelected}
-      onRemove={onRemoveSelected}
-    />
+    <div className={barIsOnlyButton ? 'hidden md:block' : undefined}>
+      <SelectionBar
+        selection={selection}
+        selectSeveral={selectSeveral}
+        onToggleSelectSeveral={onToggleSelectSeveral}
+        onActivate={onActivateSelected}
+        onRemove={onRemoveSelected}
+      />
+    </div>
+  );
+  const phoneSelectSeveral = barIsOnlyButton && (
+    <button
+      type="button"
+      onClick={onToggleSelectSeveral}
+      title="Select several"
+      aria-label="Select several"
+      className="md:hidden p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
+    >
+      <CopyPlus className="w-3.5 h-3.5" />
+    </button>
   );
 
   // Fallback for additional Z-Anatomy meshes outside the 261 curated MRCS records
@@ -302,7 +308,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
     const info = getMeshInfo(selectedRawMeshName);
     const displayName = stripSide(selectedRawMeshName);
     return (
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         {selectionBar}
         <div className="flex items-start justify-between gap-2">
           <div>
@@ -315,6 +321,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             <p className="text-xs font-mono text-atlas-muted mt-0.5">{selectedRawMeshName}</p>
           </div>
           <div className="flex items-center gap-1 shrink-0">
+            {phoneSelectSeveral}
             <button
               type="button"
               onClick={onToggleIsolate}
@@ -402,7 +409,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   const regionName = REGION_LABELS.get(normalizeRecordRegion(rec.region)) ?? rec.region;
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       {selectionBar}
       {/* Header */}
       <div className="space-y-1.5">
@@ -413,6 +420,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-1">
+            {phoneSelectSeveral}
             <button
               type="button"
               onClick={onToggleIsolate}

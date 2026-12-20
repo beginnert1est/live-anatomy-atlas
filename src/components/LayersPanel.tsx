@@ -5,7 +5,7 @@ import { LAYER_COLORS } from '../data/layerColors';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
 
-interface LayersPanelProps {
+export interface LayersPanelProps {
   scope: ViewScope;
   visibleLayers: Record<LayerId, boolean>;
   layerOpacity: Record<LayerId, number>;
@@ -25,7 +25,7 @@ interface LayersPanelProps {
   onResetAll: () => void;
 }
 
-const LAYER_META: Array<{ id: LayerId; label: string }> = [
+export const LAYER_META: Array<{ id: LayerId; label: string }> = [
   { id: 'bones', label: 'Bones' },
   { id: 'ligaments', label: 'Ligaments & joints' },
   { id: 'cartilage', label: 'Cartilage' },

@@ -119,3 +119,16 @@
     top: 226px;
   }
 }
+
+/* Phones have room beside the legs, so the camera views stack there and leave the feet clear. */
+@media (max-width: 767px) and (min-height: 501px) {
+  .camera-views {
+    @apply flex-col items-stretch;
+  }
+}
+.phone-chip-row {
+  scrollbar-width: none;
+}
+.phone-chip-row::-webkit-scrollbar {
+  display: none;
+}
