@@ -17,14 +17,13 @@ These are the same in the original Z-Anatomy file, so they do not come from comp
 
 People vary, and the muscle averages come from only 12 young adults. The differences here are still too large to be normal variation alone.
 
-## Missing from this atlas, but in the original model
+The flexor retinaculum of the wrist also sits too far up the arm: it covers the end of the radius as well as the carpal bones.
 
-Our export left these out, so they can be added back:
+## Left out because the original shape is wrong
 
-- Flexor and extensor retinacula of the wrist and ankle
-- Fibular and patellar retinacula
-- Inguinal ligament
-- Palmar and plantar aponeuroses
+- **Palmar aponeurosis:** the original part covers the whole hand like a glove, including the fingers.
+- **Superior fibular retinaculum:** the original part crosses the front of the ankle and does not reach the fibula. It may be a mislabelled inferior extensor retinaculum.
+- **Inferior fibular retinaculum:** the original part does not reach the calcaneus.
 
 ## No separate part in the original model
 

@@ -122,8 +122,14 @@ export const SEARCH_TERMS: SearchTerm[] = [
     label: 'Carpal tunnel',
     terms: ['carpal tunnel contents'],
     records: ['median-nerve', 'flexor-digitorum-superficialis', 'flexor-digitorum-profundus', 'flexor-pollicis-longus'],
+    meshes: ['Flexor retinaculum of wrist'],
     focus: ['Capitate bone', 'Scaphoid bone', 'Hamate bone', 'Trapezium bone'],
-    note: 'Its contents: median nerve and flexor tendons',
+    note: 'Flexor retinaculum, median nerve and flexor tendons',
+  },
+  {
+    label: 'Flexor retinaculum of wrist',
+    terms: ['transverse carpal ligament', 'roof of carpal tunnel'],
+    meshes: ['Flexor retinaculum of wrist'],
   },
   {
     label: 'Cubital fossa',
@@ -168,8 +174,20 @@ export const SEARCH_TERMS: SearchTerm[] = [
     label: 'Femoral triangle',
     terms: ["Scarpa's triangle"],
     records: ['femoral-nerve', 'femoral-artery', 'femoral-vein', 'sartorius', 'adductor-longus'],
+    meshes: ['Inguinal ligament'],
     focus: ['Pectineus muscle'],
-    note: 'Femoral nerve, artery and vein, sartorius and adductor longus',
+    note: 'Inguinal ligament, sartorius, adductor longus and the femoral nerve and vessels',
+  },
+  { label: 'Inguinal ligament', terms: ["Poupart's ligament", 'Poupart ligament'], meshes: ['Inguinal ligament'] },
+  { label: 'Tensor fasciae latae', terms: ['TFL', 'tensor fascia lata'], meshes: ['Tensor fasciae latae'] },
+  { label: 'Plantar aponeurosis', terms: ['plantar fascia'], meshes: ['Plantar aponeurosis'] },
+  {
+    label: 'Ankle retinacula',
+    terms: ['ankle retinaculum'],
+    meshes: [
+      'Flexor retinaculum of ankle', 'Superior extensor retinaculum of ankle', 'Inferior extensor retinaculum of ankle',
+    ],
+    note: 'Flexor and extensor',
   },
   // Trunk
   { label: 'Ribs', terms: ['rib cage', 'ribcage'], records: ['first-rib'], meshes: RIBS },

@@ -164,7 +164,10 @@ function buildIndex(): IndexEntry[] {
     });
   }
 
-  const seen = new Set<string>();
+  // Parts whose own name is already listed above, with extra search terms
+  const seen = new Set(
+    SEARCH_TERMS.filter((t) => !t.records && t.meshes?.length === 1 && t.meshes[0] === t.label).map((t) => t.label)
+  );
   for (const mesh of MANIFEST.structures) {
     const base = mesh.baseName;
     if (seen.has(base) || getStructureForMesh(mesh.originalName, base)) continue;

@@ -4,7 +4,7 @@ A free, open-source 3D surgical anatomy web application designed for postgraduat
 
 ## Highlights
 
-- **Whole-body 3D viewer (`2,713` structures, `10.37 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `0.84 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
+- **Whole-body 3D viewer (`2,733` structures, `10.42 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `0.85 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
 - **11 region views:** Whole body, Upper limb, Hand, Head & neck, Brain & cranial cavity, Thorax, Abdomen & pelvis, Pelvis & perineum, Back & spine, Lower limb, and Foot. Limbs, hands and feet can be shown on the left, the right or both sides.
 - **Cross-section view:** Move an axial, coronal or sagittal cut through the model with a slider or a small body map, and click any cut surface to name it. Switch to the Slice view to see only the cut, flat or 5 mm thick, in standard scan orientation, and scroll through the body. It shows the model's own anatomy, not simulated CT or MRI.
 - **Bidirectional highlighting & deep-nerve X-ray:** Selecting a muscle illuminates all of its heads and its innervating nerve(s) — rendering deep occluded nerve segments as dashed gold behind muscle tissue. Selecting a nerve illuminates every muscle it supplies.

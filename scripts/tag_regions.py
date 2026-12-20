@@ -156,6 +156,10 @@ def classify_regions(entry, inv_item):
             regions.add("abdomen-pelvis")
             regions.add("lower-limbs")
 
+        # Inguinal ligament is the lower edge of the abdominal wall and the top of the femoral triangle
+        if "inguinal ligament" in low:
+            regions.add("lower-limbs")
+
         # Diaphragm bridges thorax and abdomen
         if "diaphragm" in low and not explicit_limb_or_head:
             regions.add("thorax")
@@ -293,6 +297,8 @@ def classify_regions(entry, inv_item):
             and xmax > 0.01
             and zmax <= 0.22
             and zmin >= -0.05
+            # Wraps the shin bones, which this view leaves out
+            and "superior extensor retinaculum" not in low
         ):
             regions.add("left-foot")
 

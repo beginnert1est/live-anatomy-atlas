@@ -71,6 +71,25 @@ EXCLUDED_MUSCLE_COVERINGS = (
     "aponeurosis",
 )
 
+# Named landmarks that the coverings rule above would drop along with the fascial sheets.
+# They are filed under muscles in the source, but belong with the ligaments here.
+# Still left out because the source shape is wrong: "Palmar aponeurosis" is a glove over the whole
+# hand, and the two fibular retinacula do not reach the bones they should (see KNOWN_MODEL_ISSUES.md).
+KEPT_COVERINGS = {
+    "Flexor retinaculum of wrist",
+    "Extensor retinaculum of wrist",
+    "Flexor retinaculum of ankle",
+    "Superior extensor retinaculum of ankle",
+    "Inferior extensor retinaculum of ankle",
+    "Medial patellar retinaculum",
+    "Lateral patellar retinaculum",
+    "Inguinal ligament",
+    "Plantar aponeurosis",
+}
+
+# A muscle, despite the "fascia" in its name
+KEPT_MUSCLES = {"Tensor fasciae latae"}
+
 LEFT_UPPER_LIMB_BONE_PARENTS = {
     "Clavicle.l",
     "Scapula.l",
@@ -183,6 +202,11 @@ def classify_layer(obj, cols):
     if sys_col.startswith("3: Joints"):
         return "ligaments"
     if sys_col.startswith("4: Muscular"):
+        base = strip_side_suffix(name)
+        if base in KEPT_COVERINGS:
+            return "ligaments"
+        if base in KEPT_MUSCLES:
+            return "muscles"
         if any(tok in low for tok in EXCLUDED_MUSCLE_COVERINGS) or "ligament" in low:
             return None
         return "muscles"
