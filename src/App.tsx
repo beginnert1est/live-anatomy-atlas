@@ -44,6 +44,7 @@ import {
 import { SLICE_AXES } from './lib/crossSection';
 import { loadCtScan, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
+import { useMediaQuery } from './lib/useMediaQuery';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
@@ -188,6 +189,14 @@ export default function App() {
   /** The scan sits beside the flat slice, with one set of controls for both. */
   const comparesCt = Boolean(slice?.ct) && activeTab !== 'quiz';
   const [comparePane, setComparePane] = useState<ComparePane>('both');
+  // On tablets the two pictures need the width, so beside a CT the layers open over them instead
+  const isTabletWide = useMediaQuery('(max-width: 1279px)');
+  const tucksLayers = comparesCt && isTabletWide;
+  const [tuckedLayersOpen, setTuckedLayersOpen] = useState(false);
+  const layersOpen = tucksLayers ? tuckedLayersOpen : desktopLayersOpen;
+  useEffect(() => {
+    if (!tucksLayers) setTuckedLayersOpen(false);
+  }, [tucksLayers]);
   const [ctScan, setCtScan] = useState<CtScan | null>(null);
   const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
@@ -963,12 +972,12 @@ export default function App() {
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
-            onClick={() => setDesktopLayersOpen((v) => !v)}
+            onClick={() => (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v)}
             className="hidden md:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-            title={desktopLayersOpen ? 'Hide layers panel' : 'Show layers panel'}
-            aria-label={desktopLayersOpen ? 'Hide layers panel' : 'Show layers panel'}
+            title={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
+            aria-label={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
           >
-            {desktopLayersOpen ? (
+            {layersOpen ? (
               <PanelLeftClose className="w-4 h-4" />
             ) : (
               <PanelLeftOpen className="w-4 h-4" />
@@ -1048,10 +1057,12 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 flex relative overflow-hidden">
         {/* Desktop Left Rail: Scope + Attachments + 8 Layers */}
-        {desktopLayersOpen && (
+        {layersOpen && (
           <aside
             aria-label="Layers"
-            className="hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border bg-atlas-panelSoft/55 p-3.5 overflow-y-auto atlas-scroll justify-between gap-4"
+            className={`hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll justify-between gap-4 ${
+              tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
+            }`}
           >
             <LayersPanel {...layersProps} />
             <div className="pt-3 border-t border-atlas-border text-xs text-atlas-muted leading-relaxed">
@@ -1071,7 +1082,7 @@ export default function App() {
               onChange={handleChangeSlice}
             />
           )}
-          <div className={comparesCt ? 'flex-1 min-h-0 flex flex-col md:flex-row' : 'contents'}>
+          <div className={comparesCt ? 'flex-1 min-h-0 flex flex-col lg:flex-row' : 'contents'}>
           <div
             className={`scene-area flex-1 relative min-h-0 ${
               comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'max-md:hidden' : ''}` : ''
