@@ -55,8 +55,8 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://zenodo.org/records/22688904" target="_blank" rel="noreferrer" className="underline">
                 Zenodo
               </a>
-              . Compressed for the web, with outlines renamed and linked to the atlas. An anonymised 37-year-old man
-              with no disease recorded. The outlines were not drawn for teaching and can be wrong at the edges.
+              . Compressed for the web, with outlines renamed and linked to the atlas, and the stomach and duodenum
+              outlines corrected. An anonymised 37-year-old man with no disease recorded. The outlines were not drawn for teaching and can be wrong at the edges.
             </p>
           </div>
 
