@@ -42,11 +42,12 @@ import {
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/crossSection';
-import { loadCtScan, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
+import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
+import { getCtRegion, isOnCt } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
 import {
@@ -197,7 +198,8 @@ export default function App() {
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
-  const [ctScan, setCtScan] = useState<CtScan | null>(null);
+  const [wholeCtScan, setCtScan] = useState<CtScan | null>(null);
+  const ctScan = useMemo(() => wholeCtScan && getCtView(wholeCtScan, scope), [wholeCtScan, scope]);
   const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
@@ -473,7 +475,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!comparesCt || ctScan || ctFailed) return;
+    if (!comparesCt || wholeCtScan || ctFailed) return;
     let wanted = true;
     loadCtScan().then(
       (scan) => wanted && setCtScan(scan),
@@ -482,7 +484,7 @@ export default function App() {
     return () => {
       wanted = false;
     };
-  }, [comparesCt, ctScan, ctFailed]);
+  }, [comparesCt, wholeCtScan, ctFailed]);
 
   const sliceAxis = slice?.axis ?? 'axial';
   const sliceNormal = SLICE_AXES[sliceAxis].normal;
@@ -497,8 +499,11 @@ export default function App() {
     sliceAxis === 'axial' && slicePosition !== null && scope !== 'brain' && !getLimbView(scope)
       ? getSpineLevel(slicePosition)
       : null;
+  const ctRegion = getCtRegion(scope, sliceAxis);
   const ctIndex =
-    ctScan && slicePosition !== null ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition)) : -1;
+    ctScan && slicePosition !== null && isOnCt(scope)
+      ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition))
+      : -1;
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
   const selectedLabel = selection.length === 1 ? getSelectionLabel(selection[0]) : null;
   const [ctGroupName, setCtGroupName] = useState<{ name: string; selection: SelectedItem[] } | null>(null);
@@ -1328,7 +1333,11 @@ export default function App() {
               onHover={setHoveredMeshName}
               onGoTo={goToCtSlice}
               onScroll={handleScrollCt}
-              onGoToAbdomen={() => handleChangeScope('abdomen-pelvis')}
+              missing={ctRegion?.missing}
+              goToLabel={ctRegion?.goTo}
+              onGoToCovered={() =>
+                ctRegion?.start !== undefined ? moveBothTo(ctRegion.start) : handleChangeScope('abdomen-pelvis')
+              }
               className={comparePane === 'model' ? 'max-md:hidden' : ''}
             />
           )}

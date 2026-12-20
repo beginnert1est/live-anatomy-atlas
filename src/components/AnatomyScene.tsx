@@ -29,6 +29,7 @@ import {
 } from '../lib/anatomyGraph';
 import type { CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
+import { getCtRegion } from '../lib/ctRegions';
 import { SLICE_AXES } from '../lib/crossSection';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
@@ -1726,12 +1727,15 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const start = total.getCenter(new THREE.Vector3());
     // Halfway between two arms or legs there is nothing to cut, so start on the left one
     if (getLimbView(scope)?.side === 'both') start.x = (start.x + total.max.x) / 2;
+    // Beside a scan, start where the scan shows this region
+    const ctStart = slice.ct ? getCtRegion(scope, 'axial')?.start : undefined;
+    if (ctStart !== undefined) start.y = ctStart;
     return {
       min: total.min.toArray() as [number, number, number],
       max: total.max.toArray() as [number, number, number],
       start: start.toArray() as [number, number, number],
     };
-  }, [Boolean(slice), allEntries, scope]);
+  }, [Boolean(slice), Boolean(slice?.ct), allEntries, scope]);
 
   useEffect(() => onSliceExtentChange(sliceExtent), [sliceExtent, onSliceExtentChange]);
 

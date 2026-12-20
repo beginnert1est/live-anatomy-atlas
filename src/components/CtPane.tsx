@@ -34,7 +34,10 @@ interface CtPaneProps {
   onGoTo: (index: number) => void;
   /** Scrolling over the scan, in pixels. */
   onScroll: (pixels: number) => void;
-  onGoToAbdomen: () => void;
+  /** Why the region is not on the scan at this level, and where to go instead. */
+  missing?: string;
+  goToLabel?: string;
+  onGoToCovered: () => void;
   className?: string;
 }
 
@@ -54,7 +57,9 @@ export const CtPane: React.FC<CtPaneProps> = ({
   onHover,
   onGoTo,
   onScroll,
-  onGoToAbdomen,
+  missing = 'This scan runs from the top of the head to mid-thigh.',
+  goToLabel = 'Go to the abdomen',
+  onGoToCovered,
   className = '',
 }) => {
   const boxRef = useRef<HTMLDivElement | null>(null);
@@ -121,14 +126,15 @@ export const CtPane: React.FC<CtPaneProps> = ({
     [scan]
   );
 
-  // Clear of the labels along the top, and as large as the pane allows
+  // Clear of the labels above and below, and as large as the pane allows
   const top = 40;
+  const bottom = size.height < 260 ? 26 : 44;
   const fit = slice
-    ? Math.min((size.width - 36) / slice.width, (size.height - top - 26) / slice.height)
+    ? Math.min((size.width - 36) / slice.width, (size.height - top - bottom) / slice.height)
     : 1;
   const scale = Math.max(fit, 0.1);
   const left = slice ? (size.width - slice.width * scale) / 2 : 0;
-  const down = slice ? top + (size.height - top - 26 - slice.height * scale) / 2 : 0;
+  const down = slice ? top + (size.height - top - bottom - slice.height * scale) / 2 : 0;
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -192,7 +198,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const hasMessage = isSliver || (selectedName !== null && shown.length === 0);
   // Small phone panes have room for one line below the scan
   const isSmall = size.height < 260;
-  const level = scan && axis === 'axial' && isInside ? scan.level[index] : '';
+  const level = (scan && axis === 'axial' && isInside && scan.level[index]) || '';
   const elsewhere =
     level && nearest ? levelRange(scan!.level[nearest.hi[2]] ?? '', scan!.level[nearest.lo[2]] ?? '', level) : '';
   const select =
@@ -313,9 +319,9 @@ export const CtPane: React.FC<CtPaneProps> = ({
 
       {scan && !isInside && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <p>This scan runs from the lower neck to the top of the thighs.</p>
-          <button type="button" onClick={onGoToAbdomen} className="underline underline-offset-2">
-            Go to the abdomen
+          <p>{missing}</p>
+          <button type="button" onClick={onGoToCovered} className="underline underline-offset-2">
+            {goToLabel}
           </button>
         </div>
       )}

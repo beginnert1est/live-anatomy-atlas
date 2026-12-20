@@ -17,10 +17,10 @@ The code and the 3D models have separate licences. The code may be used commerci
 - **BodyParts3D**, © The Database Center for Life Science (DBCLS), attributed via Z-Anatomy.
 
 ## CT Scan
-- **TotalSegmentator dataset v3** (https://zenodo.org/records/22688904), Jakob Wasserthal, University Hospital Basel
-  - Scan: `s0739`, anonymised, in `public/ct/`
+- **DEPICT-RH Multimodal-HC** (https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC), Hinge et al., Scientific Data 2026 (https://doi.org/10.1038/s41597-026-08157-4)
+  - Scan: participant `sub-044`, a healthy volunteer, low dose without contrast, face pixelated by the authors, in `public/ct/depict-044/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
-  - Adapted for this atlas: reoriented, compressed to 8-bit images, outlines merged into one volume, renamed and linked to atlas parts. The stomach and duodenum outlines were corrected at the top of the stomach and at its outlet.
+  - Adapted for this atlas: two reconstructions joined at 1.5 mm, the table removed, the inside of the skull smoothed, compressed to 8-bit images. The dataset's TotalSegmentator outlines were cleaned of stray specks, renamed and linked to atlas parts.
 
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later**: version 3 of the GNU General Public License (full text in `LICENSE`) or, at your option, any later version.

@@ -50,13 +50,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
           <div>
             <div className="font-semibold">CT Scan</div>
             <p className="text-atlas-muted mt-0.5">
-              Scan s0739 from the <strong>TotalSegmentator dataset v3</strong> (Jakob Wasserthal, University Hospital
-              Basel), CC BY 4.0, via{' '}
-              <a href="https://zenodo.org/records/22688904" target="_blank" rel="noreferrer" className="underline">
-                Zenodo
+              Participant 044 of the <strong>DEPICT-RH Multimodal-HC dataset</strong> (
+              <a href="https://doi.org/10.1038/s41597-026-08157-4" target="_blank" rel="noreferrer" className="underline">
+                Hinge et al., Scientific Data 2026
               </a>
-              . Compressed for the web, with outlines renamed and linked to the atlas, and the stomach and duodenum
-              outlines corrected. An anonymised 37-year-old man with no disease recorded. The outlines were not drawn for teaching and can be wrong at the edges.
+              ), CC BY 4.0, via{' '}
+              <a href="https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC" target="_blank" rel="noreferrer" className="underline">
+                Hugging Face
+              </a>
+              . A healthy 35-year-old man, scanned at low dose without contrast. The dataset's authors pixelated his face.
+              Two reconstructions were joined, the table removed and the inside of the skull smoothed, then compressed for
+              the web, with outlines renamed and linked to the atlas. The outlines were drawn by software, not for teaching,
+              and can be wrong.
             </p>
           </div>
 

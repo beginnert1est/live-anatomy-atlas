@@ -1,4 +1,5 @@
-import type { SliceAxis } from '../types/anatomy';
+import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { getLimbView } from './limbViews';
 
 /** One outline on the scan, linked to the atlas parts it stands for. */
 export interface CtLabel {
@@ -29,9 +30,12 @@ interface CtMeta {
   labels: Array<CtLabel | null>;
   /** Vertebra whose body each axial slice passes through. */
   level: string[];
+  /** Part of the scan shown, first and last voxel per axis. */
   crop: Array<[number, number]>;
   /** Landmark pairs per scan axis: scan slice, atlas position in metres. */
   map: Array<Array<[number, number]>>;
+  /** What to show for a region. The arms have landmarks of their own, as this man's hang differently. */
+  views: Record<string, Pick<CtMeta, 'crop'> & Partial<Pick<CtMeta, 'map'>>>;
 }
 
 export interface CtScan extends CtMeta {
@@ -65,7 +69,7 @@ export function loadCtScan(): Promise<CtScan> {
 }
 
 async function fetchScan(): Promise<CtScan> {
-  const base = `${import.meta.env.BASE_URL}ct/`;
+  const base = `${import.meta.env.BASE_URL}ct/depict-044/`;
   const get = async (file: string) => {
     const response = await fetch(base + file);
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
@@ -104,6 +108,19 @@ async function fetchScan(): Promise<CtScan> {
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
   return { ...meta, grey, label };
+}
+
+/** The scan framed and matched to the model for one region. */
+export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
+  const limb = getLimbView(scope);
+  let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
+  if (limb) {
+    const part = { 'Upper limb': 'arm', Hand: 'hand' }[limb.limb.label] ?? 'leg';
+    name = limb.side === 'both' ? `${part}s` : `${part}-${limb.side}`;
+  }
+  const view = scan.views[name];
+  // Beside an arm the spine says nothing about the level of the arm
+  return view ? { ...scan, ...view, level: view.map ? [] : scan.level } : scan;
 }
 
 function interpolate(pairs: Array<[number, number]>, value: number): number {
