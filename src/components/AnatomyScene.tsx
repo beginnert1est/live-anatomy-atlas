@@ -31,7 +31,7 @@ import {
 import type { CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
-import { SLICE_AXES } from '../lib/crossSection';
+import { SLICE_AXES } from '../lib/sliceAxes';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
 

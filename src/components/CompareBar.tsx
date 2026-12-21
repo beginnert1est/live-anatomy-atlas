@@ -1,7 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { BetaTag } from './BetaTag';
-import { SLICE_AXES } from '../lib/crossSection';
+import { SLICE_AXES } from '../lib/sliceAxes';
 import { SLICE_DIRECTIONS, type SliceExtent } from './SliceControls';
 import type { SliceState } from '../types/anatomy';
 

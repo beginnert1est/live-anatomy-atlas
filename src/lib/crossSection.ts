@@ -1,12 +1,6 @@
 import * as THREE from 'three';
 import type { LayerId, SliceAxis } from '../types/anatomy';
-
-/** World axis each slice direction moves along, and the two axes it is drawn on. */
-export const SLICE_AXES: Record<SliceAxis, { normal: 0 | 1 | 2; u: 0 | 1 | 2; v: 0 | 1 | 2 }> = {
-  axial: { normal: 1, u: 0, v: 2 },
-  coronal: { normal: 2, u: 0, v: 1 },
-  sagittal: { normal: 0, u: 2, v: 1 },
-};
+import { SLICE_AXES } from './sliceAxes';
 
 /** Openings up to this size are the cut ends of tubes. Anything wider is the edge of a sheet. */
 const MAX_LID_DIAMETER = 0.03;

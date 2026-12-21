@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
@@ -11,8 +11,9 @@ import {
   Share2,
   Tag,
 } from 'lucide-react';
-import { AnatomyScene, CameraPreset, QuizVisualState } from './components/AnatomyScene';
+import type { CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { BodyMap } from './components/BodyMap';
+import { SceneBoundary, SceneLoading } from './components/SceneStatus';
 import { CompareBar, type ComparePane } from './components/CompareBar';
 import { CreditsModal } from './components/CreditsModal';
 import { CtPane } from './components/CtPane';
@@ -42,7 +43,7 @@ import {
   stripSide,
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
-import { SLICE_AXES } from './lib/crossSection';
+import { SLICE_AXES } from './lib/sliceAxes';
 import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
@@ -63,6 +64,12 @@ import {
   type SliceState,
   type ViewScope,
 } from './types/anatomy';
+
+// The 3D engine is most of the JavaScript, so the page shows first and the 3D view follows.
+const sceneModule = import('./components/AnatomyScene');
+// A failure is reported when the scene renders, by SceneBoundary
+sceneModule.catch(() => {});
+const AnatomyScene = lazy(() => sceneModule.then((m) => ({ default: m.AnatomyScene })));
 
 type SidebarTab = 'facts' | 'nerve-map' | 'quiz';
 type MobileSheetSnap = 'peek' | 'half' | 'full';
@@ -1106,37 +1113,41 @@ export default function App() {
               comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'max-md:hidden' : ''}` : ''
             }`}
           >
-            <AnatomyScene
-              scope={scope}
-              visibleLayers={visibleLayers}
-              layerOpacity={layerOpacity}
-              showAttachments={showAttachments}
-              isolated={isolated}
-              hiddenMeshes={hiddenMeshes}
-              highlight={highlight}
-              selectedStructureId={selectedStructureId}
-              selectedRawMeshName={selectedRawMeshName}
-              hoveredMeshName={hoveredMeshName}
-              quizVisual={quizVisual}
-              cameraPreset={cameraPreset}
-              focusRequest={focusRequest}
-              initialCamera={initialUrlState.camera ?? null}
-              cameraSnapshotRef={cameraSnapshotRef}
-              showCalloutLabel={
-                showCalloutLabel && activeTab === 'facts' && !creditsOpen
-              }
-              selectSeveral={selectSeveral && activeTab === 'facts'}
-              slice={activeTab === 'quiz' ? null : slice}
-              onSliceExtentChange={setSliceExtent}
-              onSliceMove={handleMoveSlice}
-              onSelectMesh={handleSelectMesh}
-              onHoverMesh={setHoveredMeshName}
-              onUnhoverMesh={(name) => setHoveredMeshName((prev) => (prev === name ? null : prev))}
-              onHoverAttachment={setHoveredAttachmentLabel}
-              onClearSelection={handleClearSelection}
-              onManualCameraMove={handleManualCameraMove}
-              onBodyTierStatus={handleBodyTierStatus}
-            />
+            <SceneBoundary>
+              <Suspense fallback={<SceneLoading />}>
+                <AnatomyScene
+                  scope={scope}
+                  visibleLayers={visibleLayers}
+                  layerOpacity={layerOpacity}
+                  showAttachments={showAttachments}
+                  isolated={isolated}
+                  hiddenMeshes={hiddenMeshes}
+                  highlight={highlight}
+                  selectedStructureId={selectedStructureId}
+                  selectedRawMeshName={selectedRawMeshName}
+                  hoveredMeshName={hoveredMeshName}
+                  quizVisual={quizVisual}
+                  cameraPreset={cameraPreset}
+                  focusRequest={focusRequest}
+                  initialCamera={initialUrlState.camera ?? null}
+                  cameraSnapshotRef={cameraSnapshotRef}
+                  showCalloutLabel={
+                    showCalloutLabel && activeTab === 'facts' && !creditsOpen
+                  }
+                  selectSeveral={selectSeveral && activeTab === 'facts'}
+                  slice={activeTab === 'quiz' ? null : slice}
+                  onSliceExtentChange={setSliceExtent}
+                  onSliceMove={handleMoveSlice}
+                  onSelectMesh={handleSelectMesh}
+                  onHoverMesh={setHoveredMeshName}
+                  onUnhoverMesh={(name) => setHoveredMeshName((prev) => (prev === name ? null : prev))}
+                  onHoverAttachment={setHoveredAttachmentLabel}
+                  onClearSelection={handleClearSelection}
+                  onManualCameraMove={handleManualCameraMove}
+                  onBodyTierStatus={handleBodyTierStatus}
+                />
+              </Suspense>
+            </SceneBoundary>
 
             {comparesCt && (
               <>

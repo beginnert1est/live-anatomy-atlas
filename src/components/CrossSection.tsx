@@ -2,13 +2,13 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import {
-  SLICE_AXES,
   cutPart,
   isAirway,
   prepareForSlicing,
   type PartCut,
   type SliceablePart,
 } from '../lib/crossSection';
+import { SLICE_AXES } from '../lib/sliceAxes';
 import type { LayerId, SliceAxis } from '../types/anatomy';
 
 /** The plane as the scene uses it: resolved to a height inside the region being viewed. */

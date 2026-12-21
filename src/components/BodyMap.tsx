@@ -1,5 +1,5 @@
 import React from 'react';
-import { SLICE_AXES } from '../lib/crossSection';
+import { SLICE_AXES } from '../lib/sliceAxes';
 import type { SliceAxis } from '../types/anatomy';
 import type { SliceExtent } from './SliceControls';
 
