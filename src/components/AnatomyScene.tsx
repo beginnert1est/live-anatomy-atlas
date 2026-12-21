@@ -34,6 +34,8 @@ import { getCtRegion } from '../lib/ctRegions';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
+import { SceneProgress } from './SceneStatus';
+import { trackDownloads, usePercentLoaded, type NeededFile } from '../lib/loadProgress';
 
 function resolveAssetUrl(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
@@ -43,10 +45,14 @@ function resolveAssetUrl(path: string): string {
 
 const DRACO_PATH = resolveAssetUrl('draco/');
 
+const getBatchKey = (tier: string, layer: LayerId, isDeep = false) => `${tier}:${layer}${isDeep ? ':deep' : ''}`;
+
 /** A layer's file is also needed when it is hidden but carries visible cartilage. */
 function isLayerFileNeeded(layer: LayerId, visibleLayers: Record<LayerId, boolean>): boolean {
   return visibleLayers[layer] || (visibleLayers.cartilage && CARTILAGE_HOST_LAYERS.includes(layer));
 }
+
+const ARM_LAYERS = ALL_LAYERS.filter((l) => MANIFEST.tiers['upper-limb-left'].layers[l]);
 
 export type CameraPreset =
   | 'front'
@@ -93,7 +99,6 @@ interface AnatomySceneProps {
   onHoverAttachment: (label: string | null) => void;
   onClearSelection: () => void;
   onManualCameraMove?: () => void;
-  onBodyTierStatus?: (loaded: number, total: number) => void;
   onFpsUpdate?: (fps: number) => void;
 }
 
@@ -474,6 +479,7 @@ const SPINE_PART = /^(Vertebra |Intervertebral disc |Sacrum$|Coccyx$)/;
 const LayerMeshBatch: React.FC<{
   tier: 'upper-limb-left' | 'body-rest';
   layer: LayerId;
+  isDeep?: boolean;
   url: string;
   scope: ViewScope;
   showsWholeSpine: boolean;
@@ -494,6 +500,7 @@ const LayerMeshBatch: React.FC<{
 }> = ({
   tier,
   layer,
+  isDeep = false,
   url,
   scope,
   showsWholeSpine,
@@ -512,12 +519,12 @@ const LayerMeshBatch: React.FC<{
   onHoverMesh,
   onUnhoverMesh,
 }) => {
-  const gltf = useGLTF(url, DRACO_PATH);
+  const gltf = useGLTF(url, DRACO_PATH, true, trackDownloads);
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
   const lastHoveredObj = useRef<string | null>(null);
   const [overlays, setOverlays] = useState<OverlaySpec[]>([]);
 
-  const batchKey = `${tier}:${layer}`;
+  const batchKey = getBatchKey(tier, layer, isDeep);
 
   // Prepare an isolated clone of the GLB scene graph once and extract metadata entries
   const { rootGroup, entries } = useMemo(() => {
@@ -1653,7 +1660,6 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   onHoverAttachment,
   onClearSelection,
   onManualCameraMove,
-  onBodyTierStatus,
   onFpsUpdate,
 }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -1718,14 +1724,36 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     return ALL_LAYERS.filter((l) => isLayerFileNeeded(l, visibleLayers) && MANIFEST.tiers['body-rest'].layers[l]);
   }, [needsWholeBody, visibleLayers]);
 
+  const toNeededFile = (tier: keyof typeof MANIFEST.tiers, layer: LayerId, isDeep = false): NeededFile => {
+    const entry = MANIFEST.tiers[tier].layers[layer]!;
+    return {
+      url: resolveAssetUrl(isDeep ? entry.deepFile! : entry.file),
+      bytes: isDeep ? entry.deepBytes! : entry.bytes,
+      isReady: Boolean(entriesByBatch[getBatchKey(tier, layer, isDeep)]),
+    };
+  };
+  const firstFiles = [
+    ...ARM_LAYERS.map((l) => toNeededFile('upper-limb-left', l)),
+    ...activeBodyRestLayers.map((l) => toNeededFile('body-rest', l)),
+  ];
+  const isFirstReady = firstFiles.every((f) => f.isReady);
+
+  // The whole body seen from outside needs only its outer parts. Anything that can show or name a deep part
+  // needs them all, and once asked for they stay.
+  const showsOnlyOutside =
+    scope === 'whole-body' &&
+    !slice &&
+    !highlight.hasFocus &&
+    !quizVisual.active &&
+    hiddenMeshes.size === 0 &&
+    ALL_LAYERS.every((l) => visibleLayers[l] && layerOpacity[l] >= 0.99);
+  const [wantsDeep, setWantsDeep] = useState(!showsOnlyOutside);
   useEffect(() => {
-    if (!needsWholeBody) {
-      onBodyTierStatus?.(0, 0);
-      return;
-    }
-    const loaded = activeBodyRestLayers.filter((l) => Boolean(entriesByBatch[`body-rest:${l}`])).length;
-    onBodyTierStatus?.(loaded, activeBodyRestLayers.length);
-  }, [needsWholeBody, activeBodyRestLayers, entriesByBatch, onBodyTierStatus]);
+    if (needsWholeBody && (isFirstReady || !showsOnlyOutside)) setWantsDeep(true);
+  }, [needsWholeBody, isFirstReady, showsOnlyOutside]);
+  const deepFiles = wantsDeep ? activeBodyRestLayers.map((l) => toNeededFile('body-rest', l, true)) : [];
+  const isInBackground = isFirstReady && showsOnlyOutside;
+  const percent = usePercentLoaded(isInBackground ? deepFiles : [...firstFiles, ...deepFiles]);
 
   const allEntries = useMemo(() => {
     const out: MeshEntry[] = [];
@@ -1839,15 +1867,19 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   const regionBounds = useMemo<Partial<Record<ViewScope, RegionBound>>>(() => {
     const out: Partial<Record<ViewScope, RegionBound>> = {};
     const lulBones = entriesByBatch['upper-limb-left:bones'] ?? [];
-    const restBones = entriesByBatch['body-rest:bones'] ?? [];
-    const restLigaments = entriesByBatch['body-rest:ligaments'] ?? [];
+    const getBodyEntries = (layer: LayerId) => [
+      ...(entriesByBatch[getBatchKey('body-rest', layer)] ?? []),
+      ...(entriesByBatch[getBatchKey('body-rest', layer, true)] ?? []),
+    ];
+    const restBones = getBodyEntries('bones');
+    const restLigaments = getBodyEntries('ligaments');
     const allBones = [...lulBones, ...restBones];
     const allStructural = [
       ...allBones,
       ...(entriesByBatch['upper-limb-left:muscles'] ?? []),
-      ...(entriesByBatch['body-rest:muscles'] ?? []),
-      ...(entriesByBatch['body-rest:organs'] ?? []),
-      ...(entriesByBatch['body-rest:nerves'] ?? []),
+      ...getBodyEntries('muscles'),
+      ...getBodyEntries('organs'),
+      ...getBodyEntries('nerves'),
     ];
 
     const lul = computeBounds(lulBones, 1.22);
@@ -1860,7 +1892,10 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     if (restBones.length > 0) {
       const full = computeBounds(allBones, 1.16);
       if (full) out['whole-body'] = full;
+    }
 
+    // Regions are framed on all their bones, so wait for the deep ones
+    if (entriesByBatch[getBatchKey('body-rest', 'bones', true)]) {
       const scopes: ViewScope[] = [
         'right-upper-limb',
         'both-upper-limbs',
@@ -1892,9 +1927,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         const isKnee = s === 'left-knee' || s === 'right-knee' || s === 'both-knees';
         let pool: MeshEntry[];
         if (s === 'brain') {
-          pool = (entriesByBatch['body-rest:nerves'] ?? []).filter((e) =>
-            isMeshInScope(e.originalName, 'brain')
-          );
+          const hasDeepNerves = Boolean(entriesByBatch[getBatchKey('body-rest', 'nerves', true)]);
+          pool = hasDeepNerves ? getBodyEntries('nerves').filter((e) => isMeshInScope(e.originalName, 'brain')) : [];
         } else if (isKnee) {
           // Frame on the knee joint line (patella, menisci, cruciate/collateral ligaments, capsule)
           // rather than full-length femur/tibia/fibula shafts that span from hip to ankle.
@@ -2086,11 +2120,10 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     return cameraPreset.seq >= localPreset.seq ? cameraPreset : localPreset;
   }, [cameraPreset, localPreset]);
 
-  const lulLayers = ALL_LAYERS.filter((l) => Boolean(MANIFEST.tiers['upper-limb-left'].layers[l]));
-  const restLayers = ALL_LAYERS.filter((l) => Boolean(MANIFEST.tiers['body-rest'].layers[l]));
 
   return (
     <div ref={viewRef} className="w-full h-full relative atlas-canvas-bg touch-none select-none overflow-hidden">
+      <SceneProgress percent={percent} isEmpty={allEntries.length === 0} isInBackground={isInBackground} />
       <Canvas
         dpr={[1, 1.75]}
         camera={{ fov: 36, near: 0.02, far: 30, position: [0.1, 1.15, 2.7] }}
@@ -2106,7 +2139,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
         {/* Tier 1: Left Upper Limb — loads immediately first */}
         <React.Suspense fallback={null}>
-          {lulLayers.map((layer) => (
+          {ARM_LAYERS.map((layer) => (
             <LayerMeshBatch
               key={`lul-${layer}`}
               tier="upper-limb-left"
@@ -2145,13 +2178,14 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
         {/* Tier 2: Whole Body Rest — streams progressively per visible layer so upper limb renders first */}
         {needsWholeBody &&
-          restLayers.map((layer) =>
-            isLayerFileNeeded(layer, visibleLayers) ? (
-              <React.Suspense key={`rest-${layer}`} fallback={null}>
+          activeBodyRestLayers.flatMap((layer) =>
+            (wantsDeep ? [false, true] : [false]).map((isDeep) => (
+              <React.Suspense key={getBatchKey('body-rest', layer, isDeep)} fallback={null}>
                 <LayerMeshBatch
                   tier="body-rest"
                   layer={layer}
-                  url={resolveAssetUrl(MANIFEST.tiers['body-rest'].layers[layer]!.file)}
+                  isDeep={isDeep}
+                  url={toNeededFile('body-rest', layer, isDeep).url}
                   scope={scope}
                   showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
                   visible={visibleLayers[layer]}
@@ -2170,7 +2204,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   onUnhoverMesh={onUnhoverMesh}
                 />
               </React.Suspense>
-            ) : null
+            ))
           )}
 
         {activeSlice && (
@@ -2474,5 +2508,5 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 // Preload Tier 1 (Left Upper Limb core layers) immediately so upper limb renders first
 (['bones', 'muscles', 'arteries', 'veins', 'nerves'] as LayerId[]).forEach((layer) => {
   const entry = MANIFEST.tiers['upper-limb-left'].layers[layer];
-  if (entry) useGLTF.preload(resolveAssetUrl(entry.file), DRACO_PATH);
+  if (entry) useGLTF.preload(resolveAssetUrl(entry.file), DRACO_PATH, true, trackDownloads);
 });

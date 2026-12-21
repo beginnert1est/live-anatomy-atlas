@@ -223,6 +223,9 @@ export interface LayerManifestEntry {
   count: number;
   triangles: number;
   bytes: number;
+  /** Parts that cannot be seen from outside, kept in a file of their own so they can load later. */
+  deepFile?: string;
+  deepBytes?: number;
 }
 
 export interface TierManifest {

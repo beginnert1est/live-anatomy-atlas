@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import finish_regions
 import patellar_ligament
 import quadriceps_tendon
+import split_outer
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT_LUL_DIR = os.path.join(REPO_ROOT, "public", "models", "upper-limb-left")
@@ -389,6 +390,7 @@ def merge_into_manifest(new, only):
     old["totals"]["triangles"] = sum(t["totals"]["triangles"] for t in tiers)
     old["totals"]["bytes"] = sum(t["totals"]["bytes"] for t in tiers) + old["attachments"]["bytes"]
     finish_regions.finish(old)
+    split_outer.split(old)
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
         json.dump(old, f, separators=(",", ":"))
 
@@ -678,6 +680,7 @@ def main():
         "bytes": total_bytes,
     }
 
+    split_outer.split(manifest)
     with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
         json.dump(manifest, f, separators=(",", ":"))
 

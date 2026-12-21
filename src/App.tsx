@@ -5,7 +5,6 @@ import {
   ChevronUp,
   Crosshair,
   Info,
-  Loader2,
   PanelLeftClose,
   PanelLeftOpen,
   Share2,
@@ -201,10 +200,6 @@ export default function App() {
   const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
-  const [bodyProgress, setBodyProgress] = useState<{ loaded: number; total: number }>({
-    loaded: 0,
-    total: 0,
-  });
 
   const cameraSnapshotRef = useRef<CameraSnapshot | null>(null);
   // A link with a cut but no saved camera opens looking straight at the slice
@@ -311,12 +306,6 @@ export default function App() {
       highlightIds: new Set(currentQuestion.highlightIds),
     };
   }, [activeTab, currentQuestion, quizAttempt]);
-
-  const handleBodyTierStatus = useCallback((loaded: number, total: number) => {
-    setBodyProgress((prev) =>
-      prev.loaded === loaded && prev.total === total ? prev : { loaded, total }
-    );
-  }, []);
 
   const triggerPreset = useCallback((preset: CameraPreset) => {
     setCameraPreset((prev) => ({ preset, seq: (prev?.seq ?? 0) + 1 }));
@@ -936,9 +925,6 @@ export default function App() {
     (!quizVisual.active && highlight.xrayNerveMeshBases.size > 0) ||
     (quizVisual.active && quizVisual.answered);
 
-  const isStreamingBody =
-    scope !== 'upper-limb' && bodyProgress.total > 0 && bodyProgress.loaded < bodyProgress.total;
-
   const layersProps: LayersPanelProps = {
     scope,
     visibleLayers,
@@ -1012,15 +998,6 @@ export default function App() {
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
-
-          {isStreamingBody && (
-            <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-atlas-border bg-atlas-panel px-2 py-0.5 text-xs text-atlas-muted">
-              <Loader2 className="w-3 h-3 animate-spin text-atlas-ochre" />
-              <span>
-                Body {bodyProgress.loaded}/{bodyProgress.total}
-              </span>
-            </span>
-          )}
         </div>
 
         {/* Hidden in the quiz, where it would give answers away */}
@@ -1144,7 +1121,6 @@ export default function App() {
                   onHoverAttachment={setHoveredAttachmentLabel}
                   onClearSelection={handleClearSelection}
                   onManualCameraMove={handleManualCameraMove}
-                  onBodyTierStatus={handleBodyTierStatus}
                 />
               </Suspense>
             </SceneBoundary>

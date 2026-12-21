@@ -17,6 +17,30 @@ export const SceneLoading: React.FC = () => (
   </Frame>
 );
 
+/** Says how much of the model has arrived: in the middle while nothing shows yet, then in the corner. */
+export const SceneProgress: React.FC<{ percent: number; isEmpty: boolean; isInBackground: boolean }> = ({
+  percent,
+  isEmpty,
+  isInBackground,
+}) => {
+  if (percent >= 100) return null;
+  return (
+    <div
+      className={`pointer-events-none absolute z-10 text-atlas-muted ${
+        isEmpty
+          ? 'inset-0 flex items-center justify-center text-sm'
+          : 'left-2.5 bottom-2.5 md:bottom-24 rounded-md border border-atlas-border bg-atlas-panel/95 px-2 py-1 text-xs'
+      }`}
+    >
+      <span className="flex items-center gap-2">
+        <Loader2 className="w-4 h-4 animate-spin text-atlas-ochre" />
+        <span role="status">{isInBackground ? 'Loading deeper parts' : 'Loading the 3D model'}</span>
+        <span className="tabular-nums">{percent}%</span>
+      </span>
+    </div>
+  );
+};
+
 /** Keeps the rest of the page working when the 3D view cannot load or stops with an error. */
 export class SceneBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };

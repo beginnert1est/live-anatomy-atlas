@@ -29,7 +29,7 @@ Open `http://127.0.0.1:5173/`.
 npm run build
 ```
 
-Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` (overrideable via `VITE_BASE_PATH`). All GLB models and Draco decoders resolve dynamically via `import.meta.env.BASE_URL`, and `vercel.json` includes immutable cache headers for `/models/` and `/draco/`.
+Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` (overrideable via `VITE_BASE_PATH`). Each whole-body layer is split into an outer file, which loads first, and a deep file: `scripts/split_outer.py` does this after every export, using the list made by `scripts/find_outer_parts.py`. All GLB models and Draco decoders resolve dynamically via `import.meta.env.BASE_URL`, and `vercel.json` includes immutable cache headers for `/models/` and `/draco/`.
 
 ## Licences & Attribution
 
