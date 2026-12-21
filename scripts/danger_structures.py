@@ -3,7 +3,8 @@ Adds the recurrent laryngeal nerves, the thoracic duct and the cystic and hepati
 corrects the two parts they join. Used by export_whole_body.py.
 
 - The vagus nerves run through the aortic arch on the left and behind the subclavian artery on the right, so the
-  recurrent nerves could not hook round either. Both are rerouted between the larynx and the root of the lung.
+  recurrent nerves could not hook round either. Below the root of the lung both ran into the fifth thoracic vertebra.
+  Both are rerouted from the larynx to the stomach, on the oesophagus in the chest: the left in front, the right behind.
 - The "Bile duct" ran on into the gallbladder. Its upper end is now the cystic duct.
 
 They are reconstructions: see MODEL_CHANGES.md. The courses were drawn from published descriptions and then
@@ -23,12 +24,21 @@ VAGUS_LEFT = (
     (2.52, -0.36, 147.75), (2.78, -0.56, 146.02), (2.74, -0.66, 145.45), (2.50, -0.86, 144.14),
     (2.40, -0.86, 142.77), (2.40, -0.71, 141.56), (2.45, -0.41, 140.12), (3.11, -0.16, 138.52),
     (3.24, -0.05, 137.96), (3.29, 0.09, 137.40), (3.26, 0.25, 137.02), (3.16, 0.47, 136.69), (3.02, 0.77, 136.43),
-    (2.73, 1.22, 136.15), (2.34, 1.60, 135.92), (1.60, 2.11, 135.66),
+    (2.73, 1.22, 136.15), (2.34, 1.60, 135.92), (1.94, 1.98, 135.69), (1.65, 2.20, 135.62), (1.42, 2.30, 135.50),
+    (1.20, 2.37, 135.10), (0.92, 2.36, 134.17), (0.64, 2.32, 133.00), (0.49, 2.26, 132.02), (0.50, 2.22, 131.20),
+    (0.87, 2.14, 129.99), (0.92, 2.05, 129.39), (0.81, 1.89, 128.93), (0.36, 1.50, 127.93), (0.23, 1.27, 127.35),
+    (0.19, 0.44, 125.18), (0.21, -0.30, 123.58), (0.34, -0.76, 122.50), (0.62, -1.23, 121.48), (0.96, -1.66, 120.72),
+    (1.35, -2.00, 120.20),
 )
 VAGUS_RIGHT = (
     (-2.52, -0.41, 147.76), (-2.79, -0.71, 146.93), (-2.94, -0.74, 146.32), (-2.88, -0.68, 145.59),
     (-2.62, -0.76, 144.43), (-2.47, -1.00, 142.94), (-2.36, -1.22, 141.57), (-2.29, -1.15, 141.07),
     (-2.09, -0.63, 139.74), (-2.00, -0.36, 138.77), (-1.84, -0.26, 137.92),
+    (-1.38, 0.52, 137.46), (-1.30, 1.44, 137.12), (-1.28, 2.08, 136.60), (-1.42, 2.46, 135.70), (-1.38, 2.55, 135.00),
+    (-1.10, 2.64, 134.32), (-0.92, 2.82, 133.16), (-0.89, 2.84, 132.04), (-0.88, 2.70, 130.15), (-0.81, 2.42, 128.53),
+    (-0.66, 2.34, 127.58), (-0.25, 2.31, 127.00), (0.05, 2.15, 126.40), (0.20, 1.90, 125.81), (0.31, 1.40, 124.65),
+    (0.49, 0.98, 123.95), (0.78, 0.61, 123.54), (1.36, 0.08, 123.01), (1.79, 0.06, 122.70), (2.24, 0.25, 122.29),
+    (2.76, 0.50, 121.84), (3.15, 0.12, 121.62), (3.32, -0.16, 121.59),
 )
 # Both end where they divide, about 1.5 cm below the cricothyroid joint. The branches are in measured_parts.json.
 RECURRENT_LEFT = (
@@ -102,8 +112,9 @@ def _reroute_vagus(side, course):
     trunk = max(obj.data.splines, key=lambda s: _points(obj, s)[0][0].z - _points(obj, s)[-1][0].z)
     points = _points(obj, trunk)
     above = [p for p in points if p[0].z > course[0][2] + 0.5]
-    below = [p for p in points if p[0].z < course[-1][2] - 0.2 and (side == ".r" or p[0].y > course[-1][1])]
-    if not above or not below:
+    # The left nerve now ends on the front of the stomach. The branches in the abdomen all belong to the right one.
+    below = [p for p in points if p[0].z < course[-1][2] - 0.2] if side == ".r" else []
+    if not above or (side == ".r" and not below):
         raise RuntimeError(f"The course of {VAGUS + side} no longer meets the original")
     # The small branch that leaves the nerve at the level of the cricoid moves with it, round the outside of the carotid
     sign = 1 if side == ".l" else -1

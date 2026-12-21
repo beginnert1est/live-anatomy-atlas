@@ -31,15 +31,17 @@ These are off too:
 ## Wrong place or overlapping
 
 - **Hepatic artery:** runs well in front of the bile ducts. It should lie close beside them, to the left.
-- **Vagus nerves:** both run up to 4.5 mm inside the fifth thoracic vertebra, and the right one also inside the sixth.
-- **Heart and descending aorta:** the aorta runs up to 9 mm into the back of the pericardium and 7.5 mm into the left atrium. The tip of the heart reaches 6 mm into the liver, which also passes through the diaphragm.
-- **Thymus:** the left lobe lies up to 11 mm inside the pulmonary trunk.
-- **Lungs and pleura:** the grooves we made push them slightly further into some neighbours. The pleura now lies up to 3.5 mm inside the liver and 2.5 mm inside the cartilage of the left third rib, and it crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
+- **Vagus nerves:** the branches to the abdomen all come from the right nerve, and some run up to 8 mm inside the stomach and 6 mm inside the pancreas. The network the nerves form on the oesophagus is not shown.
+- **Aorta and diaphragm:** the abdominal aorta runs up to 7.5 mm into the back of the diaphragm, and the lower end of the descending aorta up to 4.8 mm.
+- **Heart:** the left ventricle and right atrium overlap by up to 4 mm.
+- **Liver and diaphragm:** the liver still lies up to 2.1 mm inside the diaphragm.
+- **Thymus:** the two lobes overlap by up to 3 mm, and lie up to 1.4 mm inside the pericardium.
+- **Lungs and pleura:** the pleura lies up to 3.3 mm inside the ninth thoracic vertebra and 2.8 mm inside the cartilage of the left third rib. On the right it crosses the lower oesophagus, and it crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
 - **Lymph ducts and trunks:** the thoracic duct lies up to 2.8 mm inside the right renal artery. The ducts and the right bronchomediastinal trunk overlap nearby lymph nodes by up to 1.6 mm.
 - **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Third molars:** the jaws have no sockets for them, and the upper roots reach up to 2.4 mm into the palatine bone.
-- **Pericardium:** overlaps the thymus, oesophagus, diaphragm and liver, as the heart does.
+- **Pericardium:** lies up to 1.3 mm inside the diaphragm.
 
 ## Estimated
 
@@ -50,7 +52,8 @@ These are our estimate, not a measurement:
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
-- The depth of the grooves we made in the lungs and of the dent in the trachea
+- The depth of the grooves we made in the lungs, the dent in the trachea and the hollows in the liver and the back of the heart
+- The shape of the front of the thymus
 - The width and course of the three right lymphatic trunks, and how much of them is shown
 - Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
 
