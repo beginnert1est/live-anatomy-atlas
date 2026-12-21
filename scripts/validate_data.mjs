@@ -98,7 +98,7 @@ const KNEE_SCOPE = [
   { concept: 'tibial nerve', baseNames: ['Tibial nerve'], core: false },
   { concept: 'popliteal fossa', baseNames: ['Popliteal fossa'], core: false },
   { concept: 'knee joint capsule', baseNames: ['Articular capsule of knee joint'], core: false },
-  { concept: 'prepatellar bursa', baseNames: ['Prepatellar bursa'], core: false },
+  { concept: 'prepatellar bursae', baseNames: ['Subcutaneous prepatellar bursa', 'Subfascial prepatellar bursa', 'Subtendinous prepatellar bursa'], core: true },
 ];
 
 const kneeWarnings = [];

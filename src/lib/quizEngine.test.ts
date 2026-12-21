@@ -9,7 +9,7 @@ const ids = (region: QuizRegionFilter) => filterQuizQuestions(all, region, 'all'
 describe('quiz region filters', () => {
   it('list questions about knee structures under Knee', () => {
     expect(ids('left-knee')).toEqual(
-      expect.arrayContaining(['find-patellar-ligament', 'find-lateral-collateral', 'link-acl-artery', 'clin-acl-tear', 'clin-quadriceps-tendon'])
+      expect.arrayContaining(['find-patellar-ligament', 'find-lateral-collateral', 'link-acl-artery', 'clin-acl-tear', 'clin-quadriceps-tendon', 'clin-prepatellar-bursitis'])
     );
   });
 

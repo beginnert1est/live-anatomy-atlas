@@ -390,6 +390,7 @@ export default function App() {
           bone: 'bones',
           ligament: 'ligaments',
           tendon: 'ligaments',
+          bursa: 'ligaments',
           cartilage: 'cartilage',
           muscle: 'muscles',
           artery: 'arteries',

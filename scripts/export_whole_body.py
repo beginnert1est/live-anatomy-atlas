@@ -95,6 +95,21 @@ KEPT_COVERINGS = {
     "Lateral patellar retinaculum",
     "Inguinal ligament",
     "Plantar aponeurosis",
+    "Subcutaneous prepatellar bursa",
+    "Subfascial prepatellar bursa",
+    "Subtendinous prepatellar bursa",
+}
+
+# Misspelled in the source file
+RENAMED = {"Subfacial prepatellar bursa": "Subfascial prepatellar bursa"}
+
+# Lower limb parts the Z-Anatomy inventory read by tag_regions.py lacks, or lists under another name
+UNLISTED_LOWER_LIMB = {
+    patellar_ligament.NAME,
+    quadriceps_tendon.NAME,
+    "Subcutaneous prepatellar bursa",
+    "Subfascial prepatellar bursa",
+    "Subtendinous prepatellar bursa",
 }
 
 # A muscle, despite the "fascia" in its name
@@ -364,6 +379,10 @@ def main():
     os.makedirs(OUT_BODY_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
 
+    for old, new in RENAMED.items():
+        for side in (".l", ".r"):
+            bpy.data.objects[old + side].name = new + side
+
     obj_cols = build_collection_map()
 
     # Unhide all collections so evaluated meshes & curves generate geometry
@@ -595,8 +614,7 @@ def main():
                     "tier": "body-rest",
                 }
             )
-            if strip_side_suffix(src.name) in (patellar_ligament.NAME, quadriceps_tendon.NAME):
-                # Not in the Z-Anatomy inventory that tag_regions.py reads
+            if strip_side_suffix(src.name) in UNLISTED_LOWER_LIMB:
                 manifest["structures"][-1]["regions"] = ["lower-limbs"]
 
         out_glb = os.path.join(OUT_BODY_DIR, f"{layer}.glb")

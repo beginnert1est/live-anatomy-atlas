@@ -18,7 +18,7 @@ import type {
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
-  if (type === 'ligament' || type === 'tendon' || type === 'cartilage') return 'bone';
+  if (type === 'ligament' || type === 'tendon' || type === 'bursa' || type === 'cartilage') return 'bone';
   return type;
 }
 
@@ -838,6 +838,25 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
         'The superior gluteal nerve supplies gluteus medius, gluteus minimus, and TFL; splitting gluteus medius >5 cm above the greater trochanter threatens it, producing a Trendelenburg gait.',
     },
     // Knee clinical
+    {
+      id: 'clin-prepatellar-bursitis',
+      region: 'left-knee',
+      refStructureId: 'prepatellar-bursae',
+      sourceField: 'injury_deficit',
+      category: 'bone',
+      prompt: 'Which structure is inflamed?',
+      vignette:
+        'A 45-year-old carpet layer has a tender, fluid-filled swelling directly in front of the patella. The knee joint itself is not swollen, and the knee can be straightened fully against gravity.',
+      choices: [
+        { id: 'dib', label: 'Deep infrapatellar bursa', sublabel: 'Behind the patellar ligament', correct: false },
+        { id: 'mm', label: 'Medial meniscus', sublabel: 'Joint-line pain and locking', correct: false },
+        { id: 'pb', label: 'Prepatellar bursa', sublabel: 'Between the patella and the skin', correct: true },
+        { id: 'qt', label: 'Quadriceps tendon', sublabel: 'Gap above the patella if it tears', correct: false },
+      ],
+      highlightIds: ['prepatellar-bursae', 'patella'],
+      explanation:
+        'Repeated kneeling can inflame the prepatellar bursa, known as housemaid’s knee. The swelling lies in front of the patella, outside the joint. Fever, warmth or broken skin would suggest infection.',
+    },
     {
       id: 'clin-quadriceps-tendon',
       region: 'left-knee',

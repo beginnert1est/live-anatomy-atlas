@@ -172,6 +172,54 @@
     ]
   },
   {
+    "id": "prepatellar-bursae",
+    "type": "bursa",
+    "name": "Prepatellar bursae",
+    "latinName": "Bursae prepatellares",
+    "synonyms": [
+      "prepatellar bursa",
+      "housemaid's knee",
+      "prepatellar bursitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Subcutaneous prepatellar bursa",
+      "Subfascial prepatellar bursa",
+      "Subtendinous prepatellar bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "In front of the [[patella|patella]], between it and the skin. There are up to three layers: under the skin, under the fascia, and deepest, next to the fibres of the [[quadriceps-tendon|quadriceps tendon]].",
+        "source": "Hirji et al., J Clin Imaging Sci 2011;1:22",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Repeated or prolonged kneeling can inflame it (prepatellar bursitis, or housemaid's knee), with pain and swelling over the patella.",
+        "source": "Chatra, Indian J Radiol Imaging 2012;22(1):27–30",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "About one third of cases of prepatellar and olecranon bursitis are infected. Fever, warmth and broken skin suggest infection. Fluid from the bursa is tested to confirm it.",
+        "source": "Baumbach et al., Arch Orthop Trauma Surg 2014;134(3):359–370",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Most cases settle without surgery, and infected ones need antibiotics. Drainage or removal of the bursa is kept for severe, persistent or recurrent cases.",
+        "source": "Baumbach et al., Arch Orthop Trauma Surg 2014;134(3):359–370",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "anterior-cruciate-ligament",
     "type": "ligament",
     "name": "Anterior cruciate ligament",

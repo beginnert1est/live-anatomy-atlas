@@ -10,6 +10,7 @@ describe('search', () => {
     ['MCL', 'Medial collateral ligament of knee'],
     ['LCL', 'Lateral collateral ligament of knee'],
     ['Patella', 'Patella'],
+    ["housemaid's knee", 'Prepatellar bursae'],
     ['anterior cruciate ligment', 'Anterior cruciate ligament'],
   ])('finds %s', (query, label) => {
     expect(top(query)?.label).toBe(label);
@@ -18,6 +19,8 @@ describe('search', () => {
   it.each([
     ['ACL', 'Knee'],
     ['Quadriceps tendon', 'Knee'],
+    ['Prepatellar bursa', 'Bursa'],
+    ['Prepatellar bursa', 'Knee'],
     ['Quadriceps tendon', 'Tendon'],
     ['Articular capsule of knee joint', 'Knee'],
     ['Scaphoid', 'Hand'],
