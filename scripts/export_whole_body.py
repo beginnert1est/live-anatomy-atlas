@@ -35,6 +35,7 @@ import bursae_and_sheaths
 import corrected_shapes
 import danger_structures
 import finish_regions
+import hepatic_arteries
 import larynx_and_adenoid
 import measured_parts
 import missing_organs
@@ -492,6 +493,7 @@ def main():
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
     measured_parts.add(lul_by_layer, body_by_layer)
     palm.correct(lul_by_layer, body_by_layer)
+    hepatic_arteries.correct(body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

@@ -191,9 +191,16 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Gallbladder and bile ducts',
   },
   {
+    label: 'Portal triad',
+    terms: ['hepatic triad', 'hepatoduodenal ligament'],
+    records: ['bile-duct', 'hepatic-ducts'],
+    meshes: ['Proper hepatic artery', 'Hepatic portal vein'],
+    note: 'Bile duct, proper hepatic artery and portal vein',
+  },
+  {
     label: "Calot's triangle",
     terms: ['hepatocystic triangle', 'cystohepatic triangle', 'Calot triangle'],
-    records: ['cystic-duct', 'gallbladder', 'hepatic-ducts'],
+    records: ['cystic-duct', 'gallbladder', 'hepatic-ducts', 'cystic-artery'],
     focus: ['Cystic duct', 'Common hepatic duct'],
     note: 'Between the cystic duct, common hepatic duct and liver',
   },

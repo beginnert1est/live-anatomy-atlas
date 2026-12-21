@@ -68,6 +68,8 @@ describe('structures built for the atlas', () => {
     ['Common flexor tendon sheath.l', 'ulnar-bursa'],
     ['Cystic duct', 'cystic-duct'],
     ['Left hepatic duct', 'hepatic-ducts'],
+    ['Left hepatic artery', 'hepatic-artery'],
+    ['Cystic artery', 'cystic-artery'],
     ['Bile duct', 'bile-duct'],
     ['Rectum', 'rectum'],
     ['Sigmoid colon', 'colon'],

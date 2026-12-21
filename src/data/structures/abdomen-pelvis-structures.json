@@ -295,9 +295,9 @@
     "type": "artery",
     "name": "Coeliac trunk (foregut)",
     "latinName": "Truncus coeliacus",
-    "synonyms": ["celiac axis", "left gastric", "splenic artery", "common hepatic artery"],
+    "synonyms": ["celiac axis", "left gastric", "splenic artery"],
     "region": "abdomen-pelvis",
-    "meshes": ["Coeliac trunk", "Left gastric artery", "Splenic artery", "Common hepatic artery", "Proper hepatic artery", "Gastroduodenal artery"],
+    "meshes": ["Coeliac trunk", "Left gastric artery", "Splenic artery", "Gastroduodenal artery"],
     "facts": [
       {
         "relation": "continuation_of",
@@ -311,7 +311,7 @@
     "details": [
       {
         "field": "branches",
-        "text": "Supplies foregut derivatives via three branches: left gastric, splenic, and common hepatic arteries. The gastroduodenal artery runs directly posterior to the 1st part of the [[duodenum|duodenum]] (classic source of massive haemorrhage from posterior duodenal ulcers).",
+        "text": "Supplies foregut derivatives via three branches: left gastric, splenic, and common [[hepatic-artery|hepatic]] arteries. The gastroduodenal artery runs directly posterior to the 1st part of the [[duodenum|duodenum]] (classic source of massive haemorrhage from posterior duodenal ulcers).",
         "source": "Last's Anatomy, 12th ed. (Abdomen: foregut vessels)",
         "status": "draft",
         "reviewed_by": null
@@ -686,7 +686,7 @@
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the cystic artery (usually from right hepatic artery) located inside Calot's hepatocystic triangle ([[cystic-duct|cystic duct]], [[hepatic-ducts|common hepatic duct]], inferior border of [[liver|liver]]).",
+        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the [[cystic-artery|cystic artery]] (usually from the right [[hepatic-artery|hepatic artery]]) located inside Calot's hepatocystic triangle ([[cystic-duct|cystic duct]], [[hepatic-ducts|common hepatic duct]], inferior border of [[liver|liver]]).",
         "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
         "status": "draft",
         "reviewed_by": null
@@ -1616,6 +1616,101 @@
         "field": "surgical_notes",
         "text": "Sometimes cut to free a trapped femoral nerve.",
         "source": "Wikipedia: Iliopectineal arch",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hepatic-artery",
+    "type": "artery",
+    "name": "Hepatic artery",
+    "latinName": "Arteria hepatica",
+    "synonyms": [
+      "proper hepatic artery",
+      "hepatic artery proper",
+      "common hepatic artery",
+      "right hepatic artery",
+      "left hepatic artery"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Common hepatic artery",
+      "Proper hepatic artery",
+      "Right hepatic artery",
+      "Left hepatic artery"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "The common hepatic artery leaves the [[coeliac-trunk|coeliac trunk]] and runs to the right. After it gives off the gastroduodenal artery it is called the proper hepatic artery, which goes up in the lesser omentum to the [[liver|liver]] and divides into right and left branches.",
+        "source": "Wikipedia: Hepatic artery proper; Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "In the lesser omentum the [[bile-duct|bile duct]] lies to the right of the artery and the [[hepatic-portal-vein|portal vein]] lies behind both.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "In a study of 60 cadavers, the right hepatic artery passed behind the [[hepatic-ducts|common hepatic duct]] in 71.6% and in front of it in 8.3%. It came from another artery instead (replaced) in 18.3%.",
+        "source": "Dandekar et al., Anat Res Int 2015;2015:412595",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Pringle's manoeuvre compresses the artery, bile duct and portal vein together in the hepatoduodenal ligament.",
+        "source": "Wikipedia: Hepatoduodenal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cystic-artery",
+    "type": "artery",
+    "name": "Cystic artery",
+    "latinName": "Arteria cystica",
+    "synonyms": [
+      "gallbladder artery"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Cystic artery"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Usually a branch of the right [[hepatic-artery|hepatic artery]] (86% in a meta-analysis).",
+        "source": "Triantafyllou et al., Ann Anat 2025;257:152343",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Runs to the neck of the [[gallbladder|gallbladder]], most often through Calot's triangle (84%) and above and medial to the [[cystic-duct|cystic duct]] (78%). It then divides into a superficial and a deep branch.",
+        "source": "Triantafyllou et al., Ann Anat 2025;257:152343; Wikipedia: Cystic artery",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Single in 89% of people. In a review it crossed in front of the common hepatic duct in 17.9% and ran below the cystic duct in 4.9%.",
+        "source": "Triantafyllou et al., Ann Anat 2025;257:152343; Andall et al., Surg Radiol Anat 2016;38(5):529–539",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Found and tied or clipped when the gallbladder is removed.",
+        "source": "Wikipedia: Cystic artery",
         "status": "draft",
         "reviewed_by": null
       }

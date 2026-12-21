@@ -89,6 +89,9 @@ const BUILT_FOR_ATLAS = new Set([
   'Right hepatic duct',
   'Left hepatic duct',
   'Cystic duct',
+  'Right hepatic artery',
+  'Left hepatic artery',
+  'Cystic artery',
   'Pericardium',
   'Anterior leaflet of left atrioventricular valve',
   'Superior papillary muscle of left ventricle',
@@ -116,6 +119,9 @@ const BUILT_FOR_ATLAS = new Set([
 /** Parts that Z-Anatomy has in the wrong shape or place. See MODEL_CHANGES.md. */
 const MOVED_FOR_ATLAS = new Set([
   'Bile duct',
+  'Common hepatic artery',
+  'Proper hepatic artery',
+  'Gastroduodenal artery',
   'Vagus nerve (X)',
   'Deep infrapatellar bursa',
   'Superficial part of masseter',
@@ -140,6 +146,26 @@ const MOVED_FOR_ATLAS = new Set([
   'Subtendinous bursa of teres major muscle',
   'Subtendinous bursa of triceps brachii muscle',
 ]);
+
+/** Says which of a record's parts we built or changed, and that nobody has checked them. */
+function originNote(meshes: string[]): string {
+  const built = meshes.filter((m) => BUILT_FOR_ATLAS.has(m));
+  const moved = meshes.filter((m) => MOVED_FOR_ATLAS.has(m));
+  if (built.length === meshes.length) {
+    return 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.';
+  }
+  if (moved.length === meshes.length) {
+    return 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. The change has not been checked by an anatomist.';
+  }
+  const list = (names: string[]) => names.map((m) => m[0].toLowerCase() + m.slice(1)).join(', ').replace(/, ([^,]*)$/, ' and $1');
+  return [
+    built.length > 0 && `We built part of this structure for the atlas, because Z-Anatomy does not have it: ${list(built)}.`,
+    moved.length > 0 && `We changed part of it, because Z-Anatomy has it in the wrong shape or place: ${list(moved)}.`,
+    'An anatomist has not checked this.',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
 const REGION_LABELS = new Map(CURATED_REGIONS.map((r) => [r.id, r.label]));
 
@@ -578,16 +604,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
         {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m)) && (
-          <p className="text-xs text-atlas-muted leading-relaxed">
-            {rec.meshes.every((m) => BUILT_FOR_ATLAS.has(m))
-              ? 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.'
-              : rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m))
-              ? `We built part of this structure for the atlas, because Z-Anatomy does not have it: ${rec.meshes
-                  .filter((m) => BUILT_FOR_ATLAS.has(m))
-                  .map((m) => m[0].toLowerCase() + m.slice(1))
-                  .join(' and ')}. An anatomist has not checked it.`
-              : 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. The change has not been checked by an anatomist.'}
-          </p>
+          <p className="text-xs text-atlas-muted leading-relaxed">{originNote(rec.meshes)}</p>
         )}
 
         {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (

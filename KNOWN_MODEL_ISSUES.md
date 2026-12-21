@@ -30,7 +30,6 @@ These are off too:
 
 ## Wrong place or overlapping
 
-- **Hepatic artery:** runs well in front of the bile ducts. It should lie close beside them, to the left.
 - **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
 - **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
