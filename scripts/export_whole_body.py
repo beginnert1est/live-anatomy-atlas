@@ -251,7 +251,26 @@ def classify_layer(obj, cols):
     return None
 
 
-def bake_mesh_from_evaluated(src_obj, depsgraph, decimate_threshold: int, decimate_ratio: float):
+def mark_tendons(src_obj, mesh_data):
+    """Note which faces the source paints as tendon, in the only channel that survives compression: U is 1 on
+    tendon and 0 on muscle. Returns the number of tendon faces."""
+    for uv in list(mesh_data.uv_layers):
+        mesh_data.uv_layers.remove(uv)
+    tendon_slots = {
+        i for i, slot in enumerate(src_obj.material_slots) if slot.material and "tendon" in slot.material.name.lower()
+    }
+    faces = [p for p in mesh_data.polygons if p.material_index in tendon_slots]
+    if faces:
+        uv = mesh_data.uv_layers.new(name="tendon")
+        for loop in uv.data:
+            loop.uv = (0.0, 0.0)
+        for face in faces:
+            for i in face.loop_indices:
+                uv.data[i].uv = (1.0, 0.0)
+    return len(faces)
+
+
+def bake_mesh_from_evaluated(src_obj, depsgraph, decimate_threshold: int, decimate_ratio: float, tendons=False):
     """Fast data-API conversion (handles CURVE + modifiers without heavy operator scene updates)."""
     eval_obj = src_obj.evaluated_get(depsgraph)
     try:
@@ -266,6 +285,8 @@ def bake_mesh_from_evaluated(src_obj, depsgraph, decimate_threshold: int, decima
             bpy.data.meshes.remove(mesh_data)
         return None, 0
 
+    if tendons:
+        mark_tendons(src_obj, mesh_data)
     mesh_data.materials.clear()
     new_obj = bpy.data.objects.new(name=f"exp_{src_obj.name}", object_data=mesh_data)
     new_obj.matrix_world = src_obj.matrix_world.copy()
@@ -339,30 +360,30 @@ def parse_only_layers():
 
 
 def merge_into_manifest(new, only):
-    """Fold the re-exported whole-body layers into the manifest on disk, keeping its region tags."""
+    """Fold the re-exported layers of both tiers into the manifest on disk, keeping its region tags."""
     with open(OUT_MANIFEST, encoding="utf-8") as f:
         old = json.load(f)
     if old["source"]["blenderVersion"] != new["source"]["blenderVersion"]:
         print("WARNING: this Blender version differs from the one behind the other layers", flush=True)
     known = {s["originalName"]: s for s in old["structures"]}
-    replaced = lambda s: s["tier"] == "body-rest" and s["layer"] in only
     regions = {name: s["regions"] for name, s in known.items() if "regions" in s}
-    fresh = {layer: [s for s in new["structures"] if s["layer"] == layer] for layer in only}
+    fresh = {}
+    for s in new["structures"]:
+        fresh.setdefault((s["tier"], s["layer"]), []).append(s)
     merged = []
     for s in old["structures"]:
-        if not replaced(s):
+        if s["layer"] not in only:
             merged.append(s)
-        elif s["layer"] in fresh:
-            merged += fresh.pop(s["layer"])
+        elif (s["tier"], s["layer"]) in fresh:
+            merged += fresh.pop((s["tier"], s["layer"]))
     for s in merged:
         if s["originalName"] in regions:
             s["regions"] = regions[s["originalName"]]
     old["structures"] = merged
-    tier = old["tiers"]["body-rest"]
-    for layer in only:
-        tier["layers"][layer] = new["tiers"]["body-rest"]["layers"][layer]
-    for key in ("count", "triangles", "bytes"):
-        tier["totals"][key] = sum(entry[key] for entry in tier["layers"].values())
+    for name, tier in old["tiers"].items():
+        tier["layers"].update(new["tiers"][name]["layers"])
+        for key in ("count", "triangles", "bytes"):
+            tier["totals"][key] = sum(entry[key] for entry in tier["layers"].values())
     tiers = old["tiers"].values()
     old["totals"]["structures"] = sum(t["totals"]["count"] for t in tiers)
     old["totals"]["triangles"] = sum(t["totals"]["triangles"] for t in tiers)
@@ -456,12 +477,12 @@ def main():
     body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()
 
     if only:
-        lul_by_layer = {k: [] for k in ALL_LAYERS}
+        lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
         lul_attachments = []
         body_by_layer = {k: (v if k in only else []) for k, v in body_by_layer.items()}
         # Baking re-evaluates the scene for every mesh, so take out what is not being exported.
         # Parents and modifier targets are still evaluated, because the kept objects refer to them.
-        wanted = {o for v in body_by_layer.values() for o in v}
+        wanted = {o for tier in (lul_by_layer, body_by_layer) for v in tier.values() for o in v}
         for obj in list(bpy.context.scene.objects):
             if obj not in wanted:
                 for col in obj.users_collection:
@@ -514,7 +535,7 @@ def main():
         exported = []
         layer_tris = 0
         for src in src_list:
-            eo, tris = bake_mesh_from_evaluated(src, depsgraph, decimate_threshold=500, decimate_ratio=0.38)
+            eo, tris = bake_mesh_from_evaluated(src, depsgraph, decimate_threshold=500, decimate_ratio=0.38, tendons=layer == "muscles")
             if not eo or tris == 0:
                 continue
             eo["originalName"] = src.name
@@ -595,7 +616,7 @@ def main():
         dec_ratio = 0.24 if layer in ("bones", "muscles", "organs") else 0.35
 
         for src in src_list:
-            eo, tris = bake_mesh_from_evaluated(src, depsgraph, decimate_threshold=dec_thresh, decimate_ratio=dec_ratio)
+            eo, tris = bake_mesh_from_evaluated(src, depsgraph, decimate_threshold=dec_thresh, decimate_ratio=dec_ratio, tendons=layer == "muscles")
             if not eo or tris == 0:
                 continue
             eo["originalName"] = src.name

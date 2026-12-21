@@ -24,6 +24,10 @@ The flexor retinaculum of the wrist also sits too far up the arm: it covers the 
 - **Patellar ligament:** in the original, the ends of all four quadriceps muscles run past the patella to the tibia, so there is no separate ligament. We cut those ends off behind the patella and added one ligament on each side, between the original attachment areas on the patella and tibia. It is about 3.7 mm thick and 27 mm wide near the patella, narrowing to about 21 mm where it meets the tibia. Published MRI averages are 3.6 mm thick and 29 mm wide near the patella, and 5.2 mm thick and 24 mm wide near the tibia [3], so ours is a little thin at the lower end. The patella sits low in this model, about 1 cm below the top of the tibia, so the free part of the ligament is shorter than usual.
 - **Quadriceps tendon:** in the original, the tendon is the lower end of the four quadriceps muscles. We cut it off as a separate part on each side. Its shape is the original one, but we chose where it starts. The original marks tendon up to about 4 cm above the patella. We start it about 6.5 cm above, because published averages run from about 5 cm to 8 cm depending on where the study stops measuring [4–6]. This turns about 2 cm of what the original marks as rectus femoris muscle into tendon.
 
+## Tendons shown as muscle
+
+Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. The other 242 have no marks and are all red, except the intermediate tendon of digastric, which we coloured by name. Many of those have little visible tendon, but some have one we do not show, including supraspinatus, subscapularis, teres minor and gluteus minimus, and the flat tendons of the abdominal wall muscles.
+
 ## Left out because the original shape is wrong
 
 - **Palmar aponeurosis:** the original part covers the whole hand like a glove, including the fingers.

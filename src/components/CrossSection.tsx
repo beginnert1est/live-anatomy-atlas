@@ -203,6 +203,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     const lineColors = new Float32Array(lineCount * 3);
     const level = height + keep * 2e-5;
     const color = new THREE.Color();
+    const tendonColor = new THREE.Color();
     const ends: number[] = [];
     const owners: SliceEntry[] = [];
     const centers = new Map<string, THREE.Vector3>();
@@ -214,22 +215,24 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       const strength = material.transparent ? material.opacity : 1;
       color.copy(isAirway(entry.baseName) ? AIR : material.color);
       color.lerp(PAPER, 1 - strength);
+      tendonColor.copy(material.userData.tendonColor ?? material.color).lerp(PAPER, 1 - strength);
       for (let i = 0; i < cut.fill.length; i += 2, f++) {
         positions[f * 3 + normal] = level;
         positions[f * 3 + u] = cut.fill[i];
         positions[f * 3 + v] = cut.fill[i + 1];
-        color.toArray(colors, f * 3);
+        (cut.fillIsTendon[Math.floor(i / 6)] ? tendonColor : color).toArray(colors, f * 3);
       }
       if (cut.fill.length > 0) {
         ends.push(f / 3);
         owners.push(entry);
         color.lerp(INK, 0.55 * strength);
+        tendonColor.lerp(INK, 0.55 * strength);
       }
       for (let i = 0; i < cut.lines.length; i += 2, l++) {
         linePositions[l * 3 + normal] = level;
         linePositions[l * 3 + u] = cut.lines[i];
         linePositions[l * 3 + v] = cut.lines[i + 1];
-        color.toArray(lineColors, l * 3);
+        (cut.lineIsTendon[Math.floor(i / 4)] ? tendonColor : color).toArray(lineColors, l * 3);
       }
       const center = new THREE.Vector3().setComponent(normal, level);
       center.setComponent(u, cut.center[0]).setComponent(v, cut.center[1]);

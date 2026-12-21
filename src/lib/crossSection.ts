@@ -24,6 +24,8 @@ export function isAirway(baseName: string): boolean {
 export interface SliceablePart {
   positions: Float32Array;
   triangles: Uint32Array;
+  /** 1 for each triangle that is tendon rather than muscle. */
+  tendon: Uint8Array;
   /** Thin sheets are outlined, never filled. */
   isSheet: boolean;
   lidCount: number;
@@ -35,6 +37,9 @@ export interface PartCut {
   fill: number[];
   /** Outline segments, as flat (u1, v1, u2, v2). */
   lines: number[];
+  /** Which triangles of `fill` and segments of `lines` are tendon rather than muscle. */
+  fillIsTendon: boolean[];
+  lineIsTendon: boolean[];
   area: number;
   /** Centre of the largest filled area, or of the outline when nothing is filled. */
   center: [number, number];
@@ -50,6 +55,7 @@ export function prepareForSlicing(
 ): SliceablePart {
   const source = geometry.getAttribute('position');
   const index = geometry.getIndex();
+  const marks = layer === 'muscles' ? geometry.getAttribute('uv') : undefined;
   const point = new THREE.Vector3();
   const merged = new Map<string, number>();
   const remap = new Uint32Array(source.count);
@@ -67,12 +73,15 @@ export function prepareForSlicing(
   }
 
   const tris: number[] = [];
+  const tendon: number[] = [];
   const cornerCount = index ? index.count : source.count;
   for (let i = 0; i < cornerCount; i += 3) {
     const a = remap[index ? index.getX(i) : i];
     const b = remap[index ? index.getX(i + 1) : i + 1];
     const c = remap[index ? index.getX(i + 2) : i + 2];
-    if (a !== b && b !== c && a !== c) tris.push(a, b, c);
+    if (a === b || b === c || a === c) continue;
+    tris.push(a, b, c);
+    tendon.push(marks && marks.getX(index ? index.getX(i) : i) > 0.5 ? 1 : 0);
   }
 
   // Edges used by a single triangle are the rims of openings
@@ -85,7 +94,7 @@ export function prepareForSlicing(
       edgeUse.set(key, (edgeUse.get(key) ?? 0) + 1);
     }
   }
-  const rimEdges: Array<[number, number]> = [];
+  const rimEdges: Array<[number, number, number]> = [];
   const rimNeighbours = new Map<number, number[]>();
   const link = (a: number, b: number) => {
     const list = rimNeighbours.get(a);
@@ -97,7 +106,7 @@ export function prepareForSlicing(
       const a = tris[i + j];
       const b = tris[i + ((j + 1) % 3)];
       if (edgeUse.get(edgeKey(a, b)) !== 1) continue;
-      rimEdges.push([a, b]);
+      rimEdges.push([a, b, tendon[i / 3]]);
       link(a, b);
       link(b, a);
     }
@@ -141,7 +150,10 @@ export function prepareForSlicing(
         pos.push(rim.centre.x, rim.centre.y, rim.centre.z);
       }
       // Wound against the rim, so the lid faces the same way as the wall it closes
-      for (const [a, b] of rimEdges) tris.push(b, a, rims[rimOf.get(a)!].vertex);
+      for (const [a, b, isTendon] of rimEdges) {
+        tris.push(b, a, rims[rimOf.get(a)!].vertex);
+        tendon.push(isTendon);
+      }
     }
   }
 
@@ -149,6 +161,7 @@ export function prepareForSlicing(
   return {
     positions,
     triangles: new Uint32Array(tris),
+    tendon: new Uint8Array(tendon),
     isSheet,
     lidCount,
     box: new THREE.Box3().setFromArray(positions),
@@ -161,6 +174,8 @@ interface Loop {
   /** Positive or negative depending on which side of the outline is solid. */
   facing: number;
   area: number;
+  /** More of the outline runs through tendon than through muscle. */
+  isTendon: boolean;
 }
 
 function signedArea(points: THREE.Vector2[]): number {
@@ -191,6 +206,7 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
   const pointAt = new Map<number, THREE.Vector2>();
   const from: number[] = [];
   const to: number[] = [];
+  const tendonLength: number[] = [];
   const segmentsAt = new Map<number, number[]>();
 
   const crossing = (a: number, b: number): number => {
@@ -225,6 +241,8 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
     const id = from.length;
     from.push(start);
     to.push(end);
+    const length = pointAt.get(start)!.distanceTo(pointAt.get(end)!);
+    tendonLength.push(part.tendon[i / 3] ? length : -length);
     for (const key of [start, end]) {
       const list = segmentsAt.get(key);
       if (list) list.push(id);
@@ -239,6 +257,7 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
     used[s] = 1;
     let keys = [from[s], to[s]];
     let direction = 1;
+    let tendonBalance = tendonLength[s];
     const extend = (sign: 1 | -1) => {
       for (;;) {
         const here = keys[keys.length - 1];
@@ -246,6 +265,7 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
         const next = segmentsAt.get(here)!.find((id) => !used[id]);
         if (next === undefined) return;
         used[next] = 1;
+        tendonBalance += tendonLength[next];
         const forward = from[next] === here;
         direction += forward ? sign : -sign;
         keys.push(forward ? to[next] : from[next]);
@@ -262,7 +282,13 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
     if (closed) keys = keys.slice(0, -1);
     const points = keys.map((key) => pointAt.get(key)!);
     const area = closed ? signedArea(points) : 0;
-    loops.push({ points, closed, area: Math.abs(area), facing: Math.sign(area) * Math.sign(direction) });
+    loops.push({
+      points,
+      closed,
+      area: Math.abs(area),
+      facing: Math.sign(area) * Math.sign(direction),
+      isTendon: tendonBalance > 0,
+    });
   }
   return loops;
 }
@@ -273,14 +299,17 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
   if (loops.length === 0) return null;
 
   const lines: number[] = [];
-  for (const { points, closed } of loops) {
+  const lineIsTendon: boolean[] = [];
+  for (const { points, closed, isTendon } of loops) {
     for (let i = closed ? 0 : 1; i < points.length; i++) {
       const a = points[i === 0 ? points.length - 1 : i - 1];
       lines.push(a.x, a.y, points[i].x, points[i].y);
+      lineIsTendon.push(isTendon);
     }
   }
 
   const fill: number[] = [];
+  const fillIsTendon: boolean[] = [];
   let area = 0;
   let largest: Loop | null = null;
   if (!part.isSheet) {
@@ -310,6 +339,7 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
         cavities.map((c) => c.points)
       )) {
         for (const corner of face) fill.push(all[corner].x, all[corner].y);
+        fillIsTendon.push(outer.isTendon);
       }
       area += outer.area - cavities.reduce((sum, c) => sum + c.area, 0);
       if (!largest || outer.area > largest.area) largest = outer;
@@ -321,6 +351,8 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
   return {
     fill,
     lines,
+    fillIsTendon,
+    lineIsTendon,
     area,
     center: [center.x, center.y],
     closedLoops: loops.filter((l) => l.closed).length,

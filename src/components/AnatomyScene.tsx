@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { BURSA_COLOR, isBursa } from '../data/layerColors';
+import { BURSA_COLOR, isBursa, isTendon, TENDON_COLOR } from '../data/layerColors';
 import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
@@ -117,9 +117,12 @@ interface OverlaySpec {
   renderOrder: number;
 }
 
-/** Bursae sit in the ligaments layer but have a colour of their own. */
-type Tint = LayerId | 'bursae';
-const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae'];
+/** Bursae and tendons have a colour of their own, whichever layer they sit in. */
+type Tint = LayerId | 'bursae' | 'tendons';
+const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'tendons'];
+
+const tintOf = (layer: LayerId, baseName: string): Tint =>
+  isBursa(baseName) ? 'bursae' : isTendon(baseName) ? 'tendons' : layer;
 
 const BASE_COLORS: Record<Tint, string> = {
   bones: '#DDD2BC',
@@ -132,6 +135,7 @@ const BASE_COLORS: Record<Tint, string> = {
   lymphatics: '#5C8D5A',
   organs: '#A77266',
   bursae: BURSA_COLOR,
+  tendons: TENDON_COLOR,
 };
 
 const HIGHLIGHT_COLORS: Record<Tint, string> = {
@@ -145,12 +149,34 @@ const HIGHLIGHT_COLORS: Record<Tint, string> = {
   lymphatics: '#439640',
   organs: '#BD6B5C',
   bursae: '#EE9F70',
+  tendons: '#F0C6B9',
 };
+
+/**
+ * Paints the tendon part of a muscle in its own colour. The export marks tendon faces with U = 1;
+ * muscles without marks have no UVs, which reads as 0. The cut surface reads the colour from userData.
+ */
+function paintTendons(material: THREE.MeshStandardMaterial, color: string) {
+  const tendonColor = new THREE.Color(color);
+  material.userData.tendonColor = tendonColor;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTendonColor = { value: tendonColor };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vTendon;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vTendon = uv.x;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uTendonColor;\nvarying float vTendon;')
+      .replace(
+        '#include <color_fragment>',
+        '#include <color_fragment>\n  if (vTendon > 0.5) diffuseColor.rgb = uTendonColor;'
+      );
+  };
+}
 
 function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMaterial | null {
   const material = useMemo(() => {
     if (opacity >= 0.99) return null;
-    return new THREE.MeshStandardMaterial({
+    const faded = new THREE.MeshStandardMaterial({
       color: new THREE.Color(BASE_COLORS[tint]),
       roughness: 0.62,
       metalness: 0.03,
@@ -158,6 +184,8 @@ function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMate
       opacity: Math.max(0.06, opacity),
       depthWrite: opacity > 0.75,
     });
+    if (tint === 'muscles') paintTendons(faded, BASE_COLORS.tendons);
+    return faded;
   }, [tint, opacity]);
 
   useEffect(() => {
@@ -291,6 +319,10 @@ function createAtlasMaterials() {
       depthWrite: false,
     });
   }
+  paintTendons(base.muscles, BASE_COLORS.tendons);
+  paintTendons(primary.muscles, HIGHLIGHT_COLORS.tendons);
+  paintTendons(related.muscles, HIGHLIGHT_COLORS.tendons);
+  paintTendons(hoverDimmed.muscles, BASE_COLORS.tendons);
 
   return {
     base,
@@ -543,6 +575,7 @@ const LayerMeshBatch: React.FC<{
   const customOpacityMat = useOpacityMaterial(layer, opacity);
   const cartilageOpacityMat = useOpacityMaterial('cartilage', cartilageOpacity);
   const bursaOpacityMat = useOpacityMaterial('bursae', opacity);
+  const tendonOpacityMat = useOpacityMaterial('tendons', opacity);
 
   // Imperatively sync visibility, material, renderOrder, and minimal rim/x-ray overlays
   useEffect(() => {
@@ -553,7 +586,7 @@ const LayerMeshBatch: React.FC<{
       const mesh = entry.mesh;
       const layer = entry.layer;
       const isCartilage = layer === 'cartilage';
-      const tint: Tint = isBursa(entry.baseName) ? 'bursae' : layer;
+      const tint = tintOf(layer, entry.baseName);
       if (!(isCartilage ? cartilageVisible : visible)) {
         mesh.visible = false;
         continue;
@@ -588,7 +621,13 @@ const LayerMeshBatch: React.FC<{
       const rec = getStructureForMesh(entry.originalName, entry.baseName);
       const recId = rec?.id ?? null;
 
-      const opacityMat = isCartilage ? cartilageOpacityMat : tint === 'bursae' ? bursaOpacityMat : customOpacityMat;
+      const opacityMat = isCartilage
+        ? cartilageOpacityMat
+        : tint === 'bursae'
+        ? bursaOpacityMat
+        : tint === 'tendons'
+        ? tendonOpacityMat
+        : customOpacityMat;
       let material: THREE.Material = opacityMat ?? materials.base[tint];
       let renderOrder = 0;
 
@@ -731,6 +770,7 @@ const LayerMeshBatch: React.FC<{
     customOpacityMat,
     cartilageOpacityMat,
     bursaOpacityMat,
+    tendonOpacityMat,
     isolated,
     hiddenMeshes,
     highlight,
