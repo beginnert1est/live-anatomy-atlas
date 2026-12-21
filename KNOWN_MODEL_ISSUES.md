@@ -28,9 +28,8 @@ These are off too:
 
 ## Overlapping
 
-- **Diaphragm and psoas major:** the lowest part of the diaphragm on each side runs up to 5.5 mm into the top of psoas major.
-- **Lungs and pleura:** the pleura crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
-- **Smaller overlaps:** many neighbouring parts overlap by up to about 3.5 mm.
+- **Psoas major:** parts that should lie in front of it or beside it run into it: the testicular arteries by up to 16 mm, the sigmoid colon 15 mm, the caecum 13 mm, the external iliac arteries 10 mm, the appendix 10 mm, the ureters 8 mm and the right kidney 8 mm.
+- **Other overlaps:** many neighbouring parts overlap by a few millimetres. We have not measured every pair of parts, so there may be larger overlaps that are not listed here.
 
 ## Missing
 

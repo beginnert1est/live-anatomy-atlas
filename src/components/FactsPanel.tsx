@@ -157,6 +157,7 @@ const MOVED_FOR_ATLAS = new Set([
   'Left lobe of thymus',
   'Right lobe of thymus',
   'Diaphragm',
+  'Psoas major',
   'Superior phrenic arteries',
   'Superior diaphragmatic nodes',
   'Inferior diaphragmatic nodes',

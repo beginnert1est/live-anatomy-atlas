@@ -3,7 +3,7 @@ Reshapes the back of the diaphragm around the vessels that pass it. Used by expo
 
 In Z-Anatomy the aorta and the azygos vein run through the muscle, and the inferior vena cava lies partly inside the
 right crus. The muscle now arches in front of the aorta, the azygos vein and the thoracic duct, and has a hollow for the
-vena cava. The vessels stay where they were.
+vena cava. The vessels stay where they were. Lower down it ran through the top of psoas major, and now passes in front.
 
 It is a reconstruction: see MODEL_CHANGES.md. The shape, in diaphragm.json, is the diaphragm as chest.py leaves it, with
 these changes. Its points are whole numbers in units of 0.001 cm, compressed. The triangles from tendonFrom on are tendon.

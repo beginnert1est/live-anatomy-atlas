@@ -7,6 +7,9 @@ Moves the parts of the chest that run through each other. Used by export_whole_b
   atrium lies behind the oesophagus. The aorta moves back and to the left, with the arteries that leave it, and the
   back of the heart moves in front of the oesophagus.
 - The liver bulges through the diaphragm into the heart. Both get a hollow under the heart.
+- The pleura is a closed sheet that the airways and vessels cut through. Each side gets an opening at the root of the lung.
+- The right lung and pleura run into the lower thoracic vertebrae, and move out of them.
+- The top of psoas major gets a little slimmer, so that the diaphragm (diaphragm.py) can pass in front of it.
 - The left lobe of the thymus ends inside the pulmonary trunk. Both lobes now lie in front of the pericardium.
 
 Most parts keep all their faces. Each point moves by an offset read from a coarse grid, and parts that touch share one
@@ -113,6 +116,40 @@ def _new_mesh(obj, shape):
     return mesh
 
 
+def _open_pleura(openings):
+    """Cut an opening in each side of the pleura. Each is an outline seen from the side (y, z), and a range of x."""
+    obj = bpy.data.objects["Pleura"]
+    to_local = obj.matrix_world.inverted() @ Matrix.Scale(0.01, 4)
+    cutters = []
+    for opening in openings:
+        outline = opening["outline"]
+        n = len(outline)
+        middle = [sum(p[i] for p in outline) / n for i in (0, 1)]
+        points = [(x, *p) for x in opening["x"] for p in outline] + [(x, *middle) for x in opening["x"]]
+        faces = []
+        for i in range(n):
+            j = (i + 1) % n
+            faces += [(i, j, j + n), (i, j + n, i + n), (2 * n, j, i), (2 * n + 1, i + n, j + n)]
+        mesh = bpy.data.meshes.new("Pleura opening")
+        mesh.from_pydata([to_local @ Vector(p) for p in points], [], faces)
+        cutter = bpy.data.objects.new("Pleura opening", mesh)
+        cutter.matrix_world = obj.matrix_world
+        bpy.context.scene.collection.objects.link(cutter)
+        cutters.append(cutter)
+        cut = obj.modifiers.new("Opening", "BOOLEAN")
+        cut.object, cut.operation, cut.solver = cutter, "DIFFERENCE", "MANIFOLD"
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    before = len(obj.data.polygons)
+    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(depsgraph), depsgraph=depsgraph)
+    if len(mesh.polygons) in (0, before):
+        raise RuntimeError("The pleura could not be opened")
+    obj.modifiers.clear()
+    obj.data = mesh
+    for cutter in cutters:
+        bpy.data.objects.remove(cutter)
+
+
 def correct():
     """Reshape the parts in place."""
     with open(SHAPES, encoding="utf-8") as f:
@@ -142,3 +179,4 @@ def correct():
         if not _move_curve(obj, grid):
             raise RuntimeError(f"{obj.name} has moved away from its grid")
     _reroute_aorta()
+    _open_pleura(stored["pleuraOpenings"])
