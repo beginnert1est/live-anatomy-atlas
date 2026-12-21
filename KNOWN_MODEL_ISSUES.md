@@ -46,7 +46,8 @@ These are our estimate, not a measurement:
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
-- Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
+- Where the tendon starts in gluteus minimus, gluteus maximus, adductor brevis, subclavius, scalenus anterior, superior oblique, the palmar interosseous, and the small muscles of the sole and between the metatarsals
+- The edge of the flat tendon at the back of the erector spinae between its highest and outermost points, and of transversus abdominis above L2 and below L4
 
 ## Missing
 
@@ -58,7 +59,11 @@ These are our estimate, not a measurement:
 
 ## Tendons shown as muscle
 
-Tendon is pale pink where the original file or we have marked it, which is on 255 of the 483 muscle parts. The rest are all red, and some may have a tendon that we do not show.
+Tendon is pale pink where the original file or we have marked it, which is on 311 of the 483 muscle parts. Five more are tendon all through and coloured by name. The rest are all red:
+
+- **Little or no visible tendon:** the muscles of the face, throat, tongue and pelvic floor, the intercostals, the short neck muscles, quadratus femoris, adductor minimus and inferior oblique
+- **Many small tendons that the model does not separate:** iliocostalis thoracis and colli, longissimus capitis and colli, semispinalis, multifidus, rotatores, levatores costarum, splenius colli, and scalenus medius and posterior
+- **Tendon mostly inside the muscle, or only a thin edge:** serratus anterior, quadratus lumborum, supinator, occipitalis, quadratus plantae, the pterygoids and stylohyoid
 
 ## Report a problem
 

@@ -34,13 +34,32 @@ These parts are reconstructions, and no anatomist has checked them. For what is 
 
 ## Tendons
 
-Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. We marked it on 14 more, which are seven muscles on each side:
+Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. We marked it on 70 more, which are 35 muscles on each side. This changes only the colour, not the shape.
 
-- **Supraspinatus, subscapularis, teres minor and gluteus minimus:** where the tendon starts is our estimate, 2 to 4 cm from the middle of the insertion.
+These follow published measurements:
+
 - **External oblique:** the flat tendon starts at about the midclavicular line [31].
-- **Internal oblique and transversus abdominis:** the flat tendon starts at the outer edge of rectus abdominis [32]. The flat tendon at the back of these muscles is still shown as muscle.
+- **Internal oblique and transversus abdominis, front:** the flat tendon starts at the outer edge of rectus abdominis [32].
+- **Transversus abdominis, back:** the flat tendon ends 8 to 9 cm from the transverse processes of L2 to L4, as in 18 cadavers [33]. How it narrows above and below is our estimate. Internal oblique is attached there by short muscle fibres [33], so it stays red.
+- **Longissimus thoracis, iliocostalis lumborum and spinalis thoracis:** the flat tendon covers the back surface, up to T5 near the midline [34] and to the lower border of L3 at the outer edge [35]. The line between those points is our estimate.
+- **Supraspinatus and teres minor:** 3.4 and 2.3 cm, the averages of 10 cadaver shoulders [36].
+- **Subscapularis:** about 2.4 cm. Published figures are 2 cm in cadavers [37] and 4 cm on MRI [38].
+- **Teres major:** 2 cm [39]. Another study gives 1.5 cm [40], and Gray about 5 cm [10].
+- **Pectoralis minor:** 5 cm, from 10 cadaver shoulders [41]. In a single older cadaver it was 1 cm [42].
+- **Omohyoid:** 2.3 cm between its two bellies [43].
+- **Piriformis and obturator externus:** 2.3 and 4.7 cm [44].
+- **Rectus muscles of the eye:** medial 4.5 mm, lateral 8 mm, superior and inferior 6 mm. Published averages are 3.0 to 4.4 mm, about 8 mm, 4.4 to 7 mm and 4 to 6 mm [45, 46, 47].
+- **Levator palpebrae superioris:** the flat tendon is 1.5 cm long, as in 12 orbits [48].
 
-The linea alba, the iliopectineal arch and the intermediate tendon of digastric are tendon all through, so we coloured them by name. The other parts have no marks and are all red. Many of those have little visible tendon, but some may have one we do not show.
+For these we found no usable measurement, so where the tendon starts is our estimate:
+
+- **Gluteus maximus:** a strip 2.3 cm wide along the upper three quarters of the outer edge. The lowest quarter has no such tendon [49].
+- **Gluteus minimus:** 4 cm from the middle of the insertion. The only figure we found is 1.3 cm, in a single cadaver [42].
+- **Adductor brevis, subclavius and scalenus anterior:** 1 to 2 cm.
+- **Superior oblique:** from 1 cm before its pulley.
+- **Foot and hand:** abductor and flexor digiti minimi, flexor hallucis brevis, adductor hallucis, the lumbrical and the interossei of the foot, and the palmar interosseous, 1 to 5 cm.
+
+The linea alba, the iliopectineal arch and the intermediate tendon of digastric are tendon all through, so we coloured them by name. The other parts have no marks and are all red. `KNOWN_MODEL_ISSUES.md` lists why.
 
 ## Sources
 
@@ -76,3 +95,20 @@ The linea alba, the iliopectineal arch and the intermediate tendon of digastric 
 30. Gunnal SA, et al. Study of mitral valve in human cadaveric hearts. *Heart Views.* 2012;13(4):132–135. [doi:10.4103/1995-705X.105729](https://doi.org/10.4103/1995-705X.105729)
 31. Wikipedia: [Abdominal external oblique muscle](https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle)
 32. Wikipedia: [Linea semilunaris](https://en.wikipedia.org/wiki/Linea_semilunaris)
+33. Barker PJ, et al. The middle layer of lumbar fascia and attachments to lumbar transverse processes. 18 cadavers. *Eur Spine J.* 2007;16(12):2232–2237. [doi:10.1007/s00586-007-0502-z](https://doi.org/10.1007/s00586-007-0502-z)
+34. Creze M, et al. The paraspinal muscle-tendon system: its paradoxical anatomy. 10 cadavers. *PLoS One.* 2019;14(4):e0214812. [doi:10.1371/journal.pone.0214812](https://doi.org/10.1371/journal.pone.0214812)
+35. Willard FH, et al. The thoracolumbar fascia: anatomy, function and clinical considerations. *J Anat.* 2012;221(6):507–536. [doi:10.1111/j.1469-7580.2012.01511.x](https://doi.org/10.1111/j.1469-7580.2012.01511.x)
+36. Langenderfer JE, et al. Variability in isometric force and moment generating capacity of glenohumeral external rotator muscles. 10 cadaver shoulders. *Clin Biomech.* 2006;21(7):701–709. [doi:10.1016/j.clinbiomech.2006.02.010](https://doi.org/10.1016/j.clinbiomech.2006.02.010)
+37. Hinton MA, et al. An anatomic study of the subscapularis tendon and myotendinous junction. 25 cadaver shoulders. *J Shoulder Elbow Surg.* 1994;3(4):224–229. [doi:10.1016/S1058-2746(09)80039-6](https://doi.org/10.1016/S1058-2746%2809%2980039-6)
+38. Meyer DC, et al. Lengthening of the subscapularis tendon as a sign of partial tearing in continuity. MR arthrography, 43 intact tendons. *J Shoulder Elbow Surg.* 2016;25(1):31–37. [doi:10.1016/j.jse.2015.06.014](https://doi.org/10.1016/j.jse.2015.06.014)
+39. Wang AA, et al. The teres major muscle: an anatomic study of its use as a tendon transfer. *J Shoulder Elbow Surg.* 1999;8(4):334–338. [doi:10.1016/s1058-2746(99)90156-8](https://doi.org/10.1016/s1058-2746%2899%2990156-8)
+40. Buijze GA, et al. Musculotendinous transfer as a treatment option for irreparable posterosuperior rotator cuff tears: teres major or latissimus dorsi? *Clin Anat.* 2007;20(8):919–923. [doi:10.1002/ca.20547](https://doi.org/10.1002/ca.20547)
+41. Cartaya MA, et al. Use of the pectoralis minor and coracoacromial ligament for a biplanar coracoclavicular and acromioclavicular reconstruction. *J Exp Orthop.* 2024;11(4):e70032. [doi:10.1002/jeo2.70032](https://doi.org/10.1002/jeo2.70032)
+42. Ruggiero M, et al. Upper and lower limb muscle architecture of a 104 year-old cadaver. *PLoS One.* 2016;11(12):e0162963. [doi:10.1371/journal.pone.0162963](https://doi.org/10.1371/journal.pone.0162963)
+43. Bhat N, et al. Omohyoid muscle: an anatomical study. 40 cadavers. *JKIMSU.* 2018;7(3):21–26
+44. Zhou X, et al. Modified osteotomy of posterolateral overhanging part of the trochanter via posterior approach for hip arthroplasty: an anatomical study. 20 cadaver hips. *BMC Musculoskelet Disord.* 2020;21(1):119. [doi:10.1186/s12891-020-3088-9](https://doi.org/10.1186/s12891-020-3088-9)
+45. Athavale S, et al. Rectus and oblique muscles of eyeball: a morphometric study of Indian population. 40 cadaver eyes. *Anat Cell Biol.* 2015;48(3):201–204. [doi:10.5115/acb.2015.48.3.201](https://doi.org/10.5115/acb.2015.48.3.201)
+46. Haładaj R. Normal anatomy and anomalies of the rectus extraocular muscles in human: a review. *Biomed Res Int.* 2019;2019:8909162. [doi:10.1155/2019/8909162](https://doi.org/10.1155/2019/8909162)
+47. Shin HJ, et al. Intramuscular nerve distribution in the medial rectus muscle and its clinical implications. *Curr Eye Res.* 2019;44(5):522–526. [doi:10.1080/02713683.2018.1562556](https://doi.org/10.1080/02713683.2018.1562556)
+48. Djordjević B, et al. Surgical anatomy and histology of the levator palpebrae superioris muscle for blepharoptosis correction. 12 orbits. *Vojnosanit Pregl.* 2013;70(12):1124–1131. [doi:10.2298/VSP1312124D](https://doi.org/10.2298/VSP1312124D)
+49. Anetai H, et al. Structural re-evaluation of the human gluteus maximus. 25 cadavers. *Sci Rep.* 2025;15:21251. [doi:10.1038/s41598-025-05361-x](https://doi.org/10.1038/s41598-025-05361-x)
