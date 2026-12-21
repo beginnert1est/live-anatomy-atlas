@@ -144,7 +144,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
               <option value="muscle">Muscles</option>
               <option value="nerve">Nerves</option>
               <option value="vessel">Arteries &amp; veins</option>
-              <option value="bone">Bones &amp; ligaments</option>
+              <option value="bone">Bones &amp; joints</option>
               <option value="lymph">Lymph nodes</option>
               <option value="organ">Organs</option>
             </select>

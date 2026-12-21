@@ -143,22 +143,14 @@ export const SEARCH_TERMS: SearchTerm[] = [
   {
     label: 'Knee joint',
     terms: ['knee'],
-    records: ['patella', 'patellar-ligament'],
-    meshes: [
-      'Anterior cruciate ligament', 'Posterior cruciate ligament', 'Medial meniscus', 'Lateral meniscus',
-      'Superficial part of tibial collateral ligament', 'Fibular collateral ligament',
+    records: [
+      'patella', 'patellar-ligament', 'anterior-cruciate-ligament', 'posterior-cruciate-ligament',
+      'medial-meniscus', 'lateral-meniscus', 'medial-collateral-ligament', 'lateral-collateral-ligament',
     ],
     note: 'Patella, patellar ligament, cruciates, menisci and collaterals',
   },
-  { label: 'Anterior cruciate ligament (ACL)', terms: ['ACL', 'anterior cruciate ligament'], meshes: ['Anterior cruciate ligament'] },
-  { label: 'Posterior cruciate ligament (PCL)', terms: ['PCL', 'posterior cruciate ligament'], meshes: ['Posterior cruciate ligament'] },
-  {
-    label: 'Medial collateral ligament of knee (MCL)',
-    terms: ['MCL', 'medial collateral ligament', 'tibial collateral ligament'],
-    meshes: ['Superficial part of tibial collateral ligament', 'Deep part of tibial collateral ligament'],
-  },
-  { label: 'Lateral collateral ligament of knee (LCL)', terms: ['LCL', 'lateral collateral ligament'], meshes: ['Fibular collateral ligament'] },
-  { label: 'Menisci', terms: ['meniscus', 'knee cartilage'], meshes: ['Medial meniscus', 'Lateral meniscus'] },
+  { label: 'Cruciate ligaments', terms: ['cruciates'], records: ['anterior-cruciate-ligament', 'posterior-cruciate-ligament'], note: 'Anterior and posterior (ACL and PCL)' },
+  { label: 'Menisci', terms: ['meniscus', 'knee cartilage'], records: ['medial-meniscus', 'lateral-meniscus'] },
   { label: 'Hamstrings', terms: ['hamstring muscles'], records: ['biceps-femoris', 'semitendinosus', 'semimembranosus'], note: 'Biceps femoris, semitendinosus and semimembranosus' },
   { label: 'Gluteal muscles', terms: ['glutes', 'buttock', 'buttocks'], records: ['gluteus-maximus', 'gluteus-medius', 'gluteus-minimus'] },
   { label: 'Calf muscles', terms: ['calf', 'triceps surae'], records: ['gastrocnemius', 'soleus'], note: 'Gastrocnemius and soleus' },

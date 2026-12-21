@@ -113,6 +113,334 @@
     ]
   },
   {
+    "id": "anterior-cruciate-ligament",
+    "type": "ligament",
+    "name": "Anterior cruciate ligament",
+    "latinName": "Ligamentum cruciatum anterius",
+    "synonyms": [
+      "ACL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Anterior cruciate ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Medial wall of the lateral condyle of the [[femur|femur]], deep in the intercondylar notch.",
+        "source": "Wikipedia: Anterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Front of the intercondylar area of the [[tibia|tibia]], in front of the intercondylar eminence.",
+        "source": "Wikipedia: Anterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Stops the tibia sliding forwards on the femur and resists its internal rotation. It has two bundles, anteromedial and posterolateral, named by where they meet the tibia.",
+        "source": "Wikipedia: Anterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Lies inside the joint capsule but outside the synovial cavity.",
+        "source": "Wikipedia: Posterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "blood_supply",
+        "text": "Supplied mainly by the middle genicular branch of the [[popliteal-artery|popliteal artery]].",
+        "source": "Banovetz et al., Ann Jt 2023;8:28",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "The Lachman test is the most useful bedside test for a tear (sensitivity about 80–85%). The pivot shift test is very specific but misses many tears.",
+        "source": "Benjaminse et al., J Orthop Sports Phys Ther 2006;36(5):267–288; Sokal et al., Knee Surg Sports Traumatol Arthrosc 2022 (doi:10.1007/s00167-022-06898-4)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Usually torn without contact, on a sudden change of direction. In the classic “unhappy triad” it tears with the [[medial-collateral-ligament|medial collateral ligament]] and [[medial-meniscus|medial meniscus]], although in acute tears the [[lateral-meniscus|lateral meniscus]] is injured more often.",
+        "source": "Wikipedia: Unhappy triad (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-cruciate-ligament",
+    "type": "ligament",
+    "name": "Posterior cruciate ligament",
+    "latinName": "Ligamentum cruciatum posterius",
+    "synonyms": [
+      "PCL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Posterior cruciate ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lateral side of the medial condyle of the [[femur|femur]].",
+        "source": "Wikipedia: Posterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Posterior intercondylar area of the [[tibia|tibia]], just below the joint surface.",
+        "source": "Wikipedia: Posterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The main restraint to the tibia sliding backwards on the femur. Its larger anterolateral bundle and smaller posteromedial bundle tighten at different angles of flexion.",
+        "source": "Logterman et al., Curr Rev Musculoskelet Med 2018;11(3):510–514",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Thicker and stronger than the [[anterior-cruciate-ligament|anterior cruciate ligament]].",
+        "source": "StatPearls: Posterior cruciate ligament knee injuries (NBK430726)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Tested with the posterior drawer test and by looking for posterior sag.",
+        "source": "Wikipedia: Posterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Torn by a backward blow to the tibia of a flexed knee, such as the shin hitting a dashboard.",
+        "source": "Wikipedia: Posterior cruciate ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-meniscus",
+    "type": "cartilage",
+    "name": "Medial meniscus",
+    "latinName": "Meniscus medialis",
+    "synonyms": [],
+    "region": "lower-limbs",
+    "meshes": [
+      "Medial meniscus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A C-shaped fibrocartilage, wider behind than in front. It is fused with the [[medial-collateral-ligament|medial collateral ligament]], so it moves much less than the [[lateral-meniscus|lateral meniscus]].",
+        "source": "Wikipedia: Medial meniscus (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The menisci carry more than half of the load across the knee and make the joint surfaces fit better.",
+        "source": "Bryceland et al., Cartilage 2017;8(2):99–104",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "blood_supply",
+        "text": "From the age of about 10, only the outer 10–30% has a direct blood supply, from the genicular arteries, so inner tears heal poorly.",
+        "source": "Vaquero-Picado & Rodríguez-Merchán, EFORT Open Rev 2018;3(11):584–594",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A long vertical tear can flip into the joint as a bucket-handle tear and lock the knee.",
+        "source": "Vaquero-Picado & Rodríguez-Merchán, EFORT Open Rev 2018;3(11):584–594",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-meniscus",
+    "type": "cartilage",
+    "name": "Lateral meniscus",
+    "latinName": "Meniscus lateralis",
+    "synonyms": [],
+    "region": "lower-limbs",
+    "meshes": [
+      "Lateral meniscus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Nearly circular, covering more of its tibial surface than the [[medial-meniscus|medial meniscus]]. The tendon of [[popliteus|popliteus]] separates it from the [[lateral-collateral-ligament|lateral collateral ligament]].",
+        "source": "Wikipedia: Lateral meniscus (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The menisci carry more than half of the load across the knee and make the joint surfaces fit better.",
+        "source": "Bryceland et al., Cartilage 2017;8(2):99–104",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "blood_supply",
+        "text": "From the age of about 10, only the outer 10–30% has a direct blood supply, from the genicular arteries, so inner tears heal poorly.",
+        "source": "Vaquero-Picado & Rodríguez-Merchán, EFORT Open Rev 2018;3(11):584–594",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Injured less often than the medial meniscus overall, but more often in acute [[anterior-cruciate-ligament|anterior cruciate ligament]] tears.",
+        "source": "Wikipedia: Unhappy triad (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-collateral-ligament",
+    "type": "ligament",
+    "name": "Medial collateral ligament of knee",
+    "latinName": "Ligamentum collaterale tibiale",
+    "synonyms": [
+      "MCL",
+      "medial collateral ligament",
+      "tibial collateral ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Superficial part of tibial collateral ligament",
+      "Deep part of tibial collateral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Medial epicondyle of the [[femur|femur]], just below the adductor tubercle.",
+        "source": "Wikipedia: Medial collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "The superficial part reaches the medial side of the [[tibia|tibia]] about 6 cm below the joint line.",
+        "source": "Liu et al., J Orthop Surg Res 2010;5:69",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Resists valgus stress at the knee.",
+        "source": "Wikipedia: Medial collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Its deep surface is attached to the [[medial-meniscus|medial meniscus]]. The tendons of the pes anserinus ([[sartorius|sartorius]], [[gracilis|gracilis]] and [[semitendinosus|semitendinosus]]) cross over its lower part.",
+        "source": "Wikipedia: Medial collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Tested with valgus stress at 30° of flexion. In full extension the capsule adds support and can hide a mild tear.",
+        "source": "Consultant360: Knee problems, diagnostic tests for ligament injuries",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Usually injured by a combined valgus and external rotation force, with pain along the medial joint line.",
+        "source": "Braaten et al., Arch Bone Jt Surg 2022;10(10):818–826",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-collateral-ligament",
+    "type": "ligament",
+    "name": "Lateral collateral ligament of knee",
+    "latinName": "Ligamentum collaterale fibulare",
+    "synonyms": [
+      "LCL",
+      "lateral collateral ligament",
+      "fibular collateral ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Fibular collateral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lateral epicondyle of the [[femur|femur]].",
+        "source": "Wikipedia: Fibular collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral side of the head of the [[fibula|fibula]], where it splits the tendon of [[biceps-femoris|biceps femoris]].",
+        "source": "Wikipedia: Fibular collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The main restraint to varus stress at the knee.",
+        "source": "Chahla et al., Arch Bone Jt Surg 2016;4(2):97–103",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The tendon of [[popliteus|popliteus]] passes deep to it. Unlike the medial ligament, it is not fused with the capsule or its meniscus.",
+        "source": "Wikipedia: Fibular collateral ligament (read Dec 2026)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Varus laxity at 30° of flexion suggests an injury to this ligament. Laxity in full extension as well suggests a cruciate is also torn.",
+        "source": "Orthobullets: History and physical exam of the knee",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The [[common-fibular-nerve|common fibular nerve]] is injured in at least 13% of posterolateral corner injuries, so test ankle dorsiflexion.",
+        "source": "Dean & LaPrade, Curr Rev Musculoskelet Med 2020;13(1):123–132",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "tibia",
     "type": "bone",
     "name": "Tibia",

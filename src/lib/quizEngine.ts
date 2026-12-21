@@ -15,7 +15,7 @@ import type {
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
-  if (type === 'ligament') return 'bone';
+  if (type === 'ligament' || type === 'cartilage') return 'bone';
   return type;
 }
 
@@ -140,6 +140,16 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'Rupture of this structure lets the patella ride high and abolishes active knee extension.',
     ['patellar-ligament', 'patella', 'tibia', 'quadriceps-femoris'],
     'The patellar ligament joins the apex of the patella to the tibial tuberosity and carries the pull of quadriceps femoris to the tibia.'
+  );
+
+  addFindItTarget(
+    'find-lateral-collateral',
+    'left-knee',
+    'lateral-collateral-ligament',
+    'Click the ligament that is the main restraint to varus stress at the knee.',
+    'It is tested with the knee flexed to 30°. Hide the muscles if they cover it.',
+    ['lateral-collateral-ligament', 'femur', 'fibula'],
+    'The lateral collateral ligament runs from the lateral epicondyle of the femur to the head of the fibula.'
   );
 
   addFindItNerve(
@@ -481,6 +491,57 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
   // Custom multi-region Link It questions
   const customLinks: Array<Omit<QuizQuestion, 'kind' | 'status'>> = [
     {
+      id: 'link-acl-artery',
+      region: 'left-knee',
+      category: 'bone',
+      prompt: 'The highlighted ligament is supplied mainly by the middle genicular artery. Which artery gives off that branch?',
+      markedIds: ['anterior-cruciate-ligament'],
+      targetIds: ['popliteal-artery'],
+      choices: [
+        { id: 'anterior-tibial-artery', label: 'Anterior tibial artery', correct: false },
+        { id: 'deep-femoral-artery', label: 'Deep femoral artery', correct: false },
+        { id: 'popliteal-artery', label: 'Popliteal artery', correct: true },
+        { id: 'posterior-tibial-artery', label: 'Posterior tibial artery', correct: false },
+      ],
+      highlightIds: ['anterior-cruciate-ligament', 'popliteal-artery'],
+      explanation: 'The middle genicular artery leaves the popliteal artery behind the knee and is the main supply of the anterior cruciate ligament.',
+      source: 'Banovetz et al., Ann Jt 2023;8:28',
+    },
+    {
+      id: 'link-lateral-meniscus-popliteus',
+      region: 'left-knee',
+      category: 'bone',
+      prompt: 'Which muscle’s tendon separates the highlighted meniscus from its collateral ligament?',
+      markedIds: ['lateral-meniscus'],
+      targetIds: ['popliteus'],
+      choices: [
+        { id: 'biceps-femoris', label: 'Biceps femoris', correct: false },
+        { id: 'gastrocnemius', label: 'Gastrocnemius', correct: false },
+        { id: 'popliteus', label: 'Popliteus', correct: true },
+        { id: 'semimembranosus', label: 'Semimembranosus', correct: false },
+      ],
+      highlightIds: ['lateral-meniscus', 'popliteus', 'lateral-collateral-ligament'],
+      explanation: 'The popliteus tendon runs between the lateral meniscus and the lateral collateral ligament. The medial meniscus, by contrast, is fused with its collateral ligament and moves less.',
+      source: 'Wikipedia: Lateral meniscus (read Dec 2026)',
+    },
+    {
+      id: 'link-lcl-nerve',
+      region: 'left-knee',
+      category: 'bone',
+      prompt: 'Which nerve is most at risk when the highlighted ligament is torn with the rest of the posterolateral corner?',
+      markedIds: ['lateral-collateral-ligament'],
+      targetIds: ['common-fibular-nerve'],
+      choices: [
+        { id: 'common-fibular-nerve', label: 'Common fibular nerve', correct: true },
+        { id: 'femoral-nerve', label: 'Femoral nerve', correct: false },
+        { id: 'saphenous-nerve', label: 'Saphenous nerve', correct: false },
+        { id: 'tibial-nerve', label: 'Tibial nerve', correct: false },
+      ],
+      highlightIds: ['lateral-collateral-ligament', 'common-fibular-nerve', 'fibula'],
+      explanation: 'The common fibular nerve winds around the neck of the fibula, just below this ligament. It is injured in at least 13% of posterolateral corner injuries, which can cause foot drop.',
+      source: 'Dean & LaPrade, Curr Rev Musculoskelet Med 2020;13(1):123–132',
+    },
+    {
       id: 'link-hamate-nerve',
       region: 'upper-limb',
       category: 'bone',
@@ -752,6 +813,79 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       explanation:
         'The superior gluteal nerve supplies gluteus medius, gluteus minimus, and TFL; splitting gluteus medius >5 cm above the greater trochanter threatens it, producing a Trendelenburg gait.',
     },
+    // Knee clinical
+    {
+      id: 'clin-acl-tear',
+      region: 'left-knee',
+      refStructureId: 'anterior-cruciate-ligament',
+      category: 'bone',
+      prompt: 'Which structure is torn?',
+      vignette:
+        'A 23-year-old footballer changes direction suddenly without being tackled, feels a pop, and the knee swells within an hour or two. With the knee slightly flexed, the tibia slides forwards on the femur with no firm end point.',
+      choices: [
+        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Positive Lachman test', correct: true },
+        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Posterior sag', correct: false },
+        { id: 'mcl', label: 'Medial collateral ligament', sublabel: 'Valgus laxity', correct: false },
+        { id: 'mm', label: 'Medial meniscus', sublabel: 'Joint-line pain and locking', correct: false },
+      ],
+      highlightIds: ['anterior-cruciate-ligament', 'femur', 'tibia'],
+      explanation:
+        'The anterior cruciate ligament stops the tibia sliding forwards. A sudden turn without contact, a pop and rapid swelling from bleeding are typical, and the Lachman test is the most useful bedside test.',
+    },
+    {
+      id: 'clin-pcl-dashboard',
+      region: 'left-knee',
+      refStructureId: 'posterior-cruciate-ligament',
+      category: 'bone',
+      prompt: 'Which ligament is torn?',
+      vignette:
+        'In a head-on car crash, a front-seat passenger’s flexed knee hits the dashboard. Lying with the hip and knee at 90°, the injured tibia sits further back than the other side.',
+      choices: [
+        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Stops the tibia sliding forwards', correct: false },
+        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Stops the tibia sliding backwards', correct: true },
+        { id: 'lcl', label: 'Lateral collateral ligament', sublabel: 'Resists varus stress', correct: false },
+        { id: 'pl', label: 'Patellar ligament', sublabel: 'Extends the knee', correct: false },
+      ],
+      highlightIds: ['posterior-cruciate-ligament', 'femur', 'tibia'],
+      explanation:
+        'The dashboard drives the tibia backwards on the femur and tears the posterior cruciate ligament, leaving a posterior sag and a positive posterior drawer test.',
+    },
+    {
+      id: 'clin-mcl-valgus',
+      region: 'left-knee',
+      refStructureId: 'medial-collateral-ligament',
+      category: 'bone',
+      prompt: 'Which ligament is injured, and which structure is attached to its deep surface?',
+      vignette:
+        'A rugby player is tackled from the outer side of the knee. There is tenderness along the medial joint line, and the joint opens on valgus stress at 30° of flexion but not in full extension.',
+      choices: [
+        { id: 'lcl-lm', label: 'Lateral collateral ligament', sublabel: 'Attached to the lateral meniscus', correct: false },
+        { id: 'mcl-mm', label: 'Medial collateral ligament', sublabel: 'Attached to the medial meniscus', correct: true },
+        { id: 'mcl-lm', label: 'Medial collateral ligament', sublabel: 'Attached to the lateral meniscus', correct: false },
+        { id: 'acl-mm', label: 'Anterior cruciate ligament', sublabel: 'Attached to the patella', correct: false },
+      ],
+      highlightIds: ['medial-collateral-ligament', 'medial-meniscus'],
+      explanation:
+        'A blow to the outer side of the knee forces it into valgus and strains the medial collateral ligament. Its deep surface is attached to the medial meniscus, so the two can be injured together.',
+    },
+    {
+      id: 'clin-meniscus-locked',
+      region: 'left-knee',
+      refStructureId: 'medial-meniscus',
+      category: 'bone',
+      prompt: 'Which injury best explains the locked knee?',
+      vignette:
+        'A 30-year-old twists a loaded, bent knee. It is painful along the medial joint line and cannot be fully straightened, even passively. The Lachman and posterior drawer tests are normal.',
+      choices: [
+        { id: 'bucket', label: 'Bucket-handle tear of the medial meniscus', sublabel: 'Fragment displaced into the joint', correct: true },
+        { id: 'acl', label: 'Anterior cruciate ligament tear', sublabel: 'Tibia slides forwards', correct: false },
+        { id: 'pl', label: 'Patellar ligament rupture', sublabel: 'Active extension lost', correct: false },
+        { id: 'lcl', label: 'Lateral collateral ligament tear', sublabel: 'Varus laxity', correct: false },
+      ],
+      highlightIds: ['medial-meniscus', 'medial-collateral-ligament'],
+      explanation:
+        'A long vertical tear lets the inner part of the meniscus flip into the middle of the joint and block extension. Only the outer 10–30% of the meniscus has a direct blood supply, so repair works best for tears near the edge.',
+    },
     // Head & neck clinical
     {
       id: 'clin-pterion-mma',
@@ -995,7 +1129,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
 
   // Tag sub-regions automatically so filtering Left hand, Knee, Left foot, Brain, Pelvis & perineum, or Back & spine returns every relevant question
   const handIds = new Set(['scaphoid', 'hamate', 'abductor-pollicis-brevis', 'deep-ulnar-nerve']);
-  const kneeIds = new Set(['patella', 'patellar-ligament', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve']);
+  const kneeIds = new Set([
+    'patella', 'patellar-ligament', 'anterior-cruciate-ligament', 'posterior-cruciate-ligament', 'medial-meniscus', 'lateral-meniscus',
+    'medial-collateral-ligament', 'lateral-collateral-ligament', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve',
+  ]);
   const footIds = new Set(['talus', 'calcaneus', 'navicular-bone', 'metatarsals-foot-arch', 'dorsalis-pedis-artery']);
   const pelvisIds = new Set(['pudendal-nerve', 'levator-ani', 'urinary-bladder', 'prostate', 'testis', 'internal-iliac-artery', 'hip-bone-pelvis']);
   const brainIds = new Set(['pituitary-gland', 'circle-of-willis', 'dural-venous-sinuses', 'brainstem', 'ventricular-system', 'middle-meningeal-artery', 'middle-cerebral-artery', 'optic-nerve', 'oculomotor-nerve', 'cavernous-sinus']);

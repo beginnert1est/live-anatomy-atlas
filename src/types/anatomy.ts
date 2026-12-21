@@ -136,7 +136,7 @@ export const CURATED_REGIONS: Array<{ id: CuratedRegionId; label: string; shortL
   { id: 'back-spine', label: 'Back & spine', shortLabel: 'Back & spine' },
 ];
 
-export type StructureType = 'muscle' | 'nerve' | 'artery' | 'vein' | 'bone' | 'ligament' | 'lymph' | 'organ';
+export type StructureType = 'muscle' | 'nerve' | 'artery' | 'vein' | 'bone' | 'ligament' | 'cartilage' | 'lymph' | 'organ';
 
 export type ReviewStatus = 'draft' | 'reviewed';
 
@@ -173,6 +173,8 @@ export type DetailField =
   | 'injury_deficit'
   | 'territory'
   | 'anastomoses'
+  | 'blood_supply'
+  | 'clinical_tests'
   | 'landmarks'
   | 'articulations'
   | 'surgical_notes'

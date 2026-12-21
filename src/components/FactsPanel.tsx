@@ -62,6 +62,8 @@ const FIELD_LABELS: Record<DetailField, string> = {
   injury_deficit: 'Injury & deficit',
   territory: 'Territory',
   anastomoses: 'Anastomoses',
+  blood_supply: 'Blood supply',
+  clinical_tests: 'Testing',
   landmarks: 'Landmarks',
   articulations: 'Articulations',
   surgical_notes: 'In surgery',
@@ -133,6 +135,12 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           label: 'Ligaments',
           dotColor: '#ABA08A',
           items: filteredDirectoryRecords.filter((r) => r.type === 'ligament'),
+        },
+        {
+          key: 'cartilage',
+          label: 'Cartilage',
+          dotColor: '#9DBAC6',
+          items: filteredDirectoryRecords.filter((r) => r.type === 'cartilage'),
         },
         {
           key: 'organ',
