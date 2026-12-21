@@ -24,7 +24,7 @@ const LATERAL_PTERYGOID = [
 ];
 
 const TEETH = ['Upper', 'Lower'].flatMap((jaw) =>
-  ['medial incisor', 'lateral incisor', 'canine', 'first premolar', 'second premolar', 'first molar tooth', 'second molar tooth'].map(
+  ['medial incisor', 'lateral incisor', 'canine', 'first premolar', 'second premolar', 'first molar tooth', 'second molar tooth', 'third molar tooth'].map(
     (tooth) => `${jaw} ${tooth}`
   )
 );
@@ -82,8 +82,8 @@ export const SEARCH_TERMS: SearchTerm[] = [
     label: 'Larynx',
     terms: ['voice box', 'voicebox'],
     records: ['thyroid-cricoid-cartilage'],
-    meshes: ['Arytenoid cartilage', 'Corniculate cartilage', 'Epiglottis', 'Vocal fold'],
-    note: 'Its cartilages and the vocal folds',
+    meshes: ['Arytenoid cartilage', 'Corniculate cartilage', 'Epiglottis', 'Vocal fold', 'Vestibular fold'],
+    note: 'Its cartilages and the true and false vocal folds',
   },
   {
     label: 'Adenoids',
@@ -137,7 +137,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
   { label: 'Funny bone', terms: [], records: ['ulnar-nerve'], focus: ['Articular capsule of elbow joint'], note: 'Ulnar nerve at the elbow' },
   { label: 'Extensor compartments of wrist', terms: ['extensor compartments', 'dorsal compartments of wrist'], meshes: EXTENSOR_SHEATHS, note: 'All six compartments' },
   { label: 'Radial bursa', terms: [], meshes: ['Tendon sheath of flexor pollicis longus'], note: 'Tendon sheath of flexor pollicis longus' },
-  { label: 'Finger pulleys', terms: ['flexor pulleys', 'cruciate pulleys', 'cruciform pulleys'], meshes: ['Cruciform part of fibrous sheath of digit of hand'], note: 'Some of the cruciate pulleys only; the annular ones are not in the model' },
   { label: 'Biceps tendon sheath', terms: ['bicipital groove sheath'], meshes: ['Intertubercular tendon sheath'], note: 'Intertubercular tendon sheath' },
   // Lower limb
   {

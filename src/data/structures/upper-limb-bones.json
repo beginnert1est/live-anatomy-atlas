@@ -965,6 +965,13 @@
         "source": "Wikipedia: Carpal tunnel",
         "status": "draft",
         "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "About 2 mm thick on average, with a range of 1.3 to 3.0 mm.",
+        "source": "Pacek et al., Hand (N Y) 2010;5(2):135–140",
+        "status": "draft",
+        "reviewed_by": null
       }
     ]
   },
@@ -1242,7 +1249,6 @@
     "region": "upper-limb",
     "meshes": [
       "Synovial sheaths of digits of hand",
-      "Cruciform part of fibrous sheath of digit of hand",
       "Tendon sheath of flexor pollicis longus"
     ],
     "facts": [],
@@ -1263,7 +1269,7 @@
       },
       {
         "field": "injury_deficit",
-        "text": "Infection can quickly cost the finger its function. In trigger finger, the tendon catches at a narrowed A1 pulley, where a nodule can often be felt.",
+        "text": "Infection can quickly cost the finger its function. In trigger finger, the tendon catches at a narrowed [[finger-pulleys|A1 pulley]], where a nodule can often be felt.",
         "source": "Wikipedia: Kanavel's cardinal signs; Trigger finger",
         "status": "draft",
         "reviewed_by": null
@@ -1584,6 +1590,115 @@
         "field": "landmarks",
         "text": "The tendon has its own canal through the lateral part of the [[flexor-retinaculum-wrist|flexor retinaculum]], and runs in a groove on the [[trapezium|trapezium]].",
         "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "finger-pulleys",
+    "type": "ligament",
+    "name": "Finger flexor pulleys",
+    "latinName": "Partes anulares et cruciformes vaginarum fibrosarum digitorum manus",
+    "synonyms": [
+      "flexor pulleys",
+      "annular pulleys",
+      "cruciate pulleys",
+      "cruciform pulleys",
+      "A1 pulley",
+      "A2 pulley",
+      "A4 pulley",
+      "trigger finger",
+      "climber's finger"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "A1 pulley of fingers of hand",
+      "A2 pulley of fingers of hand",
+      "A3 pulley of fingers of hand",
+      "A4 pulley of fingers of hand",
+      "A5 pulley of fingers of hand",
+      "C1 pulley of fingers of hand",
+      "C2 pulley of fingers of hand",
+      "C3 pulley of fingers of hand"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Five ring-shaped (annular) pulleys, A1 to A5, and three crossed (cruciform) ones, C1 to C3, lie over the flexor tendon sheath from the neck of the metacarpal to the last finger joint.",
+        "source": "Doyle, J Hand Surg Am 1988;13(4):473–484",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "attachments",
+        "text": "From the palm outwards the order is A1, A2, C1, A3, C2, A4, C3, A5. The longest is A2, at about 16 mm on average, then A1 (9 mm) and A4 (8 mm).",
+        "source": "De Las Heras et al., J Anat 2024;245(1):126–137",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "A1, A2 and A4 were present in all 192 fingers of one dissection study, A3 in 90%, C1 in 76%, A5 in 52%, C3 in 40% and C2 in 14%. The atlas shows all of them.",
+        "source": "De Las Heras et al., J Anat 2024;245(1):126–137",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "In trigger finger, the tendon and the A1 pulley are thickened and the tendon catches. Climber's finger is an overuse injury, usually of the A2 or A4 pulley of the middle or ring finger.",
+        "source": "Wikipedia: Trigger finger; Climber's finger",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Trigger finger is treated with steroid injection or by dividing the A1 pulley.",
+        "source": "Wikipedia: Trigger finger",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thumb-pulleys",
+    "type": "ligament",
+    "name": "Thumb flexor pulleys",
+    "latinName": "Vagina fibrosa pollicis",
+    "synonyms": [
+      "A1 pulley of thumb",
+      "oblique pulley",
+      "variable annular pulley",
+      "trigger thumb"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "A1 pulley of thumb",
+      "Variable annular pulley of thumb",
+      "Oblique pulley of thumb",
+      "A2 pulley of thumb"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Four pulleys hold down the tendon of [[flexor-pollicis-longus|flexor pollicis longus]]: A1, the variable annular pulley, the oblique pulley and A2. Each is about 5 to 6 mm long.",
+        "source": "Gnanasekaran et al., Anat Cell Biol 2018;51(2):71–77",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Trigger thumb is caused by thickening at the A1 pulley. The thumb and ring finger are the digits most often affected.",
+        "source": "Wikipedia: Trigger finger",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Release with a needle through the skin is avoided in the thumb, because its digital nerves are at greater risk.",
+        "source": "Wikipedia: Trigger finger",
         "status": "draft",
         "reviewed_by": null
       }

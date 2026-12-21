@@ -33,7 +33,7 @@ REBUILT = {
         at=(17.8, 2.1, 132.6), facing=(-0.89, -0.37, -0.25), up=(0, 0, 1), size=(1.0, 2.4, 0.25), base=("Humerus.l",)
     ),
     "Deep infrapatellar bursa": dict(
-        at=(8.4, 1.0, 40.75), facing=(0, -1, 0.12), up=(0, 0, 1), size=(2.0, 1.3, 0.3), base=("Tibia.l",),
+        at=(8.4, 1.0, 40.62), facing=(0, -1, 0.12), up=(0, 0, 1), size=(2.3, 0.85, 0.25), base=("Tibia.l",),
         under=("Patellar ligament.l",),
     ),
     "Subcutaneous trochanteric bursa": dict(

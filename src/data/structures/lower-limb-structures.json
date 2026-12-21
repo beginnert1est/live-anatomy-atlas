@@ -3775,6 +3775,13 @@
         "source": "Wikipedia: Infrapatellar bursitis",
         "status": "draft",
         "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "The deep bursa was present in all 50 knees in one dissection study, but was seen on only 68% of 213 routine MRI scans.",
+        "source": "LaPrade, Am J Sports Med 1998;26(1):129–132; Aydingoz et al., J Comput Assist Tomogr 2004;28(4):557–561",
+        "status": "draft",
+        "reviewed_by": null
       }
     ]
   },

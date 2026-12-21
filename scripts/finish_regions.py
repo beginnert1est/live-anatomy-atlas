@@ -40,10 +40,16 @@ BUILT_REGIONS = {
     "Anterior leaflet of left atrioventricular valve": ["thorax"],
     "Superior papillary muscle of left ventricle": ["thorax"],
     "Anterior leaflet of right atrioventricular valve": ["thorax"],
+    "Right lymphatic duct": ["head-neck"],
+    "Vestibular fold": ["head-neck"],
+    "Upper third molar tooth": ["head-neck"],
+    "Lower third molar tooth": ["head-neck"],
+    "Anterior branch of recurrent laryngeal nerve": ["head-neck"],
+    "Posterior branch of recurrent laryngeal nerve": ["head-neck"],
     "Conus elasticus": ["head-neck"],  # renamed, not built
 }
 
-# Bursae and tendon sheaths, which that inventory does not list either. "arm" and "leg" are the limb alone.
+# Bursae, tendon sheaths and pulleys, which that inventory does not list either. "arm" and "leg" are the limb alone.
 BURSAE_AND_SHEATHS = {
     "arm": (
         "Bicipitoradial bursa",
@@ -59,7 +65,18 @@ BURSAE_AND_SHEATHS = {
         "Subtendinous bursa of triceps brachii muscle",
     ),
     "hand": (
-        "Cruciform part of fibrous sheath of digit of hand",
+        "A1 pulley of fingers of hand",
+        "A2 pulley of fingers of hand",
+        "A3 pulley of fingers of hand",
+        "A4 pulley of fingers of hand",
+        "A5 pulley of fingers of hand",
+        "C1 pulley of fingers of hand",
+        "C2 pulley of fingers of hand",
+        "C3 pulley of fingers of hand",
+        "A1 pulley of thumb",
+        "Variable annular pulley of thumb",
+        "Oblique pulley of thumb",
+        "A2 pulley of thumb",
         "Synovial sheaths of digits of hand",
         "Tendon sheath of abductor pollicis longus and extensor pollicis brevis",
         "Tendon sheath of extensor carpi radialis longus and brevis",

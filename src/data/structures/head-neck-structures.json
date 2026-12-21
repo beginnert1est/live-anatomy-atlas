@@ -776,7 +776,9 @@
     "latinName": "Nervus laryngeus recurrens",
     "synonyms": ["RLN", "recurrent nerve", "inferior laryngeal nerve"],
     "region": "head-neck",
-    "meshes": ["Recurrent laryngeal nerve"],
+    "meshes": ["Recurrent laryngeal nerve",
+      "Anterior branch of recurrent laryngeal nerve",
+      "Posterior branch of recurrent laryngeal nerve"],
     "facts": [
       {
         "relation": "continuation_of",
@@ -820,6 +822,13 @@
         "field": "variants",
         "text": "In about 1 in 100–200 people the right nerve is non-recurrent. This usually goes with a right subclavian artery that arises from the left side of the aorta and crosses behind the oesophagus.",
         "source": "Wikipedia: Recurrent laryngeal nerve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "About half divide into two before entering the larynx, most often 1 to 2 cm below the cricothyroid joint. The atlas shows this pattern. The front branch carries almost all the motor fibres: testing gave a motor signal in 99.9% of front branches, against 1.5% of back branches.",
+        "source": "Henry et al., Langenbecks Arch Surg 2016;401(7):913–923",
         "status": "draft",
         "reviewed_by": null
       }
@@ -3834,6 +3843,132 @@
         "field": "surgical_notes",
         "text": "Its variability matters when raising temporoparietal fascia flaps, used to rebuild the ear and face.",
         "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "vestibular-folds",
+    "type": "organ",
+    "name": "False vocal cords",
+    "latinName": "Plicae vestibulares",
+    "synonyms": [
+      "vestibular folds",
+      "ventricular folds",
+      "false vocal folds",
+      "superior vocal cords",
+      "false cords"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Vestibular fold"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Each fold runs from the angle of the thyroid cartilage, just below the epiglottis, back to the arytenoid cartilage a little above the vocal process.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "They lie above the [[vocal-folds|vocal cords]]. The space between the two on each side is the laryngeal ventricle.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "They help to keep food and drink out of the airway during swallowing, and play little part in normal speech.",
+        "source": "Wikipedia: Vestibular fold",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "third-molars",
+    "type": "organ",
+    "name": "Third molars (wisdom teeth)",
+    "latinName": "Dentes serotini",
+    "synonyms": [
+      "wisdom teeth",
+      "wisdom tooth",
+      "third molar",
+      "M3"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Upper third molar tooth",
+      "Lower third molar tooth"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Usually come through between 17 and 21 years. They are the teeth most often impacted.",
+        "source": "Wikipedia: Wisdom tooth",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "In one study of 176 extracted teeth, 61% of the upper ones had three roots and 74% of the lower ones had two.",
+        "source": "Hadziabdic et al., Acta Med Acad 2023;52(2):77–87",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Pericoronitis is inflammation of the gum around the crown. It usually affects a lower third molar that has only partly come through.",
+        "source": "Wikipedia: Pericoronitis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Removing a lower one can injure the inferior alveolar nerve, which numbs the lower lip and chin. Reported rates run from 0.04% to 5%. The lingual nerve is also at risk. If the risk is high, the roots can be left in place (coronectomy).",
+        "source": "Wikipedia: Impacted wisdom teeth",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-lymphatic-duct",
+    "type": "lymph",
+    "name": "Right lymphatic duct",
+    "latinName": "Ductus lymphaticus dexter",
+    "synonyms": [
+      "right thoracic duct"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Right lymphatic duct"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Drains the right side of the head, neck and thorax and the right arm, through the right jugular, subclavian and bronchomediastinal trunks. The [[thoracic-duct|thoracic duct]] drains the rest of the body.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918; Wikipedia: Right lymphatic duct",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "About 1.25 cm long. It runs along the medial border of [[scalenus-anterior|scalenus anterior]] at the root of the neck and ends where the right [[subclavian-vein|subclavian]] and [[internal-jugular-vein|internal jugular]] veins meet. Two valves guard its opening.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "The three trunks do not always join, so there may be no single duct. CT showed one in 120 of 187 patients (64%), with an average diameter of 4 mm.",
+        "source": "Kammerer et al., Head Face Med 2016;12:15; Wikipedia: Right lymphatic duct",
         "status": "draft",
         "reviewed_by": null
       }

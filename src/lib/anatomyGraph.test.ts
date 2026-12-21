@@ -58,6 +58,12 @@ describe('structures built for the atlas', () => {
   it.each([
     ['Recurrent laryngeal nerve.l', 'recurrent-laryngeal-nerve'],
     ['Thoracic duct', 'thoracic-duct'],
+    ['Right lymphatic duct', 'right-lymphatic-duct'],
+    ['Anterior branch of recurrent laryngeal nerve.r', 'recurrent-laryngeal-nerve'],
+    ['Vestibular fold.l', 'vestibular-folds'],
+    ['Lower third molar tooth.r', 'third-molars'],
+    ['A2 pulley of fingers of hand.l', 'finger-pulleys'],
+    ['A2 pulley of thumb.l', 'thumb-pulleys'],
     ['Cystic duct', 'cystic-duct'],
     ['Left hepatic duct', 'hepatic-ducts'],
     ['Bile duct', 'bile-duct'],

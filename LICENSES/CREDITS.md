@@ -10,10 +10,13 @@ The code and the 3D models have separate licences. The code may be used commerci
   - Commit: `4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97`
   - SHA-256: `e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736`
   - Licence: **CC BY-SA 4.0** for core whole-body models, except the non-commercial models below.
-  - Adapted for this atlas: exported by layer and region, and compressed for the web. The patellar ligament was rebuilt and the lower ends of the quadriceps muscles trimmed to match, with the quadriceps tendon separated from them. Four bursae and the flexor retinaculum on each side were rebuilt because they were in the wrong place. The masseter and pterygoid muscles were thickened, the maxillary sinuses enlarged, and tendon marked on seven more muscles on each side. The vagus nerves were rerouted and the bile duct was widened and separated from the cystic duct. The olecranon bursae, vocal ligaments, vocal folds, adenoid, recurrent laryngeal nerves, thoracic duct, hepatic ducts, pericardium, anterior mitral and tricuspid leaflets and second papillary muscle of the left ventricle were added. The bowel was divided into its named parts and the conus elasticus renamed (see `KNOWN_MODEL_ISSUES.md`).
+  - Adapted for this atlas: exported by layer and region, and compressed for the web. The patellar ligament was rebuilt and the lower ends of the quadriceps muscles trimmed to match, with the quadriceps tendon separated from them. Four bursae and the flexor retinaculum on each side were rebuilt because they were in the wrong place. The masseter and pterygoid muscles were thickened, the maxillary sinuses enlarged, and tendon marked on seven more muscles on each side. The vagus nerves were rerouted and the bile duct was widened and separated from the cystic duct. The olecranon bursae, vocal ligaments, vocal folds, adenoid, recurrent laryngeal nerves, thoracic duct, right lymphatic duct, vestibular folds, third molars, finger and thumb pulleys, hepatic ducts, pericardium, anterior mitral and tricuspid leaflets and second papillary muscle of the left ventricle were added. The bowel was divided into its named parts and the conus elasticus renamed (see `KNOWN_MODEL_ISSUES.md`).
 - Non-commercial models included via Z-Anatomy:
   - "Anatomy of the Inner Ear", University of Dundee School of Medicine: **CC BY-NC-SA 4.0**
   - "Kidney", Lissie Cowley: **CC BY-NC 4.0**
+- Other models that Z-Anatomy lists as references:
+  - "Cranial Nerves and Foramina", University of Dundee, Centre for Anatomy and Human Identification: **CC BY 4.0**
+  - "Brainder" and "White matter", University of Washington
 - **BodyParts3D**, © The Database Center for Life Science (DBCLS), attributed via Z-Anatomy.
 
 ## CT Scan
