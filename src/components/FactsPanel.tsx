@@ -131,9 +131,9 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         },
         {
           key: 'ligament',
-          label: 'Ligaments',
+          label: 'Ligaments & tendons',
           dotColor: '#ABA08A',
-          items: filteredDirectoryRecords.filter((r) => r.type === 'ligament'),
+          items: filteredDirectoryRecords.filter((r) => r.type === 'ligament' || r.type === 'tendon'),
         },
         {
           key: 'cartilage',

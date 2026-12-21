@@ -17,6 +17,8 @@ describe('search', () => {
 
   it.each([
     ['ACL', 'Knee'],
+    ['Quadriceps tendon', 'Knee'],
+    ['Quadriceps tendon', 'Tendon'],
     ['Articular capsule of knee joint', 'Knee'],
     ['Scaphoid', 'Hand'],
     ['Talus', 'Foot'],

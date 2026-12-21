@@ -389,6 +389,7 @@ export default function App() {
         const layerMap: Record<string, LayerId> = {
           bone: 'bones',
           ligament: 'ligaments',
+          tendon: 'ligaments',
           cartilage: 'cartilage',
           muscle: 'muscles',
           artery: 'arteries',

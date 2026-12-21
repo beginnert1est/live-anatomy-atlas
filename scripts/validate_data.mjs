@@ -80,7 +80,7 @@ const KNEE_SCOPE = [
   { concept: 'lateral meniscus', baseNames: ['Lateral meniscus'], core: true },
   { concept: 'popliteal artery', baseNames: ['Popliteal artery'], core: true },
   { concept: 'common fibular nerve', baseNames: ['Common fibular nerve'], core: true },
-  { concept: 'quadriceps tendon', baseNames: ['Quadriceps tendon'], core: false },
+  { concept: 'quadriceps tendon', baseNames: ['Quadriceps tendon'], core: true },
   { concept: 'rectus femoris', baseNames: ['Rectus femoris muscle'], core: false },
   { concept: 'vastus medialis', baseNames: ['Vastus medialis muscle'], core: false },
   { concept: 'vastus lateralis', baseNames: ['Vastus lateralis muscle'], core: false },

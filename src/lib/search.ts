@@ -146,7 +146,7 @@ function buildIndex(): IndexEntry[] {
     const region = getLabelRegion(meshes, rec.region);
     // The brain and cord are filed as nerves in the source data
     const isNerve = rec.type === 'nerve' && /nerve/i.test(rec.name);
-    const kind = isNerve ? 'Nerve' : layer ? KIND[layer] : '';
+    const kind = isNerve ? 'Nerve' : rec.type === 'tendon' ? 'Tendon' : layer ? KIND[layer] : '';
     index.push({
       result: {
         key: `record-${rec.id}`,

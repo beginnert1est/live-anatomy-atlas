@@ -33,6 +33,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import finish_regions
 import patellar_ligament
+import quadriceps_tendon
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT_LUL_DIR = os.path.join(REPO_ROOT, "public", "models", "upper-limb-left")
@@ -339,7 +340,7 @@ def merge_into_manifest(new, only):
         elif s["layer"] in fresh:
             merged += fresh.pop(s["layer"])
     for s in merged:
-        if "regions" not in s and s["originalName"] in regions:
+        if s["originalName"] in regions:
             s["regions"] = regions[s["originalName"]]
     old["structures"] = merged
     tier = old["tiers"]["body-rest"]
@@ -433,6 +434,7 @@ def main():
     bpy.context.view_layer.update()
     body_by_layer["ligaments"] += patellar_ligament.build_ligaments(bpy.context.evaluated_depsgraph_get())
     patellar_ligament.trim_quadriceps()
+    body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()
 
     if only:
         lul_by_layer = {k: [] for k in ALL_LAYERS}
@@ -593,7 +595,7 @@ def main():
                     "tier": "body-rest",
                 }
             )
-            if strip_side_suffix(src.name) == patellar_ligament.NAME:
+            if strip_side_suffix(src.name) in (patellar_ligament.NAME, quadriceps_tendon.NAME):
                 # Not in the Z-Anatomy inventory that tag_regions.py reads
                 manifest["structures"][-1]["regions"] = ["lower-limbs"]
 

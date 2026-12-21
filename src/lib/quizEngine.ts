@@ -9,6 +9,7 @@ import {
 import type {
   AnatomyStructureRecord,
   CuratedRegionId,
+  DetailField,
   QuizCategoryFilter,
   QuizModeFilter,
   QuizQuestion,
@@ -17,7 +18,7 @@ import type {
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
-  if (type === 'ligament' || type === 'cartilage') return 'bone';
+  if (type === 'ligament' || type === 'tendon' || type === 'cartilage') return 'bone';
   return type;
 }
 
@@ -681,6 +682,8 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     region: CuratedRegionId;
     subregions?: CuratedRegionId[];
     refStructureId: string;
+    /** Field of the reference structure whose source backs the question; the first fact otherwise */
+    sourceField?: DetailField;
     category: Exclude<QuizCategoryFilter, 'all'>;
     prompt: string;
     vignette: string;
@@ -836,9 +839,29 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     },
     // Knee clinical
     {
+      id: 'clin-quadriceps-tendon',
+      region: 'left-knee',
+      refStructureId: 'quadriceps-tendon',
+      sourceField: 'injury_deficit',
+      category: 'bone',
+      prompt: 'Which structure has ruptured?',
+      vignette:
+        'A 62-year-old with diabetes stumbles on the stairs and feels sudden pain at the front of the knee. They cannot straighten it against gravity. There is a gap just above the patella, which sits slightly lower than on the other side.',
+      choices: [
+        { id: 'pl', label: 'Patellar ligament', sublabel: 'Gap below the patella, which rides high', correct: false },
+        { id: 'qt', label: 'Quadriceps tendon', sublabel: 'Gap above the patella, which may sit low', correct: true },
+        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Tibia slides forwards', correct: false },
+        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Tibia sags backwards', correct: false },
+      ],
+      highlightIds: ['quadriceps-tendon', 'patella', 'patellar-ligament'],
+      explanation:
+        'Both ruptures stop the knee being straightened. The gap and the patella tell them apart: above a low patella for the quadriceps tendon, below a high patella for the patellar ligament. Quadriceps tendon tears also tend to happen at an older age.',
+    },
+    {
       id: 'clin-acl-tear',
       region: 'left-knee',
       refStructureId: 'anterior-cruciate-ligament',
+      sourceField: 'clinical_tests',
       category: 'bone',
       prompt: 'Which structure is torn?',
       vignette:
@@ -875,6 +898,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       id: 'clin-mcl-valgus',
       region: 'left-knee',
       refStructureId: 'medial-collateral-ligament',
+      sourceField: 'injury_deficit',
       category: 'bone',
       prompt: 'Which ligament is injured, and which structure is attached to its deep surface?',
       vignette:
@@ -893,6 +917,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       id: 'clin-meniscus-locked',
       region: 'left-knee',
       refStructureId: 'medial-meniscus',
+      sourceField: 'injury_deficit',
       category: 'bone',
       prompt: 'Which injury best explains the locked knee?',
       vignette:
@@ -1131,7 +1156,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
 
   for (const c of clinicalCases) {
     const rec = getStructureById(c.refStructureId);
-    const refFact = rec?.details[0] ?? rec?.facts[0];
+    const refFact = rec?.details.find((d) => d.field === c.sourceField) ?? rec?.details[0] ?? rec?.facts[0];
     if (!rec) continue;
     questions.push({
       id: c.id,

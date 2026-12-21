@@ -23,6 +23,7 @@ KNEE_BASE_NAMES = {
     "Anterior cruciate ligament",
     "Posterior cruciate ligament",
     "Patellar ligament",
+    "Quadriceps tendon",
     "Deep part of tibial collateral ligament",
     "Superficial part of tibial collateral ligament",
     "Fibular collateral ligament",

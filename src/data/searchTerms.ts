@@ -144,10 +144,10 @@ export const SEARCH_TERMS: SearchTerm[] = [
     label: 'Knee joint',
     terms: ['knee'],
     records: [
-      'patella', 'patellar-ligament', 'anterior-cruciate-ligament', 'posterior-cruciate-ligament',
+      'patella', 'quadriceps-tendon', 'patellar-ligament', 'anterior-cruciate-ligament', 'posterior-cruciate-ligament',
       'medial-meniscus', 'lateral-meniscus', 'medial-collateral-ligament', 'lateral-collateral-ligament',
     ],
-    note: 'Patella, patellar ligament, cruciates, menisci and collaterals',
+    note: 'Patella, its tendon and ligament, cruciates, menisci and collaterals',
   },
   { label: 'Cruciate ligaments', terms: ['cruciates'], records: ['anterior-cruciate-ligament', 'posterior-cruciate-ligament'], note: 'Anterior and posterior (ACL and PCL)' },
   { label: 'Menisci', terms: ['meniscus', 'knee cartilage'], records: ['medial-meniscus', 'lateral-meniscus'] },

@@ -61,6 +61,65 @@
     ]
   },
   {
+    "id": "quadriceps-tendon",
+    "type": "tendon",
+    "name": "Quadriceps tendon",
+    "latinName": "Tendo musculi quadricipitis femoris",
+    "synonyms": [
+      "quad tendon",
+      "quadriceps femoris tendon"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Quadriceps tendon"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "The tendons of the four parts of [[quadriceps-femoris|quadriceps femoris]] join. In the usual description, rectus femoris is in front, vastus medialis and lateralis in the middle, and vastus intermedius behind.",
+        "source": "Waligora et al., Clin Orthop Relat Res 2009;467:3297–3306",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper border of the [[patella|patella]]. Below the patella, the pull continues through the [[patellar-ligament|patellar ligament]].",
+        "source": "Waligora et al., Clin Orthop Relat Res 2009;467:3297–3306",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Carries the pull of [[quadriceps-femoris|quadriceps femoris]] to the patella to extend the knee.",
+        "source": "Tandogan et al., EFORT Open Rev 2022;7:384–395",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "The number of layers varies. Only 3 of 20 dissected limbs had the usual three-layer pattern.",
+        "source": "Waligora et al., Clin Orthop Relat Res 2009;467:3297–3306",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Rupture weakens or abolishes active knee extension, often with a gap just above the patella. Weak extension can remain if the retinacula on each side are intact.",
+        "source": "Tandogan et al., EFORT Open Rev 2022;7:384–395",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Tears happen later in life than [[patellar-ligament|patellar ligament]] tears (median age 61, against about 40). Diabetes, obesity, rheumatoid arthritis and corticosteroids raise the risk.",
+        "source": "Tandogan et al., EFORT Open Rev 2022;7:384–395",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "patellar-ligament",
     "type": "ligament",
     "name": "Patellar ligament",
@@ -77,7 +136,7 @@
     "details": [
       {
         "field": "origin",
-        "text": "Apex and adjoining margins of the [[patella|patella]], as the continuation of the tendon of [[quadriceps-femoris|quadriceps femoris]].",
+        "text": "Apex and adjoining margins of the [[patella|patella]], as the continuation of the [[quadriceps-tendon|quadriceps tendon]].",
         "source": "Gray's Anatomy, 42nd ed. (Lower limb: knee)",
         "status": "draft",
         "reviewed_by": null
@@ -829,7 +888,7 @@
       },
       {
         "field": "insertion",
-        "text": "Via quadriceps tendon into the [[patella|patella]] and via the patellar ligament into the tibial tuberosity of the [[tibia|tibia]].",
+        "text": "Via the [[quadriceps-tendon|quadriceps tendon]] into the [[patella|patella]] and via the patellar ligament into the tibial tuberosity of the [[tibia|tibia]].",
         "source": "Gray's Anatomy, 42nd ed. (Thigh: anterior compartment)",
         "status": "draft",
         "reviewed_by": null
