@@ -85,6 +85,8 @@ BURSAE_AND_SHEATHS = {
         "A2 pulley of thumb",
         "Common flexor tendon sheath",
         "Palmar aponeurosis",
+        "Thenar fascia",
+        "Hypothenar fascia",
         "Synovial sheaths of digits of hand",
         "Tendon sheath of abductor pollicis longus and extensor pollicis brevis",
         "Tendon sheath of extensor carpi radialis longus and brevis",
@@ -145,8 +147,9 @@ BURSAE_AND_SHEATHS = {
 }
 BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)
 
-# A forearm muscle whose tendon ends in the hand
-HAND_PASSES_THROUGH = {"Extensor indicis"}
+# A forearm muscle whose tendon ends in the hand, and a nerve that runs from the armpit to the palm.
+# tag_regions.py finds the muscle by its size, but the nerve is too long for that.
+HAND_PASSES_THROUGH = {"Extensor indicis", "Median nerve"}
 
 # Each of these is over 25 cm tall. Every other knee part is under 20 cm.
 KNEE_PASSES_THROUGH = {
@@ -203,6 +206,10 @@ def finish(manifest):
             # The right hand, knee and foot are copied from the left below
             joint = [f"left-{place}"] if place not in ("arm", "leg") and s["side"] == "left" else []
             s["regions"] = sorted([limb, *joint])
+
+    for s in structures:
+        if s["side"] == "left" and s["baseName"] in HAND_PASSES_THROUGH:
+            s["regions"] = sorted({*s["regions"], "left-hand"})
 
     for left, right in SIDED_REGIONS.items():
         bases = {s["baseName"] for s in structures if left in s.get("regions", [])}

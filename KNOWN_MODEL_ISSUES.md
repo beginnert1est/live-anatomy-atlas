@@ -30,7 +30,7 @@ These are off too:
 ## Wrong place or overlapping
 
 - **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
-- **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
+- **Median nerve:** presses up to 1.6 mm into the deep flexor tendons above the wrist, where it comes forward between them. Higher in the forearm it lies up to 2.3 mm inside flexor digitorum profundus, as in the original.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Toe flexor tendons and their sheaths:** the tendons lie up to 1.3 mm inside the toe bones and the sheaths up to 2 mm. The sheaths also overlap the plantar digital veins by up to 2.4 mm.
 - **Inferior extensor retinaculum:** dips up to 3 mm into the navicular and medial cuneiform.
@@ -51,13 +51,14 @@ These are our estimate, not a measurement:
 - The width of the adenoid, and the shape of the bone added around the third molars
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
+- The course of the link between the median and ulnar nerves at the wrist, and where the palmar branch of the ulnar nerve ends
+- The shape of the palmar aponeurosis, and the outlines of the thenar and hypothenar fasciae
 - Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
 
 ## Missing
 
 - **Female reproductive organs:** the model is male.
 - **Small parts of the ankle and toes:** the fibres of the inferior fibular retinaculum between the two fibularis tendons, the fascia that the upper band of the superior one ends in, and the pulleys of the toes.
-- **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
 - **Trunks that form the right lymphatic duct**
 
 ## Tendons shown as muscle

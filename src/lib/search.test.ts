@@ -32,6 +32,8 @@ describe('search', () => {
     ['trigger thumb', 'Thumb flexor pulleys'],
     ['palmar fascia', 'Palmar aponeurosis'],
     ['Dupuytren', 'Palmar aponeurosis'],
+    ['thenar fascia', 'Thenar and hypothenar fasciae'],
+    ['hypothenar fascia', 'Thenar and hypothenar fasciae'],
     ['ulnar bursa', 'Ulnar bursa (common flexor sheath)'],
     ['proper hepatic artery', 'Hepatic artery'],
     ['cystic artery', 'Cystic artery'],

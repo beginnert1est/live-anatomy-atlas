@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { ViewScope } from '../types/anatomy';
 import {
+  areMeshesWithin,
+  getMeshesForBase,
   getScopeForRecord,
   getShownMeshes,
   getStructureById,
@@ -8,6 +10,7 @@ import {
   isMeshInScope,
   MANIFEST,
   resolveHighlights,
+  SHOWN_WHEN_SELECTED,
 } from './anatomyGraph';
 
 const partsIn = (scope: ViewScope) => MANIFEST.structures.filter((m) => isMeshInScope(m.originalName, scope));
@@ -23,6 +26,12 @@ describe('region parts', () => {
     expect(names(right)).toEqual(names(left));
     expect(partsIn(right).every((m) => m.side === 'right')).toBe(true);
     expect(partsIn(both)).toHaveLength(names(left).length * 2);
+  });
+
+  it('show the median nerve in Hand, as a part that passes through', () => {
+    expect(isMeshInScope('Median nerve.l', 'left-hand')).toBe(true);
+    expect(isMeshInScope('Median nerve.r', 'right-hand')).toBe(true);
+    expect(areMeshesWithin(['Median nerve'], 'left-hand')).toBe(false);
   });
 
   it('keep the knee on show when picking a knee structure', () => {
@@ -67,6 +76,8 @@ describe('structures built for the atlas', () => {
     ['A2 pulley of fingers of hand.l', 'finger-pulleys'],
     ['A2 pulley of thumb.l', 'thumb-pulleys'],
     ['Palmar aponeurosis.r', 'palmar-aponeurosis'],
+    ['Thenar fascia.l', 'thenar-hypothenar-fasciae'],
+    ['Hypothenar fascia.r', 'thenar-hypothenar-fasciae'],
     ['Common flexor tendon sheath.l', 'ulnar-bursa'],
     ['Superior fibular retinaculum.l', 'fibular-retinacula'],
     ['Inferior fibular retinaculum.r', 'fibular-retinacula'],
@@ -85,6 +96,12 @@ describe('structures built for the atlas', () => {
     ['Conus elasticus', 'conus-elasticus'],
   ])('%s opens its own facts', (mesh, id) => {
     expect(getStructureForMesh(mesh)?.id).toBe(id);
+  });
+
+  it('hides the parts that would cover others until they are selected', () => {
+    for (const base of SHOWN_WHEN_SELECTED) expect(getMeshesForBase(base).length).toBeGreaterThan(0);
+    expect(SHOWN_WHEN_SELECTED).toContain('Thenar fascia');
+    expect(SHOWN_WHEN_SELECTED).not.toContain('Palmar aponeurosis');
   });
 
   it('light the recurrent laryngeal nerve for posterior cricoarytenoid', () => {
