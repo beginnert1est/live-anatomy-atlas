@@ -24,8 +24,9 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
   // `s` or `m` is the active structure; repeated `also` entries are the rest of a group
   const s = params.get('s');
   const m = params.get('m');
+  const side = params.get('side');
   const active: SelectedItem | null = s
-    ? { kind: 'structure', id: s }
+    ? { kind: 'structure', id: s, ...(side === 'l' || side === 'r' ? { side } : {}) }
     : m
     ? { kind: 'mesh', name: m }
     : null;
@@ -112,8 +113,11 @@ export function buildShareableUrl(opts: {
 }): string {
   const params = new URLSearchParams();
   const active = opts.selection[opts.selection.length - 1];
-  if (active?.kind === 'structure') params.set('s', active.id);
-  else if (active?.kind === 'mesh') params.set('m', active.name);
+  if (active?.kind === 'structure') {
+    params.set('s', active.id);
+    if (active.side) params.set('side', active.side);
+  }
+  if (active?.kind === 'mesh') params.set('m', active.name);
   for (const item of opts.selection.slice(0, -1)) {
     params.append('also', item.kind === 'structure' ? `s:${item.id}` : `m:${item.name}`);
   }

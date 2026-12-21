@@ -28,9 +28,10 @@ import {
   MANIFEST,
   resolveLayer,
   SHOWN_WHEN_SELECTED,
+  getSide,
   stripSide,
 } from '../lib/anatomyGraph';
-import type { CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
+import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { SLICE_AXES } from '../lib/sliceAxes';
@@ -83,10 +84,11 @@ interface AnatomySceneProps {
   highlight: HighlightResolution;
   selectedStructureId: string | null;
   selectedRawMeshName: string | null;
+  selectedSide: BodySide | undefined;
   hoveredMeshName: string | null;
   quizVisual: QuizVisualState;
   cameraPreset: { preset: CameraPreset; seq: number } | null;
-  focusRequest: { structureId: string | null; rawMeshName: string | null; bases?: string[]; seq: number } | null;
+  focusRequest: { structureId: string | null; rawMeshName: string | null; bases?: string[]; side?: BodySide; seq: number } | null;
   initialCamera: CameraSnapshot | null;
   cameraSnapshotRef: React.MutableRefObject<CameraSnapshot | null>;
   showCalloutLabel: boolean;
@@ -423,11 +425,18 @@ const MAX_CAMERA_DISTANCE = 6;
 /** Height in pixels taken by the view buttons at the bottom, including their margin. */
 const VIEW_BUTTONS_HEIGHT = 52;
 
-/** Entries of the given structures to label or zoom to: in the current view, left arm first. */
-function findEntriesToFrame(entries: MeshEntry[], bases: Set<string>, scope: ViewScope): MeshEntry[] {
+/** Entries of the given structures to label or zoom to: in the current view, on the given side, else left arm first. */
+function findEntriesToFrame(
+  entries: MeshEntry[],
+  bases: Set<string>,
+  scope: ViewScope,
+  side?: BodySide
+): MeshEntry[] {
   const all = entries.filter((e) => bases.has(e.baseName));
   const inView = all.filter((e) => isMeshInScope(e.originalName, scope));
   const pool = inView.length > 0 ? inView : all;
+  const sameSide = side ? pool.filter((e) => getSide(e.originalName) === side) : [];
+  if (sameSide.length > 0) return sameSide;
   const leftArm = pool.filter((e) => e.tier === 'upper-limb-left');
   return leftArm.length > 0 ? leftArm : pool;
 }
@@ -827,6 +836,8 @@ const LayerMeshBatch: React.FC<{
   };
 
   const handlePointerMove = (e: ThreeEvent<PointerEvent>) => {
+    // A finger or held button is rotating the view, not pointing at a part
+    if (e.nativeEvent.buttons) return;
     if (!(e.object instanceof THREE.Mesh) || !e.object.visible) return;
     e.stopPropagation();
     const orig = e.object.userData.originalName as string | undefined;
@@ -919,7 +930,7 @@ const AttachmentsOverlay: React.FC<{
     <primitive
       object={rootGroup}
       onPointerMove={(e: ThreeEvent<PointerEvent>) => {
-        if (!(e.object instanceof THREE.Mesh)) return;
+        if (e.nativeEvent.buttons || !(e.object instanceof THREE.Mesh)) return;
         e.stopPropagation();
         const muscle = e.object.userData?.muscleBase as string | undefined;
         const kind = e.object.userData?.attachmentKind as string | undefined;
@@ -1664,6 +1675,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   highlight,
   selectedStructureId,
   selectedRawMeshName,
+  selectedSide,
   hoveredMeshName,
   quizVisual,
   cameraPreset,
@@ -2050,7 +2062,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       targetBases.add(label);
     }
 
-    const matching = findEntriesToFrame(allEntries, targetBases, scope);
+    const matching = findEntriesToFrame(allEntries, targetBases, scope, selectedSide);
     if (matching.length === 0) return null;
 
     const box = new THREE.Box3();
@@ -2068,7 +2080,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       else if (!isOnKeptSide(activeSlice, surfacePoint)) return null;
     }
     return { position: surfacePoint, box, label, sublabel };
-  }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, showCalloutLabel, quizVisual.active]);
+  }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, selectedSide, showCalloutLabel, quizVisual.active]);
 
   const hoveredBases = useMemo(() => {
     const set = new Set<string>();
@@ -2091,7 +2103,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     } else if (focusRequest.rawMeshName) {
       bases.add(stripSide(focusRequest.rawMeshName));
     }
-    const matching = findEntriesToFrame(allEntries, bases, scope);
+    const matching = findEntriesToFrame(allEntries, bases, scope, focusRequest.side);
     if (matching.length === 0) return null;
 
     const box = new THREE.Box3();
@@ -2119,7 +2131,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     // A structure can be several parts: aim for the one its name mentions first, so the plane meets it
     const record = focusRequest.structureId ? getStructureById(focusRequest.structureId) : null;
     const bases = new Set(record?.view?.focus ?? focusRequest.bases ?? record?.meshes ?? [stripSide(focusRequest.rawMeshName ?? '')]);
-    const parts = findEntriesToFrame(allEntries, bases, scope);
+    const parts = findEntriesToFrame(allEntries, bases, scope, focusRequest.side);
     const name = record?.name.toLowerCase() ?? '';
     const mention = (e: MeshEntry) => name.indexOf(e.baseName.toLowerCase());
     const part =

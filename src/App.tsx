@@ -37,6 +37,8 @@ import {
   getSelectionMeshes,
   getShownMeshes,
   getStructureById,
+  getSelectedSide,
+  getSide,
   getStructureForMesh,
   getScopeForRecord,
   isSameSelection,
@@ -60,6 +62,7 @@ import {
   type QuizCategoryFilter,
   type QuizModeFilter,
   type QuizRegionFilter,
+  type BodySide,
   type SelectedItem,
   type SliceState,
   type ViewScope,
@@ -166,6 +169,7 @@ export default function App() {
   const activeItem = selection[selection.length - 1];
   const selectedStructureId = activeItem?.kind === 'structure' ? activeItem.id : null;
   const selectedRawMeshName = activeItem?.kind === 'mesh' ? activeItem.name : null;
+  const selectedSide = getSelectedSide(activeItem);
   const [hoveredMeshName, setHoveredMeshName] = useState<string | null>(null);
   const [hoveredAttachmentLabel, setHoveredAttachmentLabel] = useState<string | null>(null);
 
@@ -220,6 +224,7 @@ export default function App() {
     rawMeshName: string | null;
     /** Zoom to exactly these parts, e.g. one tendon of a muscle */
     bases?: string[];
+    side?: BodySide;
     seq: number;
   } | null>(null);
 
@@ -384,7 +389,8 @@ export default function App() {
   const selectStructureById = useCallback(
     (structureId: string, shouldFocus = true) => {
       setActiveTab('facts');
-      setSelection([{ kind: 'structure', id: structureId }]);
+      // Following a link from a right muscle to its nerve stays on the right
+      setSelection([{ kind: 'structure', id: structureId, side: selectedSide }]);
       const rec = getStructureById(structureId);
       if (rec) {
         moveToScope(getScopeForRecord(rec, scope));
@@ -421,10 +427,10 @@ export default function App() {
         }
       }
       if (shouldFocus) {
-        setFocusRequest((prev) => ({ structureId, rawMeshName: null, seq: (prev?.seq ?? 0) + 1 }));
+        setFocusRequest((prev) => ({ structureId, rawMeshName: null, side: selectedSide, seq: (prev?.seq ?? 0) + 1 }));
       }
     },
-    [scope, moveToScope]
+    [scope, moveToScope, selectedSide]
   );
 
   // A plain link to a space opens like a search for it: seen from its side, with its layers on
@@ -601,7 +607,7 @@ export default function App() {
       }
 
       const item: SelectedItem = rec
-        ? { kind: 'structure', id: rec.id }
+        ? { kind: 'structure', id: rec.id, side: getSide(originalName) }
         : { kind: 'mesh', name: originalName };
       if (activeTab === 'facts' && (additive || selectSeveral)) {
         if (selection.some((x) => isSameSelection(x, item))) {
@@ -719,7 +725,9 @@ export default function App() {
     const items: SelectedItem[] = [];
     for (const { mesh } of parts) {
       const rec = getStructureForMesh(mesh);
-      const item: SelectedItem = rec ? { kind: 'structure', id: rec.id } : { kind: 'mesh', name: mesh };
+      const item: SelectedItem = rec
+        ? { kind: 'structure', id: rec.id, side: getSide(mesh) }
+        : { kind: 'mesh', name: mesh };
       if (!items.some((x) => isSameSelection(x, item))) items.push(item);
     }
     setActiveTab('facts');
@@ -1112,6 +1120,7 @@ export default function App() {
                   highlight={highlight}
                   selectedStructureId={selectedStructureId}
                   selectedRawMeshName={selectedRawMeshName}
+                  selectedSide={selectedSide}
                   hoveredMeshName={hoveredMeshName}
                   quizVisual={quizVisual}
                   cameraPreset={cameraPreset}

@@ -288,6 +288,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
           if (part) onSelectMesh(part.originalName, part.baseName, e.nativeEvent.shiftKey);
         }}
         onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+          if (e.nativeEvent.buttons) return;
           e.stopPropagation();
           const name = partAt(e)?.originalName ?? null;
           if (!name || name === hoveredName.current) return;

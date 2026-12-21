@@ -18,6 +18,7 @@ import type {
   LayerId,
   RelationFact,
   RelationKind,
+  BodySide,
   SelectedItem,
   ViewScope,
 } from '../types/anatomy';
@@ -207,6 +208,14 @@ export function getStructureById(id: string | null | undefined): AnatomyStructur
 export function getStructureForMesh(originalName: string, baseName?: string): AnatomyStructureRecord | null {
   const b = baseName ?? stripSide(originalName);
   return recordByMeshBaseName.get(b) ?? recordByMeshBaseName.get(originalName) ?? null;
+}
+
+export function getSide(meshName: string): BodySide | undefined {
+  return meshName.endsWith('.l') ? 'l' : meshName.endsWith('.r') ? 'r' : undefined;
+}
+
+export function getSelectedSide(item: SelectedItem | undefined): BodySide | undefined {
+  return item?.kind === 'mesh' ? getSide(item.name) : item?.side;
 }
 
 export function isSameSelection(a: SelectedItem, b: SelectedItem): boolean {

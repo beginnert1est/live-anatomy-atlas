@@ -9,9 +9,12 @@ export type LayerId =
   | 'lymphatics'
   | 'organs';
 
+export type BodySide = 'l' | 'r';
+
 /** One selected structure: a curated record, or a model part without a facts page. */
 export type SelectedItem =
-  | { kind: 'structure'; id: string }
+  /** `side` is the side that was pressed. Both sides light up, and the label points to this one. */
+  | { kind: 'structure'; id: string; side?: BodySide }
   | { kind: 'mesh'; name: string };
 
 export type ViewScope =
