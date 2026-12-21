@@ -32,10 +32,6 @@ const RIBS = ['Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'
   (n) => `${n} rib`
 );
 
-const TROCHANTERIC_BURSAE = [
-  'Trochanteric bursa of gluteus maximus muscle', 'Trochanteric bursa of gluteus medius muscle',
-  'Trochanteric bursa of gluteus minimus muscle', 'Subcutaneous trochanteric bursa',
-];
 const EXTENSOR_SHEATHS = [
   'Tendon sheath of abductor pollicis longus and extensor pollicis brevis', 'Tendon sheath of extensor carpi radialis longus and brevis',
   'Tendon sheath of extensor pollicis longus', 'Tendon sheath of extensor digitorum and extensor indicis',
@@ -58,16 +54,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     records: ['masseter', 'temporalis'],
     meshes: ['Medial pterygoid muscle', ...LATERAL_PTERYGOID],
     note: 'Masseter, temporalis and the pterygoids',
-  },
-  { label: 'Lateral pterygoid', terms: ['lateral pterygoid muscle'], meshes: LATERAL_PTERYGOID, note: 'Both heads' },
-  {
-    label: 'Temporomandibular joint (TMJ)',
-    terms: ['TMJ', 'temporomandibular joint', 'jaw joint'],
-    meshes: [
-      'Articular capsule of temporomandibular joint',
-      'Articular disc of temporomandibular joint',
-      'Lateral temporomandibular ligament',
-    ],
   },
   {
     label: 'Maxillary sinus',
@@ -100,12 +86,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Its cartilages and the vocal folds',
   },
   {
-    label: 'Vocal cords',
-    terms: ['vocal cord', 'true vocal cords', 'vocal folds', 'glottis'],
-    meshes: ['Vocal fold', 'Vocal ligament'],
-    note: 'Vocal folds and ligaments, built for this atlas',
-  },
-  {
     label: 'Adenoids',
     terms: ['adenoid', 'pharyngeal tonsil', 'nasopharyngeal tonsil'],
     meshes: ['Pharyngeal tonsil (adenoid)'],
@@ -128,7 +108,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     terms: ['glenohumeral joint', 'shoulder'],
     meshes: ['Articular capsule of glenohumeral joint', 'Glenoid labrum'],
   },
-  { label: 'AC joint', terms: ['acromioclavicular joint', 'ACJ'], meshes: ['Articular capsule of acromioclavicular joint', 'Acromioclavicular ligament'] },
   {
     label: 'Elbow joint',
     terms: ['elbow'],
@@ -149,11 +128,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Flexor retinaculum, median nerve and flexor tendons',
   },
   {
-    label: 'Flexor retinaculum of wrist',
-    terms: ['transverse carpal ligament', 'roof of carpal tunnel'],
-    meshes: ['Flexor retinaculum of wrist'],
-  },
-  {
     label: 'Cubital fossa',
     terms: ['antecubital fossa', 'elbow pit'],
     records: ['biceps-brachii', 'brachial-artery', 'median-nerve'],
@@ -161,32 +135,11 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Its contents: biceps tendon, brachial artery and median nerve',
   },
   { label: 'Funny bone', terms: [], records: ['ulnar-nerve'], focus: ['Articular capsule of elbow joint'], note: 'Ulnar nerve at the elbow' },
-  { label: 'Subacromial bursa', terms: ['subacromial bursitis', 'shoulder bursitis', 'subacromial-subdeltoid bursa'], meshes: ['Subacromial bursa', 'Subdeltoid bursa'], note: 'Shown with the subdeltoid bursa' },
-  { label: 'Olecranon bursa', terms: ['olecranon bursitis', "student's elbow", 'elbow bursa', 'elbow bursitis'], meshes: ['Subcutaneous olecranon bursa'], note: 'Subcutaneous olecranon bursa, built for this atlas' },
-  {
-    label: 'First extensor compartment',
-    terms: ["de Quervain's tenosynovitis", "de Quervain's", 'de Quervain'],
-    meshes: ['Tendon sheath of abductor pollicis longus and extensor pollicis brevis'],
-    note: 'Sheath of abductor pollicis longus and extensor pollicis brevis',
-  },
-  { label: 'Extensor tendon sheaths of wrist', terms: ['extensor compartments', 'dorsal compartments of wrist'], meshes: EXTENSOR_SHEATHS, note: 'All six compartments' },
+  { label: 'Extensor compartments of wrist', terms: ['extensor compartments', 'dorsal compartments of wrist'], meshes: EXTENSOR_SHEATHS, note: 'All six compartments' },
   { label: 'Radial bursa', terms: [], meshes: ['Tendon sheath of flexor pollicis longus'], note: 'Tendon sheath of flexor pollicis longus' },
-  {
-    label: 'Flexor tendon sheaths of hand',
-    terms: ['flexor sheath', 'flexor tenosynovitis', 'flexor sheath infection'],
-    meshes: ['Tendon sheath of flexor pollicis longus', 'Synovial sheaths of digits of hand'],
-    note: 'Radial bursa and digital sheaths of the middle three fingers; the ulnar bursa is not in the model',
-  },
   { label: 'Finger pulleys', terms: ['flexor pulleys', 'cruciate pulleys', 'cruciform pulleys'], meshes: ['Cruciform part of fibrous sheath of digit of hand'], note: 'Some of the cruciate pulleys only; the annular ones are not in the model' },
   { label: 'Biceps tendon sheath', terms: ['bicipital groove sheath'], meshes: ['Intertubercular tendon sheath'], note: 'Intertubercular tendon sheath' },
   // Lower limb
-  { label: 'Trochanteric bursae', terms: ['trochanteric bursa', 'trochanteric bursitis', 'hip bursitis', 'greater trochanteric pain syndrome'], meshes: TROCHANTERIC_BURSAE, note: 'All four' },
-  { label: 'Iliopsoas bursa', terms: ['iliopsoas bursitis'], meshes: ['Iliopectineal bursa'], note: 'Iliopectineal bursa' },
-  { label: 'Ischial bursa', terms: ['ischial bursitis', "weaver's bottom", 'ischiogluteal bursa'], meshes: ['Sciatic bursa of gluteus maximus muscle'], note: 'Sciatic bursa of gluteus maximus' },
-  { label: 'Pes anserine bursa', terms: ['pes anserinus bursa', 'pes anserine bursitis', 'anserine bursitis'], meshes: ['Anserine bursa'], note: 'Anserine bursa' },
-  { label: 'Infrapatellar bursae', terms: ['infrapatellar bursitis', "clergyman's knee"], meshes: ['Subcutaneous infrapatellar bursa', 'Deep infrapatellar bursa'], note: 'Subcutaneous and deep' },
-  { label: 'Suprapatellar pouch', terms: ['suprapatellar recess'], meshes: ['Suprapatellar bursa'], note: 'Suprapatellar bursa' },
-  { label: 'Retrocalcaneal bursa', terms: ['retrocalcaneal bursitis', 'heel bursitis', 'Achilles bursa'], meshes: ['Subtendinous calcaneal bursa'], note: 'Subtendinous calcaneal bursa' },
   {
     label: 'Tarsal tunnel',
     terms: ['tarsal tunnel syndrome'],
@@ -209,7 +162,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
   { label: 'Gluteal muscles', terms: ['glutes', 'buttock', 'buttocks'], records: ['gluteus-maximus', 'gluteus-medius', 'gluteus-minimus'] },
   { label: 'Calf muscles', terms: ['calf', 'triceps surae'], records: ['gastrocnemius', 'soleus'], note: 'Gastrocnemius and soleus' },
   { label: 'Achilles tendon', terms: ['calcaneal tendon', 'tendo calcaneus', 'tendoachilles'], records: ['gastrocnemius'], focus: ['Calcaneal tendon'], note: 'Shown with gastrocnemius' },
-  { label: 'IT band', terms: ['iliotibial band', 'ITB'], meshes: ['Iliotibial tract'], note: 'Iliotibial tract' },
   { label: 'Hip joint', terms: ['hip'], meshes: ['Articular capsule of hip joint', 'Acetabular labrum', 'Ligament of head of femur'] },
   {
     label: 'Ankle ligaments',
@@ -224,9 +176,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     focus: ['Pectineus muscle'],
     note: 'Inguinal ligament, sartorius, adductor longus and the femoral nerve and vessels',
   },
-  { label: 'Inguinal ligament', terms: ["Poupart's ligament", 'Poupart ligament'], meshes: ['Inguinal ligament'] },
-  { label: 'Tensor fasciae latae', terms: ['TFL', 'tensor fascia lata'], meshes: ['Tensor fasciae latae'] },
-  { label: 'Plantar aponeurosis', terms: ['plantar fascia'], meshes: ['Plantar aponeurosis'] },
   {
     label: 'Ankle retinacula',
     terms: ['ankle retinaculum'],
@@ -256,7 +205,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     records: ['right-atrium', 'right-ventricle', 'left-atrium', 'left-ventricle'],
     note: 'All four chambers',
   },
-  { label: 'Mitral valve', terms: ['bicuspid valve', 'left atrioventricular valve'], meshes: ['Posterior leaflet of left atrioventricular valve'], note: 'Posterior leaflet only' },
   { label: 'Tricuspid valve', terms: ['right atrioventricular valve'], meshes: ['Inferior leaflet of right atrioventricular valve', 'Septal leaflet of right atrioventricular valve'], note: 'Inferior and septal leaflets' },
   { label: 'Lungs', terms: ['lung'], records: ['right-lung', 'left-lung'] },
   { label: 'Aorta', terms: [], records: ['aortic-arch', 'abdominal-aorta'], note: 'Thoracic and abdominal' },

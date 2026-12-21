@@ -61,6 +61,10 @@ describe('structures built for the atlas', () => {
     ['Cystic duct', 'cystic-duct'],
     ['Left hepatic duct', 'hepatic-ducts'],
     ['Bile duct', 'bile-duct'],
+    ['Rectum', 'rectum'],
+    ['Sigmoid colon', 'colon'],
+    ['Pericardium', 'pericardium'],
+    ['Anterior leaflet of left atrioventricular valve', 'mitral-valve'],
   ])('%s opens its own facts', (mesh, id) => {
     expect(getStructureForMesh(mesh)?.id).toBe(id);
   });

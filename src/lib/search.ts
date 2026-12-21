@@ -13,6 +13,7 @@ import {
   getSelectionMeshes,
   getStructureForMesh,
   isMeshInScope,
+  isSameSelection,
   MANIFEST,
   STRUCTURE_RECORDS,
 } from './anatomyGraph';
@@ -108,16 +109,20 @@ function describe(kind: string, meshes: string[], region = getLabelRegion(meshes
 
 function buildIndex(): IndexEntry[] {
   const index: IndexEntry[] = [];
-  const meshItem = (base: string): SelectedItem | null => {
+  // In a group, a part with facts brings its whole record, so that the facts open with it
+  const meshItem = (base: string, inGroup: boolean): SelectedItem | null => {
     const name = getMeshesForBase(base)[0];
-    return name ? { kind: 'mesh', name } : null;
+    if (!name) return null;
+    const rec = getStructureForMesh(name);
+    return rec && (inGroup || rec.meshes.length === 1) ? { kind: 'structure', id: rec.id } : { kind: 'mesh', name };
   };
 
   for (const t of SEARCH_TERMS) {
+    const inGroup = (t.records?.length ?? 0) + (t.meshes?.length ?? 0) > 1;
     const items: SelectedItem[] = [
       ...(t.records ?? []).map((id): SelectedItem => ({ kind: 'structure', id })),
-      ...(t.meshes ?? []).map(meshItem).filter((x): x is SelectedItem => x !== null),
-    ];
+      ...(t.meshes ?? []).map((base) => meshItem(base, inGroup)).filter((x): x is SelectedItem => x !== null),
+    ].filter((x, i, all) => all.findIndex((y) => isSameSelection(x, y)) === i);
     const meshes = items.flatMap(getSelectionMeshes);
     if (meshes.length === 0) continue;
     const layer = getMeshInfo(meshes[0])?.layer ?? null;

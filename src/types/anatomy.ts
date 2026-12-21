@@ -163,12 +163,14 @@ export interface RelationFact {
 }
 
 export type DetailField =
+  | 'attachments'
   | 'borders'
   | 'contents'
   | 'origin'
   | 'insertion'
   | 'action'
   | 'roots'
+  | 'nerve_supply'
   | 'course'
   | 'branches'
   | 'skin_supplied'

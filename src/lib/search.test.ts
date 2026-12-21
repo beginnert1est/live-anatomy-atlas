@@ -24,6 +24,20 @@ describe('search', () => {
     ['CBD', 'Common bile duct'],
     ["Calot's triangle", "Calot's triangle"],
     ['vagus', 'Vagus nerve (CN X)'],
+    ['caecum', 'Caecum'],
+    ['ileum', 'Ileum'],
+    ['rectum', 'Rectum'],
+    ['pericardium', 'Pericardium'],
+    ['mitral valve', 'Mitral valve'],
+    ['TMJ', 'Temporomandibular joint (TMJ)'],
+    ['AC joint', 'Acromioclavicular joint'],
+    ['ATFL', 'Anterior talofibular ligament'],
+    ['IT band', 'Iliotibial tract'],
+    ['iliopsoas bursitis', 'Iliopectineal bursa'],
+    ['shoulder joint', 'Shoulder joint'],
+    ['hip', 'Hip joint'],
+    ['vocal cords', 'Vocal cords'],
+    ['plantar fasciitis', 'Plantar aponeurosis'],
     ['anterior cruciate ligment', 'Anterior cruciate ligament'],
   ])('finds %s', (query, label) => {
     expect(top(query)?.label).toBe(label);
@@ -54,6 +68,11 @@ describe('search', () => {
 
   it('does not call a single structure left and right because its branches are', () => {
     expect(top('Superior vena cava')?.sublabel).not.toContain('left and right');
+  });
+
+  it('opens the facts of the parts in a group', () => {
+    expect(top('hip joint').items).toContainEqual({ kind: 'structure', id: 'ligament-head-femur' });
+    expect(top('radial bursa').items).toEqual([{ kind: 'mesh', name: 'Tendon sheath of flexor pollicis longus.l' }]);
   });
 
   it('returns nothing for an empty search', () => {

@@ -303,5 +303,624 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "intertransversarii",
+    "type": "muscle",
+    "name": "Intertransversarii",
+    "latinName": "Musculi intertransversarii",
+    "region": "back-spine",
+    "meshes": [
+      "Dorsal parts of lateral intertransversarii lumborum muscles",
+      "Ventral parts of lateral intertransversarii lumborum muscles"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse process.",
+        "source": "Wikipedia: Intertransversarii",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Transverse process above.",
+        "source": "Wikipedia: Intertransversarii",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Bend the trunk sideways.",
+        "source": "Wikipedia: Intertransversarii",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Ventral and dorsal rami of the spinal nerves.",
+        "source": "Wikipedia: Intertransversarii",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "interspinales",
+    "type": "muscle",
+    "name": "Interspinales",
+    "latinName": "Musculi interspinales",
+    "region": "back-spine",
+    "meshes": [
+      "Interspinales colli muscles",
+      "Interspinales lumborum muscles",
+      "Interspinales thoracis muscles"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Spinous process.",
+        "source": "Wikipedia: Interspinales muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Neighbouring spinous process.",
+        "source": "Wikipedia: Interspinales muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Thought to sense the position of the spine.",
+        "source": "Wikipedia: Interspinales muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the spinal nerves.",
+        "source": "Wikipedia: Interspinales muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "levatores-costarum",
+    "type": "muscle",
+    "name": "Levatores costarum",
+    "latinName": "Musculi levatores costarum",
+    "region": "thorax",
+    "meshes": [
+      "Levatores breves costarum",
+      "Levatores longi costarum"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of C7 to T11.",
+        "source": "Wikipedia: Levatores costarum muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper surface of the ribs below.",
+        "source": "Wikipedia: Levatores costarum muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Help to raise the ribs.",
+        "source": "Wikipedia: Levatores costarum muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "multifidus",
+    "type": "muscle",
+    "name": "Multifidus",
+    "latinName": "Musculus multifidus",
+    "region": "back-spine",
+    "meshes": [
+      "Multifidus colli muscle",
+      "Multifidus lumborum muscle",
+      "Multifidus thoracis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Sacrum, erector spinae aponeurosis, posterior superior iliac spine and iliac crest.",
+        "source": "Wikipedia: Multifidus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Spinous processes.",
+        "source": "Wikipedia: Multifidus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Both sides extend the spine; one side bends it to the same side and rotates it to the other.",
+        "source": "Wikipedia: Multifidus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the spinal nerves.",
+        "source": "Wikipedia: Multifidus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rotatores",
+    "type": "muscle",
+    "name": "Rotatores",
+    "latinName": "Musculi rotatores",
+    "region": "back-spine",
+    "meshes": [
+      "Rotatores"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse process.",
+        "source": "Wikipedia: Rotatores muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lamina above, reaching the root of the spinous process.",
+        "source": "Wikipedia: Rotatores muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Lie beneath multifidus and are most prominent in the thoracic spine.",
+        "source": "Wikipedia: Rotatores muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the spinal nerves.",
+        "source": "Wikipedia: Rotatores muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "serratus-posterior-inferior",
+    "type": "muscle",
+    "name": "Serratus posterior inferior",
+    "latinName": "Musculus serratus posterior inferior",
+    "region": "back-spine",
+    "meshes": [
+      "Serratus posterior inferior muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "intercostal-nerves",
+        "note": "Intercostal nerves T9 to T12",
+        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Spinous processes of T11 to L2.",
+        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lower borders of ribs 9 to 12.",
+        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls down the lower ribs, helping breathing out.",
+        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Intercostal nerves T9 to T12.",
+        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "serratus-posterior-superior",
+    "type": "muscle",
+    "name": "Serratus posterior superior",
+    "latinName": "Musculus serratus posterior superior",
+    "region": "back-spine",
+    "meshes": [
+      "Serratus posterior superior muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "intercostal-nerves",
+        "note": "Intercostal nerves 2 to 5",
+        "source": "Wikipedia: Serratus posterior superior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Nuchal ligament and spinous processes of C7 to T3.",
+        "source": "Wikipedia: Serratus posterior superior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper borders of ribs 2 to 5.",
+        "source": "Wikipedia: Serratus posterior superior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Raises ribs 2 to 5.",
+        "source": "Wikipedia: Serratus posterior superior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Intercostal nerves 2 to 5.",
+        "source": "Wikipedia: Serratus posterior superior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "splenius-capitis",
+    "type": "muscle",
+    "name": "Splenius capitis",
+    "latinName": "Musculus splenius capitis",
+    "region": "back-spine",
+    "meshes": [
+      "Splenius capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Nuchal ligament and spinous processes of C7 to T3.",
+        "source": "Wikipedia: Splenius capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Mastoid process and occipital bone.",
+        "source": "Wikipedia: Splenius capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends, rotates and side-bends the head.",
+        "source": "Wikipedia: Splenius capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of C3 and C4.",
+        "source": "Wikipedia: Splenius capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "splenius-cervicis",
+    "type": "muscle",
+    "name": "Splenius cervicis",
+    "latinName": "Musculus splenius cervicis",
+    "region": "back-spine",
+    "meshes": [
+      "Splenius colli muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Spinous processes of T3 to T6.",
+        "source": "Wikipedia: Splenius cervicis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Transverse processes of C1 to C3.",
+        "source": "Wikipedia: Splenius cervicis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Both sides extend the neck; one side bends and rotates it to the same side.",
+        "source": "Wikipedia: Splenius cervicis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the lower cervical nerves.",
+        "source": "Wikipedia: Splenius cervicis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "anterior-longitudinal-ligament",
+    "type": "ligament",
+    "name": "Anterior longitudinal ligament",
+    "latinName": "Ligamentum longitudinale anterius",
+    "region": "back-spine",
+    "meshes": [
+      "Anterior longitudinal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs down the front of the vertebral bodies from the skull base to the sacrum. It sticks firmly to the bodies and less so to the discs.",
+        "source": "Wikipedia: Anterior longitudinal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-longitudinal-ligament",
+    "type": "ligament",
+    "name": "Posterior longitudinal ligament",
+    "latinName": "Ligamentum longitudinale posterius",
+    "region": "back-spine",
+    "meshes": [
+      "Posterior longitudinal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs down the back of the vertebral bodies from the axis, narrow at the bodies and wider at the discs. It weakly resists bending forward.",
+        "source": "Wikipedia: Posterior longitudinal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "It limits disc herniation in the midline. Because it is narrow, tears of the disc are almost always to the back and side.",
+        "source": "Wikipedia: Posterior longitudinal ligament; Disc herniation",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ligamenta-flava",
+    "type": "ligament",
+    "name": "Ligamenta flava",
+    "latinName": "Ligamenta flava",
+    "region": "back-spine",
+    "meshes": [
+      "Ligamenta flava"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Yellow, elastic ligaments joining the laminae of neighbouring vertebrae. They help the spine straighten after bending.",
+        "source": "Wikipedia: Ligamenta flava",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Their elastic fibres stop them buckling into the spinal canal when the spine extends, which would press on the cord.",
+        "source": "Wikipedia: Ligamenta flava",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "interspinous-supraspinous-ligaments",
+    "type": "ligament",
+    "name": "Interspinous and supraspinous ligaments",
+    "latinName": "Ligamenta interspinalia et supraspinale",
+    "synonyms": [
+      "interspinous ligament",
+      "supraspinous ligament"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Interspinous ligaments",
+      "Supraspinous ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "The interspinous ligaments are weak sheets between the spinous processes. The supraspinous ligament runs along their tips from C7 to the sacrum. Both limit bending forward.",
+        "source": "Wikipedia: Interspinous ligament; Supraspinous ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "A midline epidural needle meets resistance at the supraspinous ligament.",
+        "source": "Wikipedia: Supraspinous ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "nuchal-ligament",
+    "type": "ligament",
+    "name": "Nuchal ligament",
+    "latinName": "Ligamentum nuchae",
+    "synonyms": [
+      "ligamentum nuchae"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Nuchal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the external occipital protuberance to the spinous process of C7, where it carries on as the supraspinous ligament.",
+        "source": "Wikipedia: Nuchal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "[[trapezius|Trapezius]] and [[splenius-capitis|splenius capitis]] attach to it.",
+        "source": "Wikipedia: Nuchal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intertransverse-ligaments",
+    "type": "ligament",
+    "name": "Intertransverse ligaments",
+    "latinName": "Ligamenta intertransversaria",
+    "region": "back-spine",
+    "meshes": [
+      "Intertransverse ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Weak bands between neighbouring transverse processes that limit bending sideways and rotation.",
+        "source": "Wikipedia: Intertransverse ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intervertebral-discs",
+    "type": "ligament",
+    "name": "Intervertebral discs",
+    "latinName": "Disci intervertebrales",
+    "synonyms": [
+      "disc",
+      "slipped disc",
+      "prolapsed disc"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Intervertebral disc C2-C3",
+      "Intervertebral disc C3-C4",
+      "Intervertebral disc C4-C5",
+      "Intervertebral disc C5-C6",
+      "Intervertebral disc C6-C7",
+      "Intervertebral disc C7-T1",
+      "Intervertebral disc L1-L2",
+      "Intervertebral disc L2-L3",
+      "Intervertebral disc L3-L4",
+      "Intervertebral disc L4-L5",
+      "Intervertebral disc L5-S1",
+      "Intervertebral disc T1-T2",
+      "Intervertebral disc T10-T11",
+      "Intervertebral disc T11-T12",
+      "Intervertebral disc T12-L1",
+      "Intervertebral disc T2-T3",
+      "Intervertebral disc T3-T4",
+      "Intervertebral disc T4-T5",
+      "Intervertebral disc T5-T6",
+      "Intervertebral disc T6-T7",
+      "Intervertebral disc T7-T8",
+      "Intervertebral disc T8-T9",
+      "Intervertebral disc T9-T10",
+      "Nucleus pulposus C2-C3",
+      "Nucleus pulposus C3-C4",
+      "Nucleus pulposus C4-C5",
+      "Nucleus pulposus C5-C6",
+      "Nucleus pulposus C6-C7",
+      "Nucleus pulposus C7-T1",
+      "Nucleus pulposus L1-L2",
+      "Nucleus pulposus L2-L3",
+      "Nucleus pulposus L3-L4",
+      "Nucleus pulposus L4-L5",
+      "Nucleus pulposus L5-S1",
+      "Nucleus pulposus T1-T2",
+      "Nucleus pulposus T10-T11",
+      "Nucleus pulposus T11-T12",
+      "Nucleus pulposus T12-L1",
+      "Nucleus pulposus T2-T3",
+      "Nucleus pulposus T3-T4",
+      "Nucleus pulposus T4-T5",
+      "Nucleus pulposus T5-T6",
+      "Nucleus pulposus T6-T7",
+      "Nucleus pulposus T7-T8",
+      "Nucleus pulposus T8-T9",
+      "Nucleus pulposus T9-T10"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Each disc has a tough outer ring, the anulus fibrosus, around a gel-like centre, the nucleus pulposus. Discs join the vertebrae, allow slight movement and absorb shock.",
+        "source": "Wikipedia: Intervertebral disc",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "In a herniation the soft centre pushes out through a tear in the ring, nearly always to the back and side, causing back pain or altered feeling. MRI is the best test.",
+        "source": "Wikipedia: Disc herniation",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

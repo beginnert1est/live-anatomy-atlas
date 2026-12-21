@@ -172,6 +172,9 @@ export function getLayerCountsForScope(scope: ViewScope): Record<LayerId, number
   return regionLayerCounts.get(scope) ?? emptyLayerCountMap();
 }
 
+/** Parts that would cover what people came to see, so they show only while they are selected. */
+export const SHOWN_WHEN_SELECTED = new Set(['Pericardium']);
+
 export function stripSide(name: string): string {
   if (name.endsWith('.l') || name.endsWith('.r')) return name.slice(0, -2);
   return name;

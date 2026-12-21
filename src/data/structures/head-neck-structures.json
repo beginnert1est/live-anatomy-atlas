@@ -1269,5 +1269,2493 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "aryepiglottic-muscle",
+    "type": "muscle",
+    "name": "Aryepiglottic muscle",
+    "latinName": "Pars aryepiglottica musculi arytenoidei obliqui",
+    "region": "head-neck",
+    "meshes": [
+      "Ary-epiglottic part of oblique arytenoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "recurrent-laryngeal-nerve",
+        "note": "Inferior laryngeal nerve, from the vagus",
+        "source": "Wikipedia: Aryepiglottic muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Continues from the oblique arytenoid past the apex of the arytenoid cartilage.",
+        "source": "Wikipedia: Aryepiglottic muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Aryepiglottic fold.",
+        "source": "Wikipedia: Aryepiglottic muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Closes the laryngeal inlet.",
+        "source": "Wikipedia: Aryepiglottic muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Inferior laryngeal nerve, from the vagus.",
+        "source": "Wikipedia: Aryepiglottic muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "buccinator",
+    "type": "muscle",
+    "name": "Buccinator",
+    "latinName": "Musculus buccinator",
+    "region": "head-neck",
+    "meshes": [
+      "Bucinator"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Bucinator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Alveolar processes of the maxilla and mandible, buccinator crest and pterygomandibular raphe.",
+        "source": "Wikipedia: Bucinator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Fibres of orbicularis oris.",
+        "source": "Wikipedia: Bucinator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Presses the cheek against the teeth, as in blowing and chewing; used for suckling in newborns.",
+        "source": "Wikipedia: Bucinator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Bucinator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "corrugator-supercilii",
+    "type": "muscle",
+    "name": "Corrugator supercilii",
+    "latinName": "Musculus corrugator supercilii",
+    "region": "head-neck",
+    "meshes": [
+      "Corrugator supercilii"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Facial nerve",
+        "source": "Wikipedia: Corrugator supercilii muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Superciliary arch.",
+        "source": "Wikipedia: Corrugator supercilii muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin of the forehead near the eyebrow.",
+        "source": "Wikipedia: Corrugator supercilii muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Wrinkles the forehead.",
+        "source": "Wikipedia: Corrugator supercilii muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "depressor-anguli-oris",
+    "type": "muscle",
+    "name": "Depressor anguli oris",
+    "latinName": "Musculus depressor anguli oris",
+    "region": "head-neck",
+    "meshes": [
+      "Depressor anguli oris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Marginal mandibular branch of the facial nerve",
+        "source": "Wikipedia: Depressor anguli oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Tubercle of the mandible.",
+        "source": "Wikipedia: Depressor anguli oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Modiolus of the mouth.",
+        "source": "Wikipedia: Depressor anguli oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls down the corner of the mouth.",
+        "source": "Wikipedia: Depressor anguli oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Marginal mandibular branch of the facial nerve.",
+        "source": "Wikipedia: Depressor anguli oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "depressor-labii-inferioris",
+    "type": "muscle",
+    "name": "Depressor labii inferioris",
+    "latinName": "Musculus depressor labii inferioris",
+    "region": "head-neck",
+    "meshes": [
+      "Depressor labii inferioris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Marginal mandibular branch of the facial nerve",
+        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Oblique line of the mandible, between the symphysis and the mental foramen.",
+        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin of the lower lip and orbicularis oris.",
+        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls down the lower lip.",
+        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Marginal mandibular branch of the facial nerve.",
+        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "depressor-septi-nasi",
+    "type": "muscle",
+    "name": "Depressor septi nasi",
+    "latinName": "Musculus depressor septi nasi",
+    "region": "head-neck",
+    "meshes": [
+      "Depressor septi nasi"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Depressor septi nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Incisive fossa of the maxilla.",
+        "source": "Wikipedia: Depressor septi nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Nasal septum and the back of the alar part of nasalis.",
+        "source": "Wikipedia: Depressor septi nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls down the nasal septum and narrows the nostril.",
+        "source": "Wikipedia: Depressor septi nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Depressor septi nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thyroarytenoid",
+    "type": "muscle",
+    "name": "Thyroarytenoid",
+    "latinName": "Musculus thyroarytenoideus",
+    "region": "head-neck",
+    "meshes": [
+      "External part of thyro-arytenoid muscle",
+      "Thyro-epiglottic part of thyro-arytenoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "recurrent-laryngeal-nerve",
+        "note": "Recurrent laryngeal nerve",
+        "source": "Wikipedia: Thyroarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Inner surface of the front of the thyroid cartilage.",
+        "source": "Wikipedia: Thyroarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Front surface of the arytenoid cartilage.",
+        "source": "Wikipedia: Thyroarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Slackens the vocal folds, which lowers the pitch of the voice.",
+        "source": "Wikipedia: Thyroarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "occipitofrontalis",
+    "type": "muscle",
+    "name": "Occipitofrontalis",
+    "latinName": "Musculus occipitofrontalis",
+    "synonyms": [
+      "frontalis",
+      "occipitalis"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Frontalis muscle",
+      "Occipitalis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Facial nerve: temporal branch (frontal belly) and posterior auricular nerve (occipital belly)",
+        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Frontal belly: epicranial aponeurosis. Occipital belly: superior nuchal line and mastoid process.",
+        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Frontal belly: orbicularis oculi. Occipital belly: epicranial aponeurosis.",
+        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The frontal belly raises the eyebrows and wrinkles the forehead; the occipital belly moves the scalp back.",
+        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Facial nerve: temporal branch (frontal belly) and posterior auricular nerve (occipital belly).",
+        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "geniohyoid",
+    "type": "muscle",
+    "name": "Geniohyoid",
+    "latinName": "Musculus geniohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Geniohyoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "hypoglossal-nerve",
+        "note": "C1 fibres travelling with the hypoglossal nerve",
+        "source": "Wikipedia: Geniohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Inferior mental spine of the mandible.",
+        "source": "Wikipedia: Geniohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Hyoid bone.",
+        "source": "Wikipedia: Geniohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Carries the hyoid and tongue upward in swallowing.",
+        "source": "Wikipedia: Geniohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "C1 fibres travelling with the hypoglossal nerve.",
+        "source": "Wikipedia: Geniohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hyoglossus",
+    "type": "muscle",
+    "name": "Hyoglossus",
+    "latinName": "Musculus hyoglossus",
+    "region": "head-neck",
+    "meshes": [
+      "Hyoglossus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "hypoglossal-nerve",
+        "note": "Hypoglossal nerve",
+        "source": "Wikipedia: Hyoglossus",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Hyoid bone.",
+        "source": "Wikipedia: Hyoglossus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Side of the tongue.",
+        "source": "Wikipedia: Hyoglossus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Depresses and retracts the tongue.",
+        "source": "Wikipedia: Hyoglossus",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-pterygoid",
+    "type": "muscle",
+    "name": "Lateral pterygoid",
+    "latinName": "Musculus pterygoideus lateralis",
+    "synonyms": [
+      "lateral pterygoid muscle"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Superior head of lateral pterygoid muscle",
+      "Inferior head of lateral pterygoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "note": "Lateral pterygoid nerve, from the mandibular nerve (V3)",
+        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Superior head: infratemporal surface of the sphenoid. Inferior head: lateral pterygoid plate.",
+        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Superior head: front of the mandibular condyle and the disc of the jaw joint. Inferior head: pterygoid fovea.",
+        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Opens and protrudes the jaw and moves it side to side.",
+        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral pterygoid nerve, from the mandibular nerve (V3).",
+        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-pterygoid",
+    "type": "muscle",
+    "name": "Medial pterygoid",
+    "latinName": "Musculus pterygoideus medialis",
+    "region": "head-neck",
+    "meshes": [
+      "Medial pterygoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "note": "Nerve to medial pterygoid, from the mandibular nerve (V3)",
+        "source": "Wikipedia: Medial pterygoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Deep head: medial side of the lateral pterygoid plate. Superficial head: palatine bone and maxillary tuberosity.",
+        "source": "Wikipedia: Medial pterygoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Inner side of the angle of the mandible.",
+        "source": "Wikipedia: Medial pterygoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Closes the jaw and helps move it side to side.",
+        "source": "Wikipedia: Medial pterygoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Nerve to medial pterygoid, from the mandibular nerve (V3).",
+        "source": "Wikipedia: Medial pterygoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-pharyngeal-constrictor",
+    "type": "muscle",
+    "name": "Inferior pharyngeal constrictor",
+    "latinName": "Musculus constrictor pharyngis inferior",
+    "region": "head-neck",
+    "meshes": [
+      "Inferior pharyngeal constrictor"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "note": "Pharyngeal plexus (vagus), with recurrent and superior laryngeal nerves",
+        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Cricoid and thyroid cartilages.",
+        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Pharyngeal raphe.",
+        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Swallowing.",
+        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "A pharyngeal pouch (Zenker's diverticulum) bulges through just above cricopharyngeus, the lower part of this muscle.",
+        "source": "Wikipedia: Zenker's diverticulum",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Pharyngeal plexus (vagus), with recurrent and superior laryngeal nerves.",
+        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "middle-pharyngeal-constrictor",
+    "type": "muscle",
+    "name": "Middle pharyngeal constrictor",
+    "latinName": "Musculus constrictor pharyngis medius",
+    "region": "head-neck",
+    "meshes": [
+      "Middle pharyngeal constrictor"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "note": "Pharyngeal plexus (vagus)",
+        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Hyoid bone and the lower end of the stylohyoid ligament.",
+        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Pharyngeal raphe.",
+        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Swallowing.",
+        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Pharyngeal plexus (vagus).",
+        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-pharyngeal-constrictor",
+    "type": "muscle",
+    "name": "Superior pharyngeal constrictor",
+    "latinName": "Musculus constrictor pharyngis superior",
+    "region": "head-neck",
+    "meshes": [
+      "Superior pharyngeal constrictor"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "note": "Pharyngeal plexus (vagus)",
+        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Medial pterygoid plate, pterygomandibular raphe and alveolar process.",
+        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Pharyngeal raphe and pharyngeal tubercle.",
+        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Swallowing.",
+        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Pharyngeal plexus (vagus).",
+        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lateral-cricoarytenoid",
+    "type": "muscle",
+    "name": "Lateral cricoarytenoid",
+    "latinName": "Musculus cricoarytenoideus lateralis",
+    "region": "head-neck",
+    "meshes": [
+      "Lateral crico-arytenoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "recurrent-laryngeal-nerve",
+        "note": "Recurrent laryngeal nerve",
+        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Side of the arch of the cricoid.",
+        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Muscular process of the arytenoid cartilage.",
+        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Brings the vocal ligaments together and closes the rima glottidis; opposed by [[posterior-cricoarytenoid|posterior cricoarytenoid]].",
+        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "levator-anguli-oris",
+    "type": "muscle",
+    "name": "Levator anguli oris",
+    "latinName": "Musculus levator anguli oris",
+    "region": "head-neck",
+    "meshes": [
+      "Levator anguli oris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branches of the facial nerve",
+        "source": "Wikipedia: Levator anguli oris",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Maxilla.",
+        "source": "Wikipedia: Levator anguli oris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Modiolus of the mouth.",
+        "source": "Wikipedia: Levator anguli oris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts the corner of the mouth, as in smiling.",
+        "source": "Wikipedia: Levator anguli oris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branches of the facial nerve.",
+        "source": "Wikipedia: Levator anguli oris",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "levator-labii-superioris",
+    "type": "muscle",
+    "name": "Levator labii superioris",
+    "latinName": "Musculus levator labii superioris",
+    "region": "head-neck",
+    "meshes": [
+      "Levator labii superioris"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Levator labii superioris",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Medial infraorbital margin.",
+        "source": "Wikipedia: Levator labii superioris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin and muscle of the upper lip.",
+        "source": "Wikipedia: Levator labii superioris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts the upper lip.",
+        "source": "Wikipedia: Levator labii superioris",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Levator labii superioris",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "levator-nasolabialis",
+    "type": "muscle",
+    "name": "Levator labii superioris alaeque nasi",
+    "latinName": "Musculus levator labii superioris alaeque nasi",
+    "synonyms": [
+      "levator nasolabialis"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Levator nasolabialis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Nasal bone.",
+        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Nostril and upper lip.",
+        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Widens the nostril and lifts the upper lip.",
+        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "longus-capitis",
+    "type": "muscle",
+    "name": "Longus capitis",
+    "latinName": "Musculus longus capitis",
+    "region": "head-neck",
+    "meshes": [
+      "Longus capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of C3 to C6.",
+        "source": "Wikipedia: Longus capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Basilar part of the occipital bone.",
+        "source": "Wikipedia: Longus capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the neck at the atlanto-occipital joint.",
+        "source": "Wikipedia: Longus capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "C1 to C3.",
+        "source": "Wikipedia: Longus capitis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "longus-colli",
+    "type": "muscle",
+    "name": "Longus colli",
+    "latinName": "Musculus longus colli",
+    "region": "head-neck",
+    "meshes": [
+      "Longus colli muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of C5 to T3.",
+        "source": "Wikipedia: Longus colli muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Anterior arch of the atlas.",
+        "source": "Wikipedia: Longus colli muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the neck and head.",
+        "source": "Wikipedia: Longus colli muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "C2 to C6.",
+        "source": "Wikipedia: Longus colli muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mentalis",
+    "type": "muscle",
+    "name": "Mentalis",
+    "latinName": "Musculus mentalis",
+    "region": "head-neck",
+    "meshes": [
+      "Mentalis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Mandibular branch of the facial nerve",
+        "source": "Wikipedia: Mentalis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Front of the mandible.",
+        "source": "Wikipedia: Mentalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin of the chin.",
+        "source": "Wikipedia: Mentalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts and wrinkles the skin of the chin and pushes out the lower lip.",
+        "source": "Wikipedia: Mentalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Mandibular branch of the facial nerve.",
+        "source": "Wikipedia: Mentalis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mylohyoid",
+    "type": "muscle",
+    "name": "Mylohyoid",
+    "latinName": "Musculus mylohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Mylohyoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "trigeminal-nerve",
+        "note": "Nerve to mylohyoid, from the inferior alveolar nerve (V3)",
+        "source": "Wikipedia: Mylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Mylohyoid line of the mandible.",
+        "source": "Wikipedia: Mylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Body of the hyoid and the median raphe.",
+        "source": "Wikipedia: Mylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Raises the floor of the mouth, hyoid and tongue, and lowers the jaw.",
+        "source": "Wikipedia: Mylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Nerve to mylohyoid, from the inferior alveolar nerve (V3).",
+        "source": "Wikipedia: Mylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "nasalis",
+    "type": "muscle",
+    "name": "Nasalis",
+    "latinName": "Musculus nasalis",
+    "region": "head-neck",
+    "meshes": [
+      "Nasalis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Nasalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Maxilla.",
+        "source": "Wikipedia: Nasalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Nasal bone.",
+        "source": "Wikipedia: Nasalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Narrows the bridge of the nose and pulls down its tip.",
+        "source": "Wikipedia: Nasalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Nasalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obliquus-capitis-inferior",
+    "type": "muscle",
+    "name": "Obliquus capitis inferior",
+    "latinName": "Musculus obliquus capitis inferior",
+    "region": "head-neck",
+    "meshes": [
+      "Obliquus inferior capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Spinous process of the axis.",
+        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral mass of the atlas.",
+        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Rotates the head and neck.",
+        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Suboccipital nerve.",
+        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "borders",
+        "text": "Forms the lower outer border of the suboccipital triangle.",
+        "source": "Wikipedia: Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obliquus-capitis-superior",
+    "type": "muscle",
+    "name": "Obliquus capitis superior",
+    "latinName": "Musculus obliquus capitis superior",
+    "region": "head-neck",
+    "meshes": [
+      "Obliquus superior capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lateral mass of the atlas.",
+        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral half of the inferior nuchal line.",
+        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends the head and bends it to the same side.",
+        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Suboccipital nerve.",
+        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "borders",
+        "text": "Forms the upper outer border of the suboccipital triangle.",
+        "source": "Wikipedia: Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "omohyoid",
+    "type": "muscle",
+    "name": "Omohyoid",
+    "latinName": "Musculus omohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Omohyoid muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Inferior belly: upper border of the scapula. Superior belly: the intermediate tendon.",
+        "source": "Wikipedia: Omohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Inferior belly: the intermediate tendon. Superior belly: hyoid bone.",
+        "source": "Wikipedia: Omohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lowers the larynx and hyoid.",
+        "source": "Wikipedia: Omohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Ansa cervicalis (C1 to C3)",
+        "source": "Wikipedia: Omohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "orbicularis-oris",
+    "type": "muscle",
+    "name": "Orbicularis oris",
+    "latinName": "Musculus orbicularis oris",
+    "region": "head-neck",
+    "meshes": [
+      "Orbicularis oris muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Orbicularis oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Maxilla and mandible.",
+        "source": "Wikipedia: Orbicularis oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin around the lips.",
+        "source": "Wikipedia: Orbicularis oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Puckers the lips.",
+        "source": "Wikipedia: Orbicularis oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Orbicularis oris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "palatopharyngeus",
+    "type": "muscle",
+    "name": "Palatopharyngeus",
+    "latinName": "Musculus palatopharyngeus",
+    "region": "head-neck",
+    "meshes": [
+      "Palatopharyngeus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "vagus-nerve",
+        "note": "Pharyngeal branch of the vagus nerve",
+        "source": "Wikipedia: Palatopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Palatine aponeurosis and hard palate.",
+        "source": "Wikipedia: Palatopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper border of the thyroid cartilage.",
+        "source": "Wikipedia: Palatopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls the pharynx and larynx upward.",
+        "source": "Wikipedia: Palatopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Pharyngeal branch of the vagus nerve.",
+        "source": "Wikipedia: Palatopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "platysma",
+    "type": "muscle",
+    "name": "Platysma",
+    "latinName": "Platysma",
+    "region": "head-neck",
+    "meshes": [
+      "Platysma"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Cervical branch of the facial nerve",
+        "source": "Wikipedia: Platysma muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Subcutaneous tissue below and above the clavicle.",
+        "source": "Wikipedia: Platysma muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Base of the mandible, skin of the cheek and lower lip, and orbicularis oris.",
+        "source": "Wikipedia: Platysma muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls the corners of the mouth down and tightens the skin of the neck.",
+        "source": "Wikipedia: Platysma muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Cervical branch of the facial nerve.",
+        "source": "Wikipedia: Platysma muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "procerus",
+    "type": "muscle",
+    "name": "Procerus",
+    "latinName": "Musculus procerus",
+    "region": "head-neck",
+    "meshes": [
+      "Procerus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Temporal branch of the facial nerve",
+        "source": "Wikipedia: Procerus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Fascia over the lower part of the nasal bone.",
+        "source": "Wikipedia: Procerus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin between the eyebrows.",
+        "source": "Wikipedia: Procerus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Draws down the inner end of the eyebrow, as in frowning.",
+        "source": "Wikipedia: Procerus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Temporal branch of the facial nerve.",
+        "source": "Wikipedia: Procerus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rectus-capitis-anterior",
+    "type": "muscle",
+    "name": "Rectus capitis anterior",
+    "latinName": "Musculus rectus capitis anterior",
+    "region": "head-neck",
+    "meshes": [
+      "Rectus anterior capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Atlas (C1)",
+        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Basilar part of the occipital bone.",
+        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the head at the atlanto-occipital joint.",
+        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Ventral rami of C1 and C2.",
+        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rectus-capitis-lateralis",
+    "type": "muscle",
+    "name": "Rectus capitis lateralis",
+    "latinName": "Musculus rectus capitis lateralis",
+    "region": "head-neck",
+    "meshes": [
+      "Rectus lateralis capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Upper surface of the transverse process of the atlas.",
+        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Jugular process of the occipital bone.",
+        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Bends the head sideways and steadies the atlanto-occipital joint.",
+        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "C1 and C2.",
+        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rectus-capitis-posterior-major",
+    "type": "muscle",
+    "name": "Rectus capitis posterior major",
+    "latinName": "Musculus rectus capitis posterior major",
+    "region": "head-neck",
+    "meshes": [
+      "Rectus posterior major capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Spinous process of the axis (C2)",
+        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Inferior nuchal line of the occipital bone.",
+        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends the head and turns it to the same side.",
+        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Suboccipital nerve (dorsal ramus of C1)",
+        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "borders",
+        "text": "Forms the upper inner border of the suboccipital triangle.",
+        "source": "Wikipedia: Suboccipital triangle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rectus-capitis-posterior-minor",
+    "type": "muscle",
+    "name": "Rectus capitis posterior minor",
+    "latinName": "Musculus rectus capitis posterior minor",
+    "region": "head-neck",
+    "meshes": [
+      "Rectus posterior minor capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Tubercle on the posterior arch of the atlas.",
+        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial part of the inferior nuchal line.",
+        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends the head; now thought to act more as a sensor than a mover.",
+        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Suboccipital nerve.",
+        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "risorius",
+    "type": "muscle",
+    "name": "Risorius",
+    "latinName": "Musculus risorius",
+    "region": "head-neck",
+    "meshes": [
+      "Risorius muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Risorius",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Parotid fascia.",
+        "source": "Wikipedia: Risorius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Modiolus of the mouth.",
+        "source": "Wikipedia: Risorius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Draws back the corner of the mouth.",
+        "source": "Wikipedia: Risorius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Risorius",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scalenus-medius",
+    "type": "muscle",
+    "name": "Scalenus medius",
+    "latinName": "Musculus scalenus medius",
+    "region": "head-neck",
+    "meshes": [
+      "Scalenus medius muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of the lower six cervical vertebrae.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Upper surface of the [[first-rib|first rib]], behind the subclavian groove.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts the first rib and bends the neck to its own side.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Cervical nerves (C3 to C8)",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The largest and longest scalene. The brachial plexus and [[subclavian-artery|subclavian artery]] pass in front of it.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scalenus-posterior",
+    "type": "muscle",
+    "name": "Scalenus posterior",
+    "latinName": "Musculus scalenus posterior",
+    "region": "head-neck",
+    "meshes": [
+      "Scalenus posterior muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of C4 to C6.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Outer surface of the second rib.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts the second rib and bends the neck to its own side.",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Cervical nerves (C3 to C8)",
+        "source": "Wikipedia: Scalene muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sternohyoid",
+    "type": "muscle",
+    "name": "Sternohyoid",
+    "latinName": "Musculus sternohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Sternohyoid muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Manubrium of the sternum.",
+        "source": "Wikipedia: Sternohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Hyoid bone.",
+        "source": "Wikipedia: Sternohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lowers the hyoid.",
+        "source": "Wikipedia: Sternohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Ansa cervicalis (C1 to C3)",
+        "source": "Wikipedia: Sternohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sternothyroid",
+    "type": "muscle",
+    "name": "Sternothyroid",
+    "latinName": "Musculus sternothyroideus",
+    "region": "head-neck",
+    "meshes": [
+      "Sternothyroid muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Manubrium of the sternum.",
+        "source": "Wikipedia: Sternothyroid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Thyroid cartilage.",
+        "source": "Wikipedia: Sternothyroid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lowers the thyroid cartilage.",
+        "source": "Wikipedia: Sternothyroid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Ansa cervicalis.",
+        "source": "Wikipedia: Sternothyroid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "stylohyoid",
+    "type": "muscle",
+    "name": "Stylohyoid",
+    "latinName": "Musculus stylohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Stylohyoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Facial nerve",
+        "source": "Wikipedia: Stylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Styloid process of the temporal bone.",
+        "source": "Wikipedia: Stylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Greater horn of the hyoid.",
+        "source": "Wikipedia: Stylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Raises the hyoid in swallowing.",
+        "source": "Wikipedia: Stylohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "stylopharyngeus",
+    "type": "muscle",
+    "name": "Stylopharyngeus",
+    "latinName": "Musculus stylopharyngeus",
+    "region": "head-neck",
+    "meshes": [
+      "Stylopharyngeus muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "glossopharyngeal-nerve",
+        "note": "Glossopharyngeal nerve",
+        "source": "Wikipedia: Stylopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Styloid process of the temporal bone.",
+        "source": "Wikipedia: Stylopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Thyroid cartilage.",
+        "source": "Wikipedia: Stylopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Raises the larynx and pharynx and widens the pharynx in swallowing.",
+        "source": "Wikipedia: Stylopharyngeus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thyrohyoid",
+    "type": "muscle",
+    "name": "Thyrohyoid",
+    "latinName": "Musculus thyrohyoideus",
+    "region": "head-neck",
+    "meshes": [
+      "Thyrohyoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "hypoglossal-nerve",
+        "note": "C1 fibres travelling with the hypoglossal nerve",
+        "source": "Wikipedia: Thyrohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Thyroid cartilage.",
+        "source": "Wikipedia: Thyrohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Hyoid bone.",
+        "source": "Wikipedia: Thyrohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Raises the thyroid cartilage and lowers the hyoid.",
+        "source": "Wikipedia: Thyrohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "C1 fibres travelling with the hypoglossal nerve.",
+        "source": "Wikipedia: Thyrohyoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "transverse-arytenoid",
+    "type": "muscle",
+    "name": "Transverse arytenoid",
+    "latinName": "Musculus arytenoideus transversus",
+    "region": "head-neck",
+    "meshes": [
+      "Transverse arytenoid muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "recurrent-laryngeal-nerve",
+        "note": "Recurrent laryngeal nerve",
+        "source": "Wikipedia: Arytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Arytenoid cartilage of one side.",
+        "source": "Wikipedia: Arytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Arytenoid cartilage of the other side.",
+        "source": "Wikipedia: Arytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Draws the arytenoid cartilages together, closing the rima glottidis.",
+        "source": "Wikipedia: Arytenoid muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "zygomaticus-major",
+    "type": "muscle",
+    "name": "Zygomaticus major",
+    "latinName": "Musculus zygomaticus major",
+    "region": "head-neck",
+    "meshes": [
+      "Zygomaticus major muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Zygomatic and buccal branches of the facial nerve",
+        "source": "Wikipedia: Zygomaticus major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Front of the zygomatic bone.",
+        "source": "Wikipedia: Zygomaticus major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Modiolus of the mouth.",
+        "source": "Wikipedia: Zygomaticus major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Draws the corner of the mouth up and out.",
+        "source": "Wikipedia: Zygomaticus major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Zygomatic and buccal branches of the facial nerve.",
+        "source": "Wikipedia: Zygomaticus major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "zygomaticus-minor",
+    "type": "muscle",
+    "name": "Zygomaticus minor",
+    "latinName": "Musculus zygomaticus minor",
+    "region": "head-neck",
+    "meshes": [
+      "Zygomaticus minor muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Buccal branch of the facial nerve",
+        "source": "Wikipedia: Zygomaticus minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Zygomatic bone.",
+        "source": "Wikipedia: Zygomaticus minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Skin of the upper lip.",
+        "source": "Wikipedia: Zygomaticus minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lifts the upper lip.",
+        "source": "Wikipedia: Zygomaticus minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Buccal branch of the facial nerve.",
+        "source": "Wikipedia: Zygomaticus minor muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tmj",
+    "type": "ligament",
+    "name": "Temporomandibular joint (TMJ)",
+    "latinName": "Articulatio temporomandibularis",
+    "synonyms": [
+      "TMJ",
+      "temporomandibular joint",
+      "jaw joint"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Articular capsule of temporomandibular joint",
+      "Articular disc of temporomandibular joint",
+      "Lateral temporomandibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A joint between the [[temporal-bone|temporal bone]] and the condyle of the [[mandible|mandible]]. A biconcave disc divides it into upper and lower compartments.",
+        "source": "Wikipedia: Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The superior head of [[lateral-pterygoid|lateral pterygoid]] attaches to the front of the disc.",
+        "source": "Wikipedia: Temporomandibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sphenomandibular-ligament",
+    "type": "ligament",
+    "name": "Sphenomandibular ligament",
+    "latinName": "Ligamentum sphenomandibulare",
+    "region": "head-neck",
+    "meshes": [
+      "Sphenomandibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the spine of the [[sphenoid-bone|sphenoid]] to the lingula of the [[mandible|mandible]] and limits downward movement of the jaw.",
+        "source": "Wikipedia: Sphenomandibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The maxillary vessels and the auriculotemporal nerve pass between it and the neck of the mandible.",
+        "source": "Wikipedia: Sphenomandibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "stylomandibular-ligament",
+    "type": "ligament",
+    "name": "Stylomandibular ligament",
+    "latinName": "Ligamentum stylomandibulare",
+    "region": "head-neck",
+    "meshes": [
+      "Stylomandibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the styloid process to the angle of the [[mandible|mandible]], between [[masseter|masseter]] and [[medial-pterygoid|medial pterygoid]]. It helps stop the mouth opening too far.",
+        "source": "Wikipedia: Stylomandibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "stylohyoid-ligament",
+    "type": "ligament",
+    "name": "Stylohyoid ligament",
+    "latinName": "Ligamentum stylohyoideum",
+    "region": "head-neck",
+    "meshes": [
+      "Stylohyoid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the styloid process to the lesser horn of the [[hyoid-bone|hyoid]]. Its lower end gives attachment to the [[middle-pharyngeal-constrictor|middle constrictor]].",
+        "source": "Wikipedia: Stylohyoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pterygospinous-ligament",
+    "type": "ligament",
+    "name": "Pterygospinous ligament",
+    "latinName": "Ligamentum pterygospinale",
+    "region": "head-neck",
+    "meshes": [
+      "Pterygospinous ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the lateral pterygoid plate to the spine of the [[sphenoid-bone|sphenoid]].",
+        "source": "Wikipedia: Pterygospinous ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "It sometimes turns to bone, leaving an opening that carries mandibular nerve branches to the chewing muscles.",
+        "source": "Wikipedia: Pterygospinous ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cricothyroid-ligament",
+    "type": "ligament",
+    "name": "Median cricothyroid ligament",
+    "latinName": "Ligamentum cricothyroideum medianum",
+    "region": "head-neck",
+    "meshes": [
+      "Median cricothyroid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A strong band joining the front of the [[thyroid-cricoid-cartilage|cricoid and thyroid cartilages]].",
+        "source": "Wikipedia: Cricothyroid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The site for emergency cricothyrotomy, when a patient can be neither intubated nor oxygenated.",
+        "source": "Wikipedia: Cricothyrotomy",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thyrohyoid-membrane",
+    "type": "ligament",
+    "name": "Thyrohyoid ligaments",
+    "latinName": "Membrana thyrohyoidea",
+    "region": "head-neck",
+    "meshes": [
+      "Median thyrohyoid ligament",
+      "Lateral thyrohyoid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Thickened parts of the sheet joining the [[thyroid-cricoid-cartilage|thyroid cartilage]] to the [[hyoid-bone|hyoid]].",
+        "source": "Wikipedia: Thyrohyoid membrane",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The superior laryngeal vessels and the internal branch of the superior laryngeal nerve pierce the thin side parts of the membrane.",
+        "source": "Wikipedia: Thyrohyoid membrane",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "quadrangular-membrane",
+    "type": "ligament",
+    "name": "Quadrangular membrane",
+    "latinName": "Membrana quadrangularis",
+    "region": "head-neck",
+    "meshes": [
+      "Quadrangular membrane"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs between the side of the epiglottis and the arytenoid cartilage. Its upper edge lies in the aryepiglottic fold.",
+        "source": "Wikipedia: Quadrangular membrane",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "vocal-folds",
+    "type": "ligament",
+    "name": "Vocal cords",
+    "latinName": "Plicae vocales",
+    "synonyms": [
+      "vocal cord",
+      "true vocal cords",
+      "vocal folds",
+      "vocal ligament",
+      "glottis"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Vocal ligament",
+      "Vocal fold"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "They run from the arytenoid cartilages behind to the thyroid cartilage in front. The gap between them is the rima glottidis.",
+        "source": "Wikipedia: Vocal cords",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "About 1.75 to 2.5 cm long in men and 1.25 to 1.75 cm in women.",
+        "source": "Wikipedia: Vocal cords",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Moved by muscles supplied by the [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]], a branch of the [[vagus-nerve|vagus]].",
+        "source": "Wikipedia: Vocal cords",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "common-tendinous-ring",
+    "type": "ligament",
+    "name": "Common tendinous ring",
+    "latinName": "Anulus tendineus communis",
+    "region": "head-neck",
+    "meshes": [
+      "Common tendinous ring"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A fibrous ring around the [[optic-nerve|optic nerve]] at the apex of the orbit. The four rectus muscles of the eye arise from it.",
+        "source": "Wikipedia: Common tendinous ring",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trochlea-superior-oblique",
+    "type": "ligament",
+    "name": "Trochlea of superior oblique",
+    "latinName": "Trochlea musculi obliqui superioris",
+    "region": "head-neck",
+    "meshes": [
+      "Trochlea of superior oblique muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A cartilage pulley at the upper inner corner of the orbit. The tendon of [[superior-oblique|superior oblique]] runs through it.",
+        "source": "Wikipedia: Trochlea of superior oblique",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tarsal-plates",
+    "type": "ligament",
+    "name": "Tarsal plates of eyelids",
+    "latinName": "Tarsus superior et inferior",
+    "region": "head-neck",
+    "meshes": [
+      "Superior tarsus",
+      "Inferior tarsus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Dense plates that give the eyelids their shape and support: about 10 mm tall in the upper lid and 5 mm in the lower.",
+        "source": "Wikipedia: Tarsus (eyelids)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

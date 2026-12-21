@@ -21,6 +21,7 @@ import {
   getShownMeshes,
   getStructureById,
   recordMatchesScope,
+  SHOWN_WHEN_SELECTED,
   stripSide,
   STRUCTURE_RECORDS,
 } from '../lib/anatomyGraph';
@@ -54,12 +55,14 @@ interface FactsPanelProps {
 }
 
 const FIELD_LABELS: Record<DetailField, string> = {
+  attachments: 'Attachments & role',
   borders: 'Borders',
-  contents: 'Contents, superficial to deep',
+  contents: 'Contents',
   origin: 'Origin',
   insertion: 'Insertion',
   action: 'Action',
   roots: 'Roots',
+  nerve_supply: 'Nerve supply',
   course: 'Course',
   branches: 'Branches',
   skin_supplied: 'Skin supplied',
@@ -86,6 +89,9 @@ const BUILT_FOR_ATLAS = new Set([
   'Right hepatic duct',
   'Left hepatic duct',
   'Cystic duct',
+  'Pericardium',
+  'Anterior leaflet of left atrioventricular valve',
+  'Superior papillary muscle of left ventricle',
 ]);
 
 /** Parts that Z-Anatomy has in the wrong shape or place. See KNOWN_MODEL_ISSUES.md. */
@@ -543,9 +549,20 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
         {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m)) && (
           <p className="text-xs text-atlas-muted leading-relaxed">
-            {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m))
+            {rec.meshes.every((m) => BUILT_FOR_ATLAS.has(m))
               ? 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.'
+              : rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m))
+              ? `We built part of this structure for the atlas, because Z-Anatomy does not have it: ${rec.meshes
+                  .filter((m) => BUILT_FOR_ATLAS.has(m))
+                  .map((m) => m[0].toLowerCase() + m.slice(1))
+                  .join(' and ')}. An anatomist has not checked it.`
               : 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. The change has not been checked by an anatomist.'}
+          </p>
+        )}
+
+        {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (
+          <p className="text-xs text-atlas-muted leading-relaxed">
+            It would hide the parts inside it, so it shows only while it is selected.
           </p>
         )}
 

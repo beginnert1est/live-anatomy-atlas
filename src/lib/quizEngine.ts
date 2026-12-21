@@ -184,9 +184,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-deep-fibular-muscle',
     'lower-limbs',
     'deep-fibular-nerve',
-    'Click an anterior leg muscle supplied by the deep fibular nerve (L4–L5).',
+    'Click a muscle supplied by the deep fibular nerve (L4–L5).',
     'Acute anterior leg compartment syndrome after tibial shaft fracture paralyses ankle dorsiflexion and causes 1st web-space numbness.',
-    'The deep fibular nerve supplies tibialis anterior, extensor hallucis longus, and extensor digitorum longus.'
+    'The deep fibular nerve supplies tibialis anterior, extensor hallucis longus, extensor digitorum longus, and fibularis tertius in the leg, and extensor digitorum brevis and extensor hallucis brevis on the foot.'
   );
 
   addFindItNerve(

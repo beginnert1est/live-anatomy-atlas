@@ -7,7 +7,7 @@ const MAX_LID_DIAMETER = 0.03;
 /** A ligament with more open edge than this is a joint capsule or similar thin sheet. */
 const SHEET_EDGE_SHARE = 0.02;
 /** Linings and folds: drawn as a line, because filling them would hide what they enclose. */
-const MEMBRANE_NAME = /^(Pleura|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
+const MEMBRANE_NAME = /^(Pleura|Pericardium|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
 
 export function isAirway(baseName: string): boolean {

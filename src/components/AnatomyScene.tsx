@@ -27,6 +27,7 @@ import {
   isMeshInScope,
   MANIFEST,
   resolveLayer,
+  SHOWN_WHEN_SELECTED,
   stripSide,
 } from '../lib/anatomyGraph';
 import type { CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
@@ -624,6 +625,11 @@ const LayerMeshBatch: React.FC<{
 
       const isPrimary = highlight.hasFocus && highlight.primaryMeshBases.has(entry.baseName);
       const isRelated = highlight.hasFocus && highlight.relatedMeshBases.has(entry.baseName);
+
+      if (SHOWN_WHEN_SELECTED.has(entry.baseName) && !isPrimary && !isRelated) {
+        mesh.visible = false;
+        continue;
+      }
 
       // Isolate mode hides everything outside the active structure + its direct relationships
       if (isolated && highlight.hasFocus && !quizVisual.active && !isPrimary && !isRelated) {

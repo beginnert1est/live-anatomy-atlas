@@ -2298,5 +2298,2101 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "adductor-minimus",
+    "type": "muscle",
+    "name": "Adductor minimus",
+    "latinName": "Musculus adductor minimus",
+    "region": "lower-limbs",
+    "meshes": [
+      "(Adductor minimus)"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "note": "Obturator and tibial nerves",
+        "source": "Wikipedia: Adductor minimus muscle",
+        "status": "draft",
+        "reviewed_by": null,
+        "extent": "partial"
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Inferior ramus of the pubis.",
+        "source": "Wikipedia: Adductor minimus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Linea aspera of the femur.",
+        "source": "Wikipedia: Adductor minimus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Adducts and laterally rotates the thigh.",
+        "source": "Wikipedia: Adductor minimus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Obturator and tibial nerves.",
+        "source": "Wikipedia: Adductor minimus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "abductor-digiti-minimi-foot",
+    "type": "muscle",
+    "name": "Abductor digiti minimi of foot",
+    "latinName": "Musculus abductor digiti minimi pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Abductor digiti minimi of foot"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve",
+        "source": "Wikipedia: Abductor digiti minimi muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Plantar aponeurosis.",
+        "source": "Wikipedia: Abductor digiti minimi muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Proximal phalanx of the fifth toe.",
+        "source": "Wikipedia: Abductor digiti minimi muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes and abducts the fifth toe.",
+        "source": "Wikipedia: Abductor digiti minimi muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral plantar nerve.",
+        "source": "Wikipedia: Abductor digiti minimi muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "abductor-hallucis",
+    "type": "muscle",
+    "name": "Abductor hallucis",
+    "latinName": "Musculus abductor hallucis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Abductor hallucis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Medial plantar nerve",
+        "source": "Wikipedia: Abductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Medial process of the calcaneal tuberosity, plantar aponeurosis and flexor retinaculum.",
+        "source": "Wikipedia: Abductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial side of the base of the proximal phalanx of the great toe.",
+        "source": "Wikipedia: Abductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Abducts the great toe.",
+        "source": "Wikipedia: Abductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Medial plantar nerve.",
+        "source": "Wikipedia: Abductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dorsal-interossei-foot",
+    "type": "muscle",
+    "name": "Dorsal interossei of foot",
+    "latinName": "Musculi interossei dorsales pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal interossei muscles of foot"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve",
+        "source": "Wikipedia: Dorsal interossei of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Metatarsals.",
+        "source": "Wikipedia: Dorsal interossei of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Proximal phalanges.",
+        "source": "Wikipedia: Dorsal interossei of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Abduct the toes.",
+        "source": "Wikipedia: Dorsal interossei of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral plantar nerve.",
+        "source": "Wikipedia: Dorsal interossei of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-digitorum-brevis",
+    "type": "muscle",
+    "name": "Extensor digitorum brevis",
+    "latinName": "Musculus extensor digitorum brevis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Extensor digitorum brevis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "note": "Deep fibular nerve",
+        "source": "Wikipedia: Extensor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Dorsal surface of the calcaneus.",
+        "source": "Wikipedia: Extensor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Dorsal surface of toes 2, 3 and 4.",
+        "source": "Wikipedia: Extensor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends toes 2 to 4.",
+        "source": "Wikipedia: Extensor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Deep fibular nerve.",
+        "source": "Wikipedia: Extensor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-hallucis-brevis",
+    "type": "muscle",
+    "name": "Extensor hallucis brevis",
+    "latinName": "Musculus extensor hallucis brevis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Extensor hallucis brevis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "note": "Deep fibular nerve",
+        "source": "Wikipedia: Extensor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Calcaneus.",
+        "source": "Wikipedia: Extensor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Proximal phalanx of the great toe.",
+        "source": "Wikipedia: Extensor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Extends the great toe.",
+        "source": "Wikipedia: Extensor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Deep fibular nerve.",
+        "source": "Wikipedia: Extensor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibularis-tertius",
+    "type": "muscle",
+    "name": "Fibularis tertius",
+    "latinName": "Musculus fibularis tertius",
+    "region": "lower-limbs",
+    "meshes": [
+      "Fibularis tertius muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "deep-fibular-nerve",
+        "note": "Deep fibular nerve",
+        "source": "Wikipedia: Fibularis tertius",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lower front of the fibula and the interosseous membrane.",
+        "source": "Wikipedia: Fibularis tertius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Dorsal surface of the fifth metatarsal.",
+        "source": "Wikipedia: Fibularis tertius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Dorsiflexes and everts the foot.",
+        "source": "Wikipedia: Fibularis tertius",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Deep fibular nerve.",
+        "source": "Wikipedia: Fibularis tertius",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-digiti-minimi-foot",
+    "type": "muscle",
+    "name": "Flexor digiti minimi brevis of foot",
+    "latinName": "Musculus flexor digiti minimi brevis pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Flexor digiti minimi of foot"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Superficial branch of the lateral plantar nerve",
+        "source": "Wikipedia: Flexor digiti minimi brevis muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Fifth metatarsal.",
+        "source": "Wikipedia: Flexor digiti minimi brevis muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Proximal phalanx of the fifth toe.",
+        "source": "Wikipedia: Flexor digiti minimi brevis muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the fifth toe.",
+        "source": "Wikipedia: Flexor digiti minimi brevis muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Superficial branch of the lateral plantar nerve.",
+        "source": "Wikipedia: Flexor digiti minimi brevis muscle of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-digitorum-brevis",
+    "type": "muscle",
+    "name": "Flexor digitorum brevis",
+    "latinName": "Musculus flexor digitorum brevis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Flexor digitorum brevis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Medial plantar nerve",
+        "source": "Wikipedia: Flexor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Calcaneus.",
+        "source": "Wikipedia: Flexor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Middle phalanges of toes 2 to 5.",
+        "source": "Wikipedia: Flexor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the lateral four toes.",
+        "source": "Wikipedia: Flexor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Medial plantar nerve.",
+        "source": "Wikipedia: Flexor digitorum brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gemelli",
+    "type": "muscle",
+    "name": "Superior and inferior gemellus",
+    "latinName": "Musculi gemelli",
+    "synonyms": [
+      "superior gemellus",
+      "inferior gemellus"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Superior gemellus muscle",
+      "Inferior gemellus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "The superior gemellus arises from the outer surface of the ischial spine.",
+        "source": "Wikipedia: Gemelli muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Blend with the tendon of obturator internus, which runs in the groove between them.",
+        "source": "Wikipedia: Gemelli muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Rotate the thigh laterally, as part of the six-muscle lateral rotator group.",
+        "source": "Wikipedia: Gemelli muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-hallucis-brevis",
+    "type": "muscle",
+    "name": "Flexor hallucis brevis",
+    "latinName": "Musculus flexor hallucis brevis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Medial head of flexor hallucis brevis",
+      "Lateral head of flexor hallucis brevis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Medial plantar nerve",
+        "source": "Wikipedia: Flexor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Plantar side of the cuneiforms and the plantar calcaneocuboid and long plantar ligaments.",
+        "source": "Wikipedia: Flexor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Each head: its own sesamoid bone and the proximal phalanx of the great toe.",
+        "source": "Wikipedia: Flexor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes the great toe.",
+        "source": "Wikipedia: Flexor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Medial plantar nerve.",
+        "source": "Wikipedia: Flexor hallucis brevis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lumbricals-foot",
+    "type": "muscle",
+    "name": "Lumbricals of foot",
+    "latinName": "Musculi lumbricales pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Lumbrical muscles of foot"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Medial and lateral plantar nerves",
+        "source": "Wikipedia: Lumbricals of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Tendons of flexor digitorum longus.",
+        "source": "Wikipedia: Lumbricals of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Extensor expansions of the four lesser toes.",
+        "source": "Wikipedia: Lumbricals of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flex the metatarsophalangeal joints and extend the interphalangeal joints.",
+        "source": "Wikipedia: Lumbricals of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Medial and lateral plantar nerves.",
+        "source": "Wikipedia: Lumbricals of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "adductor-hallucis",
+    "type": "muscle",
+    "name": "Adductor hallucis",
+    "latinName": "Musculus adductor hallucis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Oblique head of adductor hallucis",
+      "Transverse head of adductor hallucis"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve",
+        "source": "Wikipedia: Adductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Oblique head: bases of the middle three metatarsals. Transverse head: metatarsophalangeal ligaments of the lateral three toes.",
+        "source": "Wikipedia: Adductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral side of the base of the proximal phalanx of the great toe, with the sesamoids.",
+        "source": "Wikipedia: Adductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Adducts the great toe.",
+        "source": "Wikipedia: Adductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral plantar nerve.",
+        "source": "Wikipedia: Adductor hallucis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obturator-externus",
+    "type": "muscle",
+    "name": "Obturator externus",
+    "latinName": "Musculus obturatorius externus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Obturator externus"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "obturator-nerve",
+        "note": "Posterior branch of the obturator nerve (L3, L4)",
+        "source": "Wikipedia: External obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Obturator foramen and obturator membrane.",
+        "source": "Wikipedia: External obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Trochanteric fossa of the femur.",
+        "source": "Wikipedia: External obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Rotates the thigh laterally.",
+        "source": "Wikipedia: External obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior branch of the obturator nerve (L3, L4).",
+        "source": "Wikipedia: External obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obturator-internus",
+    "type": "muscle",
+    "name": "Obturator internus",
+    "latinName": "Musculus obturatorius internus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Obturator internus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Ischiopubic ramus and obturator membrane.",
+        "source": "Wikipedia: Internal obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial side of the greater trochanter; it leaves the pelvis through the lesser sciatic foramen.",
+        "source": "Wikipedia: Internal obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Laterally rotates the extended hip, abducts the flexed thigh and steadies the hip in walking.",
+        "source": "Wikipedia: Internal obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Nerve to obturator internus (L5, S1, S2)",
+        "source": "Wikipedia: Internal obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "plantar-interossei",
+    "type": "muscle",
+    "name": "Plantar interossei",
+    "latinName": "Musculi interossei plantares",
+    "region": "lower-limbs",
+    "meshes": [
+      "Plantar interossei muscles"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve",
+        "source": "Wikipedia: Plantar interossei muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Metatarsals and long plantar ligament.",
+        "source": "Wikipedia: Plantar interossei muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial side of the proximal phalanges of toes 3 to 5.",
+        "source": "Wikipedia: Plantar interossei muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Adduct the toes.",
+        "source": "Wikipedia: Plantar interossei muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral plantar nerve.",
+        "source": "Wikipedia: Plantar interossei muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "plantaris",
+    "type": "muscle",
+    "name": "Plantaris",
+    "latinName": "Musculus plantaris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Plantaris muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Tibial nerve (S1, S2)",
+        "source": "Wikipedia: Plantaris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lateral supracondylar ridge of the femur, above the lateral head of gastrocnemius.",
+        "source": "Wikipedia: Plantaris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Medial side of the calcaneal tendon.",
+        "source": "Wikipedia: Plantaris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Plantar flexes the foot and flexes the knee.",
+        "source": "Wikipedia: Plantaris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Tibial nerve (S1, S2).",
+        "source": "Wikipedia: Plantaris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "quadratus-femoris",
+    "type": "muscle",
+    "name": "Quadratus femoris",
+    "latinName": "Musculus quadratus femoris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Quadratus femoris muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Ischial tuberosity.",
+        "source": "Wikipedia: Quadratus femoris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Intertrochanteric crest.",
+        "source": "Wikipedia: Quadratus femoris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Rotates laterally and adducts the thigh.",
+        "source": "Wikipedia: Quadratus femoris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Nerve to quadratus femoris (L4 to S1)",
+        "source": "Wikipedia: Quadratus femoris muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "quadratus-plantae",
+    "type": "muscle",
+    "name": "Quadratus plantae",
+    "latinName": "Musculus quadratus plantae",
+    "region": "lower-limbs",
+    "meshes": [
+      "Quadratus plantae muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve (S1, S2)",
+        "source": "Wikipedia: Quadratus plantae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Calcaneus and long plantar ligament.",
+        "source": "Wikipedia: Quadratus plantae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Tendons of flexor digitorum longus.",
+        "source": "Wikipedia: Quadratus plantae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Helps flexor digitorum longus flex the toes.",
+        "source": "Wikipedia: Quadratus plantae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Lateral plantar nerve (S1, S2).",
+        "source": "Wikipedia: Quadratus plantae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tensor-fasciae-latae",
+    "type": "muscle",
+    "name": "Tensor fasciae latae",
+    "latinName": "Musculus tensor fasciae latae",
+    "synonyms": [
+      "TFL",
+      "tensor fascia lata"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Tensor fasciae latae"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "superior-gluteal-nerve",
+        "note": "Superior gluteal nerve (L4, L5, S1)",
+        "source": "Wikipedia: Tensor fasciae latae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Iliac crest.",
+        "source": "Wikipedia: Tensor fasciae latae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Iliotibial tract.",
+        "source": "Wikipedia: Tensor fasciae latae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Flexes, medially rotates and abducts the hip, and helps balance the pelvis in standing and walking.",
+        "source": "Wikipedia: Tensor fasciae latae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Superior gluteal nerve (L4, L5, S1).",
+        "source": "Wikipedia: Tensor fasciae latae muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hip-capsule",
+    "type": "ligament",
+    "name": "Hip joint capsule and zona orbicularis",
+    "latinName": "Capsula articularis coxae",
+    "region": "lower-limbs",
+    "meshes": [
+      "Articular capsule of hip joint",
+      "Zona orbicularis",
+      "Frenula capsulae"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "The capsule is thick above and in front, and thin and loose behind and below. Its circular fibres, the zona orbicularis, act as a locking ring around the neck of the [[femur|femur]].",
+        "source": "Wikipedia: Zona orbicularis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliofemoral-ligament",
+    "type": "ligament",
+    "name": "Iliofemoral ligament",
+    "latinName": "Ligamentum iliofemorale",
+    "synonyms": [
+      "Y ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Descending part of iliofemoral ligament",
+      "Transverse part of iliofemoral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the anterior inferior iliac spine to the intertrochanteric line of the [[femur|femur]], in front of the hip. Also called the Y ligament. It is the strongest ligament in the body.",
+        "source": "Wikipedia: Iliofemoral ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ischiofemoral-ligament",
+    "type": "ligament",
+    "name": "Ischiofemoral ligament",
+    "latinName": "Ligamentum ischiofemorale",
+    "region": "lower-limbs",
+    "meshes": [
+      "Ischiofemoral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Crosses the back of the hip from the acetabular rim to the [[femur|femur]], and limits medial rotation.",
+        "source": "Wikipedia: Ischiofemoral ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pubofemoral-ligament",
+    "type": "ligament",
+    "name": "Pubofemoral ligament",
+    "latinName": "Ligamentum pubofemorale",
+    "region": "lower-limbs",
+    "meshes": [
+      "Pubofemoral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the superior pubic ramus to the lower intertrochanteric line, and resists too much abduction of the hip.",
+        "source": "Wikipedia: Pubofemoral ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ligament-head-femur",
+    "type": "ligament",
+    "name": "Ligament of head of femur",
+    "latinName": "Ligamentum capitis femoris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Ligament of head of femur"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A weak, flattened band from the acetabular notch to the fovea of the femoral head.",
+        "source": "Wikipedia: Ligament of head of femur",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "blood_supply",
+        "text": "In childhood it carries a small branch of the obturator artery to the head of the femur, which closes off in late childhood.",
+        "source": "Wikipedia: Ligament of head of femur",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Its strength varies widely, and it is occasionally absent.",
+        "source": "Wikipedia: Ligament of head of femur",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "acetabular-labrum",
+    "type": "ligament",
+    "name": "Acetabular labrum and transverse ligament",
+    "latinName": "Labrum acetabuli",
+    "region": "lower-limbs",
+    "meshes": [
+      "Acetabular labrum",
+      "Transverse acetabular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A rim 2 to 3 mm thick that deepens the hip socket and grips the femoral head. The transverse ligament bridges the gap at the acetabular notch, leaving an opening for vessels and nerves.",
+        "source": "Wikipedia: Acetabular labrum; Transverse acetabular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The front of the labrum is the part most likely to tear.",
+        "source": "Wikipedia: Acetabular labrum",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trochanteric-bursae",
+    "type": "bursa",
+    "name": "Trochanteric bursae",
+    "latinName": "Bursae trochantericae",
+    "synonyms": [
+      "trochanteric bursa",
+      "trochanteric bursitis",
+      "hip bursitis",
+      "greater trochanteric pain syndrome"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Subcutaneous trochanteric bursa",
+      "Trochanteric bursa of gluteus maximus muscle",
+      "Trochanteric bursa of gluteus medius muscle",
+      "Trochanteric bursa of gluteus minimus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "They cushion the gluteal muscles where they cross the greater trochanter of the [[femur|femur]].",
+        "source": "Wikipedia: Greater trochanteric pain syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Greater trochanteric pain syndrome: pain on the outer hip when walking or lying on that side. More often the gluteal tendons are the cause and the bursa is inflamed secondarily.",
+        "source": "Wikipedia: Greater trochanteric pain syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliopectineal-bursa",
+    "type": "bursa",
+    "name": "Iliopectineal bursa",
+    "latinName": "Bursa iliopectinea",
+    "synonyms": [
+      "iliopsoas bursa",
+      "iliopsoas bursitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Iliopectineal bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A large bursa between the [[iliopsoas|iliopsoas]] tendon and the front of the hip capsule. It often opens into the hip joint.",
+        "source": "Wikipedia: Iliopectineal bursa",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Iliopsoas bursitis gives pain at the front of the hip, made worse by extending it.",
+        "source": "Wikipedia: Iliopsoas bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ischial-bursa",
+    "type": "bursa",
+    "name": "Sciatic bursa of gluteus maximus (ischial bursa)",
+    "latinName": "Bursa ischiadica musculi glutei maximi",
+    "synonyms": [
+      "ischial bursa",
+      "ischial bursitis",
+      "weaver's bottom",
+      "ischiogluteal bursa"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Sciatic bursa of gluteus maximus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies between [[gluteus-maximus|gluteus maximus]] and the ischial tuberosity.",
+        "source": "Wikipedia: Ischial bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Ischial bursitis, or weaver's bottom, comes from long sitting on a hard surface. The pain gets worse on sitting.",
+        "source": "Wikipedia: Ischial bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "obturator-internus-bursa",
+    "type": "bursa",
+    "name": "Bursae of obturator internus",
+    "latinName": "Bursae musculi obturatorii interni",
+    "region": "lower-limbs",
+    "meshes": [
+      "Sciatic bursa of obturator internus",
+      "Subtendinous bursa of obturator internus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Let the tendon of [[obturator-internus|obturator internus]] turn over the smooth bone of the ischium without rubbing.",
+        "source": "Wikipedia: Internal obturator muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliotibial-tract",
+    "type": "ligament",
+    "name": "Iliotibial tract",
+    "latinName": "Tractus iliotibialis",
+    "synonyms": [
+      "IT band",
+      "iliotibial band",
+      "ITB"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Iliotibial tract"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A thickening of the fascia lata from the iliac crest to Gerdy's tubercle on the [[tibia|tibia]]. [[tensor-fasciae-latae|Tensor fasciae latae]] and part of [[gluteus-maximus|gluteus maximus]] pull on it.",
+        "source": "Wikipedia: Iliotibial tract",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Iliotibial band syndrome: pain on the outer side of the knee, strongest at about 30° of flexion and common in runners.",
+        "source": "Wikipedia: Iliotibial band syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "knee-capsule",
+    "type": "ligament",
+    "name": "Knee joint capsule",
+    "latinName": "Capsula articularis genus",
+    "region": "lower-limbs",
+    "meshes": [
+      "Articular capsule of knee joint"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A modified hinge joint that bends, straightens and rotates slightly.",
+        "source": "Wikipedia: Knee",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "patellar-retinacula",
+    "type": "ligament",
+    "name": "Patellar retinacula",
+    "latinName": "Retinacula patellae",
+    "region": "lower-limbs",
+    "meshes": [
+      "Medial patellar retinaculum",
+      "Lateral patellar retinaculum"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "They carry fibres from vastus medialis and lateralis down to the [[tibia|tibia]], either side of the [[patellar-ligament|patellar ligament]].",
+        "source": "Wikipedia: Knee",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteal-ligaments",
+    "type": "ligament",
+    "name": "Oblique and arcuate popliteal ligaments",
+    "latinName": "Ligamenta poplitea",
+    "region": "lower-limbs",
+    "meshes": [
+      "Oblique popliteal ligament",
+      "Arcuate popliteal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "They strengthen the back of the knee capsule. The oblique ligament carries on from the tendon of [[semimembranosus|semimembranosus]]; the arcuate ligament rises from the head of the [[fibula|fibula]] over the [[popliteus|popliteus]] tendon.",
+        "source": "Wikipedia: Oblique popliteal ligament; Arcuate popliteal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The oblique ligament is pierced by the middle genicular vessels and nerve, and may be cut in keyhole meniscus repair.",
+        "source": "Wikipedia: Oblique popliteal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "popliteofibular-ligament",
+    "type": "ligament",
+    "name": "Popliteofibular ligament",
+    "latinName": "Ligamentum popliteofibulare",
+    "region": "lower-limbs",
+    "meshes": [
+      "Popliteofibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "injury_deficit",
+        "text": "Part of the posterolateral corner of the knee. Injuries here usually come with a cruciate ligament tear, and may include nerve damage with foot drop.",
+        "source": "Wikipedia: Posterolateral corner injuries",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "meniscotibial-ligaments",
+    "type": "ligament",
+    "name": "Meniscotibial and transverse ligaments of knee",
+    "latinName": "Ligamenta meniscotibialia",
+    "region": "lower-limbs",
+    "meshes": [
+      "Anterior meniscotibial ligament (Lateral meniscus)",
+      "Anterior meniscotibial ligament (Medial meniscus)",
+      "Posterior meniscotibial ligament (Lateral meniscus)",
+      "Posterior meniscotibial ligament (Medial meniscus)",
+      "Transverse ligament of knee"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "They anchor the menisci to the [[tibia|tibia]]. The transverse ligament ties the two menisci together in front and stops them sliding forward as the knee straightens.",
+        "source": "Wikipedia: Coronary ligament of the knee; Transverse ligament of knee",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "infrapatellar-fat-pad",
+    "type": "ligament",
+    "name": "Infrapatellar (Hoffa's) fat pad",
+    "latinName": "Corpus adiposum infrapatellare",
+    "synonyms": [
+      "Hoffa fat pad"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Infrapatellar fat pad"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Sits behind and below the [[patella|patella]], between the [[patellar-ligament|patellar ligament]] and the lining of the knee joint. It can become painful, which is called Hoffa syndrome.",
+        "source": "Wikipedia: Infrapatellar fat pad",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "suprapatellar-bursa",
+    "type": "bursa",
+    "name": "Suprapatellar bursa",
+    "latinName": "Bursa suprapatellaris",
+    "synonyms": [
+      "suprapatellar pouch",
+      "suprapatellar recess"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Suprapatellar bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies between the front of the lower [[femur|femur]] and [[quadriceps-femoris|quadriceps]]. It joins the knee joint in about 85% of people.",
+        "source": "Wikipedia: Knee bursae",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Swelling of this bursa generally means fluid in the knee.",
+        "source": "Wikipedia: Knee bursae",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "infrapatellar-bursae",
+    "type": "bursa",
+    "name": "Infrapatellar bursae",
+    "latinName": "Bursae infrapatellares",
+    "synonyms": [
+      "infrapatellar bursitis",
+      "clergyman's knee"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Deep infrapatellar bursa",
+      "Subcutaneous infrapatellar bursa",
+      "Subcutaneous bursa of tuberosity of tibia"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The deep bursa lies between the [[patellar-ligament|patellar ligament]] and the [[tibia|tibia]]; the superficial one lies between the ligament and the skin.",
+        "source": "Wikipedia: Knee bursae",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Infrapatellar bursitis, or clergyman's knee, comes from kneeling. When the deep bursa is involved, bending the knee usually hurts more.",
+        "source": "Wikipedia: Infrapatellar bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "anserine-bursa",
+    "type": "bursa",
+    "name": "Anserine bursa",
+    "latinName": "Bursa anserina",
+    "synonyms": [
+      "pes anserine bursa",
+      "pes anserinus bursa",
+      "pes anserine bursitis",
+      "anserine bursitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Anserine bursa",
+      "Subtendinous bursa of sartorius muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies between the [[medial-collateral-ligament|medial collateral ligament]] and the joined tendons of [[sartorius|sartorius]], [[gracilis|gracilis]] and [[semitendinosus|semitendinosus]].",
+        "source": "Wikipedia: Knee bursae",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Pes anserine bursitis: pain on the inner side below the knee, especially on stairs. More likely with osteoarthritis or obesity.",
+        "source": "Wikipedia: Pes anserine bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "gastrocnemius-bursae",
+    "type": "bursa",
+    "name": "Bursae behind the knee",
+    "latinName": "Bursae subtendineae musculi gastrocnemii",
+    "region": "lower-limbs",
+    "meshes": [
+      "Lateral subtendinous bursa of gastrocnemius muscle",
+      "Medial subtendinous bursa of gastrocnemius muscle",
+      "Semimembranosus bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The two gastrocnemius bursae lie between each head of [[gastrocnemius|gastrocnemius]] and the knee capsule.",
+        "source": "Wikipedia: Knee bursae",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A Baker's cyst is a fluid swelling behind the knee, usually from arthritis or a meniscal tear. If it bursts, the calf swells and hurts.",
+        "source": "Wikipedia: Baker's cyst",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "superior-tibiofibular-joint",
+    "type": "ligament",
+    "name": "Superior tibiofibular joint",
+    "latinName": "Articulatio tibiofibularis superior",
+    "region": "lower-limbs",
+    "meshes": [
+      "Articular capsule of superior tibiofibular joint",
+      "Anterior ligament of fibular head",
+      "Posterior ligament of fibular head"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A gliding joint between the lateral condyle of the [[tibia|tibia]] and the head of the [[fibula|fibula]], held by a capsule and front and back ligaments.",
+        "source": "Wikipedia: Superior tibiofibular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "interosseous-membrane-leg",
+    "type": "ligament",
+    "name": "Interosseous membrane of leg",
+    "latinName": "Membrana interossea cruris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Interosseous membrane of leg"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Joins the [[tibia|tibia]] and [[fibula|fibula]] and separates the front muscles from the back ones. The [[anterior-tibial-artery|anterior tibial vessels]] and [[deep-fibular-nerve|deep fibular nerve]] lie in front of it.",
+        "source": "Wikipedia: Interosseous membrane of leg",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ankle-syndesmosis",
+    "type": "ligament",
+    "name": "Tibiofibular syndesmosis of ankle",
+    "latinName": "Syndesmosis tibiofibularis",
+    "synonyms": [
+      "syndesmosis",
+      "high ankle sprain"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Anterior tibiofibular ligament",
+      "Posterior tibiofibular ligament",
+      "Transverse tibiofibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Holds the lower ends of the [[tibia|tibia]] and [[fibula|fibula]] together to form the ankle socket.",
+        "source": "Wikipedia: Inferior tibiofibular joint; High ankle sprain",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Torn in a high ankle sprain, about 15% of ankle sprains, when the foot is twisted outward. The anterior ligament is the most vulnerable.",
+        "source": "Wikipedia: High ankle sprain",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "atfl",
+    "type": "ligament",
+    "name": "Anterior talofibular ligament",
+    "latinName": "Ligamentum talofibulare anterius",
+    "synonyms": [
+      "ATFL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Anterior talofibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the front of the lateral malleolus to the neck of the [[talus|talus]], and stops the foot sliding forward.",
+        "source": "Wikipedia: Anterior talofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The weakest of the lateral ankle ligaments, and the one most often injured when the ankle rolls inward.",
+        "source": "Wikipedia: Lateral collateral ligament of ankle joint; Anterior talofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "A complete tear gives a positive anterior drawer test of the ankle.",
+        "source": "Wikipedia: Anterior talofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "calcaneofibular-ligament",
+    "type": "ligament",
+    "name": "Calcaneofibular ligament",
+    "latinName": "Ligamentum calcaneofibulare",
+    "synonyms": [
+      "CFL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Calcaneofibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A cord from the tip of the lateral malleolus to the side of the [[calcaneus|calcaneus]], under the fibularis tendons. It resists the foot turning in too far.",
+        "source": "Wikipedia: Calcaneofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Often sprained, alone or together with the [[atfl|anterior talofibular ligament]].",
+        "source": "Wikipedia: Calcaneofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "posterior-talofibular-ligament",
+    "type": "ligament",
+    "name": "Posterior talofibular ligament",
+    "latinName": "Ligamentum talofibulare posterius",
+    "synonyms": [
+      "PTFL"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Posterior talofibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs almost horizontally from the lateral malleolus to the back of the [[talus|talus]], ending just beside the groove for [[flexor-hallucis-longus|flexor hallucis longus]].",
+        "source": "Wikipedia: Posterior talofibular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deltoid-ligament",
+    "type": "ligament",
+    "name": "Deltoid ligament of ankle",
+    "latinName": "Ligamentum deltoideum",
+    "region": "lower-limbs",
+    "meshes": [
+      "Posterior tibiotalar ligament",
+      "Tibiocalcaneal ligament",
+      "Tibionavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A strong triangle from the medial malleolus to the [[talus|talus]], [[calcaneus|calcaneus]] and [[navicular-bone|navicular]]. It supports the ankle and resists too much eversion.",
+        "source": "Wikipedia: Deltoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Crossed by the tendons of [[tibialis-posterior|tibialis posterior]] and [[flexor-digitorum-longus|flexor digitorum longus]].",
+        "source": "Wikipedia: Deltoid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "subtalar-ligaments",
+    "type": "ligament",
+    "name": "Subtalar joint ligaments",
+    "latinName": "Ligamenta talocalcanea",
+    "region": "lower-limbs",
+    "meshes": [
+      "Talocalcaneal interosseous ligament",
+      "Anterior talocalcaneal ligament",
+      "Lateral talocalcaneal ligament",
+      "Medial talocalcaneal ligament",
+      "Posterior talocalcaneal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "They hold the [[talus|talus]] to the [[calcaneus|calcaneus]]. The interosseous ligament, in the sinus tarsi, is the main one; the rest are weaker.",
+        "source": "Wikipedia: Subtalar joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Arthritis here is more likely after sprains or fractures of the talus or calcaneus, and makes uneven ground hard to walk on.",
+        "source": "Wikipedia: Subtalar joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "spring-ligament",
+    "type": "ligament",
+    "name": "Spring ligament",
+    "latinName": "Ligamentum calcaneonaviculare plantare",
+    "synonyms": [
+      "plantar calcaneonavicular ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Plantar calcaneonavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A broad band from the sustentaculum tali of the [[calcaneus|calcaneus]] to the [[navicular-bone|navicular]]. It supports the head of the [[talus|talus]].",
+        "source": "Wikipedia: Plantar calcaneonavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Damage to it can lead to flatfoot.",
+        "source": "Wikipedia: Plantar calcaneonavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "bifurcate-ligament",
+    "type": "ligament",
+    "name": "Bifurcate ligament",
+    "latinName": "Ligamentum bifurcatum",
+    "region": "lower-limbs",
+    "meshes": [
+      "Calcaneonavicular ligament",
+      "Calcaneocuboid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A Y-shaped band from the top of the [[calcaneus|calcaneus]] to the [[navicular-bone|navicular]] and the cuboid.",
+        "source": "Wikipedia: Bifurcated ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Often injured when the foot rolls inward, pulling a chip off the anterolateral process of the calcaneus.",
+        "source": "Wikipedia: Bifurcated ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "long-plantar-ligament",
+    "type": "ligament",
+    "name": "Long and short plantar ligaments",
+    "latinName": "Ligamentum plantare longum et calcaneocuboideum plantare",
+    "region": "lower-limbs",
+    "meshes": [
+      "Long plantar ligament",
+      "Plantar calcaneocuboid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "The long plantar ligament is the longest ligament of the tarsus, from the [[calcaneus|calcaneus]] to the cuboid and the metatarsal bases. The short one (plantar calcaneocuboid) lies deeper and is very strong.",
+        "source": "Wikipedia: Long plantar ligament; Plantar calcaneocuboid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "plantar-aponeurosis",
+    "type": "ligament",
+    "name": "Plantar aponeurosis",
+    "latinName": "Aponeurosis plantaris",
+    "synonyms": [
+      "plantar fascia",
+      "plantar fasciitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Plantar aponeurosis"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A thick band from the tuberosity of the [[calcaneus|calcaneus]] to the heads of the metatarsals. It supports the arch of the foot.",
+        "source": "Wikipedia: Plantar fascia",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Plantar fasciitis: heel pain that is worst with the first steps of the day. About 10% of people get it at some point.",
+        "source": "Wikipedia: Plantar fasciitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "lisfranc-ligaments",
+    "type": "ligament",
+    "name": "Tarsometatarsal (Lisfranc) ligaments",
+    "latinName": "Ligamenta tarsometatarsalia",
+    "synonyms": [
+      "Lisfranc"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal tarsometatarsal ligaments",
+      "Plantar tarsometatarsal ligaments",
+      "Cuneometatarsal interosseous ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Dorsal, plantar and interosseous bands join the cuneiforms and cuboid to the metatarsals. They allow only slight gliding.",
+        "source": "Wikipedia: Tarsometatarsal joints",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A Lisfranc injury displaces metatarsals from the tarsus. It usually involves the ligaments from the medial cuneiform to the second and third metatarsals.",
+        "source": "Wikipedia: Lisfranc injury",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mtp-ligaments",
+    "type": "ligament",
+    "name": "Metatarsophalangeal joints of foot",
+    "latinName": "Articulationes metatarsophalangeae",
+    "region": "lower-limbs",
+    "meshes": [
+      "Articular capsules of metatarsophalangeal joints",
+      "Collateral metatarsophalangeal ligaments",
+      "Plantar metatarsophalangeal ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "The knuckles of the foot, between the metatarsals and the toes. Each has one plantar and two collateral ligaments.",
+        "source": "Wikipedia: Metatarsophalangeal joints",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-transverse-metatarsal-ligament",
+    "type": "ligament",
+    "name": "Deep transverse metatarsal ligament",
+    "latinName": "Ligamentum metatarsale transversum profundum",
+    "region": "lower-limbs",
+    "meshes": [
+      "Deep transverse metatarsal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The plantar digital nerves run on its plantar side. A Morton's neuroma forms on one of these nerves, most often in the second or third space.",
+        "source": "Wikipedia: Morton's neuroma",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-retinaculum-ankle",
+    "type": "ligament",
+    "name": "Flexor retinaculum of ankle",
+    "latinName": "Retinaculum musculorum flexorum pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Flexor retinaculum of ankle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The roof of the tarsal tunnel, from the medial malleolus to the [[calcaneus|calcaneus]].",
+        "source": "Wikipedia: Flexor retinaculum of the foot; Tarsal tunnel",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Under it: the tendons of [[tibialis-posterior|tibialis posterior]], [[flexor-digitorum-longus|flexor digitorum longus]] and [[flexor-hallucis-longus|flexor hallucis longus]], the [[posterior-tibial-artery|posterior tibial vessels]] and the [[tibial-nerve|tibial nerve]].",
+        "source": "Wikipedia: Tarsal tunnel; Tarsal tunnel syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Tarsal tunnel syndrome: the tibial nerve is trapped here, giving pain, numbness and tingling in the sole.",
+        "source": "Wikipedia: Tarsal tunnel syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Tinel's sign: tapping over the nerve brings on the tingling.",
+        "source": "Wikipedia: Flexor retinaculum of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-retinacula-ankle",
+    "type": "ligament",
+    "name": "Extensor retinacula of ankle",
+    "latinName": "Retinacula musculorum extensorum pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Superior extensor retinaculum of ankle",
+      "Inferior extensor retinaculum of ankle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "They hold down the tendons of [[tibialis-anterior|tibialis anterior]], [[extensor-hallucis-longus|extensor hallucis longus]], [[extensor-digitorum-longus|extensor digitorum longus]] and [[fibularis-tertius|fibularis tertius]]. The anterior tibial vessels and [[deep-fibular-nerve|deep fibular nerve]] also pass under the upper band.",
+        "source": "Wikipedia: Superior extensor retinaculum of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "calcaneal-bursa",
+    "type": "bursa",
+    "name": "Retrocalcaneal bursa",
+    "latinName": "Bursa tendinis calcanei",
+    "synonyms": [
+      "retrocalcaneal bursitis",
+      "heel bursitis",
+      "Achilles bursa"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Subtendinous calcaneal bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies between the [[calcaneus|calcaneus]] and the calcaneal (Achilles) tendon.",
+        "source": "Wikipedia: Retrocalcaneal bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Retrocalcaneal bursitis gives pain at the back of the heel. It is linked with rheumatoid arthritis, spondyloarthropathy, gout and injury.",
+        "source": "Wikipedia: Retrocalcaneal bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "medial-ankle-sheaths",
+    "type": "bursa",
+    "name": "Tendon sheaths of inner ankle",
+    "latinName": "Vaginae tendinum tarsales tibiales",
+    "region": "lower-limbs",
+    "meshes": [
+      "Tendon sheath of tibialis posterior muscle",
+      "Tendon sheath of flexor digitorum longus",
+      "Tendon sheath of flexor hallucis longus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "They pass through the tarsal tunnel, under the [[flexor-retinaculum-ankle|flexor retinaculum]].",
+        "source": "Wikipedia: Tarsal tunnel",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Failure of the [[tibialis-posterior|tibialis posterior]] tendon is the most common cause of flatfoot in adults.",
+        "source": "Wikipedia: Posterior tibial tendon dysfunction",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "anterior-ankle-sheaths",
+    "type": "bursa",
+    "name": "Tendon sheaths of front of ankle",
+    "latinName": "Vaginae tendinum tarsales anteriores",
+    "region": "lower-limbs",
+    "meshes": [
+      "Tendon sheath of tibialis anterior",
+      "Tendon sheath of extensor hallucis longus",
+      "Tendon sheath of extensor digitorum longus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "They let the tendons glide under the [[extensor-retinacula-ankle|extensor retinacula]].",
+        "source": "Wikipedia: Tendon sheath; Superior extensor retinaculum of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

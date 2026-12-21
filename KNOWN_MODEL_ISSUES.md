@@ -37,6 +37,10 @@ The superficial palmar arch lies behind the flexor tendons here. It should be in
 - **Bursae in the wrong place:** we rebuilt four on each side, as thin pouches fitted to the bone or tendon they lie on. In the original, the teres major bursa is inside the humerus, the deep infrapatellar bursa is inside the patellar ligament, the subcutaneous trochanteric bursa is under the iliotibial tract instead of over it, and the triceps bursa cuts through the olecranon and the tendon. Their sizes are our estimate.
 - **Olecranon bursa:** missing from the original. We added one on each side, under the skin behind the olecranon, 15 mm wide, 26 mm tall and 3.5 mm thick. Its size is our estimate.
 
+- **Bowel:** the original has most of the bowel under the wrong names. Its "Sigmoid colon" is the rectum and anal canal, its "Descending colon" includes the real sigmoid colon, its "Ascending colon" includes the caecum, and its "Jejunum" is all of the small bowel below the duodenum. We cut these into their named parts, and the outside of the bowel is unchanged. The caecum ends in a groove just above where the ileum joins. The sigmoid colon starts about level with the top of the iliac crest. The anal canal is the lowest 3 cm; published lengths run from 2.5 to 4 cm [17]. The small bowel has no visible border, so we made the first two fifths jejunum and the rest ileum [18]. It is drawn 1.9 m long, shorter than the 6 to 7 m measured after death [18] or the 3 m or so in life [20].
+- **Pericardium:** missing from the original. We added a sac 1.2 mm thick that follows the outside of the heart and opens around the great vessels. The heart overlaps the lungs, thymus, oesophagus and diaphragm slightly in the original, so the sac does too. It would hide the heart, so it shows only while it is selected.
+- **Mitral valve:** the original has only the posterior leaflet and one papillary muscle. We added the anterior leaflet with 12 cords, and the second (superior, or anterolateral) papillary muscle, which holds half of them. The leaflet is attached along about half of the valve ring, instead of the usual third [19], because the original posterior leaflet leaves that much free. Its length and the number of cords are our estimate.
+
 ## Tendons shown as muscle
 
 Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. We marked it on 14 more, which are seven muscles on each side:
@@ -57,9 +61,7 @@ The linea alba, the iliopectineal arch and the intermediate tendon of digastric 
 ## No separate part in the original model
 
 - Female reproductive organs (the model is male)
-- Caecum, ileum, rectum and anal canal
-- Anterior leaflet of the mitral valve
-- Pericardium
+- Anterior leaflet of the tricuspid valve
 - Third molars
 - The annular pulleys of the fingers, and some of the cruciate ones
 - Tendon sheaths of the toes
@@ -91,3 +93,7 @@ Please [open an issue](https://github.com/musi27/live-anatomy-atlas/issues/new) 
 14. Wikipedia: [Flexor retinaculum of the hand](https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_hand)
 15. Wikipedia: [Abdominal external oblique muscle](https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle)
 16. Wikipedia: [Linea semilunaris](https://en.wikipedia.org/wiki/Linea_semilunaris)
+17. Wikipedia: [Anal canal](https://en.wikipedia.org/wiki/Anal_canal)
+18. Wikipedia: [Jejunum](https://en.wikipedia.org/wiki/Jejunum) and [Ileum](https://en.wikipedia.org/wiki/Ileum)
+19. Wikipedia: [Mitral valve](https://en.wikipedia.org/wiki/Mitral_valve)
+20. Wikipedia: [Small intestine](https://en.wikipedia.org/wiki/Small_intestine)

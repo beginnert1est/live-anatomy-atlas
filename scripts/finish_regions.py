@@ -32,6 +32,13 @@ BUILT_REGIONS = {
     "Right hepatic duct": ["abdomen-pelvis"],
     "Left hepatic duct": ["abdomen-pelvis"],
     "Cystic duct": ["abdomen-pelvis"],
+    "Caecum": ["abdomen-pelvis"],
+    "Ileum": ["abdomen-pelvis"],
+    "Rectum": ["abdomen-pelvis", "pelvis-perineum"],
+    "Anal canal": ["abdomen-pelvis", "pelvis-perineum"],
+    "Pericardium": ["thorax"],
+    "Anterior leaflet of left atrioventricular valve": ["thorax"],
+    "Superior papillary muscle of left ventricle": ["thorax"],
 }
 
 # Bursae and tendon sheaths, which that inventory does not list either. "arm" and "leg" are the limb alone.

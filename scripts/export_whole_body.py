@@ -36,6 +36,7 @@ import corrected_shapes
 import danger_structures
 import finish_regions
 import larynx_and_adenoid
+import missing_organs
 import patellar_ligament
 import quadriceps_tendon
 import split_outer
@@ -484,6 +485,7 @@ def main():
         body_by_layer[layer] += objs
     for layer, objs in danger_structures.build().items():
         body_by_layer[layer] += objs
+    body_by_layer["organs"] = missing_organs.divide_bowel(body_by_layer["organs"]) + missing_organs.build()
     for obj in bursae_and_sheaths.correct(bpy.context.evaluated_depsgraph_get()):
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
 

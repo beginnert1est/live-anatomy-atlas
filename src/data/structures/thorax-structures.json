@@ -555,5 +555,155 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "transversus-thoracis",
+    "type": "muscle",
+    "name": "Transversus thoracis",
+    "latinName": "Musculus transversus thoracis",
+    "region": "thorax",
+    "meshes": [
+      "Transversus thoracis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "intercostal-nerves",
+        "note": "Intercostal nerves",
+        "source": "Wikipedia: Transversus thoracis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Lower sternum, xiphoid process and nearby costal cartilages.",
+        "source": "Wikipedia: Transversus thoracis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Costal cartilages 2 to 6.",
+        "source": "Wikipedia: Transversus thoracis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls down the ribs.",
+        "source": "Wikipedia: Transversus thoracis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "rib-head-ligaments",
+    "type": "ligament",
+    "name": "Ligaments of the rib joints",
+    "latinName": "Ligamenta costovertebralia",
+    "region": "thorax",
+    "meshes": [
+      "Costotransverse ligament",
+      "Intra-articular ligament of head of rib",
+      "Radiate ligament of head of rib"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "They join the ribs to the thoracic vertebrae and allow only slight gliding. The eleventh and twelfth ribs have no costotransverse joint.",
+        "source": "Wikipedia: Costovertebral joints; Costotransverse joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pericardium",
+    "type": "organ",
+    "name": "Pericardium",
+    "latinName": "Pericardium",
+    "synonyms": [
+      "pericardial sac"
+    ],
+    "region": "thorax",
+    "meshes": [
+      "Pericardium"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A tough fibrous sac around the heart, lined by a thin double serous layer. It blends with the walls of the great vessels, the centre of the [[diaphragm|diaphragm]] and the back of the [[sternum|sternum]].",
+        "source": "Wikipedia: Pericardium",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Normally holds 15 to 50 mL of fluid.",
+        "source": "Wikipedia: Pericardiocentesis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Cardiac tamponade: as little as 200 mL that builds up quickly can stop the heart filling. Beck's triad is low blood pressure, swollen neck veins and quiet heart sounds.",
+        "source": "Wikipedia: Cardiac tamponade",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Fluid can be drained with a needle (pericardiocentesis). The phrenic nerves run down either side of the sac.",
+        "source": "Wikipedia: Pericardium",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mitral-valve",
+    "type": "organ",
+    "name": "Mitral valve",
+    "latinName": "Valva atrioventricularis sinistra",
+    "synonyms": [
+      "bicuspid valve",
+      "left atrioventricular valve"
+    ],
+    "region": "thorax",
+    "meshes": [
+      "Anterior leaflet of left atrioventricular valve",
+      "Posterior leaflet of left atrioventricular valve",
+      "Superior papillary muscle of left ventricle",
+      "Inferior papillary muscle of left ventricle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Two leaflets between the [[left-atrium|left atrium]] and [[left-ventricle|left ventricle]]. The anterior is attached to about a third of the ring but covers about two thirds of the opening.",
+        "source": "Wikipedia: Mitral valve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Cords tie the leaflets to two papillary muscles, anterolateral and posteromedial.",
+        "source": "Wikipedia: Papillary muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The posteromedial papillary muscle ruptures more often, because it has only one blood supply. Rupture after a heart attack causes sudden mitral regurgitation.",
+        "source": "Wikipedia: Papillary muscle; Mitral regurgitation",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

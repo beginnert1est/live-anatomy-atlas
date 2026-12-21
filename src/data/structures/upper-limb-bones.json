@@ -357,5 +357,917 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "glenohumeral-ligaments",
+    "type": "ligament",
+    "name": "Shoulder joint capsule and glenohumeral ligaments",
+    "latinName": "Ligamenta glenohumeralia",
+    "region": "upper-limb",
+    "meshes": [
+      "Articular capsule of glenohumeral joint",
+      "Superior glenohumeral ligament",
+      "Middle glenohumeral ligament",
+      "Inferior glenohumeral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Three bands (superior, middle and inferior) that strengthen the front of the shoulder capsule, between the glenoid of the [[scapula|scapula]] and the head of the [[humerus|humerus]]. The inferior one matters most for stability.",
+        "source": "Wikipedia: Glenohumeral ligaments",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The capsule is very loose, which helps make the shoulder the most mobile joint in the body.",
+        "source": "Wikipedia: Shoulder joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "glenoid-labrum",
+    "type": "ligament",
+    "name": "Glenoid labrum",
+    "latinName": "Labrum glenoidale",
+    "region": "upper-limb",
+    "meshes": [
+      "Glenoid labrum"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A rim around the glenoid that deepens a shallow socket. The bony socket covers at most a third of the humeral head.",
+        "source": "Wikipedia: Glenoid labrum",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A SLAP lesion is a tear at the top of the labrum, where the long head of [[biceps-brachii|biceps]] attaches. Repeated overhead sport such as swimming or baseball is a common cause.",
+        "source": "Wikipedia: Glenoid labrum",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coracohumeral-ligament",
+    "type": "ligament",
+    "name": "Coracohumeral ligament",
+    "latinName": "Ligamentum coracohumerale",
+    "region": "upper-limb",
+    "meshes": [
+      "Coracohumeral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the coracoid process to the greater and lesser tubercles of the [[humerus|humerus]], strengthening the top of the shoulder capsule.",
+        "source": "Wikipedia: Coracohumeral ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coracoacromial-ligament",
+    "type": "ligament",
+    "name": "Coracoacromial ligament",
+    "latinName": "Ligamentum coracoacromiale",
+    "region": "upper-limb",
+    "meshes": [
+      "Coraco-acromial ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A strong triangular band between the coracoid process and the acromion.",
+        "source": "Wikipedia: Coracoacromial ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "It can press on the rotator cuff. Its acromial end may be moved to the clavicle when rebuilding the acromioclavicular joint.",
+        "source": "Wikipedia: Coracoacromial ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coracoclavicular-ligament",
+    "type": "ligament",
+    "name": "Coracoclavicular ligament (conoid and trapezoid)",
+    "latinName": "Ligamentum coracoclaviculare",
+    "region": "upper-limb",
+    "meshes": [
+      "Conoid ligament",
+      "Trapezoid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Joins the [[clavicle|clavicle]] to the coracoid process, and is a strong stabiliser of the acromioclavicular joint.",
+        "source": "Wikipedia: Coracoclavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "acromioclavicular-ligament",
+    "type": "ligament",
+    "name": "Acromioclavicular joint",
+    "latinName": "Articulatio acromioclavicularis",
+    "synonyms": [
+      "AC joint",
+      "ACJ"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Acromioclavicular ligament",
+      "Articular capsule of acromioclavicular joint",
+      "Articular disc of acromioclavicular joint"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "The joint between the acromion and the outer end of the [[clavicle|clavicle]]. The acromioclavicular ligament covers its top; the [[coracoclavicular-ligament|coracoclavicular ligament]] is its other strong support.",
+        "source": "Wikipedia: Acromioclavicular joint; Coracoclavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "sternoclavicular-ligaments",
+    "type": "ligament",
+    "name": "Sternoclavicular joint",
+    "latinName": "Articulatio sternoclavicularis",
+    "region": "upper-limb",
+    "meshes": [
+      "Anterior sternoclavicular ligament",
+      "Posterior sternoclavicular ligament",
+      "Articular capsule of sternoclavicular joint",
+      "Articular disc of sternoclavicular joint",
+      "Interclavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A saddle joint between the manubrium, the [[clavicle|clavicle]] and the first costal cartilage. A disc splits it completely into two compartments.",
+        "source": "Wikipedia: Sternoclavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Backward dislocation can be life-threatening, because it may damage vital structures in the mediastinum.",
+        "source": "Wikipedia: Sternoclavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "costoclavicular-ligament",
+    "type": "ligament",
+    "name": "Costoclavicular ligament",
+    "latinName": "Ligamentum costoclaviculare",
+    "region": "upper-limb",
+    "meshes": [
+      "Costoclavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Runs from the first costal cartilage to the underside of the [[clavicle|clavicle]]. It is the main stabiliser of the sternoclavicular joint.",
+        "source": "Wikipedia: Costoclavicular ligament; Sternoclavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "transverse-humeral-ligament",
+    "type": "ligament",
+    "name": "Transverse humeral ligament",
+    "latinName": "Ligamentum transversum humeri",
+    "region": "upper-limb",
+    "meshes": [
+      "Transverse humeral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Bridges the lesser and greater tubercles of the [[humerus|humerus]] and holds the long head of [[biceps-brachii|biceps]] in its groove.",
+        "source": "Wikipedia: Transverse humeral ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "transverse-scapular-ligament",
+    "type": "ligament",
+    "name": "Superior transverse scapular ligament",
+    "latinName": "Ligamentum transversum scapulae superius",
+    "region": "upper-limb",
+    "meshes": [
+      "Superior transverse scapular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Turns the suprascapular notch into an opening. The [[suprascapular-nerve|suprascapular nerve]] passes under it; the vessels usually pass over it.",
+        "source": "Wikipedia: Superior transverse scapular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "elbow-capsule",
+    "type": "ligament",
+    "name": "Elbow joint capsule",
+    "latinName": "Capsula articularis cubiti",
+    "region": "upper-limb",
+    "meshes": [
+      "Articular capsule of elbow joint"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "A hinge joint between the [[humerus|humerus]], [[radius|radius]] and [[ulna|ulna]]. The capsule is strong at the sides and weak in front and behind.",
+        "source": "Wikipedia: Elbow",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Deep fibres of [[brachialis|brachialis]] pull the capsule clear during flexion so it is not pinched.",
+        "source": "Wikipedia: Elbow",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ulnar-collateral-ligament-elbow",
+    "type": "ligament",
+    "name": "Ulnar collateral ligament of elbow",
+    "latinName": "Ligamentum collaterale ulnare",
+    "region": "upper-limb",
+    "meshes": [
+      "Ulnar collateral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A thick triangle on the inner side of the elbow. Its front part runs from the medial epicondyle to the coronoid process, its back part to the olecranon.",
+        "source": "Wikipedia: Ulnar collateral ligament of elbow joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "It lies next to the [[ulnar-nerve|ulnar nerve]].",
+        "source": "Wikipedia: Ulnar collateral ligament of elbow joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "radial-collateral-ligament-elbow",
+    "type": "ligament",
+    "name": "Radial collateral ligament of elbow",
+    "latinName": "Ligamentum collaterale radiale",
+    "region": "upper-limb",
+    "meshes": [
+      "Radial collateral ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Supports the outer side of the elbow. Its make-up varies between people, and some of its fibres cannot be told apart from the [[annular-ligament-radius|annular ligament]].",
+        "source": "Wikipedia: Radial collateral ligament of elbow joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "annular-ligament-radius",
+    "type": "ligament",
+    "name": "Annular ligament of radius",
+    "latinName": "Ligamentum anulare radii",
+    "region": "upper-limb",
+    "meshes": [
+      "Annular ligament of radius"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Loops around the head of the [[radius|radius]] from the front to the back of the radial notch of the [[ulna|ulna]]. The head can spin inside it but cannot slip out downward.",
+        "source": "Wikipedia: Annular ligament of radius",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "quadrate-ligament",
+    "type": "ligament",
+    "name": "Quadrate ligament",
+    "latinName": "Ligamentum quadratum",
+    "region": "upper-limb",
+    "meshes": [
+      "Quadrate ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Joins the radial notch of the [[ulna|ulna]] to the neck of the [[radius|radius]], and limits supination and, less so, pronation.",
+        "source": "Wikipedia: Quadrate ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "oblique-cord",
+    "type": "ligament",
+    "name": "Oblique cord",
+    "latinName": "Chorda obliqua",
+    "region": "upper-limb",
+    "meshes": [
+      "Oblique cord"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A small band from the ulnar tuberosity to the [[radius|radius]] just below its tuberosity. Its fibres run the opposite way to the interosseous membrane.",
+        "source": "Wikipedia: Oblique cord",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Often absent: reports range from 15% to half of arms.",
+        "source": "Wikipedia: Oblique cord",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "interosseous-membrane-forearm",
+    "type": "ligament",
+    "name": "Interosseous membrane of forearm",
+    "latinName": "Membrana interossea antebrachii",
+    "region": "upper-limb",
+    "meshes": [
+      "Interosseous membrane of forearm"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A sheet between the [[radius|radius]] and [[ulna|ulna]]. It divides the forearm into front and back compartments and passes load from the lower radius to the upper ulna.",
+        "source": "Wikipedia: Interosseous membrane of forearm",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A rupture can let the radius slide upward, so the ulna looks too long at the wrist.",
+        "source": "Wikipedia: Interosseous membrane of forearm",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tfcc",
+    "type": "ligament",
+    "name": "Triangular fibrocartilage complex",
+    "latinName": "Discus articularis radioulnaris distalis",
+    "synonyms": [
+      "TFCC"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Articular disc of distal radio-ulnar joint",
+      "Dorsal radio-ulnar ligament",
+      "Palmar radio-ulnar ligament",
+      "Ulnolunate ligament",
+      "Ulnotriquetral ligament",
+      "Ulnocapitate ligament",
+      "Dorsal ulnocarpal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A disc over the end of the [[ulna|ulna]], with the radioulnar and ulnocarpal ligaments. The radioulnar ligaments are the main stabilisers of the lower radioulnar joint.",
+        "source": "Wikipedia: Triangular fibrocartilage",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "wrist-ligaments",
+    "type": "ligament",
+    "name": "Wrist joint capsule and ligaments",
+    "latinName": "Ligamenta radiocarpalia",
+    "region": "upper-limb",
+    "meshes": [
+      "Articular capsule of radiocarpal joint",
+      "Dorsal radiocarpal ligament",
+      "Radiocapitate ligament",
+      "Radioscaphocapitate ligament",
+      "Radial collateral ligament of wrist joint",
+      "Ulnar collateral ligament of wrist joint"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "The wrist capsule is strengthened by palmar and dorsal radiocarpal ligaments and by a collateral ligament on each side.",
+        "source": "Wikipedia: Wrist",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "scapholunate-ligament",
+    "type": "ligament",
+    "name": "Scapholunate ligament",
+    "latinName": "Ligamentum scapholunatum",
+    "region": "upper-limb",
+    "meshes": [
+      "Scapholunate interosseous ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Joins the [[scaphoid|scaphoid]] and [[lunate|lunate]]. The dorsal part is the strongest.",
+        "source": "Wikipedia: Scapholunate ligament injury",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "An untreated tear can lead to a predictable pattern of wrist arthritis, called scapholunate advanced collapse (SLAC).",
+        "source": "Wikipedia: Scapholunate ligament injury",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intercarpal-ligaments",
+    "type": "ligament",
+    "name": "Ligaments between the carpal bones",
+    "latinName": "Ligamenta intercarpalia",
+    "region": "upper-limb",
+    "meshes": [
+      "Capitohamate interosseous ligament",
+      "Dorsal intercarpal ligaments",
+      "Dorsal scaphotriquetral ligament",
+      "Lunotriquetral interosseous ligament",
+      "Palmar capitohamate ligament",
+      "Palmar lunotriquetral ligament",
+      "Palmar scaphotriquetral ligament",
+      "Palmar trapezoideocapitate ligament",
+      "Scaphocapitate ligament",
+      "Scaphotrapeziotrapezoidal ligament",
+      "Trapeziotrapezoidal interosseous ligament",
+      "Trapezoideocapitate interosseous ligament",
+      "Triquetrocapitate ligament",
+      "Triquetrohamate ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Palmar, dorsal and interosseous bands tie the carpal bones together. The first row keeps some movement; the second row is held firmly, almost as one unit with the metacarpals.",
+        "source": "Wikipedia: Wrist",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "radiate-carpal-ligament",
+    "type": "ligament",
+    "name": "Radiate carpal ligament",
+    "latinName": "Ligamentum carpi radiatum",
+    "region": "upper-limb",
+    "meshes": [
+      "Radiate carpal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "About seven bands on the palm side of the wrist, most of them spreading from the [[capitate|capitate]] to the [[scaphoid|scaphoid]], [[lunate|lunate]] and [[triquetrum|triquetrum]].",
+        "source": "Wikipedia: Radiate carpal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pisohamate-ligament",
+    "type": "ligament",
+    "name": "Pisohamate and pisometacarpal ligaments",
+    "latinName": "Ligamentum pisohamatum et pisometacarpale",
+    "region": "upper-limb",
+    "meshes": [
+      "Pisohamate ligament",
+      "Pisometacarpal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Both carry on from the tendon of [[flexor-carpi-ulnaris|flexor carpi ulnaris]]: one from the [[pisiform|pisiform]] to the hook of the [[hamate|hamate]], the other to the base of the fifth metacarpal.",
+        "source": "Wikipedia: Pisohamate ligament; Pisometacarpal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The pisohamate ligament helps form the ulnar (Guyon's) canal, which carries the [[ulnar-nerve|ulnar nerve]] and [[ulnar-artery|ulnar artery]]. The nerve can be trapped here.",
+        "source": "Wikipedia: Pisohamate ligament; Ulnar canal",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-retinaculum-wrist",
+    "type": "ligament",
+    "name": "Flexor retinaculum of wrist",
+    "latinName": "Retinaculum musculorum flexorum manus",
+    "synonyms": [
+      "transverse carpal ligament",
+      "roof of carpal tunnel"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Flexor retinaculum of wrist"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The roof of the carpal tunnel. It runs from the [[pisiform|pisiform]] and hook of the [[hamate|hamate]] to the [[scaphoid|scaphoid]] tubercle and the [[trapezium|trapezium]].",
+        "source": "Wikipedia: Flexor retinaculum of the hand; Carpal tunnel",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Under it: the [[median-nerve|median nerve]] and the long flexor tendons. Over it: the [[ulnar-nerve|ulnar nerve]] and [[ulnar-artery|ulnar artery]].",
+        "source": "Wikipedia: Flexor retinaculum of the hand; Carpal tunnel",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "It is divided to relieve pressure on the median nerve in carpal tunnel syndrome.",
+        "source": "Wikipedia: Carpal tunnel",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-retinaculum-wrist",
+    "type": "ligament",
+    "name": "Extensor retinaculum of wrist",
+    "latinName": "Retinaculum musculorum extensorum manus",
+    "region": "upper-limb",
+    "meshes": [
+      "Extensor retinaculum of wrist"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A thick band of deep fascia across the back of the wrist. It stops the extensor tendons bowstringing.",
+        "source": "Wikipedia: Extensor retinaculum of the hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Six tunnels, from the thumb side: (1) abductor pollicis longus and extensor pollicis brevis; (2) extensor carpi radialis longus and brevis; (3) extensor pollicis longus; (4) extensor digitorum and extensor indicis; (5) extensor digiti minimi; (6) extensor carpi ulnaris.",
+        "source": "Wikipedia: Extensor retinaculum of the hand",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "metacarpal-ligaments",
+    "type": "ligament",
+    "name": "Carpometacarpal and metacarpal ligaments",
+    "latinName": "Ligamenta carpometacarpalia et metacarpalia",
+    "region": "upper-limb",
+    "meshes": [
+      "Dorsal carpometacarpal ligaments",
+      "Palmar carpometacarpal ligaments",
+      "Dorsal metacarpal ligaments",
+      "Palmar metacarpal ligaments",
+      "Interosseous metacarpal ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "The carpometacarpal bands tie the second carpal row to the metacarpals. Dorsal, palmar and interosseous bands join the metacarpal bases to each other.",
+        "source": "Wikipedia: Wrist",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "deep-transverse-metacarpal-ligament",
+    "type": "ligament",
+    "name": "Deep transverse metacarpal ligament",
+    "latinName": "Ligamentum metacarpale transversum profundum",
+    "region": "upper-limb",
+    "meshes": [
+      "Deep transverse metacarpal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A narrow band joining the palm side of all the knuckle joints except the thumb.",
+        "source": "Wikipedia: Deep transverse metacarpal ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "mcp-ligaments",
+    "type": "ligament",
+    "name": "Knuckle (metacarpophalangeal) joints of hand",
+    "latinName": "Articulationes metacarpophalangeae",
+    "region": "upper-limb",
+    "meshes": [
+      "Articular capsules of metacarpophalangeal joints",
+      "Collateral metacarpophalangeal ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Condyloid joints between the metacarpals and proximal phalanges, each with collateral and palmar ligaments. They bend, straighten and spread the fingers.",
+        "source": "Wikipedia: Metacarpophalangeal joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Skier's or gamekeeper's thumb is a tear of the ulnar collateral ligament of the thumb. It makes the joint unstable and pinch grip weak.",
+        "source": "Wikipedia: Ulnar collateral ligament injury of the thumb",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ip-ligaments-hand",
+    "type": "ligament",
+    "name": "Interphalangeal joints of hand",
+    "latinName": "Articulationes interphalangeae manus",
+    "region": "upper-limb",
+    "meshes": [
+      "Articular capsules of distal interphalangeal joints",
+      "Articular capsules of proximal interphalangeal joints",
+      "Collateral interphalangeal ligaments of hand",
+      "Palmar interphalangeal ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Hinge joints: two in each finger, one in the thumb. In the proximal joints the collateral ligaments stay tight throughout flexion, unlike those of the [[mcp-ligaments|knuckle joints]].",
+        "source": "Wikipedia: Interphalangeal joints of the hand",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "subacromial-bursa",
+    "type": "bursa",
+    "name": "Subacromial and subdeltoid bursa",
+    "latinName": "Bursa subacromialis et subdeltoidea",
+    "synonyms": [
+      "subacromial bursitis",
+      "shoulder bursitis",
+      "subacromial-subdeltoid bursa",
+      "subdeltoid bursa"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Subacromial bursa",
+      "Subdeltoid bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies under the acromion and [[deltoid|deltoid]] and over the rotator cuff, so the cuff can glide. The two bursae are joined in most people.",
+        "source": "Wikipedia: Subacromial bursa",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Subacromial bursitis is part of shoulder impingement: pain with overhead movement and at night, often with a painful arc from 60° to 120°.",
+        "source": "Wikipedia: Subacromial bursitis; Shoulder impingement syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "olecranon-bursa",
+    "type": "bursa",
+    "name": "Olecranon bursa",
+    "latinName": "Bursa subcutanea olecrani",
+    "synonyms": [
+      "olecranon bursitis",
+      "student's elbow",
+      "elbow bursa",
+      "elbow bursitis"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Subcutaneous olecranon bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Lies between the olecranon of the [[ulna|ulna]] and the skin.",
+        "source": "Wikipedia: Olecranon bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Olecranon bursitis causes swelling, redness and pain at the tip of the elbow, after a knock or repeated leaning. If infection is suspected, the fluid is drained and tested.",
+        "source": "Wikipedia: Olecranon bursitis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "first-extensor-sheath",
+    "type": "bursa",
+    "name": "First extensor compartment",
+    "latinName": "Vagina tendinum musculorum abductoris longi et extensoris brevis pollicis",
+    "synonyms": [
+      "de Quervain's tenosynovitis",
+      "de Quervain's",
+      "de Quervain",
+      "first extensor tendon sheath"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Tendon sheath of abductor pollicis longus and extensor pollicis brevis"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "[[abductor-pollicis-longus|Abductor pollicis longus]] and [[extensor-pollicis-brevis|extensor pollicis brevis]], in the first tunnel under the extensor retinaculum.",
+        "source": "Wikipedia: Extensor retinaculum of the hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "De Quervain syndrome: pain and tenderness on the thumb side of the wrist, worse when moving the thumb.",
+        "source": "Wikipedia: De Quervain tendinopathy",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Finkelstein's test: the wrist is bent toward the little finger with the thumb held in the fist. Arthritis at the base of the thumb can also make it painful.",
+        "source": "Wikipedia: De Quervain tendinopathy",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "extensor-sheaths-wrist",
+    "type": "bursa",
+    "name": "Extensor tendon sheaths of wrist",
+    "latinName": "Vaginae tendinum carpales dorsales",
+    "region": "upper-limb",
+    "meshes": [
+      "Tendon sheath of extensor carpi radialis longus and brevis",
+      "Tendon sheath of extensor pollicis longus",
+      "Tendon sheath of extensor digitorum and extensor indicis",
+      "Tendon sheath of extensor digiti minimi",
+      "Tendon sheath of extensor carpi ulnaris"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "Tunnels 2 to 6 under the [[extensor-retinaculum-wrist|extensor retinaculum]], each with its own sheath.",
+        "source": "Wikipedia: Extensor retinaculum of the hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Intersection syndrome: pain on the thumb side of the back of the forearm, where the first group of tendons crosses the wrist extensors. Rowing and weight lifting are common causes.",
+        "source": "Wikipedia: Intersection syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "flexor-sheaths-hand",
+    "type": "bursa",
+    "name": "Flexor tendon sheaths of hand",
+    "latinName": "Vaginae synoviales digitorum manus",
+    "synonyms": [
+      "flexor sheath",
+      "flexor tenosynovitis",
+      "flexor sheath infection",
+      "trigger finger"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Synovial sheaths of digits of hand",
+      "Cruciform part of fibrous sheath of digit of hand",
+      "Tendon sheath of flexor pollicis longus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The synovial lining makes fluid that lets the flexor tendons glide.",
+        "source": "Wikipedia: Tendon sheath",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Kanavel's four signs of an infected flexor sheath: finger held slightly bent, sausage-like swelling, tenderness along the sheath, and pain when it is straightened for the patient.",
+        "source": "Wikipedia: Kanavel's cardinal signs",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Infection can quickly cost the finger its function. In trigger finger, the tendon catches at a narrowed A1 pulley, where a nodule can often be felt.",
+        "source": "Wikipedia: Kanavel's cardinal signs; Trigger finger",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]
