@@ -30,8 +30,6 @@ These are off too:
 
 We checked every pair of parts against each other. Many neighbours overlap by a few millimetres. These are the largest overlaps left:
 
-- **Arm and forearm:** the medial antebrachial cutaneous nerve runs 11 mm inside biceps, and the ulnar artery and veins 8 to 9 mm inside flexor digitorum profundus.
-- **Leg and foot:** the anterior tibial vessels run 9 mm inside tibialis anterior, and branches of the fibular artery 8 mm inside the calcaneus.
 - **Chest:** the pericardium cuts up to 6 mm into the left main bronchus.
 - **Abdomen:** the splenic vein runs 8 mm inside the stomach. The loops of the small bowel run up to 7 mm into parts around them, such as the colon, the appendix and the greater omentum.
 

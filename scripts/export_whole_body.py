@@ -47,6 +47,7 @@ import missing_organs
 import palm
 import patellar_ligament
 import quadriceps_tendon
+import limbs
 import split_outer
 import thigh
 
@@ -506,6 +507,7 @@ def main():
     hand_and_foot_muscles.add()
     abdomen.correct(body_by_layer)
     thigh.correct(body_by_layer)
+    limbs.correct(lul_by_layer, body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
