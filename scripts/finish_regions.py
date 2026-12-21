@@ -39,6 +39,7 @@ BUILT_REGIONS = {
     "Right gastro-omental nodes": ["abdomen-pelvis"],  # moved, not built
     "Left gastro-omental vein": ["abdomen-pelvis"],  # moved, not built
     "Caecum": ["abdomen-pelvis"],
+    "Descending genicular artery": ["lower-limbs"],
     "Ileum": ["abdomen-pelvis"],
     "Rectum": ["abdomen-pelvis", "pelvis-perineum"],
     "Anal canal": ["abdomen-pelvis", "pelvis-perineum"],

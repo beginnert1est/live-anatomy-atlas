@@ -41,8 +41,8 @@ def _make(name, shape, unit, materials):
     if "tendonFrom" in shape:
         for material in materials:
             mesh.materials.append(material)
-        tendon = next(i for i, m in enumerate(materials) if m.name == "Tendon")
-        muscle = next(i for i, m in enumerate(materials) if m.name != "Tendon")
+        tendon = next(i for i, m in enumerate(materials) if "tendon" in m.name.lower())
+        muscle = next(i for i, m in enumerate(materials) if "tendon" not in m.name.lower())
         for i, face in enumerate(mesh.polygons):
             face.material_index = tendon if i >= shape["tendonFrom"] else muscle
     # Real edges have two sets of vertices already, so they stay sharp

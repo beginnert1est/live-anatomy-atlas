@@ -30,7 +30,6 @@ These are off too:
 
 We checked every pair of parts against each other. Many neighbours overlap by a few millimetres. These are the largest overlaps left:
 
-- **Thigh and knee:** the superior medial genicular artery runs up to 16 mm inside vastus medialis, and the deep femoral vein 10 mm. The posterior femoral cutaneous nerve is 15 mm inside gluteus maximus, the sciatic nerve 11 mm inside biceps femoris, and the genicular veins 10 mm inside gastrocnemius. The ends of plantaris and psoas major run 10 mm into the femur.
 - **Arm and forearm:** the medial antebrachial cutaneous nerve runs 11 mm inside biceps, and the ulnar artery and veins 8 to 9 mm inside flexor digitorum profundus.
 - **Leg and foot:** the anterior tibial vessels run 9 mm inside tibialis anterior, and branches of the fibular artery 8 mm inside the calcaneus.
 - **Chest:** the pericardium cuts up to 6 mm into the left main bronchus.
