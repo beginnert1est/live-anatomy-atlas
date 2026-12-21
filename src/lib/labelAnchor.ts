@@ -25,6 +25,8 @@ export interface LabelTarget {
 
 /** The line stays where it is until a better place is this far away, as a share of the view's shorter side. */
 const STAY_WITHIN = 0.12;
+/** After leaving its usual place, the line goes back only once that is this far inside the margins. */
+const RETURN_INSIDE = 0.2;
 
 const projected = new THREE.Vector3();
 
@@ -51,14 +53,15 @@ export function pickLabelTarget(
     const y = (-projected.y * 0.5 + 0.5) * view.height;
     return x >= 0 && x <= view.width && y >= 0 && y <= view.height ? { x, y } : null;
   };
-  const isClear = (p: { x: number; y: number }) =>
-    p.x >= margins.left &&
-    p.x <= view.width - margins.right &&
-    p.y >= margins.top &&
-    p.y <= view.height - margins.bottom;
+  const isClear = (p: { x: number; y: number }, inset = 0) =>
+    p.x >= margins.left + inset &&
+    p.x <= view.width - margins.right - inset &&
+    p.y >= margins.top + inset &&
+    p.y <= view.height - margins.bottom - inset;
 
   const usualOnScreen = usual && toScreen(usual);
-  if (usualOnScreen && isClear(usualOnScreen)) return { ...usualOnScreen, index: null, span: null };
+  const inset = previous === null ? 0 : RETURN_INSIDE * Math.min(view.width, view.height);
+  if (usualOnScreen && isClear(usualOnScreen, inset)) return { ...usualOnScreen, index: null, span: null };
 
   const seen: { x: number; y: number; index: number }[] = [];
   points.forEach((point, index) => {
@@ -68,7 +71,7 @@ export function pickLabelTarget(
   if (usualOnScreen && seen.length === points.length) return { ...usualOnScreen, index: null, span: null };
   if (seen.length === 0) return usualOnScreen && { ...usualOnScreen, index: null, span: null };
 
-  const clear = seen.filter(isClear);
+  const clear = seen.filter((p) => isClear(p));
   const candidates = clear.length > 0 ? clear : seen;
   let midX = 0;
   let midY = 0;

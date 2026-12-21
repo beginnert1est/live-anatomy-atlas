@@ -52,6 +52,16 @@ describe('where a label line ends', () => {
     expect(pick(2, points, 0.6, first)!.index).not.toBe(first);
   });
 
+  it('goes back to the usual place only once that is well inside the view', () => {
+    const points = upright(-4, 0.9);
+    const left = pick(-0.75, points)!.index!;
+    expect(left).not.toBeNull();
+    // 340 px is clear of the buttons, but only just
+    expect(pick(-0.7, points)!.index).toBeNull();
+    expect(pick(-0.7, points, 0, left)!.index).not.toBeNull();
+    expect(pick(-0.2, points, 0, left)!.index).toBeNull();
+  });
+
   it('is nowhere when no portion is on screen', () => {
     expect(pick(3, upright(2, 4))).toBeNull();
   });
