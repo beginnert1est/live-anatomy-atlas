@@ -101,6 +101,11 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
               aria-hidden="true"
             />
           </div>
+          {regionFilter === 'left-knee' && (
+            <p className="col-span-9 col-start-4 text-atlas-muted">
+              The patellar ligament is not in this model, so it is not quizzed.
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-12 items-center gap-2">
