@@ -203,10 +203,16 @@ const MOVED_FOR_ATLAS = new Set([
   'Subtendinous bursa of triceps brachii muscle',
 ]);
 
+/** Parts that hold several muscles, of which Z-Anatomy has only one on each side. See MODEL_CHANGES.md. */
+const COMPLETED_FOR_ATLAS = new Set(['Palmar interossei muscles', 'Lumbrical muscles of foot']);
+
 /** Says which of a record's parts we built or changed, and that nobody has checked them. */
 function originNote(meshes: string[]): string {
   const built = meshes.filter((m) => BUILT_FOR_ATLAS.has(m));
   const moved = meshes.filter((m) => MOVED_FOR_ATLAS.has(m));
+  if (meshes.some((m) => COMPLETED_FOR_ATLAS.has(m))) {
+    return 'We built all but one of these muscles on each side, because Z-Anatomy does not have them. Their shapes have not been checked by an anatomist.';
+  }
   if (built.length === meshes.length) {
     return 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.';
   }
@@ -659,7 +665,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
-        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m)) && (
+        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m)) && (
           <p className="text-xs text-atlas-muted leading-relaxed">{originNote(rec.meshes)}</p>
         )}
 

@@ -2862,15 +2862,15 @@
     "details": [
       {
         "field": "origin",
-        "text": "Tendons of flexor digitorum longus.",
-        "source": "Wikipedia: Lumbricals of the foot",
+        "text": "Tendons of [[flexor-digitorum-longus|flexor digitorum longus]], as far back as where they divide. The first comes from one tendon; the other three each come from two neighbouring tendons.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot)",
         "status": "draft",
         "reviewed_by": null
       },
       {
         "field": "insertion",
-        "text": "Extensor expansions of the four lesser toes.",
-        "source": "Wikipedia: Lumbricals of the foot",
+        "text": "Extensor expansions of the four lesser toes, on the big toe side.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot)",
         "status": "draft",
         "reviewed_by": null
       },

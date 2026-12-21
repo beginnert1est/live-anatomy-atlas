@@ -38,8 +38,6 @@ These are off too:
 
 - **Female reproductive organs:** the model is male.
 - **Small parts of the ankle and toes:** the fibres of the inferior fibular retinaculum between the two fibularis tendons, the fascia that the upper band of the superior one ends in, and the pulleys of the toes.
-- **Two of the three palmar interossei of the hand:** only the one for the little finger is shown.
-- **Three of the four lumbricals of the foot:** only the first, for the second toe, is shown.
 
 ## Tendons shown as muscle
 

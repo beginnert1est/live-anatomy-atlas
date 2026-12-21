@@ -1879,6 +1879,20 @@
     ],
     "details": [
       {
+        "field": "origin",
+        "text": "Three muscles, each from the front of the metacarpal of its own finger: the little finger side of the second, and the thumb side of the fourth and fifth.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the hand)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Base of the proximal phalanx and extensor expansion of the same finger, on the same side. The middle finger has none.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the hand)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
         "field": "action",
         "text": "ADduct digits toward the middle finger (PAD) and assist MCP flexion + IP extension; tested by holding a card between extended fingers (weak in [[ulnar-nerve|ulnar nerve]] palsy).",
         "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",

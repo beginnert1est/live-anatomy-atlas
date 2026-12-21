@@ -37,6 +37,7 @@ import chest
 import corrected_shapes
 import danger_structures
 import finish_regions
+import hand_and_foot_muscles
 import hepatic_arteries
 import larynx_and_adenoid
 import measured_parts
@@ -498,6 +499,7 @@ def main():
     hepatic_arteries.correct(body_by_layer)
     ankle.correct(body_by_layer)
     chest.correct()
+    hand_and_foot_muscles.add()
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
