@@ -1044,13 +1044,14 @@ const CameraRigAndPerf: React.FC<{
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   /**
-   * Distance and sideways shift that frame a region. Both arms, hands or feet are wide, so they are
-   * fitted to the width left of the on-screen Move / Rotate pad.
+   * Distance and sideways shift that frame a region. Both arms, hands, knees or feet are wide, so
+   * they are fitted to the width left of the on-screen Move / Rotate pad.
    */
   const getFraming = (bounds: RegionBound, framedScope: ViewScope | null) => {
     const isPair =
       framedScope === 'both-upper-limbs' ||
       framedScope === 'both-hands' ||
+      framedScope === 'both-knees' ||
       framedScope === 'both-feet';
     if (!isPair || !(camera instanceof THREE.PerspectiveCamera)) {
       return { distance: bounds.fitDistance, shift: 0 };
@@ -1325,6 +1326,9 @@ const CameraRigAndPerf: React.FC<{
     else if (preset.preset === 'right') offset = new THREE.Vector3(-d * lateral, d * 0.03, d * 0.08);
     else if (preset.preset === 'back-spine') offset = new THREE.Vector3(d * 0.14, d * 0.04, -d);
     else if (preset.preset === 'brain') offset = new THREE.Vector3(d * 0.55, d * 0.15, d * 0.82);
+    else if (preset.preset === 'left-knee') offset = new THREE.Vector3(d * 0.42, d * 0.14, d * 0.9);
+    else if (preset.preset === 'right-knee') offset = new THREE.Vector3(-d * 0.42, d * 0.14, d * 0.9);
+    else if (preset.preset === 'both-knees') offset = new THREE.Vector3(0, d * 0.12, d * 0.98);
     else if (preset.preset === 'left-foot') offset = new THREE.Vector3(d * 0.5, d * 0.38, d * 0.82);
     else if (preset.preset === 'right-foot') offset = new THREE.Vector3(-d * 0.5, d * 0.38, d * 0.82);
     else if (preset.preset === 'both-feet') offset = new THREE.Vector3(0, d * 0.45, d * 0.9);
@@ -1783,6 +1787,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const out: Partial<Record<ViewScope, RegionBound>> = {};
     const lulBones = entriesByBatch['upper-limb-left:bones'] ?? [];
     const restBones = entriesByBatch['body-rest:bones'] ?? [];
+    const restLigaments = entriesByBatch['body-rest:ligaments'] ?? [];
     const allBones = [...lulBones, ...restBones];
     const allStructural = [
       ...allBones,
@@ -1817,6 +1822,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         'lower-limbs',
         'left-lower-limb',
         'right-lower-limb',
+        'left-knee',
+        'right-knee',
+        'both-knees',
         'left-foot',
         'right-foot',
         'both-feet',
@@ -1828,14 +1836,34 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           const headBones = bonesInScope.filter((e) => e.center.y >= 1.38);
           if (headBones.length >= 3) bonesInScope = headBones;
         }
-        const pool =
-          s === 'brain'
-            ? (entriesByBatch['body-rest:nerves'] ?? []).filter((e) =>
-                isMeshInScope(e.originalName, 'brain')
-              )
-            : bonesInScope.length >= 3
-            ? bonesInScope
-            : allStructural.filter((e) => isMeshInScope(e.originalName, s));
+        const isKnee = s === 'left-knee' || s === 'right-knee' || s === 'both-knees';
+        let pool: MeshEntry[];
+        if (s === 'brain') {
+          pool = (entriesByBatch['body-rest:nerves'] ?? []).filter((e) =>
+            isMeshInScope(e.originalName, 'brain')
+          );
+        } else if (isKnee) {
+          // Frame on the knee joint line (patella, menisci, cruciate/collateral ligaments, capsule)
+          // rather than full-length femur/tibia/fibula shafts that span from hip to ankle.
+          const kneeLigaments = restLigaments.filter((e) => isMeshInScope(e.originalName, s));
+          const jointParts = [...bonesInScope, ...kneeLigaments].filter((e) => {
+            if (!e.geometry.boundingBox) e.geometry.computeBoundingBox();
+            if (!e.geometry.boundingBox) return false;
+            const b = e.geometry.boundingBox.clone().applyMatrix4(e.matrixWorld);
+            return b.max.y - b.min.y < 0.2;
+          });
+          pool =
+            jointParts.length > 0
+              ? jointParts
+              : bonesInScope.length >= 3
+              ? bonesInScope
+              : allStructural.filter((e) => isMeshInScope(e.originalName, s));
+        } else {
+          pool =
+            bonesInScope.length >= 3
+              ? bonesInScope
+              : allStructural.filter((e) => isMeshInScope(e.originalName, s));
+        }
         const pad =
           s === 'thorax'
             ? 1.48
@@ -1845,6 +1873,10 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             ? 1.48
             : s === 'right-hand' || s === 'both-hands'
             ? 1.42
+            : s === 'left-knee' || s === 'right-knee'
+            ? 1.85
+            : s === 'both-knees'
+            ? 1.5
             : s === 'left-foot' || s === 'right-foot' || s === 'both-feet'
             ? 1.46
             : s === 'back-spine'

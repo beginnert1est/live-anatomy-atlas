@@ -86,6 +86,17 @@ const DEFAULT_VISIBLE: Record<LayerId, boolean> = {
   organs: true,
 };
 
+const KNEE_SCOPES = new Set<ViewScope>(['left-knee', 'both-knees', 'right-knee']);
+
+function isKneeScope(s: ViewScope): boolean {
+  return KNEE_SCOPES.has(s);
+}
+
+/** Knee opens on bones, ligaments, cartilage & neurovascular structures with muscles off so the joint is clear. */
+function defaultVisibleForScope(s: ViewScope): Record<LayerId, boolean> {
+  return isKneeScope(s) ? { ...DEFAULT_VISIBLE, muscles: false } : DEFAULT_VISIBLE;
+}
+
 const DEFAULT_OPACITY: Record<LayerId, number> = {
   bones: 1,
   ligaments: 1,
@@ -149,10 +160,12 @@ export default function App() {
     []
   );
 
-  const [scope, setScope] = useState<ViewScope>(initialUrlState.scope ?? 'whole-body');
+  const initialScope: ViewScope = initialUrlState.scope ?? 'whole-body';
+  const [scope, setScope] = useState<ViewScope>(initialScope);
   const [visibleLayers, setVisibleLayers] = useState<Record<LayerId, boolean>>(
-    initialUrlState.visibleLayers ?? DEFAULT_VISIBLE
+    initialUrlState.visibleLayers ?? defaultVisibleForScope(initialScope)
   );
+  const musclesBeforeKneeRef = useRef<boolean>(initialUrlState.visibleLayers?.muscles ?? true);
   const [layerOpacity, setLayerOpacity] = useState<Record<LayerId, number>>(DEFAULT_OPACITY);
   const [showAttachments, setShowAttachments] = useState<boolean>(
     initialUrlState.showAttachments ?? false
@@ -356,6 +369,15 @@ export default function App() {
         if (next !== 'whole-body' && next !== 'upper-limb') {
           setSelection([]);
           setSelectSeveral(false);
+        }
+        // Entering Knee opens the joint + neurovascular layers with muscles off; leaving restores muscles
+        if (isKneeScope(next) && !isKneeScope(scope)) {
+          setVisibleLayers((prev) => {
+            musclesBeforeKneeRef.current = prev.muscles;
+            return defaultVisibleForScope(next);
+          });
+        } else if (isKneeScope(scope) && !isKneeScope(next)) {
+          setVisibleLayers((prev) => ({ ...prev, muscles: musclesBeforeKneeRef.current }));
         }
       }
       // An earlier zoom to a structure must not override the new region's framing
@@ -647,7 +669,7 @@ export default function App() {
   }, []);
 
   const handleResetAll = useCallback(() => {
-    setVisibleLayers(DEFAULT_VISIBLE);
+    setVisibleLayers(defaultVisibleForScope(scope));
     setLayerOpacity(DEFAULT_OPACITY);
     setShowAttachments(false);
     setIsolated(false);
