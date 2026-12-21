@@ -61,6 +61,8 @@ describe('structures built for the atlas', () => {
     ['Right lymphatic duct', 'right-lymphatic-duct'],
     ['Anterior branch of recurrent laryngeal nerve.r', 'recurrent-laryngeal-nerve'],
     ['Vestibular fold.l', 'vestibular-folds'],
+    ['Vestibular ligament.r', 'vestibular-ligament'],
+    ['Cricopharyngeal ligament', 'cricopharyngeal-ligament'],
     ['Lower third molar tooth.r', 'third-molars'],
     ['A2 pulley of fingers of hand.l', 'finger-pulleys'],
     ['A2 pulley of thumb.l', 'thumb-pulleys'],

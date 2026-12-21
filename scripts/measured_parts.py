@@ -3,8 +3,8 @@ Adds parts that Z-Anatomy lacks, drawn to published measurements. Used by export
 
 - The annular and cruciate pulleys of the fingers and the four pulleys of the thumb. They replace the "Cruciform part
   of fibrous sheath", which has only nine cruciate pulleys, two of them at the knuckle, where there are none.
-- The third molars, the vestibular (false) vocal folds, the right lymphatic duct, and the two branches of each recurrent
-  laryngeal nerve.
+- The third molars, the vestibular (false) vocal folds and their ligaments, the cricopharyngeal ligament, the right
+  lymphatic duct, and the two branches of each recurrent laryngeal nerve.
 
 They are reconstructions, fitted to the parts around them: see MODEL_CHANGES.md. Their shapes are in
 measured_parts.json. Positions are in centimetres; the model itself is in metres. Parts on both sides are stored once,
