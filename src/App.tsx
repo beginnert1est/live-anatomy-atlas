@@ -45,6 +45,7 @@ import { SLICE_AXES } from './lib/crossSection';
 import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
+import { useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getCtRegion, isOnCt } from './lib/ctRegions';
@@ -73,29 +74,6 @@ const PHONE_TABS: Array<[PhoneTab, string, string]> = [
   ['nerve-map', 'Nerve map', 'bg-atlas-ochre text-white'],
   ['quiz', 'Quiz', 'bg-atlas-teal text-white'],
 ];
-
-const DEFAULT_VISIBLE: Record<LayerId, boolean> = {
-  bones: true,
-  ligaments: true,
-  cartilage: true,
-  muscles: true,
-  arteries: true,
-  veins: true,
-  nerves: true,
-  lymphatics: true,
-  organs: true,
-};
-
-const KNEE_SCOPES = new Set<ViewScope>(['left-knee', 'both-knees', 'right-knee']);
-
-function isKneeScope(s: ViewScope): boolean {
-  return KNEE_SCOPES.has(s);
-}
-
-/** Knee opens on bones, ligaments, cartilage & neurovascular structures with muscles off so the joint is clear. */
-function defaultVisibleForScope(s: ViewScope): Record<LayerId, boolean> {
-  return isKneeScope(s) ? { ...DEFAULT_VISIBLE, muscles: false } : DEFAULT_VISIBLE;
-}
 
 const DEFAULT_OPACITY: Record<LayerId, number> = {
   bones: 1,
@@ -161,12 +139,10 @@ export default function App() {
   );
 
   const initialScope: ViewScope = initialUrlState.scope ?? 'whole-body';
-  const [scope, setScope] = useState<ViewScope>(initialScope);
-  const [visibleLayers, setVisibleLayers] = useState<Record<LayerId, boolean>>(
-    initialUrlState.visibleLayers ?? defaultVisibleForScope(initialScope)
+  const { scope, visibleLayers, setVisibleLayers, moveToScope, openRegion, resetLayers } = useRegionView(
+    initialScope,
+    initialUrlState.visibleLayers
   );
-  /** The muscles setting to bring back after the Knee view hid them; null when it has not. */
-  const musclesBeforeKneeRef = useRef<boolean | null>(isKneeScope(initialScope) ? true : null);
   const [layerOpacity, setLayerOpacity] = useState<Record<LayerId, number>>(DEFAULT_OPACITY);
   const [showAttachments, setShowAttachments] = useState<boolean>(
     initialUrlState.showAttachments ?? false
@@ -360,22 +336,9 @@ export default function App() {
     setActiveViewPreset((prev) => (prev === null ? prev : null));
   }, []);
 
-  /** Every region change goes through here, so the muscles hidden by the Knee view always come back. */
-  const moveToScope = useCallback(
-    (next: ViewScope) => {
-      setScope(next);
-      const before = musclesBeforeKneeRef.current;
-      if (before !== null && isKneeScope(scope) && !isKneeScope(next)) {
-        musclesBeforeKneeRef.current = null;
-        setVisibleLayers((prev) => ({ ...prev, muscles: prev.muscles || before }));
-      }
-    },
-    [scope]
-  );
-
   const handleChangeScope = useCallback(
     (next: ViewScope) => {
-      moveToScope(next);
+      openRegion(next);
       // Switching side shows the same structures, so keep them selected
       if (!isSameLimb(next, scope)) {
         setIsolated(false);
@@ -384,11 +347,6 @@ export default function App() {
           setSelection([]);
           setSelectSeveral(false);
         }
-        // Entering Knee opens the joint + neurovascular layers with muscles off
-        if (isKneeScope(next)) {
-          musclesBeforeKneeRef.current = visibleLayers.muscles;
-          setVisibleLayers(defaultVisibleForScope(next));
-        }
       }
       // An earlier zoom to a structure must not override the new region's framing
       setFocusRequest(null);
@@ -396,7 +354,7 @@ export default function App() {
       setSlice((prev) => prev && { ...prev, position: null });
       triggerPreset(slice ? 'slice-facing' : next);
     },
-    [scope, slice, visibleLayers.muscles, moveToScope, triggerPreset]
+    [scope, slice, openRegion, triggerPreset]
   );
 
   const handleChangeSlice = useCallback(
@@ -681,8 +639,7 @@ export default function App() {
   }, []);
 
   const handleResetAll = useCallback(() => {
-    setVisibleLayers(defaultVisibleForScope(scope));
-    musclesBeforeKneeRef.current = isKneeScope(scope) ? true : null;
+    resetLayers();
     setLayerOpacity(DEFAULT_OPACITY);
     setShowAttachments(false);
     setIsolated(false);

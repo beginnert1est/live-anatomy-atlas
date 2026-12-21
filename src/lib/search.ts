@@ -6,13 +6,13 @@ import {
   type ViewScope,
 } from '../types/anatomy';
 import {
+  areMeshesWithin,
   getMeshesForBase,
   getMeshInfo,
   getSelectionMeshes,
   getStructureForMesh,
   isMeshInScope,
   MANIFEST,
-  normalizeRecordRegion,
   STRUCTURE_RECORDS,
 } from './anatomyGraph';
 
@@ -66,6 +66,8 @@ const REGION_ORDER: ViewScope[] = [
   'lower-limbs',
 ];
 
+const SMALL_LIMB_REGIONS: ViewScope[] = ['left-hand', 'left-knee', 'left-foot'];
+
 function normalize(text: string): string {
   return text
     .normalize('NFD')
@@ -90,8 +92,16 @@ export function getScopeForMeshes(names: string[], current: ViewScope): ViewScop
 
 const regionLabel = (scope: ViewScope) => REGION_OPTIONS.find((r) => r.id === scope)?.label ?? '';
 
-function describe(kind: string, meshes: string[], region = getScopeForMeshes(meshes, 'left-foot')): string {
-  const paired = meshes.some((n) => n.endsWith('.l')) && meshes.some((n) => n.endsWith('.r'));
+/** Hand, knee or foot when every part lies inside it, else the wider region. */
+function getLabelRegion(meshes: string[], wider?: ViewScope): ViewScope {
+  const bases = [...new Set(meshes.map((n) => getMeshInfo(n)?.baseName ?? n))];
+  const small = SMALL_LIMB_REGIONS.find((r) => areMeshesWithin(bases, r));
+  return small ?? wider ?? getScopeForMeshes(meshes, 'left-foot');
+}
+
+function describe(kind: string, meshes: string[], region = getLabelRegion(meshes)): string {
+  const partSides = new Set(meshes.map((n) => `${getMeshInfo(n)?.baseName}|${getMeshInfo(n)?.side}`));
+  const paired = [...partSides].some((p) => p.endsWith('|left') && partSides.has(p.replace(/left$/, 'right')));
   return [kind, regionLabel(region), paired ? 'left and right' : ''].filter(Boolean).join(' · ');
 }
 
@@ -133,7 +143,7 @@ function buildIndex(): IndexEntry[] {
     const item: SelectedItem = { kind: 'structure', id: rec.id };
     const meshes = getSelectionMeshes(item);
     const layer = meshes.length > 0 ? getMeshInfo(meshes[0])?.layer ?? null : null;
-    const region = normalizeRecordRegion(rec.region);
+    const region = getLabelRegion(meshes, rec.region);
     // The brain and cord are filed as nerves in the source data
     const isNerve = rec.type === 'nerve' && /nerve/i.test(rec.name);
     const kind = isNerve ? 'Nerve' : layer ? KIND[layer] : '';
@@ -158,7 +168,7 @@ function buildIndex(): IndexEntry[] {
         { words: splitWords(rec.name), weight: 10 },
         { words: splitWords((rec.synonyms ?? []).join(' ')), weight: 7 },
         { words: splitWords(`${rec.latinName ?? ''} ${rec.meshes.join(' ')}`), weight: 4 },
-        { words: splitWords(`${kind} ${rec.type} ${regionLabel(region)}`), weight: 1 },
+        { words: splitWords(`${kind} ${rec.type} ${regionLabel(region)} ${regionLabel(rec.region)}`), weight: 1 },
       ],
       rank: 2,
     });

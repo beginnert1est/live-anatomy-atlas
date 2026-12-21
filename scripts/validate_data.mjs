@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, '..');
+// Another folder can be checked by naming it, which the tests use
+const root = path.resolve(process.argv[2] ?? path.join(__dirname, '..'));
 
 const manifestPath = path.join(root, 'src', 'data', 'generated', 'body-manifest.json');
 const structureFiles = [
@@ -36,6 +37,32 @@ const exportedOriginalNames = new Set(manifest.structures.map((s) => s.originalN
 const recordIds = new Set();
 
 const errors = [];
+
+// The regions a record can belong to: CuratedRegionId in src/types/anatomy.ts
+const RECORD_REGIONS = [
+  'upper-limb', 'left-hand', 'lower-limbs', 'left-knee', 'left-foot', 'head-neck',
+  'brain', 'thorax', 'abdomen-pelvis', 'pelvis-perineum', 'back-spine',
+];
+const RIGHT_TAGS = { 'left-hand': 'right-hand', 'left-knee': 'right-knee', 'left-foot': 'right-foot' };
+const PART_REGIONS = new Set([...RECORD_REGIONS, ...Object.values(RIGHT_TAGS), 'right-upper-limb']);
+
+const taggedBases = {};
+for (const left of Object.keys(RIGHT_TAGS)) {
+  taggedBases[left] = new Set(manifest.structures.filter((s) => s.regions?.includes(left)).map((s) => s.baseName));
+}
+for (const s of manifest.structures) {
+  for (const region of s.regions ?? []) {
+    if (!PART_REGIONS.has(region)) errors.push(`Model part "${s.originalName}" has unknown region "${region}"`);
+  }
+  if (s.side === 'midline' && (exportedOriginalNames.has(`${s.baseName}.l`) || exportedOriginalNames.has(`${s.baseName}.r`))) {
+    errors.push(`Model part "${s.originalName}" has a left or right twin but no side. Run python3 scripts/finish_regions.py`);
+  }
+  for (const [left, right] of Object.entries(RIGHT_TAGS)) {
+    if (s.side === 'right' && taggedBases[left].has(s.baseName) !== Boolean(s.regions?.includes(right))) {
+      errors.push(`Model part "${s.originalName}" does not match its left twin for "${right}". Run python3 scripts/finish_regions.py`);
+    }
+  }
+}
 
 // Knee scope is kept here so the validator can enforce the examiner's core
 // structures while naming optional gaps for the lead to review.
@@ -110,6 +137,10 @@ for (const rec of records) {
   if (!rec.id || !rec.name || !rec.type || !Array.isArray(rec.meshes) || rec.meshes.length === 0) {
     errors.push(`Record missing required fields: ${JSON.stringify(rec.id)} (${rec._file})`);
     continue;
+  }
+
+  if (!RECORD_REGIONS.includes(rec.region)) {
+    errors.push(`Record "${rec.id}" (${rec._file}) has unknown region "${rec.region}"`);
   }
 
   for (const meshName of rec.meshes) {

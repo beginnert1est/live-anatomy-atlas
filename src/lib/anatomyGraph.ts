@@ -62,23 +62,9 @@ export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
   ...(brainSpineRaw as AnatomyStructureRecord[]),
 ];
 
-export function normalizeRecordRegion(region: string): CuratedRegionId {
-  if (region === 'lower-limbs' || region === 'lower-limb') return 'lower-limbs';
-  if (region === 'left-hand') return 'left-hand';
-  if (region === 'left-knee') return 'left-knee';
-  if (region === 'left-foot') return 'left-foot';
-  if (region === 'head-neck') return 'head-neck';
-  if (region === 'brain') return 'brain';
-  if (region === 'thorax') return 'thorax';
-  if (region === 'abdomen-pelvis') return 'abdomen-pelvis';
-  if (region === 'pelvis-perineum') return 'pelvis-perineum';
-  if (region === 'back-spine') return 'back-spine';
-  return 'upper-limb';
-}
-
 export function recordMatchesScope(rec: AnatomyStructureRecord, scope: ViewScope): boolean {
   if (scope === 'whole-body') return true;
-  if (normalizeRecordRegion(rec.region) === scope) return true;
+  if (rec.region === scope) return true;
   return rec.meshes.some(
     (base) =>
       isMeshInScope(base, scope) ||
@@ -120,31 +106,11 @@ function emptyLayerCountMap(): Record<LayerId, number> {
 
 const originalNamesByBase = new Map<string, string[]>();
 
-// The export tags hands, knees and feet on the left only, so their right-hand twins are matched by base name
-const exportedNames = new Set(MANIFEST.structures.map((m) => m.originalName));
-const basesInRegion = (region: ViewScope) =>
-  new Set(MANIFEST.structures.filter((m) => m.regions?.includes(region)).map((m) => m.baseName));
-const handBases = basesInRegion('left-hand');
-const kneeBases = basesInRegion('left-knee');
-const footBases = basesInRegion('left-foot');
-
-/** A few right-sided parts were exported without a suffix: their `.l` twin gives them away. */
-function getMeshSide(mesh: ExportedStructureEntry): ExportedStructureEntry['side'] {
-  if (mesh.side !== 'midline') return mesh.side;
-  if (exportedNames.has(`${mesh.baseName}.l`)) return 'right';
-  if (exportedNames.has(`${mesh.baseName}.r`)) return 'left';
-  return 'midline';
-}
-
 function addSideRegions(mesh: ExportedStructureEntry, regs: Set<ViewScope>): void {
-  const side = getMeshSide(mesh);
-  if (side === 'right' && handBases.has(mesh.baseName)) regs.add('right-hand');
-  if (side === 'right' && kneeBases.has(mesh.baseName)) regs.add('right-knee');
-  if (side === 'right' && footBases.has(mesh.baseName)) regs.add('right-foot');
   if (regs.has('lower-limbs')) {
     // Midline parts such as the sacrum belong to either leg
-    if (side !== 'right') regs.add('left-lower-limb');
-    if (side !== 'left') regs.add('right-lower-limb');
+    if (mesh.side !== 'right') regs.add('left-lower-limb');
+    if (mesh.side !== 'left') regs.add('right-lower-limb');
   }
   if (regs.has('upper-limb') || regs.has('right-upper-limb')) regs.add('both-upper-limbs');
   if (regs.has('left-hand') || regs.has('right-hand')) regs.add('both-hands');
@@ -189,7 +155,7 @@ export function getScopeForRecord(rec: AnatomyStructureRecord, current: ViewScop
   ) {
     return current;
   }
-  return keepSide(normalizeRecordRegion(rec.region), current);
+  return keepSide(rec.region, current);
 }
 
 export function getLayerCountsForScope(scope: ViewScope): Record<LayerId, number> {
@@ -199,6 +165,20 @@ export function getLayerCountsForScope(scope: ViewScope): Record<LayerId, number
 export function stripSide(name: string): string {
   if (name.endsWith('.l') || name.endsWith('.r')) return name.slice(0, -2);
   return name;
+}
+
+/** Whether every part lies inside the region, rather than merely running through it. */
+export function areMeshesWithin(bases: string[], region: ViewScope): boolean {
+  return (
+    bases.length > 0 &&
+    bases.every((base) =>
+      getMeshesForBase(base).some(
+        (name) =>
+          isMeshInScope(name, region) &&
+          !meshInfoByOriginalName.get(name)?.passesThrough?.includes(region)
+      )
+    )
+  );
 }
 
 /** Every mesh sharing a base name: left, right and midline. */

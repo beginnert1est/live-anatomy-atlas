@@ -1,12 +1,13 @@
 """Add the left-knee region tag to the existing body manifest.
 
-This is deliberately independent of Blender and idempotent. Right-knee and
-both-knees are derived from these left-side tags by anatomyGraph.ts, matching
-the existing Foot view convention.
+This is deliberately independent of Blender and idempotent. The right knee is
+tagged from these left-side tags by finish_regions.py, as for hand and foot.
 """
 
 import json
 from pathlib import Path
+
+from finish_regions import finish
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,7 @@ def main():
             regions.sort()
             tagged.append(structure["baseName"])
 
+    finish(manifest)
     MANIFEST_PATH.write_text(
         json.dumps(manifest, separators=(",", ":")), encoding="utf-8"
     )

@@ -18,7 +18,6 @@ import {
   getMeshInfo,
   getReverseRelations,
   getStructureById,
-  normalizeRecordRegion,
   recordMatchesScope,
   stripSide,
   STRUCTURE_RECORDS,
@@ -420,7 +419,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
     new Set([...rec.facts.map((f) => f.source), ...rec.details.map((d) => d.source)])
   );
 
-  const regionName = REGION_LABELS.get(normalizeRecordRegion(rec.region)) ?? rec.region;
+  const regionName = REGION_LABELS.get(rec.region) ?? rec.region;
 
   return (
     <div className="flex flex-col gap-4">

@@ -194,7 +194,7 @@ export interface AnatomyStructureRecord {
   name: string;
   latinName?: string;
   synonyms?: string[];
-  region: string;
+  region: CuratedRegionId;
   meshes: string[];
   facts: RelationFact[];
   details: DetailFact[];
@@ -207,6 +207,8 @@ export interface ExportedStructureEntry {
   layer: LayerId;
   tier: 'upper-limb-left' | 'body-rest';
   regions?: ViewScope[];
+  /** Regions the part is shown in but mostly lies outside, such as the femur in Knee */
+  passesThrough?: ViewScope[];
 }
 
 export interface LayerManifestEntry {

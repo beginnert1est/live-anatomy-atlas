@@ -9,6 +9,7 @@
     "dev": "node scripts/validate_data.mjs && vite",
     "build": "node scripts/validate_data.mjs && tsc -b && vite build",
     "preview": "vite preview",
+    "test": "vitest run",
     "validate:data": "node scripts/validate_data.mjs",
     "export:upper-limb": "blender --background --disable-autoexec assets-src/Z-Anatomy/Startup.blend --python scripts/export_upper_limb.py",
     "export:whole-body": "blender --background --disable-autoexec assets-src/Z-Anatomy/Startup.blend --python scripts/export_whole_body.py"
@@ -22,14 +23,18 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "jsdom": "^29.1.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "~5.7.2",
-    "vite": "^6.0.11"
+    "vite": "^6.0.11",
+    "vitest": "^5.1.2"
   }
 }

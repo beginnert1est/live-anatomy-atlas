@@ -1,7 +1,9 @@
 import {
+  areMeshesWithin,
+  getMeshesForBase,
   getReverseRelations,
   getStructureById,
-  normalizeRecordRegion,
+  isMeshInScope,
   STRUCTURE_RECORDS,
 } from './anatomyGraph';
 import type {
@@ -17,6 +19,24 @@ function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryF
   if (type === 'artery' || type === 'vein') return 'vessel';
   if (type === 'ligament' || type === 'cartilage') return 'bone';
   return type;
+}
+
+const SMALL_REGIONS: CuratedRegionId[] = ['left-hand', 'left-knee', 'left-foot', 'pelvis-perineum', 'brain', 'back-spine'];
+const PARENT_REGION: Partial<Record<CuratedRegionId, CuratedRegionId>> = {
+  'left-hand': 'upper-limb',
+  'left-knee': 'lower-limbs',
+  'left-foot': 'lower-limbs',
+  'pelvis-perineum': 'abdomen-pelvis',
+  brain: 'head-neck',
+};
+
+function isShownIn(id: string, region: CuratedRegionId): boolean {
+  const meshes = getStructureById(id)?.meshes ?? [];
+  return meshes.every((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, region)));
+}
+
+function isWithin(ids: string[], region: CuratedRegionId): boolean {
+  return ids.length > 0 && ids.every((id) => areMeshesWithin(getStructureById(id)?.meshes ?? [], region));
 }
 
 export function buildAllQuizQuestions(): QuizQuestion[] {
@@ -381,7 +401,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     const refFact = rec.facts[0] ?? rec.details[0];
     questions.push({
       id: `name-${rec.id}`,
-      region: normalizeRecordRegion(rec.region),
+      region: rec.region,
       kind: 'name_it',
       category: toCategory(rec.type),
       prompt: 'Name the highlighted structure on the 3D model (spot test).',
@@ -420,7 +440,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
 
     questions.push({
       id: `link-${muscle.id}`,
-      region: normalizeRecordRegion(muscle.region),
+      region: muscle.region,
       kind: 'link_it',
       category: 'muscle',
       prompt: `Which nerve supplies ${muscle.name} (highlighted in 3D)?`,
@@ -659,6 +679,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
   const clinicalCases: Array<{
     id: string;
     region: CuratedRegionId;
+    subregions?: CuratedRegionId[];
     refStructureId: string;
     category: Exclude<QuizCategoryFilter, 'all'>;
     prompt: string;
@@ -1018,6 +1039,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'clin-cauda-equina',
       region: 'back-spine',
+      subregions: ['pelvis-perineum', 'abdomen-pelvis'],
       refStructureId: 'cauda-equina',
       category: 'nerve',
       prompt: 'What is the anatomical diagnosis requiring emergency surgical decompression?',
@@ -1114,6 +1136,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     questions.push({
       id: c.id,
       region: c.region,
+      subregions: c.subregions,
       kind: 'clinical',
       category: c.category,
       prompt: c.prompt,
@@ -1127,33 +1150,21 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     });
   }
 
-  // Tag sub-regions automatically so filtering Left hand, Knee, Left foot, Brain, Pelvis & perineum, or Back & spine returns every relevant question
-  const handIds = new Set(['scaphoid', 'hamate', 'abductor-pollicis-brevis', 'deep-ulnar-nerve']);
-  const kneeIds = new Set([
-    'patella', 'patellar-ligament', 'anterior-cruciate-ligament', 'posterior-cruciate-ligament', 'medial-meniscus', 'lateral-meniscus',
-    'medial-collateral-ligament', 'lateral-collateral-ligament', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve',
-  ]);
-  const footIds = new Set(['talus', 'calcaneus', 'navicular-bone', 'metatarsals-foot-arch', 'dorsalis-pedis-artery']);
-  const pelvisIds = new Set(['pudendal-nerve', 'levator-ani', 'urinary-bladder', 'prostate', 'testis', 'internal-iliac-artery', 'hip-bone-pelvis']);
-  const brainIds = new Set(['pituitary-gland', 'circle-of-willis', 'dural-venous-sinuses', 'brainstem', 'ventricular-system', 'middle-meningeal-artery', 'middle-cerebral-artery', 'optic-nerve', 'oculomotor-nerve', 'cavernous-sinus']);
-  const spineIds = new Set(['cauda-equina', 'spinal-cord-tracts', 'lumbar-vertebrae', 'cervical-vertebrae', 'thoracic-vertebrae', 'erector-spinae']);
-
+  // List each question under every smaller region that contains what it asks about, and under the larger region around it
   for (const q of questions) {
-    const subs = new Set<CuratedRegionId>(q.subregions ?? []);
-    const allIds = [...q.targetIds, ...(q.markedIds ?? []), ...q.highlightIds];
-    if (allIds.some((id) => handIds.has(id))) subs.add('left-hand');
-    if (allIds.some((id) => kneeIds.has(id))) subs.add('left-knee');
-    if (allIds.some((id) => footIds.has(id))) subs.add('left-foot');
-    if (allIds.some((id) => pelvisIds.has(id))) subs.add('pelvis-perineum');
-    if (allIds.some((id) => brainIds.has(id))) {
-      subs.add('brain');
-      subs.add('head-neck');
+    const found = new Set<CuratedRegionId>([q.region, ...(q.subregions ?? [])]);
+    for (const region of SMALL_REGIONS) {
+      const marked = q.markedIds ?? [];
+      // A structure the question points at has to be on show there
+      if (!marked.every((id) => isShownIn(id, region))) continue;
+      if (isWithin(q.targetIds, region) || isWithin(marked, region)) found.add(region);
     }
-    if (allIds.some((id) => spineIds.has(id))) subs.add('back-spine');
-    if (q.region === 'left-knee' || q.region === 'left-foot') subs.add('lower-limbs');
-    if (q.region === 'pelvis-perineum') subs.add('abdomen-pelvis');
-    if (q.region === 'back-spine' && allIds.includes('cauda-equina')) subs.add('abdomen-pelvis');
-    if (subs.size > 0) q.subregions = Array.from(subs);
+    for (const region of [...found]) {
+      const parent = PARENT_REGION[region];
+      if (parent) found.add(parent);
+    }
+    found.delete(q.region);
+    if (found.size > 0) q.subregions = [...found];
   }
 
   return questions;

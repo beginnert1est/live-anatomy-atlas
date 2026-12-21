@@ -14,6 +14,8 @@ import os
 import re
 from collections import Counter
 
+from finish_regions import finish
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MANIFEST_PATH = os.path.join(REPO_ROOT, "src", "data", "generated", "body-manifest.json")
 
@@ -324,6 +326,7 @@ def main():
         for r in regs:
             counts[r] += 1
 
+    finish(manifest)
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest, f, separators=(",", ":"))
 
