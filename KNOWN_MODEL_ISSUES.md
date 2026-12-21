@@ -34,6 +34,8 @@ These are off too:
 - **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Third molars:** the jaws have no sockets for them, and the upper roots reach up to 2.4 mm into the palatine bone.
+- **Toe flexor tendons and their sheaths:** the tendons lie up to 1.3 mm inside the toe bones and the sheaths up to 2 mm. The sheaths also overlap the plantar digital veins by up to 2.4 mm.
+- **Inferior extensor retinaculum:** dips up to 3 mm into the navicular and medial cuneiform.
 - **Pericardium:** overlaps the lungs, thymus, oesophagus and diaphragm slightly, as the heart does.
 
 ## Estimated
@@ -42,6 +44,8 @@ These are our estimate, not a measurement:
 
 - The thickness of the vocal cords, false vocal cords, ulnar bursa and cruciate pulleys
 - The size of the olecranon, teres major, subcutaneous trochanteric and triceps bursae
+- Where the tendon sheaths of the toes start, and how far they stand out from the tendons
+- The course of the sural nerve and small saphenous vein beside the ankle
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
@@ -50,8 +54,7 @@ These are our estimate, not a measurement:
 ## Missing
 
 - **Female reproductive organs:** the model is male.
-- **Superior and inferior fibular retinacula:** left out, because the original ones do not reach the bones they should.
-- **Tendon sheaths of the toes**
+- **Small parts of the ankle and toes:** the fibres of the inferior fibular retinaculum between the two fibularis tendons, the fascia that the upper band of the superior one ends in, and the pulleys of the toes.
 - **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
 - **Small parts of the throat and neck:** the vestibular ligaments, the true cricopharyngeal ligament, and the trunks that form the right lymphatic duct.
 

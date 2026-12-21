@@ -11,7 +11,7 @@ describe('bursa colour', () => {
 
   it('has every bursa and tendon sheath on both sides', () => {
     const parts = manifest.structures.filter((s) => isBursa(s.baseName) || isSheath(s.baseName));
-    for (const side of ['left', 'right']) expect(parts.filter((s) => s.side === side)).toHaveLength(59);
+    for (const side of ['left', 'right']) expect(parts.filter((s) => s.side === side)).toHaveLength(60);
   });
 
   it('replaces the layer colour in search results', () => {
@@ -23,7 +23,7 @@ describe('bursa colour', () => {
 describe('tendon sheath colour', () => {
   it('is not the colour of the tendon in it', () => {
     const sheaths = new Set(manifest.structures.map((s) => s.baseName).filter(isSheath));
-    expect(sheaths.size).toBe(19);
+    expect(sheaths.size).toBe(20);
     expect(dotColor('ligaments', 'Tendon sheath of tibialis anterior')).toBe(SHEATH_COLOR);
   });
 });

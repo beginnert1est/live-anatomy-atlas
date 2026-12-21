@@ -114,6 +114,7 @@ const BUILT_FOR_ATLAS = new Set([
   'Variable annular pulley of thumb',
   'Oblique pulley of thumb',
   'A2 pulley of thumb',
+  'Tendon sheaths of toes',
 ]);
 
 /** Parts that Z-Anatomy has in the wrong shape or place. See MODEL_CHANGES.md. */
@@ -142,6 +143,11 @@ const MOVED_FOR_ATLAS = new Set([
   'Dorsal carpal branch of ulnar artery',
   'Superficial venous palmar arch',
   'Palmar digital veins',
+  'Superior fibular retinaculum',
+  'Inferior fibular retinaculum',
+  'Inferior extensor retinaculum of ankle',
+  'Sural nerve',
+  'Small saphenous vein',
   'Subcutaneous trochanteric bursa',
   'Subtendinous bursa of teres major muscle',
   'Subtendinous bursa of triceps brachii muscle',

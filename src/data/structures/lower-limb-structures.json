@@ -4311,9 +4311,66 @@
     "facts": [],
     "details": [
       {
+        "field": "attachments",
+        "text": "The inferior one is shaped like a Y. Its stem starts from the top of the [[calcaneus|calcaneus]]. One limb goes to the medial malleolus and the other to the border of the [[plantar-aponeurosis|plantar aponeurosis]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Cruciate crural ligament)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
         "field": "contents",
         "text": "They hold down the tendons of [[tibialis-anterior|tibialis anterior]], [[extensor-hallucis-longus|extensor hallucis longus]], [[extensor-digitorum-longus|extensor digitorum longus]] and [[fibularis-tertius|fibularis tertius]]. The anterior tibial vessels and [[deep-fibular-nerve|deep fibular nerve]] also pass under the upper band.",
         "source": "Wikipedia: Superior extensor retinaculum of foot",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibular-retinacula",
+    "type": "ligament",
+    "name": "Fibular retinacula",
+    "latinName": "Retinacula musculorum fibularium",
+    "synonyms": [
+      "peroneal retinacula",
+      "peroneal retinaculum",
+      "superior peroneal retinaculum",
+      "inferior peroneal retinaculum",
+      "peroneal tendon dislocation",
+      "peroneal tendon subluxation"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Superior fibular retinaculum",
+      "Inferior fibular retinaculum"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Superior: from the lateral malleolus to the side of the [[calcaneus|calcaneus]]. Inferior: continues from the [[extensor-retinacula-ankle|inferior extensor retinaculum]] to the side of the calcaneus.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Peroneal retinacula)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "They hold down the tendons of [[fibularis-longus|fibularis longus]] and [[fibularis-brevis|brevis]]. Under the inferior one, the brevis tendon has the upper tunnel and the longus tendon the lower.",
+        "source": "Wikipedia: Fibular retinacula; Dangintawat P, et al., Folia Morphol 2019;78(3):582–587",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The superior one varies. In 109 legs, the most common form (44%) split into two bands, one to the calcaneus and one to the fascia beside the calcaneal tendon.",
+        "source": "Dangintawat P, et al., Folia Morphol 2020;79(3):594–603",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Damage to the superior one lets the fibular tendons slip out of place. This is often mistaken for a lateral ankle sprain.",
+        "source": "Nishimura A, et al., Ann Jt 2024;9:40",
         "status": "draft",
         "reviewed_by": null
       }
@@ -4403,6 +4460,38 @@
     ]
   },
   {
+    "id": "toe-tendon-sheaths",
+    "type": "bursa",
+    "name": "Tendon sheaths of toes",
+    "latinName": "Vaginae tendinum digitorum pedis",
+    "synonyms": [
+      "toe flexor sheaths",
+      "flexor sheaths of toes",
+      "synovial sheaths of toes"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Tendon sheaths of toes"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "The ends of the long and short toe flexor tendons: [[flexor-hallucis-longus|flexor hallucis longus]] in the great toe, and [[flexor-digitorum-longus|flexor digitorum longus]] and [[flexor-digitorum-brevis|brevis]] in the others.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Fibrous sheaths of the flexor tendons)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Each sheath lines a canal between the bones of the toe and fibrous bands that arch over the tendons, as in the fingers. The bands are strong over the bones and thinner over the joints.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Fibrous sheaths of the flexor tendons)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "ip-ligaments-foot",
     "type": "ligament",
     "name": "Interphalangeal ligaments and capsules of foot",
@@ -4473,6 +4562,13 @@
         "field": "contents",
         "text": "The common sheath holds the tendons of [[fibularis-longus|fibularis longus]] and [[fibularis-brevis|brevis]] behind the lateral malleolus. The plantar sheath holds the longus tendon in the sole.",
         "source": "Wikipedia: Fibularis longus; Fibularis brevis; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Both tendons are held against the ankle by the [[fibular-retinacula|fibular retinacula]].",
+        "source": "Wikipedia: Fibular retinacula",
         "status": "draft",
         "reviewed_by": null
       },

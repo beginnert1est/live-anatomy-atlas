@@ -52,7 +52,8 @@ BUILT_REGIONS = {
     "Conus elasticus": ["head-neck"],  # renamed, not built
 }
 
-# Bursae, tendon sheaths and pulleys, which that inventory does not list either. "arm" and "leg" are the limb alone.
+# Bursae, tendon sheaths, pulleys and the fibular retinacula, which that inventory does not list either.
+# "arm" and "leg" are the limb alone.
 BURSAE_AND_SHEATHS = {
     "arm": (
         "Bicipitoradial bursa",
@@ -123,18 +124,21 @@ BURSAE_AND_SHEATHS = {
     ),
     "foot": (
         "Common tendon sheath of fibularis muscles",
+        "Inferior fibular retinaculum",
         "Plantar tendon sheath of fibularis longus muscle",
         "Subcutaneous bursa of lateral malleolus",
         "Subcutaneous bursa of medial malleolus",
         "Subcutaneous calcaneal bursa",
         "Subtendinous bursa of tibialis anterior",
         "Subtendinous calcaneal bursa",
+        "Superior fibular retinaculum",
         "Tendon sheath of extensor digitorum longus",
         "Tendon sheath of extensor hallucis longus",
         "Tendon sheath of flexor digitorum longus",
         "Tendon sheath of flexor hallucis longus",
         "Tendon sheath of tibialis anterior",
         "Tendon sheath of tibialis posterior muscle",
+        "Tendon sheaths of toes",
     ),
 }
 BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)

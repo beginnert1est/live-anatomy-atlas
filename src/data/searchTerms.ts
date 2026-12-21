@@ -180,8 +180,9 @@ export const SEARCH_TERMS: SearchTerm[] = [
     terms: ['ankle retinaculum'],
     meshes: [
       'Flexor retinaculum of ankle', 'Superior extensor retinaculum of ankle', 'Inferior extensor retinaculum of ankle',
+      'Superior fibular retinaculum', 'Inferior fibular retinaculum',
     ],
-    note: 'Flexor and extensor',
+    note: 'Flexor, extensor and fibular',
   },
   // Trunk
   {
