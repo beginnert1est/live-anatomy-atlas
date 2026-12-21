@@ -6,18 +6,16 @@ This page lists the problems we have checked. It is not complete.
 
 ## Wrong size or shape
 
-These are the same in the original Z-Anatomy file, so they do not come from compressing the model for the web.
+We made these larger, but they are still not the published size. The original shapes come from the Z-Anatomy file, not from compressing the model for the web.
 
-| Structure | In this model | Published average |
-|---|---|---|
-| Maxillary sinus, side wall | About 13 to 15 mm thick where measured. The sinus is a small hollow in thick bone. | 2.3 to 4.6 mm, depending on height [1] |
-| Masseter | 9 cm³ each side | 30 cm³ [2] |
-| Medial pterygoid | 3 cm³ each side | 9 cm³ [2] |
-| Lateral pterygoid | 1.4 cm³ each side | 10 cm³ [2] |
+| Structure | In Z-Anatomy | In this atlas | Published average |
+|---|---|---|---|
+| Maxillary sinus, side wall | About 17 mm thick | About 6 mm thick, and up to 10 mm where the cheekbone joins | 2.3 to 4.6 mm, depending on height [1] |
+| Masseter | 9 cm³ each side | 14 cm³ | 30 cm³ [2] |
+| Medial pterygoid | 3 cm³ each side | 6 cm³ | 9 cm³ [2] |
+| Lateral pterygoid | 1.4 cm³ each side | 4 cm³ | 10 cm³ [2] |
 
-People vary, and the muscle averages come from only 12 young adults. The differences here are still too large to be normal variation alone.
-
-The flexor retinaculum of the wrist also sits too far up the arm: it covers the end of the radius as well as the carpal bones.
+People vary, and the muscle averages come from only 12 young adults. The differences here are still too large to be normal variation alone. The muscles cannot grow further without swallowing the nerves and vessels around them, which are where Z-Anatomy put them.
 
 The hepatic artery runs well in front of the bile ducts here. It should lie close beside them, to the left.
 
@@ -25,6 +23,9 @@ The superficial palmar arch lies behind the flexor tendons here. It should be in
 
 ## Rebuilt for this atlas
 
+- **Chewing muscles:** in the original, the masseter and both pterygoids are thin sheets. We thickened them until they reached the bones, nerves and vessels around them. The masseter grew inwards, into an empty gap between it and the jaw. The medial pterygoid has shallow grooves where nerves and vessels cross it, and the lingual nerve lies up to 3 mm inside its surface, compared with 2 mm in the original.
+- **Maxillary sinus:** in the original it is a hollow of 2 cm³ in thick bone. We enlarged it to about 6 cm³, leaving walls of at least about 3 mm. The outside of the bone is unchanged. The floor follows the roots of the teeth, just above them.
+- **Flexor retinaculum of the wrist:** in the original it wraps round the ends of the radius and ulna. We replaced it with a sheet from the pisiform and the hook of the hamate to the scaphoid and trapezium [14], in front of the median nerve and the flexor tendons. It is 1 mm thick, about 33 mm wide and 22 mm long. The thickness and length are our estimate.
 - **Patellar ligament:** in the original, the ends of all four quadriceps muscles run past the patella to the tibia, so there is no separate ligament. We cut those ends off behind the patella and added one ligament on each side, between the original attachment areas on the patella and tibia. It is about 3.7 mm thick and 27 mm wide near the patella, narrowing to about 21 mm where it meets the tibia. Published MRI averages are 3.6 mm thick and 29 mm wide near the patella, and 5.2 mm thick and 24 mm wide near the tibia [3], so ours is a little thin at the lower end. The patella sits low in this model, about 1 cm below the top of the tibia, so the free part of the ligament is shorter than usual.
 - **Quadriceps tendon:** in the original, the tendon is the lower end of the four quadriceps muscles. We cut it off as a separate part on each side. Its shape is the original one, but we chose where it starts. The original marks tendon up to about 4 cm above the patella. We start it about 6.5 cm above, because published averages run from about 5 cm to 8 cm depending on where the study stops measuring [4–6]. This turns about 2 cm of what the original marks as rectus femoris muscle into tendon.
 - **Vocal cords:** the original has the cartilages and muscles of the larynx, but no cords. We added a vocal ligament on each side, from the inside of the thyroid cartilage to the tip of the vocal process, and a vocal fold around it that reaches the thyroarytenoid muscle. The cartilages fix the length at 14.3 mm. Published averages for men vary with the method: 18.4 mm on CT, with a range of 10.9 to 19.8 mm [7], and 12.4 mm in cadavers [8]. The thickness and slope of the fold are our estimate. The false (vestibular) folds are still missing.
@@ -38,7 +39,13 @@ The superficial palmar arch lies behind the flexor tendons here. It should be in
 
 ## Tendons shown as muscle
 
-Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. The other 242 have no marks and are all red, except the intermediate tendon of digastric, which we coloured by name. Many of those have little visible tendon, but some have one we do not show, including supraspinatus, subscapularis, teres minor and gluteus minimus, and the flat tendons of the abdominal wall muscles.
+Tendon is coloured pale pink where the original file marks it, which is on 241 of the 483 muscle parts. We marked it on 14 more, which are seven muscles on each side:
+
+- **Supraspinatus, subscapularis, teres minor and gluteus minimus:** where the tendon starts is our estimate, 2 to 4 cm from the middle of the insertion.
+- **External oblique:** the flat tendon starts at about the midclavicular line [15].
+- **Internal oblique and transversus abdominis:** the flat tendon starts at the outer edge of rectus abdominis [16]. The flat tendon at the back of these muscles is still shown as muscle.
+
+The linea alba, the iliopectineal arch and the intermediate tendon of digastric are tendon all through, so we coloured them by name. The other parts have no marks and are all red. Many of those have little visible tendon, but some may have one we do not show.
 
 ## Left out because the original shape is wrong
 
@@ -81,3 +88,6 @@ Please [open an issue](https://github.com/musi27/live-anatomy-atlas/issues/new) 
 11. Wikipedia: [Thoracic duct](https://en.wikipedia.org/wiki/Thoracic_duct)
 12. [The thoracic duct](https://theodora.com/anatomy/the_thoractic_duct.html), an older anatomy text
 13. Wikipedia: [Common bile duct](https://en.wikipedia.org/wiki/Common_bile_duct), [Common hepatic duct](https://en.wikipedia.org/wiki/Common_hepatic_duct) and [Cystic duct](https://en.wikipedia.org/wiki/Cystic_duct)
+14. Wikipedia: [Flexor retinaculum of the hand](https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_hand)
+15. Wikipedia: [Abdominal external oblique muscle](https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle)
+16. Wikipedia: [Linea semilunaris](https://en.wikipedia.org/wiki/Linea_semilunaris)

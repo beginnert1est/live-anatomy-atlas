@@ -33,7 +33,7 @@ export const TENDON_COLOR = '#E3BBAF';
 
 /** Parts that are tendon all through. Tendon that belongs to a muscle is marked in the model file instead. */
 export const isTendon = (name: string) =>
-  !isSheath(name) && /\btendon\b|\btendinous (ring|arch)\b|^Iliotibial tract$/i.test(name);
+  !isSheath(name) && /\btendon\b|\btendinous (ring|arch)\b|^(Iliotibial tract|Iliopectineal arch|Linea alba)$/i.test(name);
 
 export const dotColor = (layer: LayerId, name: string) =>
   isBursa(name) ? BURSA_COLOR : isSheath(name) ? SHEATH_COLOR : isTendon(name) ? TENDON_COLOR : isBiliary(name) ? BILE_COLOR : LAYER_COLORS[layer];

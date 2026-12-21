@@ -32,6 +32,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bursae_and_sheaths
+import corrected_shapes
 import danger_structures
 import finish_regions
 import larynx_and_adenoid
@@ -475,6 +476,7 @@ def main():
             body_by_layer[layer].append(obj)
 
     bpy.context.view_layer.update()
+    corrected_shapes.correct()
     body_by_layer["ligaments"] += patellar_ligament.build_ligaments(bpy.context.evaluated_depsgraph_get())
     patellar_ligament.trim_quadriceps()
     body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()

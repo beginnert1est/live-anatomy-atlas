@@ -88,11 +88,18 @@ const BUILT_FOR_ATLAS = new Set([
   'Cystic duct',
 ]);
 
-/** Parts that Z-Anatomy has in the wrong place. See KNOWN_MODEL_ISSUES.md. */
+/** Parts that Z-Anatomy has in the wrong shape or place. See KNOWN_MODEL_ISSUES.md. */
 const MOVED_FOR_ATLAS = new Set([
   'Bile duct',
   'Vagus nerve (X)',
   'Deep infrapatellar bursa',
+  'Superficial part of masseter',
+  'Deep part of masseter',
+  'Medial pterygoid muscle',
+  'Superior head of lateral pterygoid muscle',
+  'Inferior head of lateral pterygoid muscle',
+  'Maxilla',
+  'Flexor retinaculum of wrist',
   'Subcutaneous trochanteric bursa',
   'Subtendinous bursa of teres major muscle',
   'Subtendinous bursa of triceps brachii muscle',
@@ -423,7 +430,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           {BUILT_FOR_ATLAS.has(displayName)
             ? 'We built this structure for the atlas, because Z-Anatomy does not have it. It is fitted to the parts around it and has not been checked by an anatomist.'
             : MOVED_FOR_ATLAS.has(displayName)
-              ? 'We changed the shape and position of this structure, because Z-Anatomy has it in the wrong place. It is fitted to the parts around it and has not been checked by an anatomist.'
+              ? 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. It is fitted to the parts around it and has not been checked by an anatomist.'
               : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
           Detailed surgical revision notes are curated for the{' '}
           <strong className="text-atlas-ink">{STRUCTURE_RECORDS.length}</strong> highest-yield MRCS structures across all 5 body regions.
@@ -538,7 +545,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           <p className="text-xs text-atlas-muted leading-relaxed">
             {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m))
               ? 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.'
-              : 'We changed the shape and position of this structure, because Z-Anatomy has it in the wrong place. The change has not been checked by an anatomist.'}
+              : 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. The change has not been checked by an anatomist.'}
           </p>
         )}
 

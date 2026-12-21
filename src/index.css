@@ -103,6 +103,19 @@
   }
 }
 
+/* Small phones: tighter buttons, and on the smallest no Beta tag, so the top row fits on one line. */
+@container (max-width: 375px) {
+  .slice-bar .slice-direction,
+  .slice-bar .slice-button {
+    @apply px-1;
+  }
+}
+@container (max-width: 359px) {
+  .slice-bar .beta-tag {
+    display: none;
+  }
+}
+
 /* Very narrow, such as a tablet with both side panels open: stack the directions and leave out the map. */
 @container (max-width: 280px) {
   .slice-directions {

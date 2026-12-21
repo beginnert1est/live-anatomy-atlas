@@ -44,7 +44,7 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
   const max = extent?.max[axis] ?? 1;
   const value = Math.min(max, Math.max(min, slice.position ?? extent?.start[axis] ?? min));
   const button =
-    'inline-flex items-center justify-center whitespace-nowrap rounded border border-atlas-border px-1.5 py-1.5 font-medium text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre';
+    'slice-button inline-flex items-center justify-center whitespace-nowrap rounded border border-atlas-border px-1.5 py-1.5 font-medium text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre';
   const choice = (isOn: boolean, onColour = 'bg-atlas-ink text-atlas-panel') =>
     `slice-direction rounded py-1 font-medium transition-colors ${
       isOn ? onColour : 'text-atlas-muted hover:text-atlas-ink'

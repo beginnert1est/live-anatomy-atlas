@@ -45,8 +45,10 @@ describe('tendon colour', () => {
     expect([...tendons].sort()).toEqual([
       'Calcaneal tendon',
       'Common tendinous ring',
+      'Iliopectineal arch',
       'Iliotibial tract',
       'Intermediate tendon of digastric muscle',
+      'Linea alba',
       'Quadriceps tendon',
       'Tendinous arch of levator ani',
       'Tendon of extensor digitorum longus',
