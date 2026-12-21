@@ -6,7 +6,7 @@ corrects the two parts they join. Used by export_whole_body.py.
   recurrent nerves could not hook round either. Both are rerouted between the larynx and the root of the lung.
 - The "Bile duct" ran on into the gallbladder. Its upper end is now the cystic duct.
 
-They are reconstructions: see KNOWN_MODEL_ISSUES.md. The courses were drawn from published descriptions and then
+They are reconstructions: see MODEL_CHANGES.md. The courses were drawn from published descriptions and then
 pushed clear of the parts around them. Points are centrelines in centimetres; the model itself is in metres. x is the
 subject's left, y points backwards and z points up.
 """

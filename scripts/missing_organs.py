@@ -6,7 +6,7 @@ Adds organs that Z-Anatomy lacks, and gives each part of the bowel its own name.
   into its named parts. The outside of the bowel does not change.
 - The pericardium, the anterior leaflets of the mitral and tricuspid valves, and one papillary muscle, were missing.
 
-The heart parts are reconstructions: see KNOWN_MODEL_ISSUES.md. Their shapes are in missing_organs.json. Positions are
+The heart parts are reconstructions: see MODEL_CHANGES.md. Their shapes are in missing_organs.json. Positions are
 in centimetres; the model itself is in metres. z points up.
 """
 

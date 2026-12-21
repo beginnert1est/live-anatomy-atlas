@@ -4,9 +4,11 @@ Corrects parts that Z-Anatomy has in the wrong shape or place. Used by export_wh
 - The chewing muscles were thin sheets. They are thickened until they reach the bones, nerves and vessels around them.
 - The maxillary sinus was a small hollow in thick bone. It now fills the bone behind walls of about 3 mm.
 - The flexor retinaculum lay over the end of the radius. It is now a sheet between the carpal bones it attaches to.
+- Palmaris longus ran under the flexor retinaculum. It now runs over it and ends there, where the palmar aponeurosis
+  starts (see palm.py).
 - Some muscles have a tendon that the source does not mark. Their faces are cut along a line, and the tendon side is marked.
 
-They are reconstructions: see KNOWN_MODEL_ISSUES.md. The shapes, in corrected_shapes.json, are for the left side and are
+They are reconstructions: see MODEL_CHANGES.md. The shapes, in corrected_shapes.json, are for the left side and are
 mirrored for the right. Positions are in centimetres; the model itself is in metres. x is the subject's left, y points
 backwards and z points up.
 """

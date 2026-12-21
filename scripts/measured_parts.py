@@ -6,7 +6,7 @@ Adds parts that Z-Anatomy lacks, drawn to published measurements. Used by export
 - The third molars, the vestibular (false) vocal folds, the right lymphatic duct, and the two branches of each recurrent
   laryngeal nerve.
 
-They are reconstructions, fitted to the parts around them: see KNOWN_MODEL_ISSUES.md. Their shapes are in
+They are reconstructions, fitted to the parts around them: see MODEL_CHANGES.md. Their shapes are in
 measured_parts.json. Positions are in centimetres; the model itself is in metres. Parts on both sides are stored once,
 for the left (x > 0).
 """
@@ -23,7 +23,8 @@ SHARP_EDGE = math.radians(50)
 LEFT_HAND = "pulley"  # the only parts here that belong to the left upper limb, which is a separate file
 
 
-def _add(name, shape, mirror):
+def make(name, shape, mirror):
+    """A part from its shape on the left side, in centimetres, linked to the scene."""
     flat = [value / 100 for value in shape["vertices"]]
     corners = shape["triangles"]
     points = [flat[i : i + 3] for i in range(0, len(flat), 3)]
@@ -53,4 +54,4 @@ def add(left_upper_limb, body):
         copies = [(name + ".l", False), (name + ".r", True)] if shape["sides"] == "both" else [(name, False)]
         for full_name, mirror in copies:
             tier = left_upper_limb if LEFT_HAND in name and not mirror else body
-            tier[shape["layer"]].append(_add(full_name, shape, mirror))
+            tier[shape["layer"]].append(make(full_name, shape, mirror))

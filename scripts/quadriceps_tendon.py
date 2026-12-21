@@ -4,7 +4,7 @@ patellar_ligament.trim_quadriceps().
 
 In Z-Anatomy the tendon is the lower end of each muscle mesh, so it disappears with the muscles. This cuts
 those ends off and joins them into one tendon per knee. The shape is Z-Anatomy's own. The height of the cut
-is ours: see KNOWN_MODEL_ISSUES.md. Heights are in centimetres; the model itself is in metres.
+is ours: see MODEL_CHANGES.md. Heights are in centimetres; the model itself is in metres.
 """
 
 import bmesh

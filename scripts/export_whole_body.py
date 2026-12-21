@@ -38,6 +38,7 @@ import finish_regions
 import larynx_and_adenoid
 import measured_parts
 import missing_organs
+import palm
 import patellar_ligament
 import quadriceps_tendon
 import split_outer
@@ -91,7 +92,7 @@ EXCLUDED_MUSCLE_COVERINGS = (
 # Named landmarks that the coverings rule above would drop along with the fascial sheets.
 # They are filed under muscles in the source, but belong with the ligaments here.
 # Still left out because the source shape is wrong: "Palmar aponeurosis" is a glove over the whole
-# hand, and the two fibular retinacula do not reach the bones they should (see KNOWN_MODEL_ISSUES.md).
+# hand (palm.py makes another), and the two fibular retinacula do not reach the bones they should (see KNOWN_MODEL_ISSUES.md).
 KEPT_COVERINGS = {
     "Flexor retinaculum of wrist",
     "Extensor retinaculum of wrist",
@@ -106,7 +107,7 @@ KEPT_COVERINGS = {
 
 # Every bursa and tendon sheath is kept too, also with the ligaments. "Bursae of head.j" and the like are labels.
 BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)
-# Except this one: it would hide the nerves and arteries of the palm (see KNOWN_MODEL_ISSUES.md)
+# Except this one: it would hide the nerves and arteries of the palm. palm.py makes another.
 LEFT_OUT_SHEATHS = {"Common flexor tendon sheath"}
 
 # Lower limb parts the Z-Anatomy inventory read by tag_regions.py lacks, or lists under another name
@@ -490,6 +491,7 @@ def main():
     for obj in bursae_and_sheaths.correct(bpy.context.evaluated_depsgraph_get()):
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
     measured_parts.add(lul_by_layer, body_by_layer)
+    palm.correct(lul_by_layer, body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

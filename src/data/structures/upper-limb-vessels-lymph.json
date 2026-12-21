@@ -256,8 +256,15 @@
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Lies directly deep to the palmar aponeurosis at the level of the distal border of the fully abducted thumb (Kaplan's cardinal line), ~1 cm distal to the [[deep-palmar-arch|deep palmar arch]]. At risk in penetrating palmar trauma and Dupuytren fasciectomy.",
+        "text": "Lies directly deep to the [[palmar-aponeurosis|palmar aponeurosis]] at the level of the distal border of the fully abducted thumb (Kaplan's cardinal line), ~1 cm distal to the [[deep-palmar-arch|deep palmar arch]]. At risk in penetrating palmar trauma and Dupuytren fasciectomy.",
         "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Often incomplete on the thumb side. In a study of 46 male cadaver hands, the arch was complete in 43% of right hands and 52% of left hands.",
+        "source": "Fazan et al., J Anat 2004;204(4):307–311",
         "status": "draft",
         "reviewed_by": null
       }

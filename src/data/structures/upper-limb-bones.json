@@ -1703,5 +1703,93 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "palmar-aponeurosis",
+    "type": "ligament",
+    "name": "Palmar aponeurosis",
+    "latinName": "Aponeurosis palmaris",
+    "synonyms": [
+      "palmar fascia",
+      "Dupuytren's contracture",
+      "Dupuytren's disease",
+      "Dupuytren"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Palmar aponeurosis"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "The central part is a triangle. Its apex joins the lower edge of the [[flexor-retinaculum-wrist|flexor retinaculum]] and receives the tendon of [[palmaris-longus|palmaris longus]]. Its base divides into four slips, one for each finger, which attach to the fibrous flexor sheaths and the deep transverse metacarpal ligament.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Covers the [[superficial-palmar-arch|superficial palmar arch]], the flexor tendons and the branches of the median and ulnar nerves. The digital vessels and nerves come out between its slips.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "In Dupuytren's contracture it thickens and the fingers become permanently bent. The ring finger is affected most often, then the little and middle fingers. The knuckle joint usually bends before the next joint.",
+        "source": "Wikipedia: Dupuytren's contracture",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Surgery or collagenase injection can be used if a contracture gets worse. It may come back after treatment.",
+        "source": "Wikipedia: Dupuytren's contracture",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "ulnar-bursa",
+    "type": "bursa",
+    "name": "Ulnar bursa (common flexor sheath)",
+    "latinName": "Vagina communis tendinum musculorum flexorum",
+    "synonyms": [
+      "common flexor sheath",
+      "common flexor tendon sheath",
+      "common synovial sheath",
+      "ulnar bursa infection",
+      "horseshoe abscess"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Common flexor tendon sheath"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "Surrounds the tendons of [[flexor-digitorum-superficialis|flexor digitorum superficialis]] and [[flexor-digitorum-profundus|flexor digitorum profundus]] in the carpal tunnel. [[flexor-pollicis-longus|Flexor pollicis longus]] has its own sheath, the radial bursa.",
+        "source": "Wikipedia: Common flexor sheath of hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Ends about halfway along the metacarpals around the index, middle and ring finger tendons. It continues along the little finger, where it usually joins the finger sheath.",
+        "source": "Wikipedia: Common flexor sheath of hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "The bursae vary. In 12 dissected hands, dye passed between the radial and ulnar bursae in 4, and from the ulnar bursa into the ring finger sheath in 2 and the index finger sheath in 2.",
+        "source": "Fussey et al., J Hand Surg Eur Vol 2009;34(6):762–765",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

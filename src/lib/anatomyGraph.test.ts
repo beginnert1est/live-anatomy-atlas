@@ -64,6 +64,8 @@ describe('structures built for the atlas', () => {
     ['Lower third molar tooth.r', 'third-molars'],
     ['A2 pulley of fingers of hand.l', 'finger-pulleys'],
     ['A2 pulley of thumb.l', 'thumb-pulleys'],
+    ['Palmar aponeurosis.r', 'palmar-aponeurosis'],
+    ['Common flexor tendon sheath.l', 'ulnar-bursa'],
     ['Cystic duct', 'cystic-duct'],
     ['Left hepatic duct', 'hepatic-ducts'],
     ['Bile duct', 'bile-duct'],

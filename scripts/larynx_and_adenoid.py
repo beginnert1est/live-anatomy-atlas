@@ -4,7 +4,7 @@ Builds the vocal ligaments, the vocal folds and the pharyngeal tonsil (adenoid).
 Z-Anatomy has none of these. It does have the thyroid and arytenoid cartilages the cords run between, the
 muscle beside them, and the lining of the nasopharynx the adenoid sits on, so each part is fitted to those.
 
-They are reconstructions: see KNOWN_MODEL_ISSUES.md. All sizes here are in centimetres; the model itself is
+They are reconstructions: see MODEL_CHANGES.md. All sizes here are in centimetres; the model itself is
 in metres. x is the subject's left, y points backwards and z points up.
 """
 

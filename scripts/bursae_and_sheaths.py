@@ -2,7 +2,7 @@
 Corrects the bursae that Z-Anatomy has in the wrong place, and adds the olecranon bursa, which it lacks.
 Used by export_whole_body.py. All the other bursae, and the tendon sheaths, are the original shapes.
 
-The rebuilt bursae are reconstructions: see KNOWN_MODEL_ISSUES.md. All sizes here are in centimetres; the
+The rebuilt bursae are reconstructions: see MODEL_CHANGES.md. All sizes here are in centimetres; the
 model itself is in metres. x is the subject's left, y points backwards and z points up.
 """
 

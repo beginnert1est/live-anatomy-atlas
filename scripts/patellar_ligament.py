@@ -5,7 +5,7 @@ Z-Anatomy has no separate patellar ligament: all four quadriceps meshes run on p
 tibia, so the ligament disappears with the muscles. This replaces those ends with one strap per knee,
 laid between Z-Anatomy's own attachment patches on the patella and the tibial tuberosity.
 
-It is a reconstruction. Width and thickness are close to published MRI averages: see KNOWN_MODEL_ISSUES.md. All sizes here are in centimetres; the model itself is in metres.
+It is a reconstruction. Width and thickness are close to published MRI averages: see MODEL_CHANGES.md. All sizes here are in centimetres; the model itself is in metres.
 """
 
 import math

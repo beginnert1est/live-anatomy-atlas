@@ -77,7 +77,7 @@ const FIELD_LABELS: Record<DetailField, string> = {
   variants: 'Variants',
 };
 
-/** Parts that are not in Z-Anatomy. See KNOWN_MODEL_ISSUES.md. */
+/** Parts that are not in Z-Anatomy. See MODEL_CHANGES.md. */
 const BUILT_FOR_ATLAS = new Set([
   'Vocal fold',
   'Vocal ligament',
@@ -113,7 +113,7 @@ const BUILT_FOR_ATLAS = new Set([
   'A2 pulley of thumb',
 ]);
 
-/** Parts that Z-Anatomy has in the wrong shape or place. See KNOWN_MODEL_ISSUES.md. */
+/** Parts that Z-Anatomy has in the wrong shape or place. See MODEL_CHANGES.md. */
 const MOVED_FOR_ATLAS = new Set([
   'Bile duct',
   'Vagus nerve (X)',
@@ -125,6 +125,17 @@ const MOVED_FOR_ATLAS = new Set([
   'Inferior head of lateral pterygoid muscle',
   'Maxilla',
   'Flexor retinaculum of wrist',
+  'Palmar aponeurosis',
+  'Common flexor tendon sheath',
+  'Palmaris longus muscle',
+  'Ulnar artery',
+  'Superficial palmar arch',
+  'Deep palmar arch',
+  'Common palmar digital arteries',
+  'Proper palmar digital arteries',
+  'Dorsal carpal branch of ulnar artery',
+  'Superficial venous palmar arch',
+  'Palmar digital veins',
   'Subcutaneous trochanteric bursa',
   'Subtendinous bursa of teres major muscle',
   'Subtendinous bursa of triceps brachii muscle',
