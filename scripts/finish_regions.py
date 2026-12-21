@@ -20,6 +20,13 @@ MANIFEST_PATH = Path(__file__).resolve().parents[1] / "src/data/generated/body-m
 
 SIDED_REGIONS = {"left-hand": "right-hand", "left-knee": "right-knee", "left-foot": "right-foot"}
 
+# Parts built for this atlas, which the Z-Anatomy inventory read by tag_regions.py does not list
+BUILT_REGIONS = {
+    "Vocal ligament": ["head-neck"],
+    "Vocal fold": ["head-neck"],
+    "Pharyngeal tonsil (adenoid)": ["head-neck"],
+}
+
 # A forearm muscle whose tendon ends in the hand
 HAND_PASSES_THROUGH = {"Extensor indicis"}
 
@@ -60,6 +67,10 @@ def finish(manifest):
                 s["side"] = "right"
             elif s["baseName"] + ".r" in names:
                 s["side"] = "left"
+
+    for s in structures:
+        if s["baseName"] in BUILT_REGIONS:
+            s["regions"] = BUILT_REGIONS[s["baseName"]]
 
     for left, right in SIDED_REGIONS.items():
         bases = {s["baseName"] for s in structures if left in s.get("regions", [])}

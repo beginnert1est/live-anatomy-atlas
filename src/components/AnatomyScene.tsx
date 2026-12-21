@@ -15,6 +15,7 @@ import {
   RotateCw,
 } from 'lucide-react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import type { PrintPart } from '../lib/printExport';
 import {
   ALL_LAYERS,
   CARTILAGE_HOST_LAYERS,
@@ -100,6 +101,8 @@ interface AnatomySceneProps {
   onClearSelection: () => void;
   onManualCameraMove?: () => void;
   onFpsUpdate?: (fps: number) => void;
+  /** Filled in with a way to read the parts that are showing, for 3D printing. */
+  getShownPartsRef?: React.MutableRefObject<((names: Set<string>) => PrintPart[]) | null>;
 }
 
 interface MeshEntry {
@@ -1661,6 +1664,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   onClearSelection,
   onManualCameraMove,
   onFpsUpdate,
+  getShownPartsRef,
 }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const virtualKeysRef = useRef<Set<string>>(new Set());
@@ -1763,6 +1767,26 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     }
     return out;
   }, [entriesByBatch, scope]);
+
+  useEffect(() => {
+    if (!getShownPartsRef) return;
+    getShownPartsRef.current = (names) => {
+      const shown = new Map<string, PrintPart>();
+      for (const e of allEntries) {
+        if (!names.has(e.originalName) || !e.mesh.visible || shown.has(e.originalName)) continue;
+        shown.set(e.originalName, {
+          name: e.originalName,
+          color: BASE_COLORS[tintOf(e.layer, e.baseName)],
+          geometry: e.geometry,
+          matrixWorld: e.matrixWorld,
+        });
+      }
+      return [...shown.values()];
+    };
+    return () => {
+      getShownPartsRef.current = null;
+    };
+  }, [allEntries, getShownPartsRef]);
 
   const computeBoundsFromBox = (box: THREE.Box3, padding = 1.18): RegionBound => {
     const center = new THREE.Vector3();
@@ -2064,7 +2088,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     box.getCenter(center);
     box.getSize(size);
     const maxDim = Math.max(size.x, size.y, size.z, 0.16);
-    const distance = Math.max(0.82, maxDim * 2.65);
+    // A named group such as the vocal cords can be tiny, so go closer than for a single part
+    const distance = Math.max(focusRequest.bases ? 0.4 : 0.82, maxDim * 2.65);
     return { center, distance, from: view?.from ?? null, seq: focusRequest.seq };
   }, [focusRequest, allEntries, scope]);
 

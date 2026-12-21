@@ -1,5 +1,5 @@
 import React from 'react';
-import { CopyPlus, X } from 'lucide-react';
+import { CopyPlus, Printer, X } from 'lucide-react';
 import { getSelectionLabel } from '../lib/anatomyGraph';
 import type { SelectedItem } from '../types/anatomy';
 
@@ -9,6 +9,7 @@ interface SelectionBarProps {
   onToggleSelectSeveral: () => void;
   onActivate: (item: SelectedItem) => void;
   onRemove: (item: SelectedItem) => void;
+  onPrint: () => void;
 }
 
 /** Starts a group without a keyboard, and lists the group once there is one. */
@@ -18,6 +19,7 @@ export const SelectionBar: React.FC<SelectionBarProps> = ({
   onToggleSelectSeveral,
   onActivate,
   onRemove,
+  onPrint,
 }) => {
   const isGroup = selection.length > 1;
 
@@ -48,6 +50,17 @@ export const SelectionBar: React.FC<SelectionBarProps> = ({
           <CopyPlus className="w-3.5 h-3.5 text-atlas-ochre" />
           {selectSeveral ? 'Done selecting' : 'Select several'}
         </button>
+        {selection.length > 0 && (
+          <button
+            type="button"
+            onClick={onPrint}
+            title="Export for 3D printing"
+            className="mr-auto inline-flex items-center gap-1.5 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1.5 font-medium text-atlas-ink transition-colors hover:border-atlas-ochre"
+          >
+            <Printer className="w-3.5 h-3.5 text-atlas-ochre" />
+            3D print
+          </button>
+        )}
       </div>
 
       {selectSeveral && (

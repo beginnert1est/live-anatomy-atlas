@@ -32,6 +32,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import finish_regions
+import larynx_and_adenoid
 import patellar_ligament
 import quadriceps_tendon
 import split_outer
@@ -294,7 +295,7 @@ def bake_mesh_from_evaluated(src_obj, depsgraph, decimate_threshold: int, decima
     bpy.context.scene.collection.objects.link(new_obj)
 
     # Decimate only heavy meshes to keep export ultra-fast while hitting ~10-15 MB web budget
-    if len(mesh_data.polygons) > decimate_threshold and decimate_ratio < 0.99:
+    if len(mesh_data.polygons) > decimate_threshold and decimate_ratio < 0.99 and not src_obj.get("keepDetail"):
         dec = new_obj.modifiers.new(name="WebDecimate", type="DECIMATE")
         dec.decimate_type = "COLLAPSE"
         dec.ratio = decimate_ratio
@@ -477,6 +478,8 @@ def main():
     body_by_layer["ligaments"] += patellar_ligament.build_ligaments(bpy.context.evaluated_depsgraph_get())
     patellar_ligament.trim_quadriceps()
     body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()
+    for layer, objs in larynx_and_adenoid.build(bpy.context.evaluated_depsgraph_get()).items():
+        body_by_layer[layer] += objs
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

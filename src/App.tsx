@@ -10,6 +10,7 @@ import {
   Share2,
   Tag,
 } from 'lucide-react';
+import type { PrintPart } from './lib/printExport';
 import type { CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { BodyMap } from './components/BodyMap';
 import { SceneBoundary, SceneLoading } from './components/SceneStatus';
@@ -68,6 +69,7 @@ import {
 const sceneModule = import('./components/AnatomyScene');
 // A failure is reported when the scene renders, by SceneBoundary
 sceneModule.catch(() => {});
+const PrintDialog = lazy(() => import('./components/PrintDialog').then((m) => ({ default: m.PrintDialog })));
 const AnatomyScene = lazy(() => sceneModule.then((m) => ({ default: m.AnatomyScene })));
 
 type SidebarTab = 'facts' | 'nerve-map' | 'quiz';
@@ -202,6 +204,9 @@ export default function App() {
   const [shareCopied, setShareCopied] = useState(false);
 
   const cameraSnapshotRef = useRef<CameraSnapshot | null>(null);
+  const getShownPartsRef = useRef<((names: Set<string>) => PrintPart[]) | null>(null);
+  const [printJob, setPrintJob] = useState<{ parts: PrintPart[]; title: string } | null>(null);
+  const closePrint = useCallback(() => setPrintJob(null), []);
   // A link with a cut but no saved camera opens looking straight at the slice
   const opensOnSlice = Boolean(initialUrlState.slice && !initialUrlState.camera);
   const [activeViewPreset, setActiveViewPreset] = useState<'front' | 'back' | 'left' | 'right' | null>(
@@ -508,6 +513,11 @@ export default function App() {
       ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition))
       : -1;
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
+  const handlePrint = () =>
+    setPrintJob({
+      parts: getShownPartsRef.current?.(selectedMeshes) ?? [],
+      title: selection.length > 3 ? `${selection.length} structures` : selection.map(getSelectionLabel).join(', '),
+    });
   const selectedLabel = selection.length === 1 ? getSelectionLabel(selection[0]) : null;
   const [ctGroupName, setCtGroupName] = useState<{ name: string; selection: SelectedItem[] } | null>(null);
   const selectedName =
@@ -1108,6 +1118,7 @@ export default function App() {
                   focusRequest={focusRequest}
                   initialCamera={initialUrlState.camera ?? null}
                   cameraSnapshotRef={cameraSnapshotRef}
+                  getShownPartsRef={getShownPartsRef}
                   showCalloutLabel={
                     showCalloutLabel && activeTab === 'facts' && !creditsOpen
                   }
@@ -1417,6 +1428,7 @@ export default function App() {
                   onHideCurrent={handleHideCurrent}
                   onClearSelection={handleClearSelection}
                   onStartQuiz={handleEnterQuiz}
+                onPrint={handlePrint}
                 />
               ) : activeTab === 'nerve-map' ? (
                 <NerveMapPanel
@@ -1517,6 +1529,7 @@ export default function App() {
                 onHideCurrent={handleHideCurrent}
                 onClearSelection={handleClearSelection}
                 onStartQuiz={handleEnterQuiz}
+                onPrint={handlePrint}
               />
             ) : activeTab === 'nerve-map' ? (
               <NerveMapPanel
@@ -1547,6 +1560,12 @@ export default function App() {
           </div>
         </aside>
       </div>
+
+      {printJob && (
+        <Suspense fallback={null}>
+          <PrintDialog parts={printJob.parts} title={printJob.title} onClose={closePrint} />
+        </Suspense>
+      )}
 
       <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
     </div>
