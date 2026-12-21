@@ -165,7 +165,8 @@ export default function App() {
   const [visibleLayers, setVisibleLayers] = useState<Record<LayerId, boolean>>(
     initialUrlState.visibleLayers ?? defaultVisibleForScope(initialScope)
   );
-  const musclesBeforeKneeRef = useRef<boolean>(initialUrlState.visibleLayers?.muscles ?? true);
+  /** The muscles setting to bring back after the Knee view hid them; null when it has not. */
+  const musclesBeforeKneeRef = useRef<boolean | null>(isKneeScope(initialScope) ? true : null);
   const [layerOpacity, setLayerOpacity] = useState<Record<LayerId, number>>(DEFAULT_OPACITY);
   const [showAttachments, setShowAttachments] = useState<boolean>(
     initialUrlState.showAttachments ?? false
@@ -359,9 +360,22 @@ export default function App() {
     setActiveViewPreset((prev) => (prev === null ? prev : null));
   }, []);
 
-  const handleChangeScope = useCallback(
+  /** Every region change goes through here, so the muscles hidden by the Knee view always come back. */
+  const moveToScope = useCallback(
     (next: ViewScope) => {
       setScope(next);
+      const before = musclesBeforeKneeRef.current;
+      if (before !== null && isKneeScope(scope) && !isKneeScope(next)) {
+        musclesBeforeKneeRef.current = null;
+        setVisibleLayers((prev) => ({ ...prev, muscles: prev.muscles || before }));
+      }
+    },
+    [scope]
+  );
+
+  const handleChangeScope = useCallback(
+    (next: ViewScope) => {
+      moveToScope(next);
       // Switching side shows the same structures, so keep them selected
       if (!isSameLimb(next, scope)) {
         setIsolated(false);
@@ -370,14 +384,10 @@ export default function App() {
           setSelection([]);
           setSelectSeveral(false);
         }
-        // Entering Knee opens the joint + neurovascular layers with muscles off; leaving restores muscles
-        if (isKneeScope(next) && !isKneeScope(scope)) {
-          setVisibleLayers((prev) => {
-            musclesBeforeKneeRef.current = prev.muscles;
-            return defaultVisibleForScope(next);
-          });
-        } else if (isKneeScope(scope) && !isKneeScope(next)) {
-          setVisibleLayers((prev) => ({ ...prev, muscles: musclesBeforeKneeRef.current }));
+        // Entering Knee opens the joint + neurovascular layers with muscles off
+        if (isKneeScope(next)) {
+          musclesBeforeKneeRef.current = visibleLayers.muscles;
+          setVisibleLayers(defaultVisibleForScope(next));
         }
       }
       // An earlier zoom to a structure must not override the new region's framing
@@ -386,7 +396,7 @@ export default function App() {
       setSlice((prev) => prev && { ...prev, position: null });
       triggerPreset(slice ? 'slice-facing' : next);
     },
-    [scope, slice, triggerPreset]
+    [scope, slice, visibleLayers.muscles, moveToScope, triggerPreset]
   );
 
   const handleChangeSlice = useCallback(
@@ -417,7 +427,7 @@ export default function App() {
       setSelection([{ kind: 'structure', id: structureId }]);
       const rec = getStructureById(structureId);
       if (rec) {
-        setScope((curr) => getScopeForRecord(rec, curr));
+        moveToScope(getScopeForRecord(rec, scope));
         const layerMap: Record<string, LayerId> = {
           bone: 'bones',
           ligament: 'ligaments',
@@ -446,7 +456,7 @@ export default function App() {
         setFocusRequest((prev) => ({ structureId, rawMeshName: null, seq: (prev?.seq ?? 0) + 1 }));
       }
     },
-    []
+    [scope, moveToScope]
   );
 
   const handleSubmitQuizAnswer = useCallback(
@@ -671,6 +681,7 @@ export default function App() {
 
   const handleResetAll = useCallback(() => {
     setVisibleLayers(defaultVisibleForScope(scope));
+    musclesBeforeKneeRef.current = isKneeScope(scope) ? true : null;
     setLayerOpacity(DEFAULT_OPACITY);
     setShowAttachments(false);
     setIsolated(false);
@@ -753,7 +764,7 @@ export default function App() {
 
       const single = result.items.length === 1 ? result.items[0] : null;
       const record = single?.kind === 'structure' ? getStructureById(single.id) : null;
-      setScope(record ? getScopeForRecord(record, scope) : getScopeForMeshes(meshes, scope));
+      moveToScope(record ? getScopeForRecord(record, scope) : getScopeForMeshes(meshes, scope));
 
       // Whatever was searched for must be visible: turn its layers on and bring back hidden parts
       setVisibleLayers((prev) => {
@@ -779,7 +790,7 @@ export default function App() {
         seq: (prev?.seq ?? 0) + 1,
       }));
     },
-    [scope, handleChangeScope]
+    [scope, moveToScope, handleChangeScope]
   );
 
   // Switch to the active nerve map's body region when opening or switching Nerve Map
@@ -790,7 +801,7 @@ export default function App() {
       setSelectedLesionId(meta.defaultLesionId);
       setIsolated(false);
       const nextScope = keepSide(nextRegion, scope);
-      setScope(nextScope);
+      moveToScope(nextScope);
       setVisibleLayers((prev) => ({
         ...prev,
         bones: true,
@@ -800,7 +811,7 @@ export default function App() {
       }));
       frameRegion(nextScope);
     },
-    [scope, frameRegion]
+    [scope, moveToScope, frameRegion]
   );
 
   const handleEnterNerveMap = useCallback(() => {
@@ -852,10 +863,10 @@ export default function App() {
       setSelectedLesionId('tibial-nerve');
     }
     const nextScope = keepSide(targetRegion, scope);
-    setScope(nextScope);
+    moveToScope(nextScope);
     setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
     frameRegion(nextScope);
-  }, [nerveMapRegion, scope, selectedStructureId, frameRegion]);
+  }, [nerveMapRegion, scope, selectedStructureId, moveToScope, frameRegion]);
 
   const handleSelectLesion = useCallback(
     (lesionId: string) => {
@@ -865,12 +876,12 @@ export default function App() {
       setSelectedLesionId(lesionId);
       const nextScope = keepSide(targetRegion, scope);
       if (scope !== nextScope) {
-        setScope(nextScope);
+        moveToScope(nextScope);
         frameRegion(nextScope);
       }
       setVisibleLayers((prev) => ({ ...prev, bones: true, muscles: true, nerves: true }));
     },
-    [nerveMapRegion, scope, frameRegion]
+    [nerveMapRegion, scope, moveToScope, frameRegion]
   );
 
   // Enter Quiz and automatically frame the active question's body region
@@ -878,7 +889,7 @@ export default function App() {
     setActiveTab('quiz');
     setIsolated(false);
     const targetScope = keepSide(currentQuestion?.region ?? 'upper-limb', scope);
-    setScope(targetScope);
+    moveToScope(targetScope);
     setVisibleLayers((prev) => ({
       ...prev,
       bones: true,
@@ -892,7 +903,7 @@ export default function App() {
       organs: true,
     }));
     frameRegion(targetScope);
-  }, [currentQuestion?.region, scope, frameRegion]);
+  }, [currentQuestion?.region, scope, moveToScope, frameRegion]);
 
   // Keep the 3D scene framed on the active Quiz question's body region & auto-focus Name-It/Link-It targets
   useEffect(() => {
@@ -902,7 +913,7 @@ export default function App() {
       scope
     );
     if (scope !== desiredScope) {
-      setScope(desiredScope);
+      moveToScope(desiredScope);
       frameRegion(desiredScope);
     }
     if (currentQuestion.markedIds && currentQuestion.markedIds.length > 0 && !quizAttempt) {
@@ -912,7 +923,7 @@ export default function App() {
         seq: (prev?.seq ?? 0) + 1,
       }));
     }
-  }, [activeTab, currentQuestion, quizAttempt, quizRegionFilter, scope, frameRegion]);
+  }, [activeTab, currentQuestion, quizAttempt, quizRegionFilter, scope, moveToScope, frameRegion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
