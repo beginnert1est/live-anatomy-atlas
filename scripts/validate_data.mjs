@@ -37,6 +37,85 @@ const recordIds = new Set();
 
 const errors = [];
 
+// Knee scope is kept here so the validator can enforce the examiner's core
+// structures while naming optional gaps for the lead to review.
+const KNEE_SCOPE = [
+  { concept: 'femur (distal end and articular landmarks)', baseNames: ['Femur'], core: true },
+  { concept: 'tibia (proximal end and articular landmarks)', baseNames: ['Tibia'], core: true },
+  { concept: 'fibula (head)', baseNames: ['Fibula'], core: true },
+  { concept: 'patella', baseNames: ['Patella'], core: true },
+  { concept: 'ACL', baseNames: ['Anterior cruciate ligament'], core: true },
+  { concept: 'PCL', baseNames: ['Posterior cruciate ligament'], core: true },
+  { concept: 'MCL (tibial collateral ligament)', baseNames: ['Superficial part of tibial collateral ligament', 'Deep part of tibial collateral ligament'], core: true },
+  { concept: 'LCL (fibular collateral ligament)', baseNames: ['Fibular collateral ligament'], core: true },
+  { concept: 'medial meniscus', baseNames: ['Medial meniscus'], core: true },
+  { concept: 'lateral meniscus', baseNames: ['Lateral meniscus'], core: true },
+  { concept: 'popliteal artery', baseNames: ['Popliteal artery'], core: true },
+  { concept: 'common fibular nerve', baseNames: ['Common fibular nerve'], core: true },
+  { concept: 'quadriceps tendon', baseNames: ['Quadriceps tendon'], core: false },
+  { concept: 'rectus femoris', baseNames: ['Rectus femoris muscle'], core: false },
+  { concept: 'vastus medialis', baseNames: ['Vastus medialis muscle'], core: false },
+  { concept: 'vastus lateralis', baseNames: ['Vastus lateralis muscle'], core: false },
+  { concept: 'vastus intermedius', baseNames: ['Vastus intermedius muscle'], core: false },
+  { concept: 'biceps femoris', baseNames: ['Long head of biceps femoris', 'Short head of biceps femoris'], core: false },
+  { concept: 'semitendinosus', baseNames: ['Semitendinosus muscle'], core: false },
+  { concept: 'semimembranosus', baseNames: ['Semimembranosus muscle'], core: false },
+  { concept: 'sartorius', baseNames: ['Sartorius muscle'], core: false },
+  { concept: 'gracilis (pes anserinus)', baseNames: ['Gracilis muscle'], core: false },
+  { concept: 'medial head of gastrocnemius', baseNames: ['Medial head of gastrocnemius'], core: false },
+  { concept: 'lateral head of gastrocnemius', baseNames: ['Lateral head of gastrocnemius'], core: false },
+  { concept: 'popliteus', baseNames: ['Popliteus muscle'], core: false },
+  { concept: 'iliotibial tract', baseNames: ['Iliotibial tract'], core: false },
+  { concept: 'popliteal vein', baseNames: ['Popliteal vein'], core: false },
+  { concept: 'tibial nerve', baseNames: ['Tibial nerve'], core: false },
+  { concept: 'popliteal fossa', baseNames: ['Popliteal fossa'], core: false },
+  { concept: 'knee joint capsule', baseNames: ['Articular capsule of knee joint'], core: false },
+  { concept: 'prepatellar bursa', baseNames: ['Prepatellar bursa'], core: false },
+];
+
+const KNEE_KNOWN_GAPS = [
+  { concept: 'patellar ligament', baseNames: ['Patellar ligament'], reason: 'no mesh in the Z-Anatomy export' },
+];
+
+const kneeWarnings = [];
+for (const item of KNEE_SCOPE) {
+  const found = manifest.structures.filter((s) => item.baseNames.includes(s.baseName));
+  const taggedBases = new Set(found.filter((s) => s.regions?.includes('left-knee')).map((s) => s.baseName));
+  const leftFound = found.some((s) => (s.side === 'left' || s.side === 'midline') && taggedBases.has(s.baseName));
+  const rightFound = found.some((s) => (s.side === 'right' || s.side === 'midline') && taggedBases.has(s.baseName));
+  const missingSides = [];
+  if (!leftFound) missingSides.push('left');
+  if (!rightFound) missingSides.push('right');
+  if (missingSides.length === 0) continue;
+
+  const detail = 'missing or untagged ' + missingSides.join('/') + ' mesh';
+  const message = 'Knee scope ' + (item.core ? 'core' : 'nice-to-have') + ' "' + item.concept + '": ' + detail;
+  if (item.core) errors.push(message);
+  else kneeWarnings.push(message);
+}
+
+for (const gap of KNEE_KNOWN_GAPS) {
+  const found = manifest.structures.filter((s) => gap.baseNames.includes(s.baseName));
+  if (found.length === 0) {
+    console.warn('GAP (core, no mesh): ' + gap.concept + ' — ' + gap.reason);
+    continue;
+  }
+  const taggedBases = new Set(found.filter((s) => s.regions?.includes('left-knee')).map((s) => s.baseName));
+  const leftFound = found.some((s) => (s.side === 'left' || s.side === 'midline') && taggedBases.has(s.baseName));
+  const rightFound = found.some((s) => (s.side === 'right' || s.side === 'midline') && taggedBases.has(s.baseName));
+  if (!leftFound || !rightFound) {
+    const missingSides = [];
+    if (!leftFound) missingSides.push('left');
+    if (!rightFound) missingSides.push('right');
+    errors.push('Knee scope core "' + gap.concept + '": missing or untagged ' + missingSides.join('/') + ' mesh');
+  }
+}
+
+if (kneeWarnings.length > 0) {
+  console.warn('Knee scope warnings:');
+  for (const warning of kneeWarnings) console.warn('  - ' + warning);
+}
+
 for (const rec of records) {
   if (recordIds.has(rec.id)) {
     errors.push(`Duplicate record id "${rec.id}" in ${rec._file}`);
