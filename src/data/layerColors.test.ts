@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import manifest from './generated/body-manifest.json';
-import { BILE_COLOR, BURSA_COLOR, dotColor, isBiliary, isBursa, isSheath, isTendon, LAYER_COLORS, SHEATH_COLOR, TENDON_COLOR } from './layerColors';
+import { BILE_COLOR, BURSA_COLOR, dotColor, isBiliary, isBursa, isSheath, isTarsalPlate, isTendon, LAYER_COLORS, SHEATH_COLOR, TENDON_COLOR } from './layerColors';
 
 describe('bursa colour', () => {
   it('applies to every bursa in the model and to nothing else', () => {
@@ -59,5 +59,13 @@ describe('tendon colour', () => {
     expect(dotColor('muscles', 'Calcaneal tendon')).toBe(TENDON_COLOR);
     expect(dotColor('muscles', 'Semitendinosus muscle')).toBe(LAYER_COLORS.muscles);
     expect(dotColor('ligaments', 'Patellar ligament')).toBe(LAYER_COLORS.ligaments);
+  });
+});
+
+describe('tarsal plate colour', () => {
+  it('is the colour of ligament, for all four plates and nothing else', () => {
+    const plates = manifest.structures.filter((s) => isTarsalPlate(s.baseName)).map((s) => s.originalName);
+    expect(plates.sort()).toEqual(['Inferior tarsus.l', 'Inferior tarsus.r', 'Superior tarsus.l', 'Superior tarsus.r']);
+    expect(dotColor('muscles', 'Superior tarsus')).toBe(LAYER_COLORS.ligaments);
   });
 });

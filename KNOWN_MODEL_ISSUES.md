@@ -54,12 +54,14 @@ These are our estimate, not a measurement:
 - **Female reproductive organs:** the model is male.
 - **Superior and inferior fibular retinacula:** left out, because the original ones do not reach the bones they should.
 - **Tendon sheaths of the toes**
+- **Two of the three palmar interossei of the hand:** only the one for the little finger is shown.
+- **Three of the four lumbricals of the foot:** only the first, for the second toe, is shown.
 - **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
 - **Small parts of the throat and neck:** the vestibular ligaments, the true cricopharyngeal ligament, and the trunks that form the right lymphatic duct.
 
 ## Tendons shown as muscle
 
-Tendon is pale pink where the original file or we have marked it, which is on 311 of the 483 muscle parts. Five more are tendon all through and coloured by name. The rest are all red:
+Tendon is pale pink where the original file or we have marked it, which is on 311 of the 483 muscle parts. Five more are tendon all through and coloured by name, and the four tarsal plates of the eyelids have the colour of ligament. The rest are all red:
 
 - **Little or no visible tendon:** the muscles of the face, throat, tongue and pelvic floor, the intercostals, the short neck muscles, quadratus femoris, adductor minimus and inferior oblique
 - **Many small tendons that the model does not separate:** iliocostalis thoracis and colli, longissimus capitis and colli, semispinalis, multifidus, rotatores, levatores costarum, splenius colli, and scalenus medius and posterior

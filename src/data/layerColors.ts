@@ -35,5 +35,8 @@ export const TENDON_COLOR = '#E3BBAF';
 export const isTendon = (name: string) =>
   !isSheath(name) && /\btendon\b|\btendinous (ring|arch)\b|^(Iliotibial tract|Iliopectineal arch|Linea alba)$/i.test(name);
 
+/** The plates that stiffen the eyelids. The model has them with the muscles, but they are fibrous, like ligament. */
+export const isTarsalPlate = (name: string) => /^(Superior|Inferior) tarsus$/i.test(name);
+
 export const dotColor = (layer: LayerId, name: string) =>
-  isBursa(name) ? BURSA_COLOR : isSheath(name) ? SHEATH_COLOR : isTendon(name) ? TENDON_COLOR : isBiliary(name) ? BILE_COLOR : LAYER_COLORS[layer];
+  isBursa(name) ? BURSA_COLOR : isSheath(name) ? SHEATH_COLOR : isTendon(name) ? TENDON_COLOR : isBiliary(name) ? BILE_COLOR : LAYER_COLORS[isTarsalPlate(name) ? 'ligaments' : layer];

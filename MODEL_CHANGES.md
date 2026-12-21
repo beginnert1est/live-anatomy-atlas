@@ -59,7 +59,7 @@ For these we found no usable measurement, so where the tendon starts is our esti
 - **Superior oblique:** from 1 cm before its pulley.
 - **Foot and hand:** abductor and flexor digiti minimi, flexor hallucis brevis, adductor hallucis, the lumbrical and the interossei of the foot, and the palmar interosseous, 1 to 5 cm.
 
-The linea alba, the iliopectineal arch and the intermediate tendon of digastric are tendon all through, so we coloured them by name. The other parts have no marks and are all red. `KNOWN_MODEL_ISSUES.md` lists why.
+The linea alba, the iliopectineal arch and the intermediate tendon of digastric are tendon all through, so we coloured them by name. The tarsal plates of the eyelids are with the muscles in the original, but they are dense fibrous tissue, so we gave them the colour of ligament. The other parts have no marks and are all red. `KNOWN_MODEL_ISSUES.md` lists why.
 
 ## Sources
 

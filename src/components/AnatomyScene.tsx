@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { BILE_COLOR, BURSA_COLOR, isBiliary, isBursa, isSheath, isTendon, SHEATH_COLOR, TENDON_COLOR } from '../data/layerColors';
+import { BILE_COLOR, BURSA_COLOR, isBiliary, isBursa, isSheath, isTarsalPlate, isTendon, SHEATH_COLOR, TENDON_COLOR } from '../data/layerColors';
 import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
@@ -128,12 +128,15 @@ interface OverlaySpec {
   renderOrder: number;
 }
 
-/** Bursae, tendon sheaths, tendons and the biliary tract have a colour of their own, whichever layer they sit in. */
+/**
+ * Bursae, tendon sheaths, tendons and the biliary tract have a colour of their own, whichever layer they sit in.
+ * The tarsal plates have the colour of ligament.
+ */
 type Tint = LayerId | 'bursae' | 'sheaths' | 'tendons' | 'biliary';
 const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'sheaths', 'tendons', 'biliary'];
 
 const tintOf = (layer: LayerId, baseName: string): Tint =>
-  isBursa(baseName) ? 'bursae' : isSheath(baseName) ? 'sheaths' : isTendon(baseName) ? 'tendons' : isBiliary(baseName) ? 'biliary' : layer;
+  isBursa(baseName) ? 'bursae' : isSheath(baseName) ? 'sheaths' : isTendon(baseName) ? 'tendons' : isBiliary(baseName) ? 'biliary' : isTarsalPlate(baseName) ? 'ligaments' : layer;
 
 const BASE_COLORS: Record<Tint, string> = {
   bones: '#DDD2BC',
