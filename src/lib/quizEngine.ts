@@ -214,7 +214,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'thyroid-gland',
     'Click the endocrine gland overlying tracheal rings 2–4 whose excision risks the recurrent laryngeal nerve.',
     'Invested in pretracheal fascia so it rises on swallowing.',
-    ['thyroid-gland', 'vagus-nerve', 'parathyroid-glands'],
+    ['thyroid-gland', 'recurrent-laryngeal-nerve', 'parathyroid-glands'],
     'The thyroid gland sits directly anterior to the trachea with the recurrent laryngeal nerve ascending in the tracheo-oesophageal groove behind it.'
   );
 
@@ -246,7 +246,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'gallbladder',
     'Click the biliary organ whose fundus lies at the tip of the right 9th costal cartilage (Murphy sign).',
     'Supplied by the cystic artery within Calot hepatocystic triangle.',
-    ['gallbladder', 'bile-duct', 'liver'],
+    ['gallbladder', 'cystic-duct', 'hepatic-ducts', 'liver'],
     'The gallbladder sits beneath segments IVb and V of the liver; its cystic duct, common hepatic duct, and inferior liver border bound Calot triangle.'
   );
 
@@ -1017,7 +1017,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'clin-thyroid-rln',
       region: 'head-neck',
-      refStructureId: 'vagus-nerve',
+      refStructureId: 'recurrent-laryngeal-nerve',
       category: 'nerve',
       prompt: 'Which nerve injury explains acute stridor after total thyroidectomy?',
       vignette:
@@ -1028,7 +1028,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
         { id: 'cn12', label: 'Hypoglossal nerves (CN XII)', sublabel: 'Tongue protrusion weakness', correct: false },
         { id: 'symp', label: 'Cervical sympathetic trunk', sublabel: 'Horner syndrome', correct: false },
       ],
-      highlightIds: ['vagus-nerve', 'posterior-cricoarytenoid', 'thyroid-gland'],
+      highlightIds: ['recurrent-laryngeal-nerve', 'posterior-cricoarytenoid', 'thyroid-gland'],
       explanation:
         'Posterior cricoarytenoid (supplied by the recurrent laryngeal branch of CN X) is the SOLE abductor of the vocal folds; bilateral RLN injury leaves both cords adducted and threatens the airway.',
     },
@@ -1065,7 +1065,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
         { id: 'phrenic', label: 'Left phrenic nerve', sublabel: 'Causes elevated hemidiaphragm, not hoarseness', correct: false },
         { id: 'symp', label: 'Thoracic sympathetic chain', sublabel: 'Causes Horner syndrome', correct: false },
       ],
-      highlightIds: ['aortic-arch', 'vagus-nerve', 'left-lung'],
+      highlightIds: ['aortic-arch', 'recurrent-laryngeal-nerve', 'left-lung'],
       explanation:
         'The left recurrent laryngeal nerve branches from the left vagus in the thorax and hooks under the aortic arch at the ligamentum arteriosum before ascending in the tracheo-oesophageal groove.',
     },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import manifest from './generated/body-manifest.json';
-import { BURSA_COLOR, dotColor, isBursa, isSheath, isTendon, LAYER_COLORS, SHEATH_COLOR, TENDON_COLOR } from './layerColors';
+import { BILE_COLOR, BURSA_COLOR, dotColor, isBiliary, isBursa, isSheath, isTendon, LAYER_COLORS, SHEATH_COLOR, TENDON_COLOR } from './layerColors';
 
 describe('bursa colour', () => {
   it('applies to every bursa in the model and to nothing else', () => {
@@ -25,6 +25,17 @@ describe('tendon sheath colour', () => {
     const sheaths = new Set(manifest.structures.map((s) => s.baseName).filter(isSheath));
     expect(sheaths.size).toBe(19);
     expect(dotColor('ligaments', 'Tendon sheath of tibialis anterior')).toBe(SHEATH_COLOR);
+  });
+});
+
+describe('bile colour', () => {
+  it('applies to the gallbladder and bile ducts and to nothing else', () => {
+    const parts = new Set(manifest.structures.map((s) => s.baseName).filter(isBiliary));
+    expect([...parts].sort()).toEqual([
+      'Bile duct', 'Common hepatic duct', 'Cystic duct', 'Gallbladder', 'Left hepatic duct', 'Right hepatic duct',
+    ]);
+    expect(dotColor('organs', 'Cystic duct')).toBe(BILE_COLOR);
+    expect(dotColor('organs', 'Pancreatic duct')).toBe(LAYER_COLORS.organs);
   });
 });
 

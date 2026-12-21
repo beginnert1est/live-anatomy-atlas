@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { BURSA_COLOR, isBursa, isSheath, isTendon, SHEATH_COLOR, TENDON_COLOR } from '../data/layerColors';
+import { BILE_COLOR, BURSA_COLOR, isBiliary, isBursa, isSheath, isTendon, SHEATH_COLOR, TENDON_COLOR } from '../data/layerColors';
 import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
@@ -125,12 +125,12 @@ interface OverlaySpec {
   renderOrder: number;
 }
 
-/** Bursae, tendon sheaths and tendons have a colour of their own, whichever layer they sit in. */
-type Tint = LayerId | 'bursae' | 'sheaths' | 'tendons';
-const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'sheaths', 'tendons'];
+/** Bursae, tendon sheaths, tendons and the biliary tract have a colour of their own, whichever layer they sit in. */
+type Tint = LayerId | 'bursae' | 'sheaths' | 'tendons' | 'biliary';
+const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'sheaths', 'tendons', 'biliary'];
 
 const tintOf = (layer: LayerId, baseName: string): Tint =>
-  isBursa(baseName) ? 'bursae' : isSheath(baseName) ? 'sheaths' : isTendon(baseName) ? 'tendons' : layer;
+  isBursa(baseName) ? 'bursae' : isSheath(baseName) ? 'sheaths' : isTendon(baseName) ? 'tendons' : isBiliary(baseName) ? 'biliary' : layer;
 
 const BASE_COLORS: Record<Tint, string> = {
   bones: '#DDD2BC',
@@ -145,6 +145,7 @@ const BASE_COLORS: Record<Tint, string> = {
   bursae: BURSA_COLOR,
   sheaths: SHEATH_COLOR,
   tendons: TENDON_COLOR,
+  biliary: BILE_COLOR,
 };
 
 const HIGHLIGHT_COLORS: Record<Tint, string> = {
@@ -160,6 +161,7 @@ const HIGHLIGHT_COLORS: Record<Tint, string> = {
   bursae: '#EE9F70',
   sheaths: '#B8A8E8',
   tendons: '#F0C6B9',
+  biliary: '#A3B238',
 };
 
 /**
@@ -587,7 +589,9 @@ const LayerMeshBatch: React.FC<{
   const customOpacityMat = useOpacityMaterial(layer, opacity);
   const cartilageOpacityMat = useOpacityMaterial('cartilage', cartilageOpacity);
   const bursaOpacityMat = useOpacityMaterial('bursae', opacity);
+  const sheathOpacityMat = useOpacityMaterial('sheaths', opacity);
   const tendonOpacityMat = useOpacityMaterial('tendons', opacity);
+  const bileOpacityMat = useOpacityMaterial('biliary', opacity);
 
   // Imperatively sync visibility, material, renderOrder, and minimal rim/x-ray overlays
   useEffect(() => {
@@ -637,8 +641,12 @@ const LayerMeshBatch: React.FC<{
         ? cartilageOpacityMat
         : tint === 'bursae'
         ? bursaOpacityMat
+        : tint === 'sheaths'
+        ? sheathOpacityMat
         : tint === 'tendons'
         ? tendonOpacityMat
+        : tint === 'biliary'
+        ? bileOpacityMat
         : customOpacityMat;
       let material: THREE.Material = opacityMat ?? materials.base[tint];
       let renderOrder = 0;
@@ -782,7 +790,9 @@ const LayerMeshBatch: React.FC<{
     customOpacityMat,
     cartilageOpacityMat,
     bursaOpacityMat,
+    sheathOpacityMat,
     tendonOpacityMat,
+    bileOpacityMat,
     isolated,
     hiddenMeshes,
     highlight,

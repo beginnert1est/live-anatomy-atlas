@@ -18,6 +18,12 @@ describe('search', () => {
     ["student's elbow", 'Olecranon bursa'],
     ['trochanteric bursitis', 'Trochanteric bursae'],
     ['radial bursa', 'Radial bursa'],
+    ['recurrent laryngeal nerve', 'Recurrent laryngeal nerve'],
+    ['thoracic duct', 'Thoracic duct'],
+    ['cystic duct', 'Cystic duct'],
+    ['CBD', 'Common bile duct'],
+    ["Calot's triangle", "Calot's triangle"],
+    ['vagus', 'Vagus nerve (CN X)'],
     ['anterior cruciate ligment', 'Anterior cruciate ligament'],
   ])('finds %s', (query, label) => {
     expect(top(query)?.label).toBe(label);

@@ -75,10 +75,23 @@ const FIELD_LABELS: Record<DetailField, string> = {
 };
 
 /** Parts that are not in Z-Anatomy. See KNOWN_MODEL_ISSUES.md. */
-const BUILT_FOR_ATLAS = new Set(['Vocal fold', 'Vocal ligament', 'Pharyngeal tonsil (adenoid)', 'Subcutaneous olecranon bursa']);
+const BUILT_FOR_ATLAS = new Set([
+  'Vocal fold',
+  'Vocal ligament',
+  'Pharyngeal tonsil (adenoid)',
+  'Subcutaneous olecranon bursa',
+  'Recurrent laryngeal nerve',
+  'Thoracic duct',
+  'Common hepatic duct',
+  'Right hepatic duct',
+  'Left hepatic duct',
+  'Cystic duct',
+]);
 
 /** Parts that Z-Anatomy has in the wrong place. See KNOWN_MODEL_ISSUES.md. */
 const MOVED_FOR_ATLAS = new Set([
+  'Bile duct',
+  'Vagus nerve (X)',
   'Deep infrapatellar bursa',
   'Subcutaneous trochanteric bursa',
   'Subtendinous bursa of teres major muscle',
@@ -521,6 +534,13 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
+        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m)) && (
+          <p className="text-xs text-atlas-muted leading-relaxed">
+            {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m))
+              ? 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.'
+              : 'We changed the shape and position of this structure, because Z-Anatomy has it in the wrong place. The change has not been checked by an anatomist.'}
+          </p>
+        )}
 
         {/* Primary nerve subtitle for muscles */}
         {innervatedBy.length > 0 && (

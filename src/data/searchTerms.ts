@@ -236,6 +236,19 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Flexor and extensor',
   },
   // Trunk
+  {
+    label: 'Biliary tree',
+    terms: ['bile ducts', 'biliary tract', 'biliary system', 'hepatic ducts'],
+    records: ['gallbladder', 'cystic-duct', 'hepatic-ducts', 'bile-duct'],
+    note: 'Gallbladder and bile ducts',
+  },
+  {
+    label: "Calot's triangle",
+    terms: ['hepatocystic triangle', 'cystohepatic triangle', 'Calot triangle'],
+    records: ['cystic-duct', 'gallbladder', 'hepatic-ducts'],
+    focus: ['Cystic duct', 'Common hepatic duct'],
+    note: 'Between the cystic duct, common hepatic duct and liver',
+  },
   { label: 'Ribs', terms: ['rib cage', 'ribcage'], records: ['first-rib'], meshes: RIBS },
   {
     label: 'Heart',

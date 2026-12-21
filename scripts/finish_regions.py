@@ -26,6 +26,12 @@ BUILT_REGIONS = {
     "Vocal ligament": ["head-neck"],
     "Vocal fold": ["head-neck"],
     "Pharyngeal tonsil (adenoid)": ["head-neck"],
+    "Recurrent laryngeal nerve": ["head-neck", "thorax"],
+    "Thoracic duct": ["abdomen-pelvis", "head-neck", "thorax"],
+    "Common hepatic duct": ["abdomen-pelvis"],
+    "Right hepatic duct": ["abdomen-pelvis"],
+    "Left hepatic duct": ["abdomen-pelvis"],
+    "Cystic duct": ["abdomen-pelvis"],
 }
 
 # Bursae and tendon sheaths, which that inventory does not list either. "arm" and "leg" are the limb alone.

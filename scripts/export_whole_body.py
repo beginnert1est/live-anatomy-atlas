@@ -32,6 +32,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bursae_and_sheaths
+import danger_structures
 import finish_regions
 import larynx_and_adenoid
 import patellar_ligament
@@ -478,6 +479,8 @@ def main():
     patellar_ligament.trim_quadriceps()
     body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()
     for layer, objs in larynx_and_adenoid.build(bpy.context.evaluated_depsgraph_get()).items():
+        body_by_layer[layer] += objs
+    for layer, objs in danger_structures.build().items():
         body_by_layer[layer] += objs
     for obj in bursae_and_sheaths.correct(bpy.context.evaluated_depsgraph_get()):
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)

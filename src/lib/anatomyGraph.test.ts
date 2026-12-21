@@ -53,3 +53,19 @@ describe('popliteal fossa', () => {
     expect(getScopeForRecord(fossa, 'left-foot')).not.toBe('left-foot');
   });
 });
+
+describe('structures built for the atlas', () => {
+  it.each([
+    ['Recurrent laryngeal nerve.l', 'recurrent-laryngeal-nerve'],
+    ['Thoracic duct', 'thoracic-duct'],
+    ['Cystic duct', 'cystic-duct'],
+    ['Left hepatic duct', 'hepatic-ducts'],
+    ['Bile duct', 'bile-duct'],
+  ])('%s opens its own facts', (mesh, id) => {
+    expect(getStructureForMesh(mesh)?.id).toBe(id);
+  });
+
+  it('light the recurrent laryngeal nerve for posterior cricoarytenoid', () => {
+    expect([...resolveHighlights('posterior-cricoarytenoid', null).relatedMeshBases]).toContain('Recurrent laryngeal nerve');
+  });
+});

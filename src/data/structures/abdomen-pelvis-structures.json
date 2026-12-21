@@ -686,7 +686,7 @@
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the cystic artery (usually from right hepatic artery) located inside Calot's hepatocystic triangle (cystic duct, common hepatic duct, inferior border of [[liver|liver]]).",
+        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the cystic artery (usually from right hepatic artery) located inside Calot's hepatocystic triangle ([[cystic-duct|cystic duct]], [[hepatic-ducts|common hepatic duct]], inferior border of [[liver|liver]]).",
         "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
         "status": "draft",
         "reviewed_by": null
@@ -707,6 +707,85 @@
         "field": "course",
         "text": "Descends in the right-anterior edge of the hepatoduodenal ligament (portal triad), passes behind the 1st part of the [[duodenum|duodenum]] and through the head of the [[pancreas|pancreas]], and opens with the main pancreatic duct at the ampulla of Vater in the 2nd part of duodenum.",
         "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "hepatic-ducts",
+    "type": "organ",
+    "name": "Hepatic ducts",
+    "latinName": "Ductus hepatici",
+    "synonyms": ["CHD", "common hepatic duct", "right hepatic duct", "left hepatic duct"],
+    "region": "abdomen-pelvis",
+    "meshes": ["Common hepatic duct", "Right hepatic duct", "Left hepatic duct"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "The right and left hepatic ducts leave the [[liver|liver]] and join to form the common hepatic duct, about 3 cm long and 6 mm wide in adults. The [[cystic-duct|cystic duct]] then joins it to form the [[bile-duct|common bile duct]].",
+        "source": "Wikipedia: Common hepatic duct",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The common hepatic duct is the medial border of Calot's triangle.",
+        "source": "Wikipedia: Cystohepatic triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Mirizzi's syndrome: a gallstone stuck in the [[cystic-duct|cystic duct]] or the neck of the [[gallbladder|gallbladder]] presses on the common hepatic duct and causes obstructive jaundice.",
+        "source": "Wikipedia: Mirizzi's syndrome",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cystic-duct",
+    "type": "organ",
+    "name": "Cystic duct",
+    "latinName": "Ductus cysticus",
+    "region": "abdomen-pelvis",
+    "meshes": ["Cystic duct"],
+    "facts": [],
+    "details": [
+      {
+        "field": "course",
+        "text": "Joins the [[gallbladder|gallbladder]] to the [[hepatic-ducts|common hepatic duct]], forming the [[bile-duct|common bile duct]]. Usually 2–3 cm long and 2–3 mm wide, with spiral folds in its lining.",
+        "source": "Wikipedia: Cystic duct",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Calot's (hepatocystic) triangle lies between the cystic duct, the [[hepatic-ducts|common hepatic duct]] and the lower surface of the [[liver|liver]]. In Calot's own description the upper border was the cystic artery. It usually holds the cystic artery and the cystic lymph node (Lund's), and sometimes the right hepatic artery or an accessory duct.",
+        "source": "Wikipedia: Cystohepatic triangle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "In cholecystectomy, clip and cut the cystic duct and artery only once the critical view of safety is reached: (1) Calot's triangle is cleared of fat and fibrous tissue, (2) the lower third of the gallbladder is freed from the liver, and (3) two and only two structures enter the gallbladder.",
+        "source": "Wikipedia: Cholecystectomy; Frontiers in Surgery 2025;12 (doi:10.3389/fsurg.2025.1661510)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Major bile duct injury most often comes from misidentifying structures, such as taking the [[bile-duct|common bile duct]] for the cystic duct. Reported in 0.3–0.5% of laparoscopic and 0.1–0.2% of open cholecystectomies.",
+        "source": "Ann Hepatobiliary Pancreat Surg 2023;27(2):201–210; Wikipedia: Cholecystectomy",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Length ranges from 0.5 to 9 cm. It may spiral around the common hepatic duct before joining it.",
+        "source": "Wikipedia: Cystic duct",
         "status": "draft",
         "reviewed_by": null
       }

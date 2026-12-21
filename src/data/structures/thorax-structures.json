@@ -147,7 +147,7 @@
       },
       {
         "field": "surgical_notes",
-        "text": "The aortic isthmus (just distal to the left subclavian artery at the ligamentum arteriosum) is the classic site of traumatic aortic transection in rapid deceleration injuries; the left recurrent laryngeal nerve ([[vagus-nerve|CN X]]) hooks directly underneath the arch here.",
+        "text": "The aortic isthmus (just distal to the left subclavian artery at the ligamentum arteriosum) is the classic site of traumatic aortic transection in rapid deceleration injuries; the left [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] hooks directly underneath the arch here.",
         "source": "Last's Anatomy, 12th ed. (Thorax: superior mediastinum)",
         "status": "draft",
         "reviewed_by": null
@@ -295,6 +295,59 @@
         "field": "surgical_notes",
         "text": "Forms a crucial cavocaval collateral shunt between the [[inferior-vena-cava|IVC]] and [[superior-vena-cava|SVC]] and receives lower oesophageal venous drainage (portal-systemic anastomosis site for oesophageal varices).",
         "source": "Last's Anatomy, 12th ed. (Thorax: posterior mediastinum)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "thoracic-duct",
+    "type": "lymph",
+    "name": "Thoracic duct",
+    "latinName": "Ductus thoracicus",
+    "region": "thorax",
+    "meshes": ["Thoracic duct"],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "Drains most of the lymph in the body. The right side of the head, neck and thorax and the right arm drain to the right lymphatic duct instead.",
+        "source": "Wikipedia: Thoracic duct; Right lymphatic duct",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "course",
+        "text": "Begins in the upper abdomen (sources give T12 or L2) and enters the chest through the aortic hiatus of the [[diaphragm|diaphragm]]. Climbs behind the [[oesophagus|oesophagus]], with the [[azygos-vein|azygos vein]] on its right and the [[aortic-arch|thoracic aorta]] on its left, and crosses to the left at about T5.",
+        "source": "Wikipedia: Thoracic duct; The thoracic duct, theodora.com (older anatomy text)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "In the neck it passes behind the left [[common-carotid-artery|common carotid artery]], [[vagus-nerve|vagus nerve]] and [[internal-jugular-vein|internal jugular vein]], and in front of the phrenic nerve and [[scalenus-anterior|scalenus anterior]]. It usually ends where the left subclavian and internal jugular veins meet, guarded by valves.",
+        "source": "Wikipedia: Thoracic duct; The thoracic duct, theodora.com (older anatomy text)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A leak into the chest is a chylothorax. Injury above T5 gives a left chylothorax and injury below T5 a right one. Pleural fluid triglycerides above 110 mg/dL confirm it.",
+        "source": "Wikipedia: Chylothorax",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "At risk in [[oesophagus|oesophageal]] surgery: chylothorax is reported after 0–11% of oesophagectomies for cancer. Options for a leak include tying off (ligating) or embolising the duct.",
+        "source": "Ip et al., Ann Esophagus 2019;2:13; Wikipedia: Chylothorax",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "The textbook course is found in only about half of people.",
+        "source": "Wikipedia: Thoracic duct",
         "status": "draft",
         "reviewed_by": null
       }

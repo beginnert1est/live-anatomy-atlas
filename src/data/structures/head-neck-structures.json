@@ -435,10 +435,10 @@
     "facts": [
       {
         "relation": "innervated_by",
-        "target": "vagus-nerve",
+        "target": "recurrent-laryngeal-nerve",
         "roots": ["CN X"],
         "extent": "full",
-        "note": "Via recurrent laryngeal branch of vagus nerve",
+        "note": "Recurrent laryngeal branch of the vagus nerve",
         "source": "Gray's Anatomy, 42nd ed. (Larynx: intrinsic muscles)",
         "status": "draft",
         "reviewed_by": null
@@ -447,7 +447,7 @@
     "details": [
       {
         "field": "action",
-        "text": "The ONLY abductor of the vocal folds ('keeps the airway open'); bilateral recurrent laryngeal nerve injury during [[thyroid-gland|thyroidectomy]] leaves both cords adducted, causing life-threatening stridor.",
+        "text": "The ONLY abductor of the vocal folds ('keeps the airway open'); bilateral [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] injury during [[thyroid-gland|thyroidectomy]] leaves both cords adducted, causing life-threatening stridor.",
         "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
         "status": "draft",
         "reviewed_by": null
@@ -748,14 +748,14 @@
     "type": "nerve",
     "name": "Vagus nerve (CN X)",
     "latinName": "Nervus vagus (X)",
-    "synonyms": ["CN X", "CN 10", "recurrent laryngeal nerve"],
+    "synonyms": ["CN X", "CN 10"],
     "region": "head-neck",
     "meshes": ["Vagus nerve (X)"],
     "facts": [],
     "details": [
       {
         "field": "course",
-        "text": "Exits the jugular foramen and descends posteriorly inside the carotid sheath between the [[internal-jugular-vein|internal jugular vein]] and [[common-carotid-artery|common/internal carotid artery]]. Gives superior laryngeal (internal sensory + external to [[cricothyroid|cricothyroid]]) and recurrent laryngeal nerves (right hooks under subclavian artery; left hooks under the [[aortic-arch|aortic arch]]).",
+        "text": "Exits the jugular foramen and descends posteriorly inside the carotid sheath between the [[internal-jugular-vein|internal jugular vein]] and [[common-carotid-artery|common/internal carotid artery]]. Gives superior laryngeal (internal sensory + external to [[cricothyroid|cricothyroid]]) and [[recurrent-laryngeal-nerve|recurrent laryngeal nerves]] (right hooks under subclavian artery; left hooks under the [[aortic-arch|aortic arch]]).",
         "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN X)",
         "status": "draft",
         "reviewed_by": null
@@ -764,6 +764,62 @@
         "field": "injury_deficit",
         "text": "High vagal injury causes palatal droop with uvular deviation AWAY from the lesion, loss of efferent gag reflex, and hoarseness. Left recurrent laryngeal nerve palsy can be caused by apical lung tumours, aortic arch aneurysms, or [[thyroid-gland|thyroid]] surgery.",
         "source": "Last's Anatomy, 12th ed. (Head & neck: vagus nerve)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "recurrent-laryngeal-nerve",
+    "type": "nerve",
+    "name": "Recurrent laryngeal nerve",
+    "latinName": "Nervus laryngeus recurrens",
+    "synonyms": ["RLN", "recurrent nerve", "inferior laryngeal nerve"],
+    "region": "head-neck",
+    "meshes": ["Recurrent laryngeal nerve"],
+    "facts": [
+      {
+        "relation": "continuation_of",
+        "target": "vagus-nerve",
+        "note": "Branch of the vagus",
+        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "course",
+        "text": "The left nerve hooks under the [[aortic-arch|aortic arch]] at the ligamentum arteriosum and the right under the right subclavian artery, so the left is longer. Both usually climb in the groove between the [[trachea|trachea]] and [[oesophagus|oesophagus]] and enter the larynx beneath the inferior constrictor.",
+        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "branches",
+        "text": "Motor to all the intrinsic laryngeal muscles except [[cricothyroid|cricothyroid]], including [[posterior-cricoarytenoid|posterior cricoarytenoid]]. Sensory to the larynx below the vocal folds.",
+        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "One side: hoarse voice. Both sides: breathing difficulty and stridor, and the airway may be blocked. New hoarseness can also be the first sign of a chest cause pressing on the nerve, usually on the left: lung cancer, an enlarged [[left-atrium|left atrium]] or, rarely, an [[aortic-arch|aortic arch]] aneurysm.",
+        "source": "Wikipedia: Recurrent laryngeal nerve; Vocal cord paresis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "At risk in [[thyroid-gland|thyroid]] and [[parathyroid-glands|parathyroid]] surgery. After thyroid surgery, temporary palsy is reported in 3–8% and permanent damage in 0.3–3%. The right nerve may pass in front of, behind or between the branches of the inferior thyroid artery.",
+        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "In about 1 in 100–200 people the right nerve is non-recurrent. This usually goes with a right subclavian artery that arises from the left side of the aorta and crosses behind the oesophagus.",
+        "source": "Wikipedia: Recurrent laryngeal nerve",
         "status": "draft",
         "reviewed_by": null
       }
@@ -1075,7 +1131,7 @@
     "details": [
       {
         "field": "territory",
-        "text": "Jugulodigastric node (Level II) drains the palatine tonsil and tongue; left supraclavicular (Virchow's) node receives thoracic duct drainage from abdominal/thoracic viscera (Troisier's sign in gastric malignancy).",
+        "text": "Jugulodigastric node (Level II) drains the palatine tonsil and tongue; left supraclavicular (Virchow's) node receives [[thoracic-duct|thoracic duct]] drainage from abdominal/thoracic viscera (Troisier's sign in gastric malignancy).",
         "source": "Last's Anatomy, 12th ed. (Head & neck: lymphatics)",
         "status": "draft",
         "reviewed_by": null
@@ -1109,7 +1165,7 @@
       },
       {
         "field": "surgical_notes",
-        "text": "During thyroidectomy: ligate the superior thyroid artery CLOSE to the gland to spare the external laryngeal nerve, and identify the recurrent laryngeal nerve ([[vagus-nerve|CN X]]) in the tracheo-oesophageal groove plus all four [[parathyroid-glands|parathyroid glands]].",
+        "text": "During thyroidectomy: ligate the superior thyroid artery CLOSE to the gland to spare the external laryngeal nerve, and identify the [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] in the tracheo-oesophageal groove plus all four [[parathyroid-glands|parathyroid glands]].",
         "source": "Last's Anatomy, 12th ed. (Head & neck: thyroid)",
         "status": "draft",
         "reviewed_by": null
