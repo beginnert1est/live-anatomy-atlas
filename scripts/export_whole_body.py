@@ -49,6 +49,7 @@ import patellar_ligament
 import quadriceps_tendon
 import limbs
 import split_outer
+import thorax
 import thigh
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -508,6 +509,7 @@ def main():
     abdomen.correct(body_by_layer)
     thigh.correct(body_by_layer)
     limbs.correct(lul_by_layer, body_by_layer)
+    thorax.correct(body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

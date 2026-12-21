@@ -308,6 +308,14 @@ const MOVED_FOR_ATLAS = new Set([
   'Long head of triceps brachii',
   'Anterior interosseous nerve of forearm',
   'Extensor hallucis brevis',
+  'Azygos vein',
+  'Musculophrenic veins',
+  'Superior epigastric veins',
+  'Internal thoracic veins',
+  'Sternocostal head of pectoralis major muscle',
+  'Internal thoracic artery',
+  'Intercostal nerves',
+  'Left superior intercostal vein',
 ]);
 
 /** Parts that hold several muscles, of which Z-Anatomy has only one on each side. See MODEL_CHANGES.md. */
