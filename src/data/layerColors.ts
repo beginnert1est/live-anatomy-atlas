@@ -12,3 +12,10 @@ export const LAYER_COLORS: Record<LayerId, string> = {
   lymphatics: '#5C8D5A',
   organs: '#A77266',
 };
+
+/** Every bursa gets this colour, in 3D and in search results, whichever layer it is in. */
+export const BURSA_COLOR = '#E0A07A';
+
+export const isBursa = (name: string) => /\bbursae?\b/i.test(name);
+
+export const dotColor = (layer: LayerId, name: string) => (isBursa(name) ? BURSA_COLOR : LAYER_COLORS[layer]);

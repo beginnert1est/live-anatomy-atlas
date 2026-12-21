@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
+import { BURSA_COLOR, isBursa } from '../data/layerColors';
 import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
@@ -116,7 +117,11 @@ interface OverlaySpec {
   renderOrder: number;
 }
 
-const LAYER_BASE_COLORS: Record<LayerId, string> = {
+/** Bursae sit in the ligaments layer but have a colour of their own. */
+type Tint = LayerId | 'bursae';
+const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae'];
+
+const BASE_COLORS: Record<Tint, string> = {
   bones: '#DDD2BC',
   ligaments: '#C6BBA5',
   cartilage: '#B9CDD6',
@@ -126,9 +131,10 @@ const LAYER_BASE_COLORS: Record<LayerId, string> = {
   nerves: '#C98508',
   lymphatics: '#5C8D5A',
   organs: '#A77266',
+  bursae: BURSA_COLOR,
 };
 
-const LAYER_HIGHLIGHT_COLORS: Record<LayerId, string> = {
+const HIGHLIGHT_COLORS: Record<Tint, string> = {
   bones: '#E8DEC8',
   ligaments: '#D9CEB8',
   cartilage: '#A9CBDA',
@@ -138,20 +144,21 @@ const LAYER_HIGHLIGHT_COLORS: Record<LayerId, string> = {
   nerves: '#E09200',
   lymphatics: '#439640',
   organs: '#BD6B5C',
+  bursae: '#EE9F70',
 };
 
-function useOpacityMaterial(layer: LayerId, opacity: number): THREE.MeshStandardMaterial | null {
+function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMaterial | null {
   const material = useMemo(() => {
     if (opacity >= 0.99) return null;
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(LAYER_BASE_COLORS[layer]),
+      color: new THREE.Color(BASE_COLORS[tint]),
       roughness: 0.62,
       metalness: 0.03,
       transparent: true,
       opacity: Math.max(0.06, opacity),
       depthWrite: opacity > 0.75,
     });
-  }, [layer, opacity]);
+  }, [tint, opacity]);
 
   useEffect(() => {
     return () => {
@@ -249,18 +256,18 @@ function createAtlasMaterials() {
     `,
   });
 
-  const base = {} as Record<LayerId, THREE.MeshStandardMaterial>;
-  const primary = {} as Record<LayerId, THREE.MeshStandardMaterial>;
-  const related = {} as Record<LayerId, THREE.MeshStandardMaterial>;
-  const hoverDimmed = {} as Record<LayerId, THREE.MeshStandardMaterial>;
+  const base = {} as Record<Tint, THREE.MeshStandardMaterial>;
+  const primary = {} as Record<Tint, THREE.MeshStandardMaterial>;
+  const related = {} as Record<Tint, THREE.MeshStandardMaterial>;
+  const hoverDimmed = {} as Record<Tint, THREE.MeshStandardMaterial>;
 
-  for (const l of ALL_LAYERS) {
-    base[l] = mkStd(LAYER_BASE_COLORS[l], {
+  for (const l of ALL_TINTS) {
+    base[l] = mkStd(BASE_COLORS[l], {
       roughness: l === 'bones' || l === 'ligaments' || l === 'cartilage' ? 0.65 : l === 'nerves' ? 0.36 : 0.52,
       emissive: l === 'nerves' ? '#3D2500' : '#000000',
       emissiveIntensity: l === 'nerves' ? 0.14 : 0,
     });
-    primary[l] = mkStd(LAYER_HIGHLIGHT_COLORS[l], {
+    primary[l] = mkStd(HIGHLIGHT_COLORS[l], {
       roughness: l === 'nerves' ? 0.3 : 0.46,
       emissive:
         l === 'nerves'
@@ -272,12 +279,12 @@ function createAtlasMaterials() {
           : '#4A3818',
       emissiveIntensity: l === 'nerves' ? 0.42 : 0.22,
     });
-    related[l] = mkStd(LAYER_HIGHLIGHT_COLORS[l], {
+    related[l] = mkStd(HIGHLIGHT_COLORS[l], {
       roughness: l === 'nerves' ? 0.28 : 0.52,
       emissive: l === 'nerves' ? '#875000' : l === 'muscles' ? '#521B1D' : '#263826',
       emissiveIntensity: l === 'nerves' ? 0.48 : 0.16,
     });
-    hoverDimmed[l] = mkStd(LAYER_BASE_COLORS[l], {
+    hoverDimmed[l] = mkStd(BASE_COLORS[l], {
       roughness: 0.72,
       transparent: true,
       opacity: l === 'nerves' ? 0.38 : 0.32,
@@ -535,6 +542,7 @@ const LayerMeshBatch: React.FC<{
 
   const customOpacityMat = useOpacityMaterial(layer, opacity);
   const cartilageOpacityMat = useOpacityMaterial('cartilage', cartilageOpacity);
+  const bursaOpacityMat = useOpacityMaterial('bursae', opacity);
 
   // Imperatively sync visibility, material, renderOrder, and minimal rim/x-ray overlays
   useEffect(() => {
@@ -545,6 +553,7 @@ const LayerMeshBatch: React.FC<{
       const mesh = entry.mesh;
       const layer = entry.layer;
       const isCartilage = layer === 'cartilage';
+      const tint: Tint = isBursa(entry.baseName) ? 'bursae' : layer;
       if (!(isCartilage ? cartilageVisible : visible)) {
         mesh.visible = false;
         continue;
@@ -579,7 +588,8 @@ const LayerMeshBatch: React.FC<{
       const rec = getStructureForMesh(entry.originalName, entry.baseName);
       const recId = rec?.id ?? null;
 
-      let material: THREE.Material = (isCartilage ? cartilageOpacityMat : customOpacityMat) ?? materials.base[layer];
+      const opacityMat = isCartilage ? cartilageOpacityMat : tint === 'bursae' ? bursaOpacityMat : customOpacityMat;
+      let material: THREE.Material = opacityMat ?? materials.base[tint];
       let renderOrder = 0;
 
       if (quizVisual.active) {
@@ -664,7 +674,7 @@ const LayerMeshBatch: React.FC<{
         }
       } else if (highlight.hasFocus) {
         if (isPrimary) {
-          material = materials.primary[layer];
+          material = materials.primary[tint];
           renderOrder = 8;
           if (layer !== 'nerves') {
             nextOverlays.push({
@@ -676,7 +686,7 @@ const LayerMeshBatch: React.FC<{
             });
           }
         } else if (isRelated) {
-          material = materials.related[layer];
+          material = materials.related[tint];
           renderOrder = 7;
         } else if (isHovered) {
           material = materials.hovered;
@@ -701,7 +711,7 @@ const LayerMeshBatch: React.FC<{
           material = materials.hovered;
           renderOrder = 6;
         } else {
-          material = materials.hoverDimmed[layer];
+          material = materials.hoverDimmed[tint];
           renderOrder = 1;
         }
       }
@@ -720,6 +730,7 @@ const LayerMeshBatch: React.FC<{
     cartilageVisible,
     customOpacityMat,
     cartilageOpacityMat,
+    bursaOpacityMat,
     isolated,
     hiddenMeshes,
     highlight,

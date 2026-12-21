@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Search, X } from 'lucide-react';
-import { LAYER_COLORS } from '../data/layerColors';
+import { dotColor } from '../data/layerColors';
 import { searchStructures, type SearchResult } from '../lib/search';
 
 interface StructureSearchProps {
@@ -131,7 +131,7 @@ const SearchField: React.FC<SearchFieldProps> = ({ inputRef, onSelect, onClose }
               <span
                 aria-hidden="true"
                 className="w-2 h-2 shrink-0 rounded-full border border-atlas-muted/40"
-                style={r.layer ? { backgroundColor: LAYER_COLORS[r.layer], borderColor: 'transparent' } : undefined}
+                style={r.layer ? { backgroundColor: dotColor(r.layer, r.label), borderColor: 'transparent' } : undefined}
               />
               <span className="min-w-0">
                 <span className="block text-[13px] font-medium text-atlas-ink">{r.label}</span>
