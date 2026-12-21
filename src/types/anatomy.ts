@@ -31,6 +31,9 @@ export type ViewScope =
   | 'left-lower-limb'
   | 'lower-limbs' // both
   | 'right-lower-limb'
+  | 'left-knee'
+  | 'both-knees'
+  | 'right-knee'
   | 'left-foot'
   | 'both-feet'
   | 'right-foot';
@@ -77,6 +80,11 @@ export const LIMB_REGIONS: LimbRegion[] = [
     scopes: { left: 'left-lower-limb', both: 'lower-limbs', right: 'right-lower-limb' },
   },
   {
+    label: 'Knee',
+    defaultSide: 'left',
+    scopes: { left: 'left-knee', both: 'both-knees', right: 'right-knee' },
+  },
+  {
     label: 'Foot',
     defaultSide: 'left',
     scopes: { left: 'left-foot', both: 'both-feet', right: 'right-foot' },
@@ -97,6 +105,7 @@ export const REGION_OPTIONS: Array<{ id: ViewScope; label: string }> = [
   { id: 'pelvis-perineum', label: 'Pelvis & perineum' },
   { id: 'back-spine', label: 'Back & spine' },
   { id: 'lower-limbs', label: 'Lower limb' },
+  { id: 'left-knee', label: 'Knee' },
   { id: 'left-foot', label: 'Foot' },
 ];
 
@@ -104,6 +113,7 @@ export type CuratedRegionId =
   | 'upper-limb'
   | 'left-hand'
   | 'lower-limbs'
+  | 'left-knee'
   | 'left-foot'
   | 'head-neck'
   | 'brain'
@@ -116,6 +126,7 @@ export const CURATED_REGIONS: Array<{ id: CuratedRegionId; label: string; shortL
   { id: 'upper-limb', label: 'Upper limb', shortLabel: 'Upper limb' },
   { id: 'left-hand', label: 'Hand', shortLabel: 'Hand' },
   { id: 'lower-limbs', label: 'Lower limb', shortLabel: 'Lower limb' },
+  { id: 'left-knee', label: 'Knee', shortLabel: 'Knee' },
   { id: 'left-foot', label: 'Foot', shortLabel: 'Foot' },
   { id: 'head-neck', label: 'Head & neck', shortLabel: 'Head & neck' },
   { id: 'brain', label: 'Brain & cranial cavity', shortLabel: 'Brain' },

@@ -977,8 +977,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     });
   }
 
-  // Tag sub-regions automatically so filtering Left hand, Left foot, Brain, Pelvis & perineum, or Back & spine returns every relevant question
+  // Tag sub-regions automatically so filtering Left hand, Knee, Left foot, Brain, Pelvis & perineum, or Back & spine returns every relevant question
   const handIds = new Set(['scaphoid', 'hamate', 'abductor-pollicis-brevis', 'deep-ulnar-nerve']);
+  const kneeIds = new Set(['patella', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve']);
   const footIds = new Set(['talus', 'calcaneus', 'navicular-bone', 'metatarsals-foot-arch', 'dorsalis-pedis-artery']);
   const pelvisIds = new Set(['pudendal-nerve', 'levator-ani', 'urinary-bladder', 'prostate', 'testis', 'internal-iliac-artery', 'hip-bone-pelvis']);
   const brainIds = new Set(['pituitary-gland', 'circle-of-willis', 'dural-venous-sinuses', 'brainstem', 'ventricular-system', 'middle-meningeal-artery', 'middle-cerebral-artery', 'optic-nerve', 'oculomotor-nerve', 'cavernous-sinus']);
@@ -988,6 +989,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     const subs = new Set<CuratedRegionId>(q.subregions ?? []);
     const allIds = [...q.targetIds, ...(q.markedIds ?? []), ...q.highlightIds];
     if (allIds.some((id) => handIds.has(id))) subs.add('left-hand');
+    if (allIds.some((id) => kneeIds.has(id))) subs.add('left-knee');
     if (allIds.some((id) => footIds.has(id))) subs.add('left-foot');
     if (allIds.some((id) => pelvisIds.has(id))) subs.add('pelvis-perineum');
     if (allIds.some((id) => brainIds.has(id))) {
@@ -995,7 +997,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       subs.add('head-neck');
     }
     if (allIds.some((id) => spineIds.has(id))) subs.add('back-spine');
-    if (q.region === 'left-foot') subs.add('lower-limbs');
+    if (q.region === 'left-knee' || q.region === 'left-foot') subs.add('lower-limbs');
     if (q.region === 'pelvis-perineum') subs.add('abdomen-pelvis');
     if (q.region === 'back-spine' && allIds.includes('cauda-equina')) subs.add('abdomen-pelvis');
     if (subs.size > 0) q.subregions = Array.from(subs);

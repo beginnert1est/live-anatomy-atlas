@@ -819,6 +819,10 @@ export default function App() {
       targetRegion = 'upper-limb';
       setNerveMapRegion('upper-limb');
       setSelectedLesionId('ulnar-nerve');
+    } else if (region === 'left-knee') {
+      targetRegion = 'lower-limbs';
+      setNerveMapRegion('lower-limbs');
+      setSelectedLesionId('common-fibular-nerve');
     } else if (region === 'left-foot') {
       targetRegion = 'lower-limbs';
       setNerveMapRegion('lower-limbs');

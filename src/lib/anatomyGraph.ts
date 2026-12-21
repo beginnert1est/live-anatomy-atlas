@@ -65,6 +65,7 @@ export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
 export function normalizeRecordRegion(region: string): CuratedRegionId {
   if (region === 'lower-limbs' || region === 'lower-limb') return 'lower-limbs';
   if (region === 'left-hand') return 'left-hand';
+  if (region === 'left-knee') return 'left-knee';
   if (region === 'left-foot') return 'left-foot';
   if (region === 'head-neck') return 'head-neck';
   if (region === 'brain') return 'brain';
@@ -119,11 +120,12 @@ function emptyLayerCountMap(): Record<LayerId, number> {
 
 const originalNamesByBase = new Map<string, string[]>();
 
-// The export tags hands and feet on the left only, so their right-hand twins are matched by base name
+// The export tags hands, knees and feet on the left only, so their right-hand twins are matched by base name
 const exportedNames = new Set(MANIFEST.structures.map((m) => m.originalName));
 const basesInRegion = (region: ViewScope) =>
   new Set(MANIFEST.structures.filter((m) => m.regions?.includes(region)).map((m) => m.baseName));
 const handBases = basesInRegion('left-hand');
+const kneeBases = basesInRegion('left-knee');
 const footBases = basesInRegion('left-foot');
 
 /** A few right-sided parts were exported without a suffix: their `.l` twin gives them away. */
@@ -137,6 +139,7 @@ function getMeshSide(mesh: ExportedStructureEntry): ExportedStructureEntry['side
 function addSideRegions(mesh: ExportedStructureEntry, regs: Set<ViewScope>): void {
   const side = getMeshSide(mesh);
   if (side === 'right' && handBases.has(mesh.baseName)) regs.add('right-hand');
+  if (side === 'right' && kneeBases.has(mesh.baseName)) regs.add('right-knee');
   if (side === 'right' && footBases.has(mesh.baseName)) regs.add('right-foot');
   if (regs.has('lower-limbs')) {
     // Midline parts such as the sacrum belong to either leg
@@ -145,6 +148,7 @@ function addSideRegions(mesh: ExportedStructureEntry, regs: Set<ViewScope>): voi
   }
   if (regs.has('upper-limb') || regs.has('right-upper-limb')) regs.add('both-upper-limbs');
   if (regs.has('left-hand') || regs.has('right-hand')) regs.add('both-hands');
+  if (regs.has('left-knee') || regs.has('right-knee')) regs.add('both-knees');
   if (regs.has('left-foot') || regs.has('right-foot')) regs.add('both-feet');
 }
 

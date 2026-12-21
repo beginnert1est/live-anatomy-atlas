@@ -14,6 +14,7 @@ interface CtRegion {
 const HEAD: CtRegion = { start: 1.49 };
 const LIMBS: Record<string, CtRegion> = {
   'Lower limb': { start: 0.865, missing: 'This scan stops at mid-thigh.', goTo: 'Go to the hip' },
+  Knee: { missing: 'The knee is not on this scan.' },
   Foot: { missing: 'The foot is not on this scan.' },
 };
 
@@ -23,7 +24,10 @@ export function getCtRegion(scope: ViewScope, axis: SliceAxis): CtRegion | null 
   return region && (axis === 'axial' || region.start === undefined) ? region : null;
 }
 
+/** Regions wholly below the scan, which stops at mid-thigh. */
+const OFF_SCAN = new Set(['Knee', 'Foot']);
+
 /** Whether the scan shows any of the region. */
 export function isOnCt(scope: ViewScope): boolean {
-  return getLimbView(scope)?.limb.label !== 'Foot';
+  return !OFF_SCAN.has(getLimbView(scope)?.limb.label ?? '');
 }
