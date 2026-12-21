@@ -68,6 +68,7 @@ describe('structures built for the atlas', () => {
     ['Recurrent laryngeal nerve.l', 'recurrent-laryngeal-nerve'],
     ['Thoracic duct', 'thoracic-duct'],
     ['Right lymphatic duct', 'right-lymphatic-duct'],
+    ['Right subclavian trunk', 'right-lymph-trunks'],
     ['Anterior branch of recurrent laryngeal nerve.r', 'recurrent-laryngeal-nerve'],
     ['Vestibular fold.l', 'vestibular-folds'],
     ['Vestibular ligament.r', 'vestibular-ligament'],

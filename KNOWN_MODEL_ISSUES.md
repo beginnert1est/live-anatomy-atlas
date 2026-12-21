@@ -21,7 +21,7 @@ People vary, and the muscle averages come from only 12 young adults. The differe
 
 These are off too:
 
-- **Lymphatic and bile ducts:** the thoracic duct, right lymphatic duct and bile ducts are narrower than published averages, like other vessels here. The two lymphatic ducts are about half as wide.
+- **Bile ducts:** narrower than published averages, like other vessels here.
 - **Patellar ligament:** a little thin at its lower end. The patella sits low in this model, so the free part of the ligament is also shorter than usual.
 - **Third molars:** all four are smaller than average, because the jaws are short. The bone behind the upper ones is thinner than published averages, because the medial pterygoid is in the way.
 - **Small bowel:** drawn 1.9 m long, shorter than the 3 m or so in life [3].
@@ -29,7 +29,6 @@ These are off too:
 
 ## Wrong place or overlapping
 
-- **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
 - **Median nerve:** presses up to 1.6 mm into the deep flexor tendons above the wrist, where it comes forward between them. Higher in the forearm it lies up to 2.3 mm inside flexor digitorum profundus, as in the original.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Toe flexor tendons and their sheaths:** the tendons lie up to 1.3 mm inside the toe bones and the sheaths up to 2 mm. The sheaths also overlap the plantar digital veins by up to 2.4 mm.
@@ -37,7 +36,14 @@ These are off too:
 - **Third molar sockets:** the bone around the roots is under 0.5 mm thick in a few spots, and missing in places at the fork between the lower roots. The bone we added overlaps the medial pterygoid, buccinator, mylohyoid, oropharynx, submandibular gland and a vein by up to 1.3 mm. The lower teeth lie up to 2.2 mm inside the oropharynx, compared with 1.6 mm before they had sockets.
 - **Nasopharynx:** overlaps the bones around it by up to 1.2 mm, and the ethmoid by up to 2.2 mm. The original overlapped them too, by up to 0.3 to 0.4 mm less.
 - **Auditory tube:** stops a few millimetres short of the nasopharynx.
-- **Pericardium:** overlaps the lungs, thymus, oesophagus and diaphragm slightly, as the heart does.
+- **Pericardium:** lies up to 1.3 mm inside the diaphragm.
+- **Vagus nerves:** the branches to the abdomen all come from the right nerve, and some run up to 8 mm inside the stomach and 6 mm inside the pancreas. The network the nerves form on the oesophagus is not shown.
+- **Aorta and diaphragm:** the abdominal aorta runs up to 7.5 mm into the back of the diaphragm, and the lower end of the descending aorta up to 4.8 mm.
+- **Heart:** the left ventricle and right atrium overlap by up to 4 mm.
+- **Liver and diaphragm:** the liver still lies up to 2.1 mm inside the diaphragm.
+- **Thymus:** the two lobes overlap by up to 3 mm, and lie up to 1.4 mm inside the pericardium.
+- **Lungs and pleura:** the pleura lies up to 3.3 mm inside the ninth thoracic vertebra and 2.8 mm inside the cartilage of the left third rib. On the right it crosses the lower oesophagus, and it crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
+- **Lymph ducts and trunks:** the thoracic duct lies up to 2.8 mm inside the right renal artery. The ducts and the right bronchomediastinal trunk overlap nearby lymph nodes by up to 1.6 mm.
 
 ## Estimated
 
@@ -55,12 +61,14 @@ These are our estimate, not a measurement:
 - The shape of the palmar aponeurosis, and the outlines of the thenar and hypothenar fasciae
 - Where the tendon starts in gluteus minimus, gluteus maximus, adductor brevis, subclavius, scalenus anterior, superior oblique, the palmar interosseous, and the small muscles of the sole and between the metatarsals
 - The edge of the flat tendon at the back of the erector spinae between its highest and outermost points, and of transversus abdominis above L2 and below L4
+- The depth of the grooves we made in the lungs, the dent in the trachea and the hollows in the liver and the back of the heart
+- The shape of the front of the thymus
+- The width and course of the three right lymphatic trunks, and how much of them is shown
 
 ## Missing
 
 - **Female reproductive organs:** the model is male.
 - **Small parts of the ankle and toes:** the fibres of the inferior fibular retinaculum between the two fibularis tendons, the fascia that the upper band of the superior one ends in, and the pulleys of the toes.
-- **Trunks that form the right lymphatic duct**
 - **Two of the three palmar interossei of the hand:** only the one for the little finger is shown.
 - **Three of the four lumbricals of the foot:** only the first, for the second toe, is shown.
 

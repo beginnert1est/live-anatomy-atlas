@@ -21,6 +21,7 @@ describe('search', () => {
     ['recurrent laryngeal nerve', 'Recurrent laryngeal nerve'],
     ['thoracic duct', 'Thoracic duct'],
     ['right lymphatic duct', 'Right lymphatic duct'],
+    ['bronchomediastinal trunk', 'Right jugular, subclavian and bronchomediastinal trunks'],
     ['wisdom teeth', 'Third molars (wisdom teeth)'],
     ['false vocal cords', 'False vocal cords'],
     ['vestibular ligament', 'Vestibular ligament'],

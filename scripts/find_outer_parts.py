@@ -20,6 +20,8 @@ from mathutils.bvhtree import BVHTree
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEP = 0.003
 MIN_HITS = 3
+# The app shows these only while they are selected, so they do not hide what is behind them
+HIDDEN = ("Pericardium", "Thenar fascia", "Hypothenar fascia")
 VIEWS = [(turn, 0) for turn in range(0, 360, 45)] + [(0, 40), (180, 40), (0, -40)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,7 +33,7 @@ for path in sorted(glob.glob(os.path.join(REPO, "public", "models", "*", "*.glb"
     known = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     for obj in sorted(set(bpy.data.objects) - known, key=lambda o: o.name):
-        if obj.type != "MESH":
+        if obj.type != "MESH" or obj["originalName"].startswith(HIDDEN):
             continue
         mesh = obj.data
         mesh.calc_loop_triangles()

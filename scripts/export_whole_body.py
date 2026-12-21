@@ -33,6 +33,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ankle
 import bursae_and_sheaths
+import chest
 import corrected_shapes
 import danger_structures
 import finish_regions
@@ -496,6 +497,7 @@ def main():
     palm.correct(lul_by_layer, body_by_layer)
     hepatic_arteries.correct(body_by_layer)
     ankle.correct(body_by_layer)
+    chest.correct()
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
