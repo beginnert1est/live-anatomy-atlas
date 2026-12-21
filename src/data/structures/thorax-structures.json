@@ -509,6 +509,13 @@
         "source": "Gray's Anatomy, 42nd ed. (Thorax: lungs)",
         "status": "draft",
         "reviewed_by": null
+      },
+      {
+        "field": "borders",
+        "text": "Its inner surface is hollowed by its neighbours: a hollow for the [[pericardium|pericardium]], shallower than on the left, an arched groove for the [[azygos-vein|azygos vein]] just above the hilum, and grooves for the [[superior-vena-cava|superior vena cava]] and brachiocephalic vessels above it.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
       }
     ]
   },
@@ -525,6 +532,13 @@
         "field": "landmarks",
         "text": "Two lobes (superior with cardiac notch & lingula; inferior) separated by the oblique fissure alone. Pleural reflection descends 2 ribs below the lung edge (ribs 6–8 mid-clavicular, 8–10 mid-axillary, 10–12 paravertebral).",
         "source": "Last's Anatomy, 12th ed. (Thorax: lungs and pleura)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "borders",
+        "text": "Its inner surface is hollowed by its neighbours: a deep hollow for the [[pericardium|pericardium]], a curved groove for the [[aortic-arch|aortic arch]] just above the hilum, one for the left [[subclavian-artery|subclavian artery]] running up towards the apex, and one for the descending aorta behind the hilum.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
         "status": "draft",
         "reviewed_by": null
       }

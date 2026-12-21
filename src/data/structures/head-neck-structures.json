@@ -3953,7 +3953,7 @@
     "details": [
       {
         "field": "territory",
-        "text": "Drains the right side of the head, neck and thorax and the right arm, through the right jugular, subclavian and bronchomediastinal trunks. The [[thoracic-duct|thoracic duct]] drains the rest of the body.",
+        "text": "Drains the right side of the head, neck and thorax and the right arm, through the right [[right-lymph-trunks|jugular, subclavian and bronchomediastinal trunks]]. The [[thoracic-duct|thoracic duct]] drains the rest of the body.",
         "source": "Gray's Anatomy of the Human Body, 20th ed., 1918; Wikipedia: Right lymphatic duct",
         "status": "draft",
         "reviewed_by": null
@@ -3969,6 +3969,39 @@
         "field": "variants",
         "text": "The three trunks do not always join, so there may be no single duct. CT showed one in 120 of 187 patients (64%), with an average diameter of 4 mm.",
         "source": "Kammerer et al., Head Face Med 2016;12:15; Wikipedia: Right lymphatic duct",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "right-lymph-trunks",
+    "type": "lymph",
+    "name": "Right jugular, subclavian and bronchomediastinal trunks",
+    "latinName": "Trunci jugularis, subclavius et bronchomediastinalis dextri",
+    "synonyms": [
+      "right lymph trunks",
+      "right lymphatic trunks"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Right jugular trunk",
+      "Right subclavian trunk",
+      "Right bronchomediastinal trunk"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "territory",
+        "text": "The jugular trunk drains the right side of the head and neck, and the subclavian trunk the right arm. The bronchomediastinal trunk drains the right side of the thorax, the [[right-lung|right lung]], the right side of the heart and part of the upper surface of the [[liver|liver]].",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "They can join to form the [[right-lymphatic-duct|right lymphatic duct]], but often open separately where the right [[subclavian-vein|subclavian]] and [[internal-jugular-vein|internal jugular]] veins meet.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
         "status": "draft",
         "reviewed_by": null
       }

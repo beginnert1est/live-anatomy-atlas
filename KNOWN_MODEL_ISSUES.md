@@ -21,7 +21,7 @@ People vary, and the muscle averages come from only 12 young adults. The differe
 
 These are off too:
 
-- **Lymphatic and bile ducts:** the thoracic duct, right lymphatic duct and bile ducts are narrower than published averages, like other vessels here. The two lymphatic ducts are about half as wide.
+- **Bile ducts:** narrower than published averages, like other vessels here.
 - **Patellar ligament:** a little thin at its lower end. The patella sits low in this model, so the free part of the ligament is also shorter than usual.
 - **Third molars:** all four are smaller than average, because the jaws are short.
 - **Adenoid:** only 8 mm wide, because the nasopharynx is narrow and very simplified.
@@ -31,11 +31,15 @@ These are off too:
 ## Wrong place or overlapping
 
 - **Hepatic artery:** runs well in front of the bile ducts. It should lie close beside them, to the left.
-- **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
+- **Vagus nerves:** both run up to 4.5 mm inside the fifth thoracic vertebra, and the right one also inside the sixth.
+- **Heart and descending aorta:** the aorta runs up to 9 mm into the back of the pericardium and 7.5 mm into the left atrium. The tip of the heart reaches 6 mm into the liver, which also passes through the diaphragm.
+- **Thymus:** the left lobe lies up to 11 mm inside the pulmonary trunk.
+- **Lungs and pleura:** the grooves we made push them slightly further into some neighbours. The pleura now lies up to 3.5 mm inside the liver and 2.5 mm inside the cartilage of the left third rib, and it crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
+- **Lymph ducts and trunks:** the thoracic duct lies up to 2.8 mm inside the right renal artery. The ducts and the right bronchomediastinal trunk overlap nearby lymph nodes by up to 1.6 mm.
 - **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Third molars:** the jaws have no sockets for them, and the upper roots reach up to 2.4 mm into the palatine bone.
-- **Pericardium:** overlaps the lungs, thymus, oesophagus and diaphragm slightly, as the heart does.
+- **Pericardium:** overlaps the thymus, oesophagus, diaphragm and liver, as the heart does.
 
 ## Estimated
 
@@ -46,6 +50,8 @@ These are our estimate, not a measurement:
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
+- The depth of the grooves we made in the lungs and of the dent in the trachea
+- The width and course of the three right lymphatic trunks, and how much of them is shown
 - Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
 
 ## Missing
@@ -54,7 +60,7 @@ These are our estimate, not a measurement:
 - **Superior and inferior fibular retinacula:** left out, because the original ones do not reach the bones they should.
 - **Tendon sheaths of the toes**
 - **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
-- **Small parts of the throat and neck:** the vestibular ligaments, the true cricopharyngeal ligament, and the trunks that form the right lymphatic duct.
+- **Small parts of the throat and neck:** the vestibular ligaments and the true cricopharyngeal ligament.
 
 ## Tendons shown as muscle
 

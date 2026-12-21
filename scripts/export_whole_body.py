@@ -32,6 +32,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bursae_and_sheaths
+import chest
 import corrected_shapes
 import danger_structures
 import finish_regions
@@ -492,6 +493,7 @@ def main():
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
     measured_parts.add(lul_by_layer, body_by_layer)
     palm.correct(lul_by_layer, body_by_layer)
+    chest.correct()
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
