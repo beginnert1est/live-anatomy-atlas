@@ -31,6 +31,7 @@ from mathutils import Vector
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ankle
 import bursae_and_sheaths
 import corrected_shapes
 import danger_structures
@@ -92,7 +93,7 @@ EXCLUDED_MUSCLE_COVERINGS = (
 # Named landmarks that the coverings rule above would drop along with the fascial sheets.
 # They are filed under muscles in the source, but belong with the ligaments here.
 # Still left out because the source shape is wrong: "Palmar aponeurosis" is a glove over the whole
-# hand (palm.py makes another), and the two fibular retinacula do not reach the bones they should (see KNOWN_MODEL_ISSUES.md).
+# hand (palm.py makes another), and the two fibular retinacula do not reach the bones they should (ankle.py makes others).
 KEPT_COVERINGS = {
     "Flexor retinaculum of wrist",
     "Extensor retinaculum of wrist",
@@ -492,6 +493,7 @@ def main():
         (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
     measured_parts.add(lul_by_layer, body_by_layer)
     palm.correct(lul_by_layer, body_by_layer)
+    ankle.correct(body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
