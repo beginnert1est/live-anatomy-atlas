@@ -316,6 +316,8 @@ const MOVED_FOR_ATLAS = new Set([
   'Internal thoracic artery',
   'Intercostal nerves',
   'Left superior intercostal vein',
+  'Splenic vein',
+  'Splenic artery',
 ]);
 
 /** Parts that hold several muscles, of which Z-Anatomy has only one on each side. See MODEL_CHANGES.md. */

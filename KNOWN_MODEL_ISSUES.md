@@ -31,7 +31,7 @@ These are off too:
 We checked every pair of parts against each other. Many neighbours overlap by a few millimetres. These are the largest overlaps left:
 
 - **Chest:** the pericardium cuts up to 6 mm into the left main bronchus, and the left brachiocephalic vein runs 6 mm inside the strap muscles behind the sternum.
-- **Abdomen:** the splenic vein runs 8 mm inside the stomach. The loops of the small bowel run up to 7 mm into parts around them, such as the colon, the appendix and the greater omentum.
+- **Abdomen:** the loops of the small bowel run up to 7 mm into parts around them, such as the colon, the appendix and the greater omentum.
 
 ## Missing
 

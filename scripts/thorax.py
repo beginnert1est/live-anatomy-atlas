@@ -21,9 +21,9 @@ import abdomen
 SHAPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "thorax.json")
 
 
-def correct(body):
-    """Swap parts for their new shapes. Runs after limbs.py."""
-    with open(SHAPES, encoding="utf-8") as f:
+def correct(body, shapes=SHAPES):
+    """Swap parts for their new shapes. Runs after limbs.py; stomach.py uses it too."""
+    with open(shapes, encoding="utf-8") as f:
         stored = json.load(f)
     for base, shape in stored["shapes"].items():
         for side in ("l", "r") if shape["mirror"] else (None,):
