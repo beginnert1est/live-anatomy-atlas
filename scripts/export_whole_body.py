@@ -36,6 +36,7 @@ import bursae_and_sheaths
 import chest
 import corrected_shapes
 import danger_structures
+import diaphragm
 import finish_regions
 import hand_and_foot_muscles
 import hepatic_arteries
@@ -499,6 +500,7 @@ def main():
     hepatic_arteries.correct(body_by_layer)
     ankle.correct(body_by_layer)
     chest.correct()
+    diaphragm.correct()
     hand_and_foot_muscles.add()
 
     if only:

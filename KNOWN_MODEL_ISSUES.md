@@ -28,11 +28,9 @@ These are off too:
 
 ## Overlapping
 
-- **Vagus nerves:** the branches to the abdomen all come from the right nerve, and some run up to 8 mm inside the stomach and 6 mm inside the pancreas.
-- **Aorta and diaphragm:** the abdominal aorta runs up to 7.5 mm into the back of the diaphragm, and the lower end of the descending aorta up to 4.8 mm.
+- **Diaphragm and psoas major:** the lowest part of the diaphragm on each side runs up to 5.5 mm into the top of psoas major.
 - **Lungs and pleura:** the pleura crosses the edges of a few veins and airways at the root of each lung by up to 5 mm.
-- **Heart:** the left ventricle and right atrium overlap by up to 4 mm.
-- **Smaller overlaps:** many neighbouring parts overlap by up to about 3 mm.
+- **Smaller overlaps:** many neighbouring parts overlap by up to about 3.5 mm.
 
 ## Missing
 
