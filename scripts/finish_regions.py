@@ -147,9 +147,9 @@ BURSAE_AND_SHEATHS = {
 }
 BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)
 
-# A forearm muscle whose tendon ends in the hand, and a nerve that runs from the armpit to the palm.
-# tag_regions.py finds the muscle by its size, but the nerve is too long for that.
-HAND_PASSES_THROUGH = {"Extensor indicis", "Median nerve"}
+# A forearm muscle whose tendon ends in the hand, and two nerves that run into the palm from further up.
+# tag_regions.py finds the muscle by its size, but the nerves are too long for that.
+HAND_PASSES_THROUGH = {"Extensor indicis", "Median nerve", "Palmar branch of ulnar nerve"}
 
 # Each of these is over 25 cm tall. Every other knee part is under 20 cm.
 KNEE_PASSES_THROUGH = {
