@@ -143,12 +143,12 @@ export const SEARCH_TERMS: SearchTerm[] = [
   {
     label: 'Knee joint',
     terms: ['knee'],
-    records: ['patella'],
+    records: ['patella', 'patellar-ligament'],
     meshes: [
       'Anterior cruciate ligament', 'Posterior cruciate ligament', 'Medial meniscus', 'Lateral meniscus',
       'Superficial part of tibial collateral ligament', 'Fibular collateral ligament',
     ],
-    note: 'Patella, cruciates, menisci and collaterals',
+    note: 'Patella, patellar ligament, cruciates, menisci and collaterals',
   },
   { label: 'Anterior cruciate ligament (ACL)', terms: ['ACL', 'anterior cruciate ligament'], meshes: ['Anterior cruciate ligament'] },
   { label: 'Posterior cruciate ligament (PCL)', terms: ['PCL', 'posterior cruciate ligament'], meshes: ['Posterior cruciate ligament'] },

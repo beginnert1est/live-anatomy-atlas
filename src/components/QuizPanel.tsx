@@ -101,11 +101,6 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
               aria-hidden="true"
             />
           </div>
-          {regionFilter === 'left-knee' && (
-            <p className="col-span-9 col-start-4 text-atlas-muted">
-              The patellar ligament is not in this model, so it is not quizzed.
-            </p>
-          )}
         </div>
 
         <div className="grid grid-cols-12 items-center gap-2">
@@ -149,7 +144,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
               <option value="muscle">Muscles</option>
               <option value="nerve">Nerves</option>
               <option value="vessel">Arteries &amp; veins</option>
-              <option value="bone">Bones</option>
+              <option value="bone">Bones &amp; ligaments</option>
               <option value="lymph">Lymph nodes</option>
               <option value="organ">Organs</option>
             </select>

@@ -19,6 +19,10 @@ People vary, and the muscle averages come from only 12 young adults. The differe
 
 The flexor retinaculum of the wrist also sits too far up the arm: it covers the end of the radius as well as the carpal bones.
 
+## Rebuilt for this atlas
+
+- **Patellar ligament:** in the original, the ends of all four quadriceps muscles run past the patella to the tibia, so there is no separate ligament. We cut those ends off behind the patella and added one ligament on each side, between the original attachment areas on the patella and tibia. It is about 3.7 mm thick and 27 mm wide near the patella, narrowing to about 21 mm where it meets the tibia. Published MRI averages are 3.6 mm thick and 29 mm wide near the patella, and 5.2 mm thick and 24 mm wide near the tibia [3], so ours is a little thin at the lower end. The patella sits low in this model, about 1 cm below the top of the tibia, so the free part of the ligament is shorter than usual.
+
 ## Left out because the original shape is wrong
 
 - **Palmar aponeurosis:** the original part covers the whole hand like a glove, including the fingers.
@@ -46,3 +50,4 @@ Please [open an issue](https://github.com/musi27/live-anatomy-atlas/issues/new) 
 
 1. Talo Yildirim T, et al. Maxillary sinus lateral wall thickness on cone-beam CT, measured at the first molar in 716 sinuses. *Med Princ Pract.* 2019;28(2):109–114. [doi:10.1159/000494325](https://doi.org/10.1159/000494325)
 2. Ng HP, et al. Quantitative analysis of human masticatory muscles using magnetic resonance imaging. 12 adults aged 20 to 25. *Dentomaxillofac Radiol.* 2009;38(4):224–231. [doi:10.1259/dmfr/75198413](https://doi.org/10.1259/dmfr/75198413)
+3. Köksal A, Tuğtağ Demir B, Çankal F. Evaluation of patellar tendon morphology in Turkish population: a cross-sectional study. MRI of 348 adults without anterior knee disease. *J Health Sci Med.* 2023;6(3):650–655. [doi:10.32322/jhsm.1279829](https://doi.org/10.32322/jhsm.1279829)

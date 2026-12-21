@@ -420,6 +420,7 @@ export default function App() {
         setScope((curr) => getScopeForRecord(rec, curr));
         const layerMap: Record<string, LayerId> = {
           bone: 'bones',
+          ligament: 'ligaments',
           muscle: 'muscles',
           artery: 'arteries',
           vein: 'veins',
@@ -881,6 +882,7 @@ export default function App() {
     setVisibleLayers((prev) => ({
       ...prev,
       bones: true,
+      ligaments: true,
       cartilage: true,
       muscles: true,
       arteries: true,

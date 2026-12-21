@@ -15,6 +15,7 @@ import type {
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
+  if (type === 'ligament') return 'bone';
   return type;
 }
 
@@ -129,6 +130,16 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'Click a thigh muscle supplied by the femoral nerve (L2–L4) on the 3D lower limb.',
     'A retroperitoneal haematoma compressing the femoral nerve abolishes knee extension and the patellar reflex.',
     'The femoral nerve supplies the anterior thigh compartment (quadriceps femoris, sartorius, iliacus, and pectineus).'
+  );
+
+  addFindItTarget(
+    'find-patellar-ligament',
+    'lower-limbs',
+    'patellar-ligament',
+    'Click the structure struck to test the knee jerk reflex (L3, L4).',
+    'Rupture of this structure lets the patella ride high and abolishes active knee extension.',
+    ['patellar-ligament', 'patella', 'tibia', 'quadriceps-femoris'],
+    'The patellar ligament joins the apex of the patella to the tibial tuberosity and carries the pull of quadriceps femoris to the tibia.'
   );
 
   addFindItNerve(
@@ -337,6 +348,11 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       explain: 'Calcaneus — axial falls flatten Bohler angle and associate with lumbar burst fractures.',
     },
     // Pelvis & perineum
+    {
+      id: 'patellar-ligament',
+      extraHint: 'Its central third, with a bone block at each end, can be used as a graft for anterior cruciate ligament reconstruction.',
+      explain: 'Patellar ligament (patellar tendon) — runs from the apex of the patella to the tibial tuberosity.',
+    },
     {
       id: 'urinary-bladder',
       extraHint: 'Full extraperitoneal dome rises above the pubic symphysis for safe suprapubic catheterisation.',
@@ -979,7 +995,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
 
   // Tag sub-regions automatically so filtering Left hand, Knee, Left foot, Brain, Pelvis & perineum, or Back & spine returns every relevant question
   const handIds = new Set(['scaphoid', 'hamate', 'abductor-pollicis-brevis', 'deep-ulnar-nerve']);
-  const kneeIds = new Set(['patella', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve']);
+  const kneeIds = new Set(['patella', 'patellar-ligament', 'popliteal-artery', 'popliteal-vein', 'popliteus', 'common-fibular-nerve']);
   const footIds = new Set(['talus', 'calcaneus', 'navicular-bone', 'metatarsals-foot-arch', 'dorsalis-pedis-artery']);
   const pelvisIds = new Set(['pudendal-nerve', 'levator-ani', 'urinary-bladder', 'prostate', 'testis', 'internal-iliac-artery', 'hip-bone-pelvis']);
   const brainIds = new Set(['pituitary-gland', 'circle-of-willis', 'dural-venous-sinuses', 'brainstem', 'ventricular-system', 'middle-meningeal-artery', 'middle-cerebral-artery', 'optic-nerve', 'oculomotor-nerve', 'cavernous-sinus']);

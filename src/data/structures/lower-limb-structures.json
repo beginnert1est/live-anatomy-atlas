@@ -61,6 +61,58 @@
     ]
   },
   {
+    "id": "patellar-ligament",
+    "type": "ligament",
+    "name": "Patellar ligament",
+    "latinName": "Ligamentum patellae",
+    "synonyms": [
+      "patellar tendon",
+      "ligamentum patellae"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Patellar ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Apex and adjoining margins of the [[patella|patella]], as the continuation of the tendon of [[quadriceps-femoris|quadriceps femoris]].",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Tuberosity of the [[tibia|tibia]].",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Carries the pull of [[quadriceps-femoris|quadriceps femoris]] to the tibia to extend the knee; tapping it tests the knee jerk reflex (L3, L4).",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The infrapatellar fat pad separates it from the synovial membrane of the knee; the deep infrapatellar bursa lies between its lower part and the tibia.",
+        "source": "Gray's Anatomy, 42nd ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Rupture causes loss of active knee extension with a high-riding patella. Its central third, with a bone block from the patella and tibia, can be used as an anterior cruciate ligament graft.",
+        "source": "Last's Anatomy, 12th ed. (Lower limb: knee)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "tibia",
     "type": "bone",
     "name": "Tibia",

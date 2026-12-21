@@ -12,6 +12,9 @@ Usage:
   blender --background --disable-autoexec assets-src/Z-Anatomy/Startup.blend \
     --python scripts/export_whole_body.py
 
+  Add `-- --only ligaments,muscles` to re-export just those whole-body layers and leave every other
+  model file, and the region tags in the manifest, as they are.
+
 Source asset:
   Z-Anatomy.zip (commit 4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97, 16 Dec 2026)
   SHA-256: e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736
@@ -22,8 +25,13 @@ import bpy
 import json
 import os
 import re
+import sys
 import time
 from mathutils import Vector
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import patellar_ligament
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT_LUL_DIR = os.path.join(REPO_ROOT, "public", "models", "upper-limb-left")
@@ -300,8 +308,55 @@ def cleanup_temp_objs(objs):
         bpy.data.batch_remove(orphan_meshes)
 
 
+def parse_only_layers():
+    args = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    if not args:
+        return None
+    if len(args) != 2 or args[0] != "--only":
+        raise SystemExit("Usage: -- --only layer,layer")
+    layers = args[1].split(",")
+    unknown = [layer for layer in layers if layer not in ALL_LAYERS]
+    if unknown:
+        raise SystemExit(f"Unknown layers: {', '.join(unknown)}")
+    return layers
+
+
+def merge_into_manifest(new, only):
+    """Fold the re-exported whole-body layers into the manifest on disk, keeping its region tags."""
+    with open(OUT_MANIFEST, encoding="utf-8") as f:
+        old = json.load(f)
+    if old["source"]["blenderVersion"] != new["source"]["blenderVersion"]:
+        print("WARNING: this Blender version differs from the one behind the other layers", flush=True)
+    known = {s["originalName"]: s for s in old["structures"]}
+    replaced = lambda s: s["tier"] == "body-rest" and s["layer"] in only
+    regions = {name: s["regions"] for name, s in known.items() if "regions" in s}
+    fresh = {layer: [s for s in new["structures"] if s["layer"] == layer] for layer in only}
+    merged = []
+    for s in old["structures"]:
+        if not replaced(s):
+            merged.append(s)
+        elif s["layer"] in fresh:
+            merged += fresh.pop(s["layer"])
+    for s in merged:
+        if "regions" not in s and s["originalName"] in regions:
+            s["regions"] = regions[s["originalName"]]
+    old["structures"] = merged
+    tier = old["tiers"]["body-rest"]
+    for layer in only:
+        tier["layers"][layer] = new["tiers"]["body-rest"]["layers"][layer]
+    for key in ("count", "triangles", "bytes"):
+        tier["totals"][key] = sum(entry[key] for entry in tier["layers"].values())
+    tiers = old["tiers"].values()
+    old["totals"]["structures"] = sum(t["totals"]["count"] for t in tiers)
+    old["totals"]["triangles"] = sum(t["totals"]["triangles"] for t in tiers)
+    old["totals"]["bytes"] = sum(t["totals"]["bytes"] for t in tiers) + old["attachments"]["bytes"]
+    with open(OUT_MANIFEST, "w", encoding="utf-8") as f:
+        json.dump(old, f, separators=(",", ":"))
+
+
 def main():
     t0 = time.time()
+    only = parse_only_layers()
     os.makedirs(OUT_LUL_DIR, exist_ok=True)
     os.makedirs(OUT_BODY_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
@@ -372,6 +427,22 @@ def main():
             lul_by_layer[layer].append(obj)
         else:
             body_by_layer[layer].append(obj)
+
+    bpy.context.view_layer.update()
+    body_by_layer["ligaments"] += patellar_ligament.build_ligaments(bpy.context.evaluated_depsgraph_get())
+    patellar_ligament.trim_quadriceps()
+
+    if only:
+        lul_by_layer = {k: [] for k in ALL_LAYERS}
+        lul_attachments = []
+        body_by_layer = {k: (v if k in only else []) for k, v in body_by_layer.items()}
+        # Baking re-evaluates the scene for every mesh, so take out what is not being exported.
+        # Parents and modifier targets are still evaluated, because the kept objects refer to them.
+        wanted = {o for v in body_by_layer.values() for o in v}
+        for obj in list(bpy.context.scene.objects):
+            if obj not in wanted:
+                for col in obj.users_collection:
+                    col.objects.unlink(obj)
 
     # Lower curve tessellation globally before evaluating depsgraph so vessels & nerves stay lean
     all_target_objs = (
@@ -456,6 +527,7 @@ def main():
         print(f"[upper-limb-left/{layer}] {len(exported)} meshes, {layer_tris:,} tris, {size_b/1024:.1f} KB", flush=True)
 
     # --- Tier 1b: Left Upper Limb Muscle Attachment Sites (.ol / .el) ---
+    att_bytes = 0
     att_exported = []
     att_tris = 0
     for src, muscle_base, att_kind, bone_parent in sorted(lul_attachments, key=lambda x: x[0].name):
@@ -479,8 +551,9 @@ def main():
         )
 
     att_glb = os.path.join(OUT_LUL_DIR, "attachments.glb")
-    att_bytes = export_group_to_glb(att_exported, att_glb, pos_quant=14)
-    cleanup_temp_objs(att_exported)
+    if not only:
+        att_bytes = export_group_to_glb(att_exported, att_glb, pos_quant=14)
+        cleanup_temp_objs(att_exported)
     manifest["attachments"]["file"] = "/models/upper-limb-left/attachments.glb"
     manifest["attachments"]["count"] = len(att_exported)
     manifest["attachments"]["triangles"] = att_tris
@@ -518,6 +591,9 @@ def main():
                     "tier": "body-rest",
                 }
             )
+            if strip_side_suffix(src.name) == patellar_ligament.NAME:
+                # Not in the Z-Anatomy inventory that tag_regions.py reads
+                manifest["structures"][-1]["regions"] = ["lower-limbs"]
 
         out_glb = os.path.join(OUT_BODY_DIR, f"{layer}.glb")
         size_b = export_group_to_glb(exported, out_glb, pos_quant=12)
@@ -533,6 +609,11 @@ def main():
         manifest["tiers"]["body-rest"]["totals"]["triangles"] += layer_tris
         manifest["tiers"]["body-rest"]["totals"]["bytes"] += size_b
         print(f"[body-rest/{layer}] {len(exported)} meshes, {layer_tris:,} tris, {size_b/1024:.1f} KB", flush=True)
+
+    if only:
+        merge_into_manifest(manifest, only)
+        print(f"DONE in {time.time() - t0:.1f}s: re-exported {', '.join(only)}", flush=True)
+        return
 
     total_count = (
         manifest["tiers"]["upper-limb-left"]["totals"]["count"]

@@ -44,6 +44,7 @@ const KNEE_SCOPE = [
   { concept: 'tibia (proximal end and articular landmarks)', baseNames: ['Tibia'], core: true },
   { concept: 'fibula (head)', baseNames: ['Fibula'], core: true },
   { concept: 'patella', baseNames: ['Patella'], core: true },
+  { concept: 'patellar ligament', baseNames: ['Patellar ligament'], core: true },
   { concept: 'ACL', baseNames: ['Anterior cruciate ligament'], core: true },
   { concept: 'PCL', baseNames: ['Posterior cruciate ligament'], core: true },
   { concept: 'MCL (tibial collateral ligament)', baseNames: ['Superficial part of tibial collateral ligament', 'Deep part of tibial collateral ligament'], core: true },
@@ -73,10 +74,6 @@ const KNEE_SCOPE = [
   { concept: 'prepatellar bursa', baseNames: ['Prepatellar bursa'], core: false },
 ];
 
-const KNEE_KNOWN_GAPS = [
-  { concept: 'patellar ligament', baseNames: ['Patellar ligament'], reason: 'no mesh in the Z-Anatomy export' },
-];
-
 const kneeWarnings = [];
 for (const item of KNEE_SCOPE) {
   const found = manifest.structures.filter((s) => item.baseNames.includes(s.baseName));
@@ -92,23 +89,6 @@ for (const item of KNEE_SCOPE) {
   const message = 'Knee scope ' + (item.core ? 'core' : 'nice-to-have') + ' "' + item.concept + '": ' + detail;
   if (item.core) errors.push(message);
   else kneeWarnings.push(message);
-}
-
-for (const gap of KNEE_KNOWN_GAPS) {
-  const found = manifest.structures.filter((s) => gap.baseNames.includes(s.baseName));
-  if (found.length === 0) {
-    console.warn('GAP (core, no mesh): ' + gap.concept + ' — ' + gap.reason);
-    continue;
-  }
-  const taggedBases = new Set(found.filter((s) => s.regions?.includes('left-knee')).map((s) => s.baseName));
-  const leftFound = found.some((s) => (s.side === 'left' || s.side === 'midline') && taggedBases.has(s.baseName));
-  const rightFound = found.some((s) => (s.side === 'right' || s.side === 'midline') && taggedBases.has(s.baseName));
-  if (!leftFound || !rightFound) {
-    const missingSides = [];
-    if (!leftFound) missingSides.push('left');
-    if (!rightFound) missingSides.push('right');
-    errors.push('Knee scope core "' + gap.concept + '": missing or untagged ' + missingSides.join('/') + ' mesh');
-  }
 }
 
 if (kneeWarnings.length > 0) {
