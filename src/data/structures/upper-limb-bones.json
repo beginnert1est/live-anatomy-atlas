@@ -1705,6 +1705,39 @@
     ]
   },
   {
+    "id": "thenar-hypothenar-fasciae",
+    "type": "ligament",
+    "name": "Thenar and hypothenar fasciae",
+    "synonyms": [
+      "thenar fascia",
+      "hypothenar fascia",
+      "outer parts of the palmar aponeurosis",
+      "lateral and medial parts of the palmar aponeurosis"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Thenar fascia",
+      "Hypothenar fascia"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "These are the thin outer parts of the [[palmar-aponeurosis|palmar aponeurosis]]. They join its central part, and the fascia on the back of the hand.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The thenar fascia covers the muscles at the base of the thumb, and the hypothenar fascia covers the muscles of the little finger. Both cling to the muscle under them.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918; Pirri et al., J Ultrasound Med 2026, doi:10.1002/jum.70292",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "palmar-aponeurosis",
     "type": "ligament",
     "name": "Palmar aponeurosis",
@@ -1780,6 +1813,13 @@
         "field": "course",
         "text": "Ends about halfway along the metacarpals around the index, middle and ring finger tendons. It continues along the little finger, where it usually joins the finger sheath.",
         "source": "Wikipedia: Common flexor sheath of hand",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The [[median-nerve|median nerve]] lies in front of it in the carpal tunnel, just behind the [[flexor-retinaculum-wrist|flexor retinaculum]]. Loose fatty tissue joins the nerve to the bursa.",
+        "source": "Lui & Leung, Arthrosc Tech 2023, doi:10.1016/j.eats.2023.06.004; Draghi et al., J Clin Ultrasound 2022, doi:10.1002/jcu.23222",
         "status": "draft",
         "reviewed_by": null
       },

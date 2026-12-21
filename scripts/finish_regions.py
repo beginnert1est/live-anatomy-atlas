@@ -79,6 +79,8 @@ BURSAE_AND_SHEATHS = {
         "A2 pulley of thumb",
         "Common flexor tendon sheath",
         "Palmar aponeurosis",
+        "Thenar fascia",
+        "Hypothenar fascia",
         "Synovial sheaths of digits of hand",
         "Tendon sheath of abductor pollicis longus and extensor pollicis brevis",
         "Tendon sheath of extensor carpi radialis longus and brevis",

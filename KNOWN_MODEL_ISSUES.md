@@ -32,7 +32,8 @@ These are off too:
 
 - **Hepatic artery:** runs well in front of the bile ducts. It should lie close beside them, to the left.
 - **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
-- **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
+- **Median nerve:** presses up to 1.6 mm into the deep flexor tendons above the wrist, where it comes forward between them. Higher in the forearm it lies up to 2.3 mm inside flexor digitorum profundus, as in the original.
+- **Palmar branch of the ulnar nerve:** runs through the end of palmaris longus and up to 1.2 mm inside the ulnar bursa. It should lie in front of both.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
 - **Third molars:** the jaws have no sockets for them, and the upper roots reach up to 2.4 mm into the palatine bone.
 - **Pericardium:** overlaps the lungs, thymus, oesophagus and diaphragm slightly, as the heart does.
@@ -46,6 +47,8 @@ These are our estimate, not a measurement:
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
+- The course of the link between the median and ulnar nerves at the wrist
+- The shape of the palmar aponeurosis, and the outlines of the thenar and hypothenar fasciae
 - Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
 
 ## Missing
@@ -53,7 +56,6 @@ These are our estimate, not a measurement:
 - **Female reproductive organs:** the model is male.
 - **Superior and inferior fibular retinacula:** left out, because the original ones do not reach the bones they should.
 - **Tendon sheaths of the toes**
-- **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
 - **Small parts of the throat and neck:** the vestibular ligaments, the true cricopharyngeal ligament, and the trunks that form the right lymphatic duct.
 
 ## Tendons shown as muscle

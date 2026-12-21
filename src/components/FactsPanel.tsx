@@ -111,6 +111,8 @@ const BUILT_FOR_ATLAS = new Set([
   'Variable annular pulley of thumb',
   'Oblique pulley of thumb',
   'A2 pulley of thumb',
+  'Thenar fascia',
+  'Hypothenar fascia',
 ]);
 
 /** Parts that Z-Anatomy has in the wrong shape or place. See MODEL_CHANGES.md. */
@@ -128,6 +130,9 @@ const MOVED_FOR_ATLAS = new Set([
   'Palmar aponeurosis',
   'Common flexor tendon sheath',
   'Palmaris longus muscle',
+  'Median nerve',
+  'Palmar branch of median nerve',
+  '(Communicating branch of median nerve with ulnar nerve)',
   'Ulnar artery',
   'Superficial palmar arch',
   'Deep palmar arch',
@@ -592,7 +597,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
         {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (
           <p className="text-xs text-atlas-muted leading-relaxed">
-            It would hide the parts inside it, so it shows only while it is selected.
+            It would hide the parts it covers, so it shows only while it is selected.
           </p>
         )}
 
