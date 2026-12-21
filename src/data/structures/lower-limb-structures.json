@@ -220,6 +220,79 @@
     ]
   },
   {
+    "id": "popliteal-fossa",
+    "type": "space",
+    "name": "Popliteal fossa",
+    "latinName": "Fossa poplitea",
+    "synonyms": [
+      "back of the knee",
+      "popliteal space",
+      "Baker's cyst",
+      "popliteal cyst"
+    ],
+    "region": "lower-limbs",
+    "meshes": [],
+    "borders": [
+      "Long head of biceps femoris",
+      "Short head of biceps femoris",
+      "Semimembranosus muscle",
+      "Semitendinosus muscle",
+      "Medial head of gastrocnemius",
+      "Lateral head of gastrocnemius"
+    ],
+    "contents": [
+      "Tibial nerve",
+      "Common fibular nerve",
+      "Popliteal vein",
+      "Popliteal artery"
+    ],
+    "view": {
+      "from": "back",
+      "focus": [
+        "Popliteal artery",
+        "Popliteal vein"
+      ]
+    },
+    "facts": [],
+    "details": [
+      {
+        "field": "borders",
+        "text": "Above on the outer side is [[biceps-femoris|biceps femoris]]. Above on the inner side are [[semimembranosus|semimembranosus]] and [[semitendinosus|semitendinosus]]. Below are the two heads of [[gastrocnemius|gastrocnemius]], with plantaris.",
+        "source": "Kampitak et al., Korean J Anesthesiol 2019;72(5):486–494",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "From superficial to deep: [[tibial-nerve|tibial nerve]], [[popliteal-vein|popliteal vein]], [[popliteal-artery|popliteal artery]]. The tibial nerve lies lateral to the vessels.",
+        "source": "Greenwood et al., Anat Cell Biol 2021;54(1):10–17",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A Baker's cyst usually lies between the medial head of [[gastrocnemius|gastrocnemius]] and [[semimembranosus|semimembranosus]]. A large or ruptured one can mimic deep vein thrombosis. Aneurysms of the [[popliteal-artery|popliteal artery]] usually cause symptoms by clotting or sending clots down the leg.",
+        "source": "Frush & Noyes, Sports Health 2015;7(4):359–365; Fang et al., Chin Med J 2020;133(1):94–96",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "A Baker's cyst is often firm with the knee straight and soft with it bent (Foucher's sign). A [[popliteal-artery|popliteal artery]] aneurysm or a tumour feels the same in both positions.",
+        "source": "Frush & Noyes, Sports Health 2015;7(4):359–365",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "The [[tibial-nerve|tibial]] and [[common-fibular-nerve|common fibular]] nerves lie superficially, so the deep fascia is opened with care. The fat around the vessels holds two to seven [[popliteal-nodes|lymph nodes]].",
+        "source": "Marone et al., World J Surg Oncol 2007;5:8",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "anterior-cruciate-ligament",
     "type": "ligament",
     "name": "Anterior cruciate ligament",

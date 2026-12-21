@@ -1,6 +1,7 @@
 import {
   areMeshesWithin,
   getMeshesForBase,
+  getPlaceMeshes,
   getReverseRelations,
   getStructureById,
   isMeshInScope,
@@ -18,7 +19,7 @@ import type {
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
-  if (type === 'ligament' || type === 'tendon' || type === 'bursa' || type === 'cartilage') return 'bone';
+  if (type === 'ligament' || type === 'tendon' || type === 'bursa' || type === 'cartilage' || type === 'space') return 'bone';
   return type;
 }
 
@@ -32,12 +33,18 @@ const PARENT_REGION: Partial<Record<CuratedRegionId, CuratedRegionId>> = {
 };
 
 function isShownIn(id: string, region: CuratedRegionId): boolean {
-  const meshes = getStructureById(id)?.meshes ?? [];
+  const rec = getStructureById(id);
+  const meshes = rec ? getPlaceMeshes(rec) : [];
   return meshes.every((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, region)));
 }
 
+function isRecordWithin(id: string, region: CuratedRegionId): boolean {
+  const rec = getStructureById(id);
+  return rec !== null && areMeshesWithin(getPlaceMeshes(rec), region);
+}
+
 function isWithin(ids: string[], region: CuratedRegionId): boolean {
-  return ids.length > 0 && ids.every((id) => areMeshesWithin(getStructureById(id)?.meshes ?? [], region));
+  return ids.length > 0 && ids.every((id) => isRecordWithin(id, region));
 }
 
 export function buildAllQuizQuestions(): QuizQuestion[] {
@@ -838,6 +845,25 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
         'The superior gluteal nerve supplies gluteus medius, gluteus minimus, and TFL; splitting gluteus medius >5 cm above the greater trochanter threatens it, producing a Trendelenburg gait.',
     },
     // Knee clinical
+    {
+      id: 'clin-bakers-cyst',
+      region: 'left-knee',
+      refStructureId: 'popliteal-fossa',
+      sourceField: 'clinical_tests',
+      category: 'bone',
+      prompt: 'What is the most likely cause of the swelling?',
+      vignette:
+        'A 60-year-old with osteoarthritis of the knee has a painless swelling at the inner side of the popliteal fossa. It is firm when the knee is straight and soft when it is bent.',
+      choices: [
+        { id: 'paa', label: 'Popliteal artery aneurysm', sublabel: 'Feels the same in any knee position', correct: false },
+        { id: 'bc', label: "Baker's cyst", sublabel: 'Between gastrocnemius and semimembranosus', correct: true },
+        { id: 'ppb', label: 'Prepatellar bursitis', sublabel: 'In front of the patella', correct: false },
+        { id: 'tum', label: 'Soft tissue tumour', sublabel: 'Feels the same in any knee position', correct: false },
+      ],
+      highlightIds: ['popliteal-fossa', 'semimembranosus', 'gastrocnemius'],
+      explanation:
+        'Straightening the knee squeezes the cyst between the medial head of gastrocnemius and semimembranosus, so it feels firm. Bending the knee softens it. This is Foucher’s sign. An aneurysm or a tumour does not change with knee position.',
+    },
     {
       id: 'clin-prepatellar-bursitis',
       region: 'left-knee',

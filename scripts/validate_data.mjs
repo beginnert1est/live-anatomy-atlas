@@ -96,7 +96,6 @@ const KNEE_SCOPE = [
   { concept: 'iliotibial tract', baseNames: ['Iliotibial tract'], core: false },
   { concept: 'popliteal vein', baseNames: ['Popliteal vein'], core: false },
   { concept: 'tibial nerve', baseNames: ['Tibial nerve'], core: false },
-  { concept: 'popliteal fossa', baseNames: ['Popliteal fossa'], core: false },
   { concept: 'knee joint capsule', baseNames: ['Articular capsule of knee joint'], core: false },
   { concept: 'prepatellar bursae', baseNames: ['Subcutaneous prepatellar bursa', 'Subfascial prepatellar bursa', 'Subtendinous prepatellar bursa'], core: true },
 ];
@@ -130,11 +129,14 @@ for (const rec of records) {
   recordIds.add(rec.id);
 }
 
+// A space such as the popliteal fossa has no mesh: it lights up the parts around and inside it
+const shownMeshes = (rec) => [...(rec.meshes ?? []), ...(rec.borders ?? []), ...(rec.contents ?? [])];
+
 let totalFacts = 0;
 let reviewedFacts = 0;
 
 for (const rec of records) {
-  if (!rec.id || !rec.name || !rec.type || !Array.isArray(rec.meshes) || rec.meshes.length === 0) {
+  if (!rec.id || !rec.name || !rec.type || !Array.isArray(rec.meshes) || shownMeshes(rec).length === 0) {
     errors.push(`Record missing required fields: ${JSON.stringify(rec.id)} (${rec._file})`);
     continue;
   }
@@ -143,7 +145,7 @@ for (const rec of records) {
     errors.push(`Record "${rec.id}" (${rec._file}) has unknown region "${rec.region}"`);
   }
 
-  for (const meshName of rec.meshes) {
+  for (const meshName of [...shownMeshes(rec), ...(rec.view?.focus ?? [])]) {
     if (!exportedBaseNames.has(meshName) && !exportedOriginalNames.has(meshName)) {
       errors.push(`Record "${rec.id}" (${rec._file}) references missing exported mesh "${meshName}"`);
     }

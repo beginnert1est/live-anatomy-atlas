@@ -136,7 +136,7 @@ export const CURATED_REGIONS: Array<{ id: CuratedRegionId; label: string; shortL
   { id: 'back-spine', label: 'Back & spine', shortLabel: 'Back & spine' },
 ];
 
-export type StructureType = 'muscle' | 'nerve' | 'artery' | 'vein' | 'bone' | 'ligament' | 'tendon' | 'bursa' | 'cartilage' | 'lymph' | 'organ';
+export type StructureType = 'muscle' | 'nerve' | 'artery' | 'vein' | 'bone' | 'ligament' | 'tendon' | 'bursa' | 'cartilage' | 'lymph' | 'organ' | 'space';
 
 export type ReviewStatus = 'draft' | 'reviewed';
 
@@ -163,6 +163,8 @@ export interface RelationFact {
 }
 
 export type DetailField =
+  | 'borders'
+  | 'contents'
   | 'origin'
   | 'insertion'
   | 'action'
@@ -196,6 +198,11 @@ export interface AnatomyStructureRecord {
   synonyms?: string[];
   region: CuratedRegionId;
   meshes: string[];
+  /** A space has no parts of its own. It lights up the parts around and inside it, which keep their own records. */
+  borders?: string[];
+  contents?: string[];
+  /** Turn the camera to this side and zoom to these parts, instead of keeping the angle */
+  view?: { from: 'back'; focus: string[] };
   facts: RelationFact[];
   details: DetailFact[];
 }

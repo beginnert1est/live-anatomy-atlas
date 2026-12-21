@@ -10,6 +10,9 @@ describe('search', () => {
     ['MCL', 'Medial collateral ligament of knee'],
     ['LCL', 'Lateral collateral ligament of knee'],
     ['Patella', 'Patella'],
+    ['popliteal fossa', 'Popliteal fossa'],
+    ["Baker's cyst", 'Popliteal fossa'],
+    ['popliteal artery', 'Popliteal artery'],
     ["housemaid's knee", 'Prepatellar bursae'],
     ['anterior cruciate ligment', 'Anterior cruciate ligament'],
   ])('finds %s', (query, label) => {
@@ -20,6 +23,8 @@ describe('search', () => {
     ['ACL', 'Knee'],
     ['Quadriceps tendon', 'Knee'],
     ['Prepatellar bursa', 'Bursa'],
+    ['Popliteal fossa', 'Space'],
+    ['Popliteal fossa', 'Knee'],
     ['Prepatellar bursa', 'Knee'],
     ['Quadriceps tendon', 'Tendon'],
     ['Articular capsule of knee joint', 'Knee'],

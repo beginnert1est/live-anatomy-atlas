@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { ViewScope } from '../types/anatomy';
-import { getScopeForRecord, getStructureById, isMeshInScope, MANIFEST } from './anatomyGraph';
+import {
+  getScopeForRecord,
+  getShownMeshes,
+  getStructureById,
+  getStructureForMesh,
+  isMeshInScope,
+  MANIFEST,
+  resolveHighlights,
+} from './anatomyGraph';
 
 const partsIn = (scope: ViewScope) => MANIFEST.structures.filter((m) => isMeshInScope(m.originalName, scope));
 
@@ -21,5 +29,27 @@ describe('region parts', () => {
     const acl = getStructureById('anterior-cruciate-ligament')!;
     expect(getScopeForRecord(acl, 'right-knee')).toBe('right-knee');
     expect(getScopeForRecord(acl, 'thorax')).toBe('lower-limbs');
+  });
+});
+
+describe('popliteal fossa', () => {
+  const fossa = getStructureById('popliteal-fossa')!;
+
+  it('lights up its contents and borders, all of them shown in Knee', () => {
+    const lit = resolveHighlights('popliteal-fossa', null);
+    expect([...lit.primaryMeshBases]).toEqual(fossa.contents);
+    expect([...lit.relatedMeshBases]).toEqual(fossa.borders);
+    expect(getShownMeshes(fossa).every((base) => isMeshInScope(`${base}.l`, 'left-knee'))).toBe(true);
+    expect(getShownMeshes(fossa).every((base) => isMeshInScope(`${base}.r`, 'right-knee'))).toBe(true);
+  });
+
+  it('leaves its parts to their own records', () => {
+    expect(getStructureForMesh('Popliteal artery.l')?.id).toBe('popliteal-artery');
+    expect(getStructureForMesh('Semimembranosus muscle.l')?.id).toBe('semimembranosus');
+  });
+
+  it('opens in Knee or Lower limb, not in Foot, which its borders reach', () => {
+    expect(getScopeForRecord(fossa, 'right-knee')).toBe('right-knee');
+    expect(getScopeForRecord(fossa, 'left-foot')).not.toBe('left-foot');
   });
 });

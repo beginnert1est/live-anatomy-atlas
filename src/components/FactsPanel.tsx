@@ -17,6 +17,7 @@ import {
   getMatchingAttachmentBases,
   getMeshInfo,
   getReverseRelations,
+  getShownMeshes,
   getStructureById,
   recordMatchesScope,
   stripSide,
@@ -51,6 +52,8 @@ interface FactsPanelProps {
 }
 
 const FIELD_LABELS: Record<DetailField, string> = {
+  borders: 'Borders',
+  contents: 'Contents, superficial to deep',
   origin: 'Origin',
   insertion: 'Insertion',
   action: 'Action',
@@ -152,6 +155,12 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           label: 'Lymph nodes & spleen',
           dotColor: '#5C8D5A',
           items: filteredDirectoryRecords.filter((r) => r.type === 'lymph'),
+        },
+        {
+          key: 'space',
+          label: 'Spaces',
+          dotColor: '#D8CDB8',
+          items: filteredDirectoryRecords.filter((r) => r.type === 'space'),
         },
       ].filter((c) => c.items.length > 0),
     [filteredDirectoryRecords]
@@ -759,8 +768,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
       {/* Meshes grouped into this record */}
       <div className="text-xs text-atlas-muted flex items-center gap-1.5 flex-wrap">
         <Link2 className="w-3.5 h-3.5 shrink-0" />
-        <span>Model parts:</span>
-        {rec.meshes.map((m) => (
+        <span>{rec.type === 'space' ? 'Highlighted parts:' : 'Model parts:'}</span>
+        {getShownMeshes(rec).map((m) => (
           <span key={m} className="rounded bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-atlas-ink">
             {m}
           </span>

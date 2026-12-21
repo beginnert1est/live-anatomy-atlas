@@ -999,7 +999,7 @@ const CameraRigAndPerf: React.FC<{
   scope: ViewScope;
   regionBounds: Partial<Record<ViewScope, RegionBound>>;
   preset: { preset: CameraPreset; seq: number } | null;
-  focusTarget: { center: THREE.Vector3; distance: number; seq: number } | null;
+  focusTarget: { center: THREE.Vector3; distance: number; from: 'back' | null; seq: number } | null;
   slice: ActiveSlice | null;
   sliceExtent: SliceExtent | null;
   initialCamera: CameraSnapshot | null;
@@ -1359,8 +1359,10 @@ const CameraRigAndPerf: React.FC<{
     const dir = new THREE.Vector3();
     if (ctrl) dir.subVectors(camera.position, ctrl.target);
     if (dir.lengthSq() < 0.0001) dir.set(0.08, 0.05, 1);
+    if (focusTarget.from === 'back') dir.set(0.04, 0.05, -1);
     dir.normalize();
-    swings.current = false;
+    // Turning to another side goes round the body, not through it
+    swings.current = focusTarget.from !== null;
     const nextPos = focusTarget.center.clone().addScaledVector(dir, focusTarget.distance);
 
     if (prefersReducedMotion()) {
@@ -1917,7 +1919,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       const rec = getStructureById(selectedStructureId);
       if (!rec) return null;
       label = rec.name;
-      rec.meshes.forEach((m) => targetBases.add(m));
+      (rec.view?.focus ?? rec.meshes).forEach((m) => targetBases.add(m));
       if (rec.type === 'muscle') {
         const nerves = getForwardRelations(rec.id, 'innervated_by');
         if (nerves.length > 0) {
@@ -1963,8 +1965,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
 
   const focusTarget = useMemo(() => {
     if (!focusRequest || allEntries.length === 0) return null;
-    const bases = new Set<string>(focusRequest.bases);
-    if (focusRequest.bases) {
+    const view = getStructureById(focusRequest.structureId)?.view;
+    const bases = new Set<string>(view?.focus ?? focusRequest.bases);
+    if (view || focusRequest.bases) {
       // The request says exactly which parts to frame
     } else if (focusRequest.structureId) {
       const rec = getStructureById(focusRequest.structureId);
@@ -1988,7 +1991,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     box.getSize(size);
     const maxDim = Math.max(size.x, size.y, size.z, 0.16);
     const distance = Math.max(0.82, maxDim * 2.65);
-    return { center, distance, seq: focusRequest.seq };
+    return { center, distance, from: view?.from ?? null, seq: focusRequest.seq };
   }, [focusRequest, allEntries, scope]);
 
   // Opening a structure from search or a link brings the cut to it, so it is never in the removed half
@@ -1998,7 +2001,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     slicedFocus.current = focusRequest;
     // A structure can be several parts: aim for the one its name mentions first, so the plane meets it
     const record = focusRequest.structureId ? getStructureById(focusRequest.structureId) : null;
-    const bases = new Set(focusRequest.bases ?? record?.meshes ?? [stripSide(focusRequest.rawMeshName ?? '')]);
+    const bases = new Set(record?.view?.focus ?? focusRequest.bases ?? record?.meshes ?? [stripSide(focusRequest.rawMeshName ?? '')]);
     const parts = findEntriesToFrame(allEntries, bases, scope);
     const name = record?.name.toLowerCase() ?? '';
     const mention = (e: MeshEntry) => name.indexOf(e.baseName.toLowerCase());

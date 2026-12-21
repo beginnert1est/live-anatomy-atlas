@@ -34,6 +34,7 @@ import {
   getMeshInfo,
   getSelectionLabel,
   getSelectionMeshes,
+  getShownMeshes,
   getStructureById,
   getStructureForMesh,
   getScopeForRecord,
@@ -403,6 +404,11 @@ export default function App() {
           getMeshesForBase(base).some((name) => getMeshInfo(name)?.layer === 'cartilage')
         );
         const targetLayer = isCartilage ? 'cartilage' : layerMap[rec.type];
+        if (rec.type === 'space') {
+          const layers = getShownMeshes(rec).flatMap(getMeshesForBase).map((name) => getMeshInfo(name)?.layer);
+          setVisibleLayers((prev) => layers.reduce((all, l) => (l ? { ...all, [l]: true } : all), prev));
+        }
+        if (rec.view) setActiveViewPreset(rec.view.from);
         if (targetLayer) {
           setVisibleLayers((prev) => (prev[targetLayer] ? prev : { ...prev, [targetLayer]: true }));
         }
@@ -419,6 +425,13 @@ export default function App() {
     },
     [scope, moveToScope]
   );
+
+  // A plain link to a space opens like a search for it: seen from its side, with its layers on
+  useEffect(() => {
+    if (initialUrlState.camera || initialUrlState.slice) return;
+    if (selectedStructureId && getStructureById(selectedStructureId)?.view) selectStructureById(selectedStructureId);
+    // Only for the link the app opened with
+  }, []);
 
   const handleSubmitQuizAnswer = useCallback(
     (correct: boolean, submittedLabel: string, wrongMeshBase: string | null = null) => {
@@ -743,6 +756,7 @@ export default function App() {
         meshes.forEach((name) => next.delete(name));
         return next;
       });
+      if (record?.view) setActiveViewPreset(record.view.from);
       setFocusRequest((prev) => ({
         structureId: record?.id ?? null,
         rawMeshName: null,

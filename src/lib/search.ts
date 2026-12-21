@@ -9,6 +9,7 @@ import {
   areMeshesWithin,
   getMeshesForBase,
   getMeshInfo,
+  getPlaceMeshes,
   getSelectionMeshes,
   getStructureForMesh,
   isMeshInScope,
@@ -142,11 +143,11 @@ function buildIndex(): IndexEntry[] {
   for (const rec of STRUCTURE_RECORDS) {
     const item: SelectedItem = { kind: 'structure', id: rec.id };
     const meshes = getSelectionMeshes(item);
-    const layer = meshes.length > 0 ? getMeshInfo(meshes[0])?.layer ?? null : null;
-    const region = getLabelRegion(meshes, rec.region);
+    const layer = meshes.length > 0 && rec.type !== 'space' ? getMeshInfo(meshes[0])?.layer ?? null : null;
+    const region = getLabelRegion(getPlaceMeshes(rec).flatMap(getMeshesForBase), rec.region);
     // The brain and cord are filed as nerves in the source data
     const isNerve = rec.type === 'nerve' && /nerve/i.test(rec.name);
-    const kind = isNerve ? 'Nerve' : rec.type === 'tendon' ? 'Tendon' : rec.type === 'bursa' ? 'Bursa' : layer ? KIND[layer] : '';
+    const kind = isNerve ? 'Nerve' : rec.type === 'tendon' ? 'Tendon' : rec.type === 'bursa' ? 'Bursa' : rec.type === 'space' ? 'Space' : layer ? KIND[layer] : '';
     index.push({
       result: {
         key: `record-${rec.id}`,

@@ -62,10 +62,20 @@ export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
   ...(brainSpineRaw as AnatomyStructureRecord[]),
 ];
 
+/** Every part a record lights up. For a space these belong to other records. */
+export function getShownMeshes(rec: AnatomyStructureRecord): string[] {
+  return [...rec.meshes, ...(rec.borders ?? []), ...(rec.contents ?? [])];
+}
+
+/** The parts that say where a record is: a space's borders run far beyond it. */
+export function getPlaceMeshes(rec: AnatomyStructureRecord): string[] {
+  return rec.view?.focus ?? rec.meshes;
+}
+
 export function recordMatchesScope(rec: AnatomyStructureRecord, scope: ViewScope): boolean {
   if (scope === 'whole-body') return true;
   if (rec.region === scope) return true;
-  return rec.meshes.some(
+  return getPlaceMeshes(rec).some(
     (base) =>
       isMeshInScope(base, scope) ||
       isMeshInScope(`${base}.l`, scope) ||
@@ -151,7 +161,7 @@ export function getScopeForRecord(rec: AnatomyStructureRecord, current: ViewScop
   if (current === 'whole-body') return current;
   if (
     getLimbView(current) &&
-    rec.meshes.some((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, current)))
+    getPlaceMeshes(rec).some((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, current)))
   ) {
     return current;
   }
@@ -210,8 +220,8 @@ export function getSelectionLabel(item: SelectedItem): string {
 
 /** Every mesh belonging to a selected item, on both sides. */
 export function getSelectionMeshes(item: SelectedItem): string[] {
-  const bases =
-    item.kind === 'structure' ? getStructureById(item.id)?.meshes ?? [] : [stripSide(item.name)];
+  const rec = item.kind === 'structure' ? getStructureById(item.id) : null;
+  const bases = item.kind === 'mesh' ? [stripSide(item.name)] : rec ? getShownMeshes(rec) : [];
   return bases.flatMap(getMeshesForBase);
 }
 
@@ -274,6 +284,9 @@ export function resolveHighlights(
         primaryMeshBases.add(m);
         if (rec.type === 'nerve') xrayNerveMeshBases.add(m);
       }
+
+      for (const m of rec.contents ?? []) primaryMeshBases.add(m);
+      for (const m of rec.borders ?? []) relatedMeshBases.add(m);
 
       if (rec.type === 'muscle') {
         for (const { targetRecord } of getForwardRelations(rec.id, 'innervated_by')) {
