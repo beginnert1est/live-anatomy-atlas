@@ -35,6 +35,9 @@ BUILT_REGIONS = {
     "Right hepatic artery": ["abdomen-pelvis"],
     "Left hepatic artery": ["abdomen-pelvis"],
     "Cystic artery": ["abdomen-pelvis"],
+    "Right gastro-omental artery": ["abdomen-pelvis"],
+    "Right gastro-omental nodes": ["abdomen-pelvis"],  # moved, not built
+    "Left gastro-omental vein": ["abdomen-pelvis"],  # moved, not built
     "Caecum": ["abdomen-pelvis"],
     "Ileum": ["abdomen-pelvis"],
     "Rectum": ["abdomen-pelvis", "pelvis-perineum"],

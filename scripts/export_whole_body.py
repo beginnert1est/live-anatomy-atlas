@@ -31,6 +31,7 @@ from mathutils import Vector
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import abdomen
 import ankle
 import bursae_and_sheaths
 import chest
@@ -502,6 +503,7 @@ def main():
     chest.correct()
     diaphragm.correct()
     hand_and_foot_muscles.add()
+    abdomen.correct(body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

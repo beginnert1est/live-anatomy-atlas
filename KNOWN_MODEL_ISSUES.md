@@ -28,8 +28,13 @@ These are off too:
 
 ## Overlapping
 
-- **Psoas major:** parts that should lie in front of it or beside it run into it: the testicular arteries by up to 16 mm, the sigmoid colon 15 mm, the caecum 13 mm, the external iliac arteries 10 mm, the appendix 10 mm, the ureters 8 mm and the right kidney 8 mm.
-- **Other overlaps:** many neighbouring parts overlap by a few millimetres. We have not measured every pair of parts, so there may be larger overlaps that are not listed here.
+We checked every pair of parts against each other. Many neighbours overlap by a few millimetres. These are the largest overlaps left:
+
+- **Thigh and knee:** the superior medial genicular artery runs up to 16 mm inside vastus medialis, and the deep femoral vein 10 mm. The posterior femoral cutaneous nerve is 15 mm inside gluteus maximus, the sciatic nerve 11 mm inside biceps femoris, and the genicular veins 10 mm inside gastrocnemius. The ends of plantaris and psoas major run 10 mm into the femur.
+- **Arm and forearm:** the medial antebrachial cutaneous nerve runs 11 mm inside biceps, and the ulnar artery and veins 8 to 9 mm inside flexor digitorum profundus.
+- **Leg and foot:** the anterior tibial vessels run 9 mm inside tibialis anterior, and branches of the fibular artery 8 mm inside the calcaneus.
+- **Chest:** the pericardium cuts up to 6 mm into the left main bronchus.
+- **Abdomen:** the splenic vein runs 8 mm inside the stomach. The loops of the small bowel run up to 7 mm into parts around them, such as the colon, the appendix and the greater omentum.
 
 ## Missing
 
