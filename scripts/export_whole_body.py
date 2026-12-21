@@ -50,6 +50,7 @@ import quadriceps_tendon
 import limbs
 import split_outer
 import stomach
+import mediastinum
 import thorax
 import thigh
 
@@ -512,6 +513,7 @@ def main():
     limbs.correct(lul_by_layer, body_by_layer)
     thorax.correct(body_by_layer)
     stomach.correct(body_by_layer)
+    mediastinum.correct(body_by_layer)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}
