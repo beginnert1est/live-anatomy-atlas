@@ -23,8 +23,7 @@ These are off too:
 
 - **Lymphatic and bile ducts:** the thoracic duct, right lymphatic duct and bile ducts are narrower than published averages, like other vessels here. The two lymphatic ducts are about half as wide.
 - **Patellar ligament:** a little thin at its lower end. The patella sits low in this model, so the free part of the ligament is also shorter than usual.
-- **Third molars:** all four are smaller than average, because the jaws are short.
-- **Adenoid:** only 8 mm wide, because the nasopharynx is narrow and very simplified.
+- **Third molars:** all four are smaller than average, because the jaws are short. The bone behind the upper ones is thinner than published averages, because the medial pterygoid is in the way.
 - **Small bowel:** drawn 1.9 m long, shorter than the 3 m or so in life [3].
 - **Finger and thumb pulleys:** the thinnest are drawn thicker than published, so that they can be seen.
 
@@ -34,16 +33,18 @@ These are off too:
 - **Vagus and recurrent laryngeal nerves:** on the left, both lie up to 5.5 mm inside the lung, which has no groove for the aortic arch. The left recurrent nerve also presses about 1 mm into the arch and the trachea.
 - **Median nerve:** lies up to 4 mm inside the ulnar bursa in places.
 - **Lingual nerve:** lies up to 3 mm inside the medial pterygoid.
-- **Third molars:** the jaws have no sockets for them, and the upper roots reach up to 2.4 mm into the palatine bone.
+- **Third molar sockets:** the bone around the roots is under 0.5 mm thick in a few spots. The bone we added overlaps the medial pterygoid, buccinator, mylohyoid, submandibular gland and a vein by up to about 1 mm.
+- **Auditory tube:** stops a few millimetres short of the nasopharynx.
 - **Pericardium:** overlaps the lungs, thymus, oesophagus and diaphragm slightly, as the heart does.
 
 ## Estimated
 
 These are our estimate, not a measurement:
 
-- The thickness of the vocal cords, false vocal cords, ulnar bursa and cruciate pulleys
+- The thickness of the vocal cords, false vocal cords, vestibular ligaments, cricopharyngeal ligament, ulnar bursa and cruciate pulleys
 - The size of the olecranon, teres major, subcutaneous trochanteric and triceps bursae
 - The shape of the anterior tricuspid leaflet, and the number of cords on it and on the anterior mitral leaflet
+- The width of the adenoid, and the shape of the bone added around the third molars
 - The border between the jejunum and ileum
 - The course of the recurrent laryngeal nerve branches over the cartilage
 - Where the tendon starts in supraspinatus, subscapularis, teres minor and gluteus minimus
@@ -54,7 +55,7 @@ These are our estimate, not a measurement:
 - **Superior and inferior fibular retinacula:** left out, because the original ones do not reach the bones they should.
 - **Tendon sheaths of the toes**
 - **Palmar aponeurosis, outer parts:** only the central part is shown, and its slips to the fingers are ragged.
-- **Small parts of the throat and neck:** the vestibular ligaments, the true cricopharyngeal ligament, and the trunks that form the right lymphatic duct.
+- **Trunks that form the right lymphatic duct**
 
 ## Tendons shown as muscle
 

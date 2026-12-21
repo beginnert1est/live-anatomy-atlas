@@ -3,6 +3,9 @@ Corrects parts that Z-Anatomy has in the wrong shape or place. Used by export_wh
 
 - The chewing muscles were thin sheets. They are thickened until they reach the bones, nerves and vessels around them.
 - The maxillary sinus was a small hollow in thick bone. It now fills the bone behind walls of about 3 mm.
+- The jaws had no sockets for the third molars, whose shapes are in measured_parts.json. The maxilla also ended before
+  them, so it gains a tuberosity, and the palatine bone gives way to it. The mandible gains bone over the roots.
+- The nasopharynx was a slot 7 mm wide. It now has its published width, with a recess on each side.
 - The flexor retinaculum lay over the end of the radius. It is now a sheet between the carpal bones it attaches to.
 - Palmaris longus ran under the flexor retinaculum. It now runs over it and ends there, where the palmar aponeurosis
   starts (see palm.py).
@@ -23,6 +26,8 @@ from mathutils.bvhtree import BVHTree
 
 SHAPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrected_shapes.json")
 SINUS = "Maxillary sinus"
+SOCKETS = "Third molar sockets"
+NASOPHARYNX = "Nasopharynx"
 SIDES = ((".l", 1), (".r", -1))
 
 # Parts that Z-Anatomy has under the wrong name
@@ -145,37 +150,84 @@ def _mark_tendon(obj, mirror, distance, threshold, ratio):
     obj["keepDetail"] = True
 
 
-def _hollow_maxilla(obj, shape, mirror):
-    cavity = bpy.data.objects.new(SINUS, _shape_mesh(SINUS, shape, Matrix.Diagonal((mirror, 1, 1, 1))))
-    bpy.context.scene.collection.objects.link(cavity)
-    # Simplify first, as the exporter would, so that it does not spoil the thin walls
-    simplify = obj.modifiers.new("Simplify", "DECIMATE")
-    simplify.ratio = BODY_REST[1]
-    simplify.use_collapse_triangulate = True
-    hollow = obj.modifiers.new("Hollow", "BOOLEAN")
-    hollow.operation = "DIFFERENCE"
-    hollow.solver = "EXACT"
-    hollow.object = cavity
+def _carve(obj, steps, simplify):
+    """Add solids to a bone, or cut them out of it. Steps are (UNION or DIFFERENCE, shape, 1 or -1 to mirror it)."""
+    obj.data.validate()  # the original mandible has duplicate faces
+    if simplify:
+        # First, as the exporter would, so that it does not spoil the thin walls
+        modifier = obj.modifiers.new("Simplify", "DECIMATE")
+        modifier.ratio = BODY_REST[1]
+        modifier.use_collapse_triangulate = True
+    solids = []
+    for operation, shape, mirror in steps:
+        solid = bpy.data.objects.new("Solid", _shape_mesh("Solid", shape, Matrix.Diagonal((mirror, 1, 1, 1))))
+        bpy.context.scene.collection.objects.link(solid)
+        solids.append(solid)
+        modifier = obj.modifiers.new("Carve", "BOOLEAN")
+        modifier.operation = operation
+        modifier.solver = "EXACT"
+        modifier.object = solid
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
     mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(depsgraph), depsgraph=depsgraph)
     obj.modifiers.clear()
     obj.data = mesh
     obj["keepDetail"] = True
-    bpy.data.objects.remove(cavity)
+    for solid in solids:
+        bpy.data.objects.remove(solid)
+
+
+def _drop_chips(obj):
+    """Keep only the largest piece of a bone, without the splinters that a cut leaves."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    left, pieces = set(bm.verts), []
+    while left:
+        piece, edge = set(), [left.pop()]
+        while edge:
+            v = edge.pop()
+            piece.add(v)
+            for e in v.link_edges:
+                other = e.other_vert(v)
+                if other in left:
+                    left.remove(other)
+                    edge.append(other)
+        pieces.append(piece)
+    pieces.sort(key=len)
+    bmesh.ops.delete(bm, geom=[v for piece in pieces[:-1] for v in piece], context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def _carve_jaws(sinus, sockets):
+    upper, lower, palatine = sockets["Maxilla"], sockets["Mandible"], sockets["Palatine bone"]
+    for side, mirror in SIDES:
+        steps = [("DIFFERENCE", sinus, mirror), ("UNION", upper["add"], mirror), ("DIFFERENCE", upper["cut"], mirror)]
+        _carve(bpy.data.objects["Maxilla" + side], steps, simplify=True)
+        bone = bpy.data.objects["Palatine bone" + side]
+        steps = [("DIFFERENCE", palatine["cut"], mirror), ("DIFFERENCE", upper["cut"], mirror)]
+        _carve(bone, steps, simplify=len(bone.data.polygons) > BODY_REST[0])
+        _drop_chips(bone)
+    steps = [
+        (operation, lower[part], mirror)
+        for _, mirror in SIDES
+        for operation, part in (("UNION", "add"), ("DIFFERENCE", "cut"))
+    ]
+    _carve(bpy.data.objects["Mandible"], steps, simplify=True)
 
 
 def correct():
     """Correct the parts in place, on both sides."""
     with open(SHAPES, encoding="utf-8") as f:
         shapes = json.load(f)
-    sinus = shapes.pop(SINUS)
+    _carve_jaws(shapes.pop(SINUS), shapes.pop(SOCKETS))
+    lining = bpy.data.objects[NASOPHARYNX]
+    _replace_mesh(lining, _shape_mesh(NASOPHARYNX, shapes.pop(NASOPHARYNX), lining.matrix_world.inverted()))
     for side, mirror in SIDES:
         for name, shape in shapes.items():
             obj = bpy.data.objects[name + side]
             to_local = obj.matrix_world.inverted() @ Matrix.Diagonal((mirror, 1, 1, 1))
             _replace_mesh(obj, _shape_mesh(name + side, shape, to_local))
-        _hollow_maxilla(bpy.data.objects["Maxilla" + side], sinus, mirror)
         for name, distance in TENDONS.items():
             in_upper_limb = side == ".l" and name in ("Supraspinatus muscle", "Subscapularis muscle", "Teres minor muscle")
             simplify = UPPER_LIMB_LEFT if in_upper_limb else BODY_REST

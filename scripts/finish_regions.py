@@ -42,6 +42,8 @@ BUILT_REGIONS = {
     "Anterior leaflet of right atrioventricular valve": ["thorax"],
     "Right lymphatic duct": ["head-neck"],
     "Vestibular fold": ["head-neck"],
+    "Vestibular ligament": ["head-neck"],
+    "Cricopharyngeal ligament": ["head-neck"],
     "Upper third molar tooth": ["head-neck"],
     "Lower third molar tooth": ["head-neck"],
     "Anterior branch of recurrent laryngeal nerve": ["head-neck"],

@@ -3849,6 +3849,69 @@
     ]
   },
   {
+    "id": "vestibular-ligament",
+    "type": "ligament",
+    "name": "Vestibular ligament",
+    "latinName": "Ligamentum vestibulare",
+    "synonyms": [
+      "ventricular ligament",
+      "false vocal ligament",
+      "ligament of the false vocal cord"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Vestibular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A narrow band inside each [[vestibular-folds|false vocal cord]], from the angle of the thyroid cartilage just below the epiglottis to the front and outer side of the arytenoid cartilage, a little above the vocal process.",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Its lower border is the upper edge of the opening of the laryngeal ventricle, above the [[vocal-folds|vocal cords]].",
+        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cricopharyngeal-ligament",
+    "type": "ligament",
+    "name": "Cricopharyngeal ligament",
+    "latinName": "Ligamentum cricopharyngeum",
+    "synonyms": [
+      "corniculopharyngeal ligament",
+      "ligamentum corniculopharyngeum"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Cricopharyngeal ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A thin Y-shaped band. An arm runs down from each corniculate cartilage, and the two join behind the arytenoid muscle. One band then goes down in the midline to the back of the [[thyroid-cricoid-cartilage|cricoid cartilage]] and the lining of the pharynx.",
+        "source": "Morris' Human Anatomy, p. 1320",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Naming differs between books. Some call the two arms the corniculopharyngeal ligaments and only the midline band the cricopharyngeal ligament. The atlas shows them as one part.",
+        "source": "Morris' Human Anatomy, p. 1320",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
     "id": "vestibular-folds",
     "type": "organ",
     "name": "False vocal cords",
