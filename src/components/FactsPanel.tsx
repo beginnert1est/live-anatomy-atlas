@@ -75,7 +75,15 @@ const FIELD_LABELS: Record<DetailField, string> = {
 };
 
 /** Parts that are not in Z-Anatomy. See KNOWN_MODEL_ISSUES.md. */
-const BUILT_FOR_ATLAS = new Set(['Vocal fold', 'Vocal ligament', 'Pharyngeal tonsil (adenoid)']);
+const BUILT_FOR_ATLAS = new Set(['Vocal fold', 'Vocal ligament', 'Pharyngeal tonsil (adenoid)', 'Subcutaneous olecranon bursa']);
+
+/** Parts that Z-Anatomy has in the wrong place. See KNOWN_MODEL_ISSUES.md. */
+const MOVED_FOR_ATLAS = new Set([
+  'Deep infrapatellar bursa',
+  'Subcutaneous trochanteric bursa',
+  'Subtendinous bursa of teres major muscle',
+  'Subtendinous bursa of triceps brachii muscle',
+]);
 
 const REGION_LABELS = new Map(CURATED_REGIONS.map((r) => [r.id, r.label]));
 
@@ -401,7 +409,9 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 text-xs text-atlas-muted leading-relaxed">
           {BUILT_FOR_ATLAS.has(displayName)
             ? 'We built this structure for the atlas, because Z-Anatomy does not have it. It is fitted to the parts around it and has not been checked by an anatomist.'
-            : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
+            : MOVED_FOR_ATLAS.has(displayName)
+              ? 'We changed the shape and position of this structure, because Z-Anatomy has it in the wrong place. It is fitted to the parts around it and has not been checked by an anatomist.'
+              : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
           Detailed surgical revision notes are curated for the{' '}
           <strong className="text-atlas-ink">{STRUCTURE_RECORDS.length}</strong> highest-yield MRCS structures across all 5 body regions.
         </div>

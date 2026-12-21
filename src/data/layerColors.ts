@@ -18,12 +18,17 @@ export const BURSA_COLOR = '#E0A07A';
 
 export const isBursa = (name: string) => /\bbursae?\b/i.test(name);
 
+/** Every tendon sheath gets this colour. The sheaths hide the tendons in them, so it has to stand out from tendon. */
+export const SHEATH_COLOR = '#A99BD1';
+
+export const isSheath = (name: string) => /\bsheaths?\b/i.test(name);
+
 /** Every tendon gets this colour, whether it is part of a muscle or a part of its own. */
 export const TENDON_COLOR = '#E3BBAF';
 
 /** Parts that are tendon all through. Tendon that belongs to a muscle is marked in the model file instead. */
 export const isTendon = (name: string) =>
-  /\btendon\b|\btendinous (ring|arch)\b|^Iliotibial tract$/i.test(name);
+  !isSheath(name) && /\btendon\b|\btendinous (ring|arch)\b|^Iliotibial tract$/i.test(name);
 
 export const dotColor = (layer: LayerId, name: string) =>
-  isBursa(name) ? BURSA_COLOR : isTendon(name) ? TENDON_COLOR : LAYER_COLORS[layer];
+  isBursa(name) ? BURSA_COLOR : isSheath(name) ? SHEATH_COLOR : isTendon(name) ? TENDON_COLOR : LAYER_COLORS[layer];

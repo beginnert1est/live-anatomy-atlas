@@ -31,6 +31,7 @@ from mathutils import Vector
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bursae_and_sheaths
 import finish_regions
 import larynx_and_adenoid
 import patellar_ligament
@@ -97,21 +98,17 @@ KEPT_COVERINGS = {
     "Lateral patellar retinaculum",
     "Inguinal ligament",
     "Plantar aponeurosis",
-    "Subcutaneous prepatellar bursa",
-    "Subfascial prepatellar bursa",
-    "Subtendinous prepatellar bursa",
 }
 
-# Misspelled in the source file
-RENAMED = {"Subfacial prepatellar bursa": "Subfascial prepatellar bursa"}
+# Every bursa and tendon sheath is kept too, also with the ligaments. "Bursae of head.j" and the like are labels.
+BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)
+# Except this one: it would hide the nerves and arteries of the palm (see KNOWN_MODEL_ISSUES.md)
+LEFT_OUT_SHEATHS = {"Common flexor tendon sheath"}
 
 # Lower limb parts the Z-Anatomy inventory read by tag_regions.py lacks, or lists under another name
 UNLISTED_LOWER_LIMB = {
     patellar_ligament.NAME,
     quadriceps_tendon.NAME,
-    "Subcutaneous prepatellar bursa",
-    "Subfascial prepatellar bursa",
-    "Subtendinous prepatellar bursa",
 }
 
 # A muscle, despite the "fascia" in its name
@@ -230,7 +227,9 @@ def classify_layer(obj, cols):
         return "ligaments"
     if sys_col.startswith("4: Muscular"):
         base = strip_side_suffix(name)
-        if base in KEPT_COVERINGS:
+        if base in LEFT_OUT_SHEATHS:
+            return None
+        if base in KEPT_COVERINGS or BURSA_OR_SHEATH.search(base):
             return "ligaments"
         if base in KEPT_MUSCLES:
             return "muscles"
@@ -403,7 +402,7 @@ def main():
     os.makedirs(OUT_BODY_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
 
-    for old, new in RENAMED.items():
+    for old, new in bursae_and_sheaths.RENAMED.items():
         for side in (".l", ".r"):
             bpy.data.objects[old + side].name = new + side
 
@@ -480,6 +479,8 @@ def main():
     body_by_layer["ligaments"] += quadriceps_tendon.separate_tendons()
     for layer, objs in larynx_and_adenoid.build(bpy.context.evaluated_depsgraph_get()).items():
         body_by_layer[layer] += objs
+    for obj in bursae_and_sheaths.correct(bpy.context.evaluated_depsgraph_get()):
+        (lul_by_layer if obj.name.endswith(".l") else body_by_layer)["ligaments"].append(obj)
 
     if only:
         lul_by_layer = {k: (v if k in only else []) for k, v in lul_by_layer.items()}

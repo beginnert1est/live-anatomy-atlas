@@ -14,6 +14,10 @@ describe('search', () => {
     ["Baker's cyst", 'Popliteal fossa'],
     ['popliteal artery', 'Popliteal artery'],
     ["housemaid's knee", 'Prepatellar bursae'],
+    ["de Quervain's", 'First extensor compartment'],
+    ["student's elbow", 'Olecranon bursa'],
+    ['trochanteric bursitis', 'Trochanteric bursae'],
+    ['radial bursa', 'Radial bursa'],
     ['anterior cruciate ligment', 'Anterior cruciate ligament'],
   ])('finds %s', (query, label) => {
     expect(top(query)?.label).toBe(label);

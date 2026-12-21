@@ -32,6 +32,16 @@ const RIBS = ['Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'
   (n) => `${n} rib`
 );
 
+const TROCHANTERIC_BURSAE = [
+  'Trochanteric bursa of gluteus maximus muscle', 'Trochanteric bursa of gluteus medius muscle',
+  'Trochanteric bursa of gluteus minimus muscle', 'Subcutaneous trochanteric bursa',
+];
+const EXTENSOR_SHEATHS = [
+  'Tendon sheath of abductor pollicis longus and extensor pollicis brevis', 'Tendon sheath of extensor carpi radialis longus and brevis',
+  'Tendon sheath of extensor pollicis longus', 'Tendon sheath of extensor digitorum and extensor indicis',
+  'Tendon sheath of extensor digiti minimi', 'Tendon sheath of extensor carpi ulnaris',
+];
+
 export const SEARCH_TERMS: SearchTerm[] = [
   // Head and neck
   {
@@ -151,7 +161,39 @@ export const SEARCH_TERMS: SearchTerm[] = [
     note: 'Its contents: biceps tendon, brachial artery and median nerve',
   },
   { label: 'Funny bone', terms: [], records: ['ulnar-nerve'], focus: ['Articular capsule of elbow joint'], note: 'Ulnar nerve at the elbow' },
+  { label: 'Subacromial bursa', terms: ['subacromial bursitis', 'shoulder bursitis', 'subacromial-subdeltoid bursa'], meshes: ['Subacromial bursa', 'Subdeltoid bursa'], note: 'Shown with the subdeltoid bursa' },
+  { label: 'Olecranon bursa', terms: ['olecranon bursitis', "student's elbow", 'elbow bursa', 'elbow bursitis'], meshes: ['Subcutaneous olecranon bursa'], note: 'Subcutaneous olecranon bursa, built for this atlas' },
+  {
+    label: 'First extensor compartment',
+    terms: ["de Quervain's tenosynovitis", "de Quervain's", 'de Quervain'],
+    meshes: ['Tendon sheath of abductor pollicis longus and extensor pollicis brevis'],
+    note: 'Sheath of abductor pollicis longus and extensor pollicis brevis',
+  },
+  { label: 'Extensor tendon sheaths of wrist', terms: ['extensor compartments', 'dorsal compartments of wrist'], meshes: EXTENSOR_SHEATHS, note: 'All six compartments' },
+  { label: 'Radial bursa', terms: [], meshes: ['Tendon sheath of flexor pollicis longus'], note: 'Tendon sheath of flexor pollicis longus' },
+  {
+    label: 'Flexor tendon sheaths of hand',
+    terms: ['flexor sheath', 'flexor tenosynovitis', 'flexor sheath infection'],
+    meshes: ['Tendon sheath of flexor pollicis longus', 'Synovial sheaths of digits of hand'],
+    note: 'Radial bursa and digital sheaths of the middle three fingers; the ulnar bursa is not in the model',
+  },
+  { label: 'Finger pulleys', terms: ['flexor pulleys', 'cruciate pulleys', 'cruciform pulleys'], meshes: ['Cruciform part of fibrous sheath of digit of hand'], note: 'Some of the cruciate pulleys only; the annular ones are not in the model' },
+  { label: 'Biceps tendon sheath', terms: ['bicipital groove sheath'], meshes: ['Intertubercular tendon sheath'], note: 'Intertubercular tendon sheath' },
   // Lower limb
+  { label: 'Trochanteric bursae', terms: ['trochanteric bursa', 'trochanteric bursitis', 'hip bursitis', 'greater trochanteric pain syndrome'], meshes: TROCHANTERIC_BURSAE, note: 'All four' },
+  { label: 'Iliopsoas bursa', terms: ['iliopsoas bursitis'], meshes: ['Iliopectineal bursa'], note: 'Iliopectineal bursa' },
+  { label: 'Ischial bursa', terms: ['ischial bursitis', "weaver's bottom", 'ischiogluteal bursa'], meshes: ['Sciatic bursa of gluteus maximus muscle'], note: 'Sciatic bursa of gluteus maximus' },
+  { label: 'Pes anserine bursa', terms: ['pes anserinus bursa', 'pes anserine bursitis', 'anserine bursitis'], meshes: ['Anserine bursa'], note: 'Anserine bursa' },
+  { label: 'Infrapatellar bursae', terms: ['infrapatellar bursitis', "clergyman's knee"], meshes: ['Subcutaneous infrapatellar bursa', 'Deep infrapatellar bursa'], note: 'Subcutaneous and deep' },
+  { label: 'Suprapatellar pouch', terms: ['suprapatellar recess'], meshes: ['Suprapatellar bursa'], note: 'Suprapatellar bursa' },
+  { label: 'Retrocalcaneal bursa', terms: ['retrocalcaneal bursitis', 'heel bursitis', 'Achilles bursa'], meshes: ['Subtendinous calcaneal bursa'], note: 'Subtendinous calcaneal bursa' },
+  {
+    label: 'Tarsal tunnel',
+    terms: ['tarsal tunnel syndrome'],
+    meshes: ['Flexor retinaculum of ankle', 'Tendon sheath of tibialis posterior muscle', 'Tendon sheath of flexor digitorum longus', 'Tendon sheath of flexor hallucis longus'],
+    note: 'Flexor retinaculum and the three tendon sheaths under it',
+  },
+  { label: 'Peroneal tendon sheath', terms: ['peroneal tendons', 'fibular tendon sheath'], meshes: ['Common tendon sheath of fibularis muscles'], note: 'Common tendon sheath of fibularis muscles' },
   {
     label: 'Knee joint',
     terms: ['knee'],

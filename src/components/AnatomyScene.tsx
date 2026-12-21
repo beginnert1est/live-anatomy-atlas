@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber';
-import { BURSA_COLOR, isBursa, isTendon, TENDON_COLOR } from '../data/layerColors';
+import { BURSA_COLOR, isBursa, isSheath, isTendon, SHEATH_COLOR, TENDON_COLOR } from '../data/layerColors';
 import { Html, OrbitControls, useGLTF } from '@react-three/drei';
 import {
   ArrowDown,
@@ -125,12 +125,12 @@ interface OverlaySpec {
   renderOrder: number;
 }
 
-/** Bursae and tendons have a colour of their own, whichever layer they sit in. */
-type Tint = LayerId | 'bursae' | 'tendons';
-const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'tendons'];
+/** Bursae, tendon sheaths and tendons have a colour of their own, whichever layer they sit in. */
+type Tint = LayerId | 'bursae' | 'sheaths' | 'tendons';
+const ALL_TINTS: Tint[] = [...ALL_LAYERS, 'bursae', 'sheaths', 'tendons'];
 
 const tintOf = (layer: LayerId, baseName: string): Tint =>
-  isBursa(baseName) ? 'bursae' : isTendon(baseName) ? 'tendons' : layer;
+  isBursa(baseName) ? 'bursae' : isSheath(baseName) ? 'sheaths' : isTendon(baseName) ? 'tendons' : layer;
 
 const BASE_COLORS: Record<Tint, string> = {
   bones: '#DDD2BC',
@@ -143,6 +143,7 @@ const BASE_COLORS: Record<Tint, string> = {
   lymphatics: '#5C8D5A',
   organs: '#A77266',
   bursae: BURSA_COLOR,
+  sheaths: SHEATH_COLOR,
   tendons: TENDON_COLOR,
 };
 
@@ -157,6 +158,7 @@ const HIGHLIGHT_COLORS: Record<Tint, string> = {
   lymphatics: '#439640',
   organs: '#BD6B5C',
   bursae: '#EE9F70',
+  sheaths: '#B8A8E8',
   tendons: '#F0C6B9',
 };
 

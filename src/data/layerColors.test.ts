@@ -1,20 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import manifest from './generated/body-manifest.json';
-import { BURSA_COLOR, dotColor, isBursa, isTendon, LAYER_COLORS, TENDON_COLOR } from './layerColors';
+import { BURSA_COLOR, dotColor, isBursa, isSheath, isTendon, LAYER_COLORS, SHEATH_COLOR, TENDON_COLOR } from './layerColors';
 
 describe('bursa colour', () => {
   it('applies to every bursa in the model and to nothing else', () => {
     const bursae = new Set(manifest.structures.map((s) => s.baseName).filter(isBursa));
-    expect([...bursae].sort()).toEqual([
-      'Subcutaneous prepatellar bursa',
-      'Subfascial prepatellar bursa',
-      'Subtendinous prepatellar bursa',
-    ]);
+    expect(bursae.size).toBe(40);
+    expect([...bursae].filter((name) => isSheath(name) || isTendon(name))).toEqual([]);
+  });
+
+  it('has every bursa and tendon sheath on both sides', () => {
+    const parts = manifest.structures.filter((s) => isBursa(s.baseName) || isSheath(s.baseName));
+    for (const side of ['left', 'right']) expect(parts.filter((s) => s.side === side)).toHaveLength(59);
   });
 
   it('replaces the layer colour in search results', () => {
     expect(dotColor('ligaments', 'Prepatellar bursae')).toBe(BURSA_COLOR);
     expect(dotColor('ligaments', 'Patellar ligament')).toBe(LAYER_COLORS.ligaments);
+  });
+});
+
+describe('tendon sheath colour', () => {
+  it('is not the colour of the tendon in it', () => {
+    const sheaths = new Set(manifest.structures.map((s) => s.baseName).filter(isSheath));
+    expect(sheaths.size).toBe(19);
+    expect(dotColor('ligaments', 'Tendon sheath of tibialis anterior')).toBe(SHEATH_COLOR);
   });
 });
 

@@ -19,12 +19,17 @@ People vary, and the muscle averages come from only 12 young adults. The differe
 
 The flexor retinaculum of the wrist also sits too far up the arm: it covers the end of the radius as well as the carpal bones.
 
+The superficial palmar arch lies behind the flexor tendons here. It should be in front of them.
+
 ## Rebuilt for this atlas
 
 - **Patellar ligament:** in the original, the ends of all four quadriceps muscles run past the patella to the tibia, so there is no separate ligament. We cut those ends off behind the patella and added one ligament on each side, between the original attachment areas on the patella and tibia. It is about 3.7 mm thick and 27 mm wide near the patella, narrowing to about 21 mm where it meets the tibia. Published MRI averages are 3.6 mm thick and 29 mm wide near the patella, and 5.2 mm thick and 24 mm wide near the tibia [3], so ours is a little thin at the lower end. The patella sits low in this model, about 1 cm below the top of the tibia, so the free part of the ligament is shorter than usual.
 - **Quadriceps tendon:** in the original, the tendon is the lower end of the four quadriceps muscles. We cut it off as a separate part on each side. Its shape is the original one, but we chose where it starts. The original marks tendon up to about 4 cm above the patella. We start it about 6.5 cm above, because published averages run from about 5 cm to 8 cm depending on where the study stops measuring [4–6]. This turns about 2 cm of what the original marks as rectus femoris muscle into tendon.
 - **Vocal cords:** the original has the cartilages and muscles of the larynx, but no cords. We added a vocal ligament on each side, from the inside of the thyroid cartilage to the tip of the vocal process, and a vocal fold around it that reaches the thyroarytenoid muscle. The cartilages fix the length at 14.3 mm. Published averages for men vary with the method: 18.4 mm on CT, with a range of 10.9 to 19.8 mm [7], and 12.4 mm in cadavers [8]. The thickness and slope of the fold are our estimate. The false (vestibular) folds are still missing.
 - **Adenoid (pharyngeal tonsil):** missing from the original. We added a pad on the roof and back wall of the nasopharynx, about 5 mm thick. It is largest in childhood, with an average of 14.6 mm at 7 to 10 years, and shrinks to 4.8 mm by 60 [9]. The nasopharynx is narrow and very simplified here, so the pad is only 8 mm wide.
+
+- **Bursae in the wrong place:** we rebuilt four on each side, as thin pouches fitted to the bone or tendon they lie on. In the original, the teres major bursa is inside the humerus, the deep infrapatellar bursa is inside the patellar ligament, the subcutaneous trochanteric bursa is under the iliotibial tract instead of over it, and the triceps bursa cuts through the olecranon and the tendon. Their sizes are our estimate.
+- **Olecranon bursa:** missing from the original. We added one on each side, under the skin behind the olecranon, 15 mm wide, 26 mm tall and 3.5 mm thick. Its size is our estimate.
 
 ## Tendons shown as muscle
 
@@ -33,6 +38,7 @@ Tendon is coloured pale pink where the original file marks it, which is on 241 o
 ## Left out because the original shape is wrong
 
 - **Palmar aponeurosis:** the original part covers the whole hand like a glove, including the fingers.
+- **Common flexor tendon sheath (ulnar bursa):** the original part lies in front of the digital nerves and even the palmaris longus fan. We tried moving it back onto the tendons, but the nerves and the palmar arches, which should be in front of it, still ran through or behind it.
 - **Superior fibular retinaculum:** the original part crosses the front of the ankle and does not reach the fibula. It may be a mislabelled inferior extensor retinaculum.
 - **Inferior fibular retinaculum:** the original part does not reach the calcaneus.
 
@@ -43,6 +49,8 @@ Tendon is coloured pale pink where the original file marks it, which is on 241 o
 - Anterior leaflet of the mitral valve
 - Pericardium
 - Third molars
+- The annular pulleys of the fingers, and some of the cruciate ones
+- Tendon sheaths of the toes
 
 ## Report a problem
 

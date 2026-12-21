@@ -15,6 +15,7 @@ MANIFEST_PATH = ROOT / "src/data/generated/body-manifest.json"
 
 # Meshes that directly support the examiner's knee scope. The whole femur,
 # tibia, and fibula meshes represent the described articular landmarks.
+# The bursae are placed by finish_regions.py.
 KNEE_BASE_NAMES = {
     "Femur",
     "Tibia",
@@ -24,9 +25,6 @@ KNEE_BASE_NAMES = {
     "Posterior cruciate ligament",
     "Patellar ligament",
     "Quadriceps tendon",
-    "Subcutaneous prepatellar bursa",
-    "Subfascial prepatellar bursa",
-    "Subtendinous prepatellar bursa",
     "Deep part of tibial collateral ligament",
     "Superficial part of tibial collateral ligament",
     "Fibular collateral ligament",

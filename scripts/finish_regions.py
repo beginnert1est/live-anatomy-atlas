@@ -14,6 +14,7 @@ run alone, and running it twice changes nothing:
 """
 
 import json
+import re
 from pathlib import Path
 
 MANIFEST_PATH = Path(__file__).resolve().parents[1] / "src/data/generated/body-manifest.json"
@@ -26,6 +27,80 @@ BUILT_REGIONS = {
     "Vocal fold": ["head-neck"],
     "Pharyngeal tonsil (adenoid)": ["head-neck"],
 }
+
+# Bursae and tendon sheaths, which that inventory does not list either. "arm" and "leg" are the limb alone.
+BURSAE_AND_SHEATHS = {
+    "arm": (
+        "Bicipitoradial bursa",
+        "Coracobrachial bursa",
+        "Intertubercular tendon sheath",
+        "Subacromial bursa",
+        "Subcutaneous acromial bursa",
+        "Subcutaneous olecranon bursa",
+        "Subdeltoid bursa",
+        "Subtendinous bursa of infraspinatus muscle",
+        "Subtendinous bursa of teres major muscle",
+        "Subtendinous bursa of trapezius muscle",
+        "Subtendinous bursa of triceps brachii muscle",
+    ),
+    "hand": (
+        "Cruciform part of fibrous sheath of digit of hand",
+        "Synovial sheaths of digits of hand",
+        "Tendon sheath of abductor pollicis longus and extensor pollicis brevis",
+        "Tendon sheath of extensor carpi radialis longus and brevis",
+        "Tendon sheath of extensor carpi ulnaris",
+        "Tendon sheath of extensor digiti minimi",
+        "Tendon sheath of extensor digitorum and extensor indicis",
+        "Tendon sheath of extensor pollicis longus",
+        "Tendon sheath of flexor carpi radialis",
+        "Tendon sheath of flexor pollicis longus",
+    ),
+    "leg": (
+        "Bursa of piriformis muscle",
+        "Iliopectineal bursa",
+        "Intermuscular gluteal bursae",
+        "Sciatic bursa of gluteus maximus muscle",
+        "Sciatic bursa of obturator internus",
+        "Subcutaneous trochanteric bursa",
+        "Subtendinous bursa of iliacus muscle",
+        "Subtendinous bursa of obturator internus",
+        "Superior bursa of biceps femoris muscle",
+        "Trochanteric bursa of gluteus maximus muscle",
+        "Trochanteric bursa of gluteus medius muscle",
+        "Trochanteric bursa of gluteus minimus muscle",
+    ),
+    "knee": (
+        "Anserine bursa",
+        "Deep infrapatellar bursa",
+        "Inferior subtendinous bursa of biceps femoris muscle",
+        "Lateral subtendinous bursa of gastrocnemius muscle",
+        "Medial subtendinous bursa of gastrocnemius muscle",
+        "Semimembranosus bursa",
+        "Subcutaneous bursa of tuberosity of tibia",
+        "Subcutaneous infrapatellar bursa",
+        "Subcutaneous prepatellar bursa",
+        "Subfascial prepatellar bursa",
+        "Subtendinous bursa of sartorius muscle",
+        "Subtendinous prepatellar bursa",
+        "Suprapatellar bursa",
+    ),
+    "foot": (
+        "Common tendon sheath of fibularis muscles",
+        "Plantar tendon sheath of fibularis longus muscle",
+        "Subcutaneous bursa of lateral malleolus",
+        "Subcutaneous bursa of medial malleolus",
+        "Subcutaneous calcaneal bursa",
+        "Subtendinous bursa of tibialis anterior",
+        "Subtendinous calcaneal bursa",
+        "Tendon sheath of extensor digitorum longus",
+        "Tendon sheath of extensor hallucis longus",
+        "Tendon sheath of flexor digitorum longus",
+        "Tendon sheath of flexor hallucis longus",
+        "Tendon sheath of tibialis anterior",
+        "Tendon sheath of tibialis posterior muscle",
+    ),
+}
+BURSA_OR_SHEATH = re.compile(r"\b(bursae?|sheaths?)\b", re.I)
 
 # A forearm muscle whose tendon ends in the hand
 HAND_PASSES_THROUGH = {"Extensor indicis"}
@@ -57,9 +132,14 @@ def finish(manifest):
     structures = manifest["structures"]
     before = [json.dumps(s, sort_keys=True) for s in structures]
     names = {s["originalName"] for s in structures}
-    unknown = (HAND_PASSES_THROUGH | KNEE_PASSES_THROUGH) - {s["baseName"] for s in structures}
+    bases = {s["baseName"] for s in structures}
+    places = {name: place for place, listed in BURSAE_AND_SHEATHS.items() for name in listed}
+    unknown = (HAND_PASSES_THROUGH | KNEE_PASSES_THROUGH | places.keys()) - bases
     if unknown:
         raise SystemExit(f"Not in the model: {', '.join(sorted(unknown))}")
+    unplaced = {name for name in bases if BURSA_OR_SHEATH.search(name)} - places.keys()
+    if unplaced:
+        raise SystemExit(f"Not in BURSAE_AND_SHEATHS: {', '.join(sorted(unplaced))}")
 
     for s in structures:
         if s["side"] == "midline":
@@ -71,6 +151,15 @@ def finish(manifest):
     for s in structures:
         if s["baseName"] in BUILT_REGIONS:
             s["regions"] = BUILT_REGIONS[s["baseName"]]
+        elif s["baseName"] in places:
+            place = places[s["baseName"]]
+            if place in ("arm", "hand"):
+                limb = "right-upper-limb" if s["side"] == "right" else "upper-limb"
+            else:
+                limb = "lower-limbs"
+            # The right hand, knee and foot are copied from the left below
+            joint = [f"left-{place}"] if place not in ("arm", "leg") and s["side"] == "left" else []
+            s["regions"] = sorted([limb, *joint])
 
     for left, right in SIDED_REGIONS.items():
         bases = {s["baseName"] for s in structures if left in s.get("regions", [])}
