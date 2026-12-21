@@ -23,6 +23,9 @@ SHAPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrected_sha
 SINUS = "Maxillary sinus"
 SIDES = ((".l", 1), (".r", -1))
 
+# Parts that Z-Anatomy has under the wrong name
+RENAMED = {"Cricopharyngeal ligament": "Conus elasticus"}
+
 # How much the exporter simplifies the muscles it reads: above how many faces, and to what share of them
 UPPER_LIMB_LEFT = (500, 0.38)
 BODY_REST = (700, 0.24)

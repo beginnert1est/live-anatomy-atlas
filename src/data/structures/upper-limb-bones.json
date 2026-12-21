@@ -1269,5 +1269,324 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "bicipitoradial-bursa",
+    "type": "bursa",
+    "name": "Bicipitoradial bursa",
+    "latinName": "Bursa bicipitoradialis",
+    "region": "upper-limb",
+    "meshes": [
+      "Bicipitoradial bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Between the lower tendon of [[biceps-brachii|biceps brachii]] and the front of the radial tuberosity. It wraps partly or fully around the tendon.",
+        "source": "Wikipedia: Bicipitoradial bursa",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Lets the tendon glide on the [[radius|radius]] as the forearm turns. Pronation squeezes the bursa between them.",
+        "source": "Wikipedia: Bicipitoradial bursa",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Bursitis here is rare. A very swollen bursa can press on the [[posterior-interosseous-nerve|posterior interosseous nerve]].",
+        "source": "Wikipedia: Bicipitoradial bursa",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coracobrachial-bursa",
+    "type": "bursa",
+    "name": "Coracobrachial bursa",
+    "latinName": "Bursa musculi coracobrachialis",
+    "synonyms": [
+      "subcoracobrachial bursa"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Coracobrachial bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Deep to the shared tendon of [[coracobrachialis|coracobrachialis]] and the short head of [[biceps-brachii|biceps]], and to the tip of the coracoid process. [[subscapularis|Subscapularis]] lies behind it.",
+        "source": "Kennedy et al., J Anat 2022;240(5):941–958; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Found in 15 of 16 shoulders in one dissection study. A smaller subcoracoid bursa, seen in 5 of 16, is separate.",
+        "source": "Kennedy et al., J Anat 2022;240(5):941–958",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "inferior-transverse-scapular-ligament",
+    "type": "ligament",
+    "name": "Inferior transverse scapular ligament",
+    "latinName": "Ligamentum transversum scapulae inferius",
+    "synonyms": [
+      "spinoglenoid ligament"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Inferior transverse scapular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A weak band behind the neck of the [[scapula|scapula]], from the lateral border of the spine to the edge of the glenoid.",
+        "source": "Wikipedia: Inferior transverse ligament of scapula",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Forms an arch over the [[suprascapular-nerve|suprascapular nerve]] and vessels as they enter the infraspinous fossa.",
+        "source": "Wikipedia: Inferior transverse ligament of scapula",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intertubercular-sheath",
+    "type": "bursa",
+    "name": "Intertubercular tendon sheath",
+    "latinName": "Vagina tendinis intertubercularis",
+    "synonyms": [
+      "bicipital tendon sheath",
+      "biceps tendon sheath"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Intertubercular tendon sheath"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "The tendon of the long head of [[biceps-brachii|biceps brachii]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Shoulder-joint)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "A tube of the shoulder joint lining, which follows the tendon down the bicipital groove as far as the surgical neck of the [[humerus|humerus]]. The tendon crosses the joint without lying inside its cavity.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Shoulder-joint)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "pisotriquetral-ligaments",
+    "type": "ligament",
+    "name": "Pisotriquetral and ulnopisiform ligaments",
+    "latinName": "Ligamentum pisotriquetrum",
+    "synonyms": [
+      "pisotriquetral ligament",
+      "ulnopisiform ligament"
+    ],
+    "region": "upper-limb",
+    "meshes": [
+      "Pisotriquetral ligament",
+      "Ulnopisiform ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "The pisotriquetral ligament joins the [[pisiform|pisiform]] to the [[triquetrum|triquetrum]], with ulnar and radial parts. The ulnopisiform ligament runs down to the pisiform from the ulnar side of the wrist.",
+        "source": "Rayan et al., J Hand Surg Am 2005;30(3):596–602; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The ulnar part of the pisotriquetral ligament is one of the main stabilisers of the joint, with the [[pisohamate-ligament|pisohamate]] and pisometacarpal ligaments. It resists radial forces.",
+        "source": "Rayan et al., J Hand Surg Am 2005;30(3):596–602",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Injury to the main stabilisers can make the joint unstable and lead to arthritis.",
+        "source": "Rayan et al., J Hand Surg Am 2005;30(3):596–602",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "acromial-bursa",
+    "type": "bursa",
+    "name": "Subcutaneous acromial bursa",
+    "latinName": "Bursa subcutanea acromialis",
+    "region": "upper-limb",
+    "meshes": [
+      "Subcutaneous acromial bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A large bursa on top of the acromion, under the skin. It is separate from the [[subacromial-bursa|subacromial bursa]], which lies below the acromion.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Shoulder-joint)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "infraspinatus-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of infraspinatus",
+    "latinName": "Bursa subtendinea musculi infraspinati",
+    "region": "upper-limb",
+    "meshes": [
+      "Subtendinous bursa of infraspinatus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Between the tendon of [[infraspinatus|infraspinatus]] and the capsule of the shoulder joint.",
+        "source": "Wikipedia: Infraspinatus muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Not always present. It sometimes opens into the shoulder joint.",
+        "source": "Wikipedia: Infraspinatus muscle; Gray's Anatomy, 20th ed., 1918 (Shoulder-joint)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "teres-major-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of teres major",
+    "latinName": "Bursa subtendinea musculi teretis majoris",
+    "region": "upper-limb",
+    "meshes": [
+      "Subtendinous bursa of teres major muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Near the insertions on the [[humerus|humerus]], between the tendon of [[teres-major|teres major]] and that of [[latissimus-dorsi|latissimus dorsi]] in front of it. The two tendons join along their lower borders.",
+        "source": "Wikipedia: Teres major muscle",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "trapezius-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of trapezius",
+    "latinName": "Bursa subtendinea musculi trapezii",
+    "region": "upper-limb",
+    "meshes": [
+      "Subtendinous bursa of trapezius muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Under [[trapezius|trapezius]], over the smooth triangular surface at the medial end of the spine of the [[scapula|scapula]]. About 4.3 by 2.7 cm.",
+        "source": "Conduah et al., Sports Health 2010;2(2):147–155; Frank et al., Anat Res Int 2013;2013:635628",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Thought to form when the shoulder blade moves abnormally on the chest wall.",
+        "source": "Conduah et al., Sports Health 2010;2(2):147–155",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "One suggested cause of painful grating as the shoulder blade moves (snapping scapula).",
+        "source": "Conduah et al., Sports Health 2010;2(2):147–155",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "triceps-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of triceps brachii",
+    "latinName": "Bursa subtendinea musculi tricipitis brachii",
+    "region": "upper-limb",
+    "meshes": [
+      "Subtendinous bursa of triceps brachii muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Under the tendon of [[triceps-brachii|triceps]], just above where it attaches to the olecranon of the [[ulna|ulna]]. The [[olecranon-bursa|olecranon bursa]] lies on the other side, under the skin.",
+        "source": "Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Bursae are often found where the tendon meets the back of the elbow joint capsule.",
+        "source": "Wikipedia: Triceps",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fcr-sheath",
+    "type": "bursa",
+    "name": "Tendon sheath of flexor carpi radialis",
+    "latinName": "Vagina tendinis musculi flexoris carpi radialis",
+    "region": "upper-limb",
+    "meshes": [
+      "Tendon sheath of flexor carpi radialis"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "The tendon of [[flexor-carpi-radialis|flexor carpi radialis]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The tendon has its own canal through the lateral part of the [[flexor-retinaculum-wrist|flexor retinaculum]], and runs in a groove on the [[trapezium|trapezium]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the forearm)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

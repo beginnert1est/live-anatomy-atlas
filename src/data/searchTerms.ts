@@ -205,7 +205,6 @@ export const SEARCH_TERMS: SearchTerm[] = [
     records: ['right-atrium', 'right-ventricle', 'left-atrium', 'left-ventricle'],
     note: 'All four chambers',
   },
-  { label: 'Tricuspid valve', terms: ['right atrioventricular valve'], meshes: ['Inferior leaflet of right atrioventricular valve', 'Septal leaflet of right atrioventricular valve'], note: 'Inferior and septal leaflets' },
   { label: 'Lungs', terms: ['lung'], records: ['right-lung', 'left-lung'] },
   { label: 'Aorta', terms: [], records: ['aortic-arch', 'abdominal-aorta'], note: 'Thoracic and abdominal' },
   { label: 'Windpipe', terms: [], records: ['trachea'], note: 'Trachea and main bronchi' },

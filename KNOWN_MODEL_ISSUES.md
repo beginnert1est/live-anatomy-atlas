@@ -40,6 +40,8 @@ The superficial palmar arch lies behind the flexor tendons here. It should be in
 - **Bowel:** the original has most of the bowel under the wrong names. Its "Sigmoid colon" is the rectum and anal canal, its "Descending colon" includes the real sigmoid colon, its "Ascending colon" includes the caecum, and its "Jejunum" is all of the small bowel below the duodenum. We cut these into their named parts, and the outside of the bowel is unchanged. The caecum ends in a groove just above where the ileum joins. The sigmoid colon starts about level with the top of the iliac crest. The anal canal is the lowest 3 cm; published lengths run from 2.5 to 4 cm [17]. The small bowel has no visible border, so we made the first two fifths jejunum and the rest ileum [18]. It is drawn 1.9 m long, shorter than the 6 to 7 m measured after death [18] or the 3 m or so in life [20].
 - **Pericardium:** missing from the original. We added a sac 1.2 mm thick that follows the outside of the heart and opens around the great vessels. The heart overlaps the lungs, thymus, oesophagus and diaphragm slightly in the original, so the sac does too. It would hide the heart, so it shows only while it is selected.
 - **Mitral valve:** the original has only the posterior leaflet and one papillary muscle. We added the anterior leaflet with 12 cords, and the second (superior, or anterolateral) papillary muscle, which holds half of them. The leaflet is attached along about half of the valve ring, instead of the usual third [19], because the original posterior leaflet leaves that much free. Its length and the number of cords are our estimate.
+- **Tricuspid valve:** the original has only the inferior (posterior) and septal leaflets, although it has all three papillary muscles. We added the anterior leaflet, which fills the part of the valve ring the other two leave free, with 12 cords to the two tips of the anterior papillary muscle. Its shape, its length and the number of cords are our estimate.
+- **Conus elasticus:** the original calls this membrane the cricopharyngeal ligament. It runs from the cricoid cartilage up to the vocal ligaments, so we corrected the name. The true cricopharyngeal ligament, which runs back to the pharynx, is not in the model.
 
 ## Tendons shown as muscle
 
@@ -61,7 +63,6 @@ The linea alba, the iliopectineal arch and the intermediate tendon of digastric 
 ## No separate part in the original model
 
 - Female reproductive organs (the model is male)
-- Anterior leaflet of the tricuspid valve
 - Third molars
 - The annular pulleys of the fingers, and some of the cruciate ones
 - Tendon sheaths of the toes

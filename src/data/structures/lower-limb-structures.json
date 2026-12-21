@@ -4394,5 +4394,633 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "ip-ligaments-foot",
+    "type": "ligament",
+    "name": "Interphalangeal ligaments and capsules of foot",
+    "latinName": "Ligamenta interphalangea pedis",
+    "synonyms": [
+      "toe joints",
+      "PIP joint of toe",
+      "DIP joint of toe"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Articular capsule of interphalangeal joint of great toe",
+      "Articular capsules of distal interphalangeal joints of foot",
+      "Articular capsules of proximal interphalangeal joints of foot",
+      "Collateral interphalangeal ligaments of foot",
+      "Plantar interphalangeal ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "articulations",
+        "text": "Hinge joints between the bones of the toes. The great toe has one, and each of the other toes has two (PIP and DIP).",
+        "source": "Wikipedia: Interphalangeal joints of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "attachments",
+        "text": "Each joint has a plantar ligament and two collateral ligaments. The extensor tendons take the place of dorsal ligaments.",
+        "source": "Wikipedia: Interphalangeal joints of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Only bending and straightening. The plantar and collateral ligaments limit how far the toes straighten.",
+        "source": "Wikipedia: Interphalangeal joints of the foot",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "A hammer toe is fixed or bent at the PIP joint, and a mallet toe at the DIP joint.",
+        "source": "Wikipedia: Hammer toe",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "fibularis-sheaths",
+    "type": "bursa",
+    "name": "Tendon sheaths of fibularis muscles",
+    "latinName": "Vagina communis tendinum musculorum fibularium",
+    "synonyms": [
+      "peroneal tendon sheath",
+      "fibular tendon sheath",
+      "peroneal tenosynovitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Common tendon sheath of fibularis muscles",
+      "Plantar tendon sheath of fibularis longus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "contents",
+        "text": "The common sheath holds the tendons of [[fibularis-longus|fibularis longus]] and [[fibularis-brevis|brevis]] behind the lateral malleolus. The plantar sheath holds the longus tendon in the sole.",
+        "source": "Wikipedia: Fibularis longus; Fibularis brevis; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The common sheath reaches about 4 cm above and 4 cm below the tip of the malleolus.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Mucous sheaths around the ankle)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "In the sole, the longus tendon runs in a groove under the cuboid, which the [[long-plantar-ligament|long plantar ligament]] turns into a canal.",
+        "source": "Wikipedia: Fibularis longus",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dorsal-calcaneocuboid-ligament",
+    "type": "ligament",
+    "name": "Dorsal calcaneocuboid ligament",
+    "latinName": "Ligamentum calcaneocuboideum dorsale",
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal calcaneocuboid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A thin, broad band from the [[calcaneus|calcaneus]] to the cuboid, on top of the calcaneocuboid joint.",
+        "source": "Wikipedia: Dorsal calcaneocuboid ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "One of the ligaments of the calcaneocuboid joint, with part of the [[bifurcate-ligament|bifurcate ligament]], the [[long-plantar-ligament|long plantar ligament]] and the plantar calcaneocuboid ligament.",
+        "source": "Wikipedia: Calcaneocuboid joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cuboideonavicular-ligaments",
+    "type": "ligament",
+    "name": "Cuboideonavicular ligaments",
+    "latinName": "Ligamenta cuboideonavicularia",
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal cuboideonavicular ligament",
+      "Plantar cuboideonavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Join the [[navicular-bone|navicular]] to the cuboid, above and below. The plantar one is strengthened by slips from the tendon of [[tibialis-posterior|tibialis posterior]].",
+        "source": "Wikipedia: Cuboideonavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "articulations",
+        "text": "The joint is fibrous and allows only slight gliding and rotation.",
+        "source": "Wikipedia: Cuboideonavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intercuneiform-ligaments",
+    "type": "ligament",
+    "name": "Intercuneiform and cuneocuboid ligaments",
+    "latinName": "Ligamenta intercuneiformia et cuneocuboidea",
+    "synonyms": [
+      "intercuneiform ligaments",
+      "cuneocuboid ligaments"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal intercuneiform ligaments",
+      "Plantar intercuneiform ligaments",
+      "Intercuneiform interosseous ligaments",
+      "Dorsal cuneocuboid ligament",
+      "Plantar cuneocuboid ligament",
+      "Cuneocuboid interosseous ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Dorsal, plantar and interosseous bands tie the three cuneiforms to each other, and the lateral cuneiform to the cuboid. The interosseous bands are strong and join the rough parts of the facing surfaces.",
+        "source": "Wikipedia: Intercuneiform joints",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The joints allow only slight gliding. Slips from the tendon of [[tibialis-posterior|tibialis posterior]] strengthen the plantar bands.",
+        "source": "Wikipedia: Intercuneiform joints",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "cuneonavicular-ligaments",
+    "type": "ligament",
+    "name": "Cuneonavicular ligaments",
+    "latinName": "Ligamenta cuneonavicularia",
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal cuneonavicular ligaments",
+      "Plantar cuneonavicular ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Join the [[navicular-bone|navicular]] to the three cuneiforms. There is one dorsal bundle for each cuneiform, and the medial one carries on round the side of the joint into the plantar ligament.",
+        "source": "Wikipedia: Cuneonavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The joint allows only gliding. Slips from the tendon of [[tibialis-posterior|tibialis posterior]] strengthen the plantar ligaments.",
+        "source": "Wikipedia: Cuneonavicular joint",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "metatarsal-ligaments",
+    "type": "ligament",
+    "name": "Metatarsal ligaments",
+    "latinName": "Ligamenta metatarsalia",
+    "synonyms": [
+      "intermetatarsal ligaments"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Dorsal metatarsal ligaments",
+      "Plantar metatarsal ligaments",
+      "Metatarsal interosseous ligaments"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Dorsal, plantar and interosseous bands join the bases of the second to fifth [[metatarsals-foot-arch|metatarsals]].",
+        "source": "Wikipedia: Intermetatarsal joints",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "No ligament joins the bases of the first and second metatarsals, so the great toe resembles the thumb in this.",
+        "source": "Wikipedia: Intermetatarsal joints",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intersesamoid-ligament",
+    "type": "ligament",
+    "name": "Intersesamoid ligament",
+    "latinName": "Ligamentum intersesamoideum",
+    "region": "lower-limbs",
+    "meshes": [
+      "Intersesamoid ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A short band between the two sesamoid bones under the head of the first metatarsal. The tendon of [[flexor-hallucis-longus|flexor hallucis longus]] runs just below it.",
+        "source": "Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Holds the two sesamoids steady under the joint.",
+        "source": "Fiacco et al., Cureus 2017;9(11):e1819",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "It may lengthen in hallux valgus. It is also one of the places where the flexor hallucis longus tendon can be pinched or torn.",
+        "source": "Fiacco et al., Cureus 2017;9(11):e1819; Li & Lui, Arthrosc Tech 2024;13(11):103113",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Inflamed sesamoids (sesamoiditis) hurt under the ball of the foot, just behind the great toe.",
+        "source": "Wikipedia: Sesamoiditis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "malleolar-bursae",
+    "type": "bursa",
+    "name": "Subcutaneous malleolar bursae",
+    "latinName": "Bursae subcutaneae malleolorum",
+    "synonyms": [
+      "malleolar bursa",
+      "malleolar bursitis"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Subcutaneous bursa of lateral malleolus",
+      "Subcutaneous bursa of medial malleolus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Under the skin over the two bony points of the ankle: the lateral malleolus of the [[fibula|fibula]] and the medial malleolus of the [[tibia|tibia]].",
+        "source": "Besinger & Ryckman, Clin Pract Cases Emerg Med 2021;5(1):97–100",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Not everyone has them. They form after repeated pressure or friction.",
+        "source": "Besinger & Ryckman, Clin Pract Cases Emerg Med 2021;5(1):97–100",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "They let the skin glide over the bone.",
+        "source": "Besinger & Ryckman, Clin Pract Cases Emerg Med 2021;5(1):97–100",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The medial one can become inflamed in figure skaters, from tight boots. The lateral one is linked to sitting cross-legged on hard floors and to hard shoes or boots. Either can become infected.",
+        "source": "Besinger & Ryckman, Clin Pract Cases Emerg Med 2021;5(1):97–100; Yoon et al., Clin Orthop Surg 2022;14(2):289–296",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "subcutaneous-calcaneal-bursa",
+    "type": "bursa",
+    "name": "Subcutaneous calcaneal bursa",
+    "latinName": "Bursa subcutanea calcanea",
+    "synonyms": [
+      "superficial Achilles bursa"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Subcutaneous calcaneal bursa"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Behind the heel, between the skin and the calcaneal (Achilles) tendon or [[calcaneus|calcaneus]]. The [[calcaneal-bursa|retrocalcaneal bursa]] lies on the other side of the tendon.",
+        "source": "Ricci et al., Clin Anat 2025;38(1):29–34; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Not a bursa everyone has. It forms in response to friction, and its position varies.",
+        "source": "Ricci et al., Clin Anat 2025;38(1):29–34",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Bursitis here is a painful swelling at the back of the heel. With Achilles tendinopathy, it is called Haglund syndrome.",
+        "source": "Ricci et al., Clin Anat 2025;38(1):29–34; Hirji et al., J Clin Imaging Sci 2011;1:22",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tibialis-anterior-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of tibialis anterior",
+    "latinName": "Bursa subtendinea musculi tibialis anterioris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Subtendinous bursa of tibialis anterior"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Between the tendon of [[tibialis-anterior|tibialis anterior]] and the medial cuneiform, close to where the tendon attaches.",
+        "source": "Lui, Arthrosc Tech 2016;5(5):e1029–e1032",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Friction, infection, arthritis or a direct blow can inflame it.",
+        "source": "Lui, Arthrosc Tech 2016;5(5):e1029–e1032",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "It can be removed with an endoscope if other treatment fails or infection is suspected.",
+        "source": "Lui, Arthrosc Tech 2016;5(5):e1029–e1032",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "dorsal-talonavicular-ligament",
+    "type": "ligament",
+    "name": "Dorsal talonavicular ligament",
+    "latinName": "Ligamentum talonaviculare dorsale",
+    "synonyms": [
+      "talonavicular ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Talonavicular ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A broad, thin band from the neck of the [[talus|talus]] to the top of the [[navicular-bone|navicular]], under the extensor tendons.",
+        "source": "Wikipedia: Dorsal talonavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "There is no plantar talonavicular ligament. The [[spring-ligament|spring ligament]] takes its place.",
+        "source": "Wikipedia: Dorsal talonavicular ligament",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "piriformis-bursa",
+    "type": "bursa",
+    "name": "Bursa of piriformis",
+    "latinName": "Bursa musculi piriformis",
+    "region": "lower-limbs",
+    "meshes": [
+      "Bursa of piriformis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Under the tendon of [[piriformis|piriformis]], behind the hip joint capsule and close to the greater trochanter of the [[femur|femur]].",
+        "source": "Mezian et al., PM R 2025;17(10):1191–1198; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Found in 12 of 15 hips (80%) in one dissection study.",
+        "source": "Mezian et al., PM R 2025;17(10):1191–1198",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Thought to be one source of pain behind the greater trochanter, although it often looks normal on MRI and ultrasound.",
+        "source": "Mezian et al., PM R 2025;17(10):1191–1198",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "biceps-femoris-bursae",
+    "type": "bursa",
+    "name": "Bursae of biceps femoris",
+    "latinName": "Bursae musculi bicipitis femoris",
+    "region": "lower-limbs",
+    "meshes": [
+      "Superior bursa of biceps femoris muscle",
+      "Inferior subtendinous bursa of biceps femoris muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The superior bursa lies by the ischial tuberosity, next to the origins of the long head of [[biceps-femoris|biceps femoris]] and [[semitendinosus|semitendinosus]].",
+        "source": "Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The inferior bursa lies at the knee, between the biceps tendon and the [[lateral-collateral-ligament|fibular collateral ligament]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Knee-joint)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "intermuscular-gluteal-bursae",
+    "type": "bursa",
+    "name": "Intermuscular gluteal bursae",
+    "latinName": "Bursae intermusculares musculorum gluteorum",
+    "synonyms": [
+      "gluteofemoral bursa"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Intermuscular gluteal bursae"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Between the tendon of [[gluteus-maximus|gluteus maximus]] and vastus lateralis, below the greater trochanter of the [[femur|femur]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Gluteal muscles)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "There can be up to four bursae under gluteus maximus and the fascia lata, counting these and the [[trochanteric-bursae|trochanteric bursae]].",
+        "source": "Woodley et al., J Bone Joint Surg Am 2008;90(2):284–294",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "meniscopatellar-ligament",
+    "type": "ligament",
+    "name": "Meniscopatellar ligament",
+    "latinName": "Ligamentum meniscopatellare",
+    "synonyms": [
+      "patellomeniscal ligament"
+    ],
+    "region": "lower-limbs",
+    "meshes": [
+      "Meniscopatellar ligament"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Medial and lateral bands from the lower part of the [[patella|patella]] to the [[medial-meniscus|medial]] and [[lateral-meniscus|lateral]] menisci. The medial one is narrow at the patella and wide at the meniscus.",
+        "source": "Andrikoula et al., Knee Surg Sports Traumatol Arthrosc 2006;14(3):214–220; Merican et al., J Biomech 2009;42(14):2323–2329; Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "The medial band helps stop the patella slipping sideways. With nearby fibres, it gave 22% of the medial restraint in one study.",
+        "source": "Conlan et al., J Bone Joint Surg Am 1993;75(5):682–693",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Found in all 10 knees in each of two dissection studies, but the lateral band can be only a weak thickening of the capsule.",
+        "source": "Kruckeberg et al., Am J Sports Med 2018;46(1):153–162; Huddleston et al., Am J Sports Med 2022;50(4):984–993; Merican et al., J Biomech 2009;42(14):2323–2329",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "The medial band can tear, or pull off a piece of the patella, when the patella dislocates.",
+        "source": "Samelis et al., Cureus 2019;11(11):e6205",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "iliacus-bursa",
+    "type": "bursa",
+    "name": "Subtendinous bursa of iliacus",
+    "latinName": "Bursa subtendinea musculi iliaci",
+    "region": "lower-limbs",
+    "meshes": [
+      "Subtendinous bursa of iliacus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Between the lower end of [[iliopsoas|iliopsoas]] and the [[femur|femur]], near the lesser trochanter. The [[iliopectineal-bursa|iliopectineal bursa]] is higher up, in front of the hip joint.",
+        "source": "Measured in the Z-Anatomy model",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "opponens-digiti-minimi-foot",
+    "type": "muscle",
+    "name": "Opponens digiti minimi of foot",
+    "latinName": "Musculus opponens digiti minimi pedis",
+    "region": "lower-limbs",
+    "meshes": [
+      "(Opponens digiti minimi muscle of foot)"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "tibial-nerve",
+        "note": "Lateral plantar nerve",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "origin",
+        "text": "The same as [[flexor-digiti-minimi-foot|flexor digiti minimi brevis]]: base of the fifth metatarsal and the sheath of fibularis longus.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Lateral part of the distal half of the fifth metatarsal.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "It is the deeper fibres of flexor digiti minimi brevis, which only sometimes form a separate muscle.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the foot); Pośnik et al., J Clin Med 2024;13(15):4286",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

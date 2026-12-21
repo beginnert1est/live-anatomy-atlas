@@ -39,6 +39,8 @@ BUILT_REGIONS = {
     "Pericardium": ["thorax"],
     "Anterior leaflet of left atrioventricular valve": ["thorax"],
     "Superior papillary muscle of left ventricle": ["thorax"],
+    "Anterior leaflet of right atrioventricular valve": ["thorax"],
+    "Conus elasticus": ["head-neck"],  # renamed, not built
 }
 
 # Bursae and tendon sheaths, which that inventory does not list either. "arm" and "leg" are the limb alone.

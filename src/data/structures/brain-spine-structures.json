@@ -922,5 +922,245 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "iliocostalis-cervicis",
+    "type": "muscle",
+    "name": "Iliocostalis cervicis",
+    "latinName": "Musculus iliocostalis cervicis",
+    "synonyms": [
+      "iliocostalis colli"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Iliocostalis colli muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Angles of the third to sixth ribs.",
+        "source": "Wikipedia: Iliocostalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Posterior tubercles of the transverse processes of C4 to C6.",
+        "source": "Wikipedia: Iliocostalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Bends the neck to the same side. Both sides together extend it.",
+        "source": "Wikipedia: Iliocostalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the lower cervical nerves (lateral branches).",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "longissimus-capitis",
+    "type": "muscle",
+    "name": "Longissimus capitis",
+    "latinName": "Musculus longissimus capitis",
+    "region": "back-spine",
+    "meshes": [
+      "Longissimus capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of T1 to T5 and articular processes of the lower four cervical vertebrae.",
+        "source": "Wikipedia: Longissimus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Back edge of the mastoid process, beneath [[splenius-capitis|splenius capitis]] and [[sternocleidomastoid|sternocleidomastoid]].",
+        "source": "Wikipedia: Longissimus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the lower cervical nerves (lateral branches).",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "longissimus-cervicis",
+    "type": "muscle",
+    "name": "Longissimus cervicis",
+    "latinName": "Musculus longissimus cervicis",
+    "synonyms": [
+      "longissimus colli"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Longissimus colli muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of T1 to T5.",
+        "source": "Wikipedia: Longissimus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Posterior tubercles of the transverse processes of C2 to C6.",
+        "source": "Wikipedia: Longissimus",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the lower cervical nerves (lateral branches).",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "semispinalis-cervicis",
+    "type": "muscle",
+    "name": "Semispinalis cervicis",
+    "latinName": "Musculus semispinalis cervicis",
+    "synonyms": [
+      "semispinalis colli"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Semispinalis colli muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of T1 to T6.",
+        "source": "Wikipedia: Semispinalis muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Spinous processes of C2 to C5. The bundle to the [[atlas-axis|axis]] is the largest.",
+        "source": "Wikipedia: Semispinalis muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Both sides together help to extend the spine. One side alone turns the body to the opposite side.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the back)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the cervical nerves.",
+        "source": "Wikipedia: Semispinalis muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "semispinalis-thoracis",
+    "type": "muscle",
+    "name": "Semispinalis thoracis",
+    "latinName": "Musculus semispinalis thoracis",
+    "region": "back-spine",
+    "meshes": [
+      "Semispinalis thoracis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Transverse processes of T6 to T10.",
+        "source": "Wikipedia: Semispinalis muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Spinous processes of C6 to T4.",
+        "source": "Wikipedia: Semispinalis muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Both sides together help to extend the spine. One side alone turns the body to the opposite side.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the back)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "nerve_supply",
+        "text": "Posterior rami of the upper six thoracic nerves (medial branches).",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "spinalis-cervicis-capitis",
+    "type": "muscle",
+    "name": "Spinalis cervicis and capitis",
+    "latinName": "Musculi spinalis cervicis et capitis",
+    "synonyms": [
+      "spinalis colli",
+      "spinalis cervicis",
+      "spinalis capitis"
+    ],
+    "region": "back-spine",
+    "meshes": [
+      "Spinalis colli muscle",
+      "Spinalis capitis muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "origin",
+        "text": "Cervicis: lower part of the [[nuchal-ligament|nuchal ligament]] and the spinous process of C7, sometimes T1 and T2. Capitis: spinous processes of C7 and T1.",
+        "source": "Wikipedia: Spinalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "insertion",
+        "text": "Cervicis: spinous process of the [[atlas-axis|axis]], sometimes also C3 and C4. Capitis: the skull, often blending with semispinalis capitis.",
+        "source": "Wikipedia: Spinalis",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Spinalis cervicis is not always present, and spinalis capitis is often left out of atlases because it is hard to separate.",
+        "source": "Wikipedia: Spinalis",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

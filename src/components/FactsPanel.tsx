@@ -92,6 +92,7 @@ const BUILT_FOR_ATLAS = new Set([
   'Pericardium',
   'Anterior leaflet of left atrioventricular valve',
   'Superior papillary muscle of left ventricle',
+  'Anterior leaflet of right atrioventricular valve',
 ]);
 
 /** Parts that Z-Anatomy has in the wrong shape or place. See KNOWN_MODEL_ISSUES.md. */

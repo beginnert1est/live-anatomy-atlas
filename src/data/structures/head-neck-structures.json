@@ -3757,5 +3757,86 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "conus-elasticus",
+    "type": "ligament",
+    "name": "Conus elasticus",
+    "latinName": "Conus elasticus",
+    "synonyms": [
+      "cricothyroid membrane",
+      "cricovocal membrane"
+    ],
+    "region": "head-neck",
+    "meshes": [
+      "Conus elasticus"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "A thin elastic membrane on each side, from the upper border of the [[thyroid-cricoid-cartilage|cricoid cartilage]] to the vocal ligaments. The free upper edge is the vocal ligament itself.",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Ligaments of the larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "Lies just under the lining of the larynx, below the [[vocal-folds|vocal cords]]. In front it continues into the [[cricothyroid-ligament|median cricothyroid ligament]].",
+        "source": "Gray's Anatomy, 20th ed., 1918 (Ligaments of the larynx)",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "temporoparietalis",
+    "type": "muscle",
+    "name": "Temporoparietalis",
+    "latinName": "Musculus temporoparietalis",
+    "region": "head-neck",
+    "meshes": [
+      "Temporoparietalis muscle"
+    ],
+    "facts": [
+      {
+        "relation": "innervated_by",
+        "target": "facial-nerve",
+        "note": "Temporal branch of the facial nerve",
+        "source": "Aksu et al., J Korean Neurosurg Soc 2024;67(6):654–660",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "A thin, fan-shaped muscle of the scalp above the ear, continuous with the galea aponeurotica. It lies beneath the temporoparietal fascia.",
+        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "action",
+        "text": "Pulls the scalp up and slightly back over the temples.",
+        "source": "Wikipedia: Temporoparietalis muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "variants",
+        "text": "Found on 37 of 60 sides (62%) in one dissection study, and clearly thick on only 10.",
+        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Its variability matters when raising temporoparietal fascia flaps, used to rebuild the ear and face.",
+        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

@@ -29,6 +29,8 @@ describe('search', () => {
     ['rectum', 'Rectum'],
     ['pericardium', 'Pericardium'],
     ['mitral valve', 'Mitral valve'],
+    ['tricuspid', 'Tricuspid valve'],
+    ['conus elasticus', 'Conus elasticus'],
     ['TMJ', 'Temporomandibular joint (TMJ)'],
     ['AC joint', 'Acromioclavicular joint'],
     ['ATFL', 'Anterior talofibular ligament'],

@@ -4,7 +4,7 @@ Adds organs that Z-Anatomy lacks, and gives each part of the bowel its own name.
 - The "Sigmoid colon" was the rectum and anal canal, the "Descending colon" ran on through the real sigmoid colon, the
   "Ascending colon" included the caecum, and the "Jejunum" was the whole small bowel below the duodenum. Each is cut
   into its named parts. The outside of the bowel does not change.
-- The pericardium, the anterior leaflet of the mitral valve and the papillary muscle above it were missing.
+- The pericardium, the anterior leaflets of the mitral and tricuspid valves, and one papillary muscle, were missing.
 
 The heart parts are reconstructions: see KNOWN_MODEL_ISSUES.md. Their shapes are in missing_organs.json. Positions are
 in centimetres; the model itself is in metres. z points up.

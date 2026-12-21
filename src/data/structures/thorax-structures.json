@@ -705,5 +705,93 @@
         "reviewed_by": null
       }
     ]
+  },
+  {
+    "id": "intercostal-membranes",
+    "type": "ligament",
+    "name": "Intercostal membranes",
+    "latinName": "Membranae intercostales",
+    "synonyms": [
+      "external intercostal membrane",
+      "internal intercostal membrane"
+    ],
+    "region": "thorax",
+    "meshes": [
+      "External intercostal membrane",
+      "Internal intercostal membrane"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "The external membrane replaces the external [[intercostal-muscles|intercostal muscle]] in front, between the costal cartilages, and reaches the [[sternum|sternum]].",
+        "source": "Wikipedia: External intercostal membrane; External intercostal muscles",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "landmarks",
+        "text": "The internal membrane replaces the internal intercostal muscle behind, from the angles of the ribs to the vertebral column.",
+        "source": "Wikipedia: Internal intercostal muscles",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "tricuspid-valve",
+    "type": "organ",
+    "name": "Tricuspid valve",
+    "latinName": "Valva atrioventricularis dextra",
+    "synonyms": [
+      "right atrioventricular valve"
+    ],
+    "region": "thorax",
+    "meshes": [
+      "Anterior leaflet of right atrioventricular valve",
+      "Inferior leaflet of right atrioventricular valve",
+      "Septal leaflet of right atrioventricular valve",
+      "Anterior papillary muscle of right ventricle",
+      "Inferior papillary muscle of right ventricle",
+      "Septal papillary muscle of right ventricle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "landmarks",
+        "text": "Usually three leaflets between the [[right-atrium|right atrium]] and [[right-ventricle|right ventricle]]: anterior, posterior (inferior) and septal. Valves with two or four also occur.",
+        "source": "Wikipedia: Tricuspid valve",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "contents",
+        "text": "Cords tie the leaflets to three papillary muscles: anterior, posterior and septal.",
+        "source": "Wikipedia: Tricuspid valve; Papillary muscle",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "injury_deficit",
+        "text": "Regurgitation is most often caused by a stretched right ventricle, from left heart failure or pulmonary hypertension. Severe cases lead to ascites and swollen legs.",
+        "source": "Wikipedia: Tricuspid regurgitation",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "clinical_tests",
+        "text": "Regurgitation gives a pansystolic murmur at the lower left sternal border and giant waves in the jugular pulse.",
+        "source": "Wikipedia: Tricuspid regurgitation",
+        "status": "draft",
+        "reviewed_by": null
+      },
+      {
+        "field": "surgical_notes",
+        "text": "Endocarditis here is linked to injecting drugs, most often with Staphylococcus aureus.",
+        "source": "Wikipedia: Tricuspid valve",
+        "status": "draft",
+        "reviewed_by": null
+      }
+    ]
   }
 ]

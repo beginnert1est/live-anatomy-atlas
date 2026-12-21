@@ -405,7 +405,7 @@ def main():
     os.makedirs(OUT_BODY_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(OUT_MANIFEST), exist_ok=True)
 
-    for old, new in bursae_and_sheaths.RENAMED.items():
+    for old, new in (bursae_and_sheaths.RENAMED | corrected_shapes.RENAMED).items():
         for side in (".l", ".r"):
             bpy.data.objects[old + side].name = new + side
 
