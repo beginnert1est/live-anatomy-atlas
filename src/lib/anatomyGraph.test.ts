@@ -28,10 +28,10 @@ describe('region parts', () => {
     expect(partsIn(both)).toHaveLength(names(left).length * 2);
   });
 
-  it('show the median nerve in Hand, as a part that passes through', () => {
-    expect(isMeshInScope('Median nerve.l', 'left-hand')).toBe(true);
-    expect(isMeshInScope('Median nerve.r', 'right-hand')).toBe(true);
-    expect(areMeshesWithin(['Median nerve'], 'left-hand')).toBe(false);
+  it.each(['Median nerve', 'Palmar branch of ulnar nerve'])('show the %s in Hand, as a part that passes through', (name) => {
+    expect(isMeshInScope(`${name}.l`, 'left-hand')).toBe(true);
+    expect(isMeshInScope(`${name}.r`, 'right-hand')).toBe(true);
+    expect(areMeshesWithin([name], 'left-hand')).toBe(false);
   });
 
   it('keep the knee on show when picking a knee structure', () => {

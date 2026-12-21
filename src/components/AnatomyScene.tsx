@@ -34,6 +34,7 @@ import {
 import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
+import { pickLabelTarget } from '../lib/labelAnchor';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
@@ -442,6 +443,20 @@ function findEntriesToFrame(
   if (sameSide.length > 0) return sameSide;
   const leftArm = pool.filter((e) => e.tier === 'upper-limb-left');
   return leftArm.length > 0 ? leftArm : pool;
+}
+
+/** About 1200 to 2400 points of each part, in world space. */
+function sampleSurface(entries: MeshEntry[]): THREE.Vector3[] {
+  const points: THREE.Vector3[] = [];
+  for (const entry of entries) {
+    const position = entry.geometry.getAttribute('position');
+    if (!position) continue;
+    const stride = Math.max(1, Math.floor(position.count / 1200));
+    for (let i = 0; i < position.count; i += stride) {
+      points.push(new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(entry.matrixWorld));
+    }
+  }
+  return points;
 }
 
 function findNearestSurfacePoint(entries: MeshEntry[]): THREE.Vector3 {
@@ -949,7 +964,11 @@ const AttachmentsOverlay: React.FC<{
 };
 
 interface CalloutAnchorData {
+  /** Where the line usually ends. */
   position: THREE.Vector3;
+  /** Other places it can end, for when that one is off screen. */
+  points: THREE.Vector3[];
+  meshes: THREE.Mesh[];
   box: THREE.Box3;
   label: string;
   sublabel?: string;
@@ -969,7 +988,7 @@ const CalloutProjector: React.FC<{
   refs: CalloutDomRefs;
 }> = ({ anchor, limbBox, refs }) => {
   const { camera, size } = useThree();
-  const tmpVec = useMemo(() => new THREE.Vector3(), []);
+  const movedTo = useRef<{ anchor: CalloutAnchorData | null; index: number | null }>({ anchor: null, index: null });
   const corners = useMemo(() => Array.from({ length: 8 }, () => new THREE.Vector3()), []);
 
   useFrame(() => {
@@ -985,14 +1004,29 @@ const CalloutProjector: React.FC<{
       return;
     }
 
-    tmpVec.copy(anchor.position).project(camera);
-    if (tmpVec.z < -1 || tmpVec.z > 1) {
+    const padLeft = 12;
+    // Reserve breathing room on the right edge for the on-screen navigation pad
+    const padRight = size.width >= 480 ? 104 : 12;
+    const padTop = 48;
+    const padBot = 56;
+
+    if (movedTo.current.anchor !== anchor) movedTo.current = { anchor, index: null };
+    const target = anchor.meshes.some((m) => m.visible)
+      ? pickLabelTarget(
+          anchor.position,
+          anchor.points,
+          camera,
+          size,
+          { top: 16, right: padRight, bottom: padBot, left: padLeft },
+          movedTo.current.index
+        )
+      : null;
+    if (!target) {
       overlay.style.opacity = '0';
       return;
     }
-
-    const ax = (tmpVec.x * 0.5 + 0.5) * size.width;
-    const ay = (-tmpVec.y * 0.5 + 0.5) * size.height;
+    movedTo.current.index = target.index;
+    const { x: ax, y: ay } = target;
 
     const projectBoxX = (box: THREE.Box3) => {
       const { min, max } = box;
@@ -1015,16 +1049,11 @@ const CalloutProjector: React.FC<{
       return { minX, maxX };
     };
 
-    const selSpan = projectBoxX(anchor.box);
+    const selSpan = target.span ?? projectBoxX(anchor.box);
     const limbSpan = limbBox ? projectBoxX(limbBox) : selSpan;
 
     const labelW = labelBox.offsetWidth || 150;
     const labelH = labelBox.offsetHeight || 28;
-    const padLeft = 12;
-    // Reserve breathing room on the right edge for the on-screen navigation pad
-    const padRight = size.width >= 480 ? 104 : 12;
-    const padTop = 48;
-    const padBot = 56;
 
     const clearRight =
       size.width - padRight - Math.max(selSpan.maxX, Math.min(limbSpan.maxX, size.width - padRight));
@@ -2076,13 +2105,15 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       }
     }
     let surfacePoint = findNearestSurfacePoint(matching);
+    let points = sampleSurface(matching);
     if (activeSlice) {
       // Point at the cut surface, and never at a part that has been cut away
       const cut = matching.find((m) => sliceCenters?.has(m.originalName));
       if (cut) surfacePoint = sliceCenters!.get(cut.originalName)!;
       else if (!isOnKeptSide(activeSlice, surfacePoint)) return null;
+      points = points.filter((p) => isOnKeptSide(activeSlice, p));
     }
-    return { position: surfacePoint, box, label, sublabel };
+    return { position: surfacePoint, points, meshes: matching.map((m) => m.mesh), box, label, sublabel };
   }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, selectedSide, showCalloutLabel, quizVisual.active]);
 
   const hoveredBases = useMemo(() => {
