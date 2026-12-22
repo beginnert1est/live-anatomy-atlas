@@ -1,1 +1,1451 @@
-[]
+[
+  {
+    "id": "thx-f-thoracic-duct",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "lymph",
+    "prompt": "Tap the largest lymphatic vessel in the body.",
+    "clinicalContext": "Hide the muscles and the lungs if they cover it.",
+    "targetIds": [
+      "thoracic-duct"
+    ],
+    "highlightIds": [
+      "thoracic-duct",
+      "azygos-vein",
+      "aortic-arch",
+      "oesophagus"
+    ],
+    "explanation": "The thoracic duct begins at the cisterna chyli, enters the thorax through the aortic hiatus and ascends between the aorta and the azygos vein, behind the oesophagus. It drains all of the body except the right side of the head and neck, the right upper limb and the right side of the thorax, which drain to the right lymphatic duct.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-azygos-vein",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the vein that ascends on the right side of the thoracic vertebral bodies and receives the right posterior intercostal veins.",
+    "clinicalContext": "Hide the lungs if they cover it.",
+    "targetIds": [
+      "azygos-vein"
+    ],
+    "highlightIds": [
+      "azygos-vein",
+      "superior-vena-cava",
+      "intercostal-nerves"
+    ],
+    "explanation": "The azygos vein drains the right posterior intercostal veins and, via the hemiazygos veins, much of the left side. It arches over the right lung root to join the superior vena cava.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-internal-thoracic-artery",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery most often used as a graft to bypass a blocked anterior interventricular (LAD) artery.",
+    "clinicalContext": "Hide the chest wall muscles if they cover it.",
+    "targetIds": [
+      "internal-thoracic-artery"
+    ],
+    "highlightIds": [
+      "internal-thoracic-artery",
+      "left-coronary-artery",
+      "sternum"
+    ],
+    "explanation": "The left internal thoracic artery runs about 1 cm lateral to the sternal edge behind the costal cartilages. Grafted to the LAD it has better long-term patency than vein grafts.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-aortic-hiatus",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap a structure that passes through the aortic hiatus of the diaphragm at T12.",
+    "clinicalContext": "Hide the lungs and heart if they cover it.",
+    "targetIds": [
+      "aortic-arch",
+      "thoracic-duct",
+      "azygos-vein"
+    ],
+    "highlightIds": [
+      "aortic-arch",
+      "thoracic-duct",
+      "azygos-vein",
+      "diaphragm"
+    ],
+    "explanation": "The aortic hiatus lies behind the median arcuate ligament at T12 and transmits the aorta and the thoracic duct, usually with the azygos vein. The oesophagus passes at T10 and the IVC at T8.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-right-coronary-artery",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery that runs in the right atrioventricular groove.",
+    "targetIds": [
+      "right-coronary-artery"
+    ],
+    "highlightIds": [
+      "right-coronary-artery",
+      "right-atrium",
+      "right-ventricle"
+    ],
+    "explanation": "The right coronary artery arises from the right aortic sinus and runs in the right atrioventricular (coronary) groove. It most often supplies the SA and AV nodes and, in right-dominant hearts, gives the posterior interventricular artery.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-vagus-nerve",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve that passes behind the lung root and breaks up to form the oesophageal plexus.",
+    "clinicalContext": "Hide the lungs if they cover it.",
+    "targetIds": [
+      "vagus-nerve"
+    ],
+    "highlightIds": [
+      "vagus-nerve",
+      "oesophagus",
+      "trachea"
+    ],
+    "explanation": "Both vagus nerves pass behind the lung roots (the phrenic nerves pass in front) and form the oesophageal plexus. They leave it as the anterior and posterior vagal trunks.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-sympathetic-trunk",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the chain of ganglia that lies on the heads of the ribs and is divided in thoracoscopic surgery for palmar hyperhidrosis.",
+    "clinicalContext": "Hide the lungs if they cover it.",
+    "targetIds": [
+      "cervical-sympathetic-trunk"
+    ],
+    "highlightIds": [
+      "cervical-sympathetic-trunk",
+      "rib-head-ligaments",
+      "intercostal-nerves"
+    ],
+    "explanation": "The thoracic sympathetic trunk runs down over the heads of the ribs behind the parietal pleura. For palmar sweating it is usually interrupted over the third (and fourth) ribs; higher levels cause more compensatory sweating.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-long-thoracic-target",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscle that is paralysed if the nerve on its outer surface in the mid-axillary line is cut during chest drain insertion.",
+    "targetIds": [
+      "serratus-anterior"
+    ],
+    "highlightIds": [
+      "serratus-anterior",
+      "latissimus-dorsi",
+      "pectoralis-major"
+    ],
+    "explanation": "The long thoracic nerve (C5 to C7) runs down on the outer surface of serratus anterior in the mid-axillary line. Injury causes winging of the scapula.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-safe-triangle-border",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle whose lateral border forms a side of the safe triangle for chest drain insertion.",
+    "targetIds": [
+      "pectoralis-major",
+      "latissimus-dorsi"
+    ],
+    "highlightIds": [
+      "pectoralis-major",
+      "latissimus-dorsi",
+      "intercostal-muscles"
+    ],
+    "explanation": "The safe triangle is bounded by the lateral border of pectoralis major in front, the lateral border of latissimus dorsi behind, and a line at the level of the fifth intercostal space below, with its apex below the axilla.",
+    "source": "British Thoracic Society pleural disease guideline (2023); Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-f-carina",
+    "region": "thorax",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the airway that bifurcates at about the level of the sternal angle.",
+    "targetIds": [
+      "trachea"
+    ],
+    "highlightIds": [
+      "trachea",
+      "sternum",
+      "aortic-arch"
+    ],
+    "explanation": "The trachea bifurcates at about T4/T5, level with the sternal angle (lower in deep inspiration and when upright). The aortic arch begins and ends at the same plane.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-tricuspid-valve",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Best heard at the lower left sternal edge; its incompetence causes giant v waves in the jugular venous pulse.",
+    "markedIds": [
+      "tricuspid-valve"
+    ],
+    "targetIds": [
+      "tricuspid-valve"
+    ],
+    "highlightIds": [
+      "tricuspid-valve",
+      "right-atrium",
+      "right-ventricle"
+    ],
+    "explanation": "The tricuspid (right atrioventricular) valve has three cusps and guards the opening between the right atrium and right ventricle.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-mitral-valve",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Has two cusps; rheumatic stenosis of this valve enlarges the chamber above it.",
+    "markedIds": [
+      "mitral-valve"
+    ],
+    "targetIds": [
+      "mitral-valve"
+    ],
+    "highlightIds": [
+      "mitral-valve",
+      "left-atrium",
+      "left-ventricle"
+    ],
+    "explanation": "The mitral (bicuspid) valve guards the left atrioventricular opening. Stenosis raises left atrial pressure and enlarges the left atrium.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-left-atrium",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Receives the four pulmonary veins; it forms most of the base of the heart.",
+    "markedIds": [
+      "left-atrium"
+    ],
+    "targetIds": [
+      "left-atrium"
+    ],
+    "highlightIds": [
+      "left-atrium",
+      "oesophagus",
+      "mitral-valve"
+    ],
+    "explanation": "The left atrium forms most of the base (posterior surface) of the heart and lies directly in front of the oesophagus, which is why transoesophageal echo images it so well.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-coronary-sinus",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Lies in the posterior atrioventricular groove and is cannulated for retrograde cardioplegia.",
+    "markedIds": [
+      "coronary-sinus"
+    ],
+    "targetIds": [
+      "coronary-sinus"
+    ],
+    "highlightIds": [
+      "coronary-sinus",
+      "right-atrium",
+      "left-atrium"
+    ],
+    "explanation": "The coronary sinus collects most cardiac venous blood (great, middle and small cardiac veins) and opens into the right atrium between the IVC opening and the tricuspid valve.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-pericardium",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A fibroserous sac; blood collecting inside it rapidly causes Beck's triad.",
+    "markedIds": [
+      "pericardium"
+    ],
+    "targetIds": [
+      "pericardium"
+    ],
+    "highlightIds": [
+      "pericardium",
+      "right-ventricle",
+      "diaphragm"
+    ],
+    "explanation": "The pericardium is a fibrous sac lined by serous pericardium. Its fibrous layer is fused to the central tendon of the diaphragm and does not stretch, so a small acute bleed causes tamponade.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-first-rib",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted bone.",
+    "clinicalContext": "The shortest, broadest and most curved of its series; the subclavian vessels groove its upper surface.",
+    "markedIds": [
+      "first-rib"
+    ],
+    "targetIds": [
+      "first-rib"
+    ],
+    "highlightIds": [
+      "first-rib",
+      "sternum",
+      "subclavius"
+    ],
+    "explanation": "The first rib is short, flat and sharply curved. The scalene tubercle separates the groove for the subclavian vein in front from the groove for the subclavian artery behind.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-oesophagus",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Passes through the diaphragm at T10 with the vagal trunks.",
+    "markedIds": [
+      "oesophagus"
+    ],
+    "targetIds": [
+      "oesophagus"
+    ],
+    "highlightIds": [
+      "oesophagus",
+      "trachea",
+      "diaphragm"
+    ],
+    "explanation": "The oesophagus runs from C6 to the cardia, behind the trachea and left atrium, and passes through the right crus of the diaphragm at T10.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-transversus-thoracis",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted muscle.",
+    "clinicalContext": "A thin sheet on the inner surface of the anterior chest wall; the internal thoracic vessels lie on its front.",
+    "markedIds": [
+      "transversus-thoracis"
+    ],
+    "targetIds": [
+      "transversus-thoracis"
+    ],
+    "highlightIds": [
+      "transversus-thoracis",
+      "internal-thoracic-artery",
+      "sternum"
+    ],
+    "explanation": "Transversus thoracis runs from the back of the lower sternum to the costal cartilages of ribs 2 to 6. It belongs to the innermost layer of the chest wall and separates the internal thoracic vessels from the pleura below the third cartilage.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-n-left-lung",
+    "region": "thorax",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Has two lobes, a cardiac notch and a lingula.",
+    "markedIds": [
+      "left-lung"
+    ],
+    "targetIds": [
+      "left-lung"
+    ],
+    "highlightIds": [
+      "left-lung",
+      "pericardium",
+      "left-ventricle"
+    ],
+    "explanation": "The left lung has an oblique fissure only, so two lobes. Its anterior border has a cardiac notch, below which the lingula of the upper lobe lies.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-intercostal-nerve-supply",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerves supply the highlighted muscles?",
+    "markedIds": [
+      "intercostal-muscles"
+    ],
+    "targetIds": [
+      "intercostal-nerves"
+    ],
+    "choices": [
+      {
+        "id": "intercostal-nerves",
+        "label": "Intercostal nerves",
+        "correct": true
+      },
+      {
+        "id": "long-thoracic",
+        "label": "Long thoracic nerve",
+        "correct": false
+      },
+      {
+        "id": "phrenic",
+        "label": "Phrenic nerve",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "intercostal-muscles",
+      "intercostal-nerves"
+    ],
+    "explanation": "The intercostal muscles are supplied by the intercostal nerves, the ventral rami of T1 to T11. The phrenic nerve supplies the diaphragm and the long thoracic nerve supplies serratus anterior.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-bundle-plane",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "The main intercostal vein, artery and nerve run between which layers?",
+    "markedIds": [
+      "intercostal-nerves"
+    ],
+    "targetIds": [
+      "intercostal-nerves"
+    ],
+    "choices": [
+      {
+        "id": "ext-int",
+        "label": "Between the external and internal intercostal muscles",
+        "correct": false
+      },
+      {
+        "id": "int-innermost",
+        "label": "Between the internal and innermost intercostal muscles",
+        "correct": true
+      },
+      {
+        "id": "subpleural",
+        "label": "Deep to the parietal pleura",
+        "correct": false
+      },
+      {
+        "id": "superficial",
+        "label": "Superficial to the external intercostal muscle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "intercostal-nerves",
+      "intercostal-muscles",
+      "intercostal-membranes"
+    ],
+    "explanation": "The neurovascular bundle runs in the costal groove in the plane between the internal and innermost intercostals, the same plane as transversus abdominis in the abdominal wall. From above down it is vein, artery, nerve.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-diaphragm-central-sensory",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve carries pain from the pleura and peritoneum covering the central part of the highlighted muscle?",
+    "markedIds": [
+      "diaphragm"
+    ],
+    "targetIds": [
+      "diaphragm"
+    ],
+    "choices": [
+      {
+        "id": "intercostal-nerves",
+        "label": "Lower intercostal nerves",
+        "correct": false
+      },
+      {
+        "id": "phrenic",
+        "label": "Phrenic nerve",
+        "correct": true
+      },
+      {
+        "id": "cervical-sympathetic-trunk",
+        "label": "Sympathetic trunk",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "diaphragm",
+      "intercostal-nerves",
+      "pericardium"
+    ],
+    "explanation": "The phrenic nerve (C3 to C5) is sensory to the central diaphragm, so irritation there is referred to the shoulder tip (C4). The periphery is supplied by the lower intercostal nerves.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-caval-opening",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which structure passes with the inferior vena cava through the highlighted muscle at T8?",
+    "markedIds": [
+      "diaphragm"
+    ],
+    "targetIds": [
+      "diaphragm"
+    ],
+    "choices": [
+      {
+        "id": "left-vagal",
+        "label": "Anterior vagal trunk",
+        "correct": false
+      },
+      {
+        "id": "greater-splanchnic",
+        "label": "Greater splanchnic nerve",
+        "correct": false
+      },
+      {
+        "id": "right-phrenic",
+        "label": "Right phrenic nerve",
+        "correct": true
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "diaphragm"
+    ],
+    "explanation": "The caval opening in the central tendon at T8 transmits the IVC and branches of the right phrenic nerve. The vagal trunks go through the oesophageal hiatus (T10), the thoracic duct through the aortic hiatus (T12) and the splanchnic nerves pierce the crura.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-oesophageal-hiatus",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Which structures pass with the highlighted organ through the diaphragm at T10?",
+    "markedIds": [
+      "oesophagus"
+    ],
+    "targetIds": [
+      "vagus-nerve"
+    ],
+    "choices": [
+      {
+        "id": "vagus-nerve",
+        "label": "Anterior and posterior vagal trunks",
+        "correct": true
+      },
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "right-phrenic",
+        "label": "Right phrenic nerve",
+        "correct": false
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "oesophagus",
+      "vagus-nerve",
+      "diaphragm"
+    ],
+    "explanation": "The oesophageal hiatus at T10 transmits the oesophagus, the vagal trunks and oesophageal branches of the left gastric vessels. The thoracic duct and usually the azygos vein use the aortic hiatus.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-thoracic-duct-end",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "Where does the highlighted vessel usually end?",
+    "markedIds": [
+      "thoracic-duct"
+    ],
+    "targetIds": [
+      "thoracic-duct"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "left-venous-angle",
+        "label": "Junction of the left internal jugular and left subclavian veins",
+        "correct": true
+      },
+      {
+        "id": "right-venous-angle",
+        "label": "Junction of the right internal jugular and right subclavian veins",
+        "correct": false
+      },
+      {
+        "id": "superior-vena-cava",
+        "label": "Superior vena cava",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "thoracic-duct"
+    ],
+    "explanation": "The thoracic duct arches up into the root of the neck and usually opens at the left venous angle. The right lymphatic duct drains to the right venous angle.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-rca-dominance",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "In a right-dominant heart, which branch does the highlighted artery give off?",
+    "markedIds": [
+      "right-coronary-artery"
+    ],
+    "targetIds": [
+      "right-coronary-artery"
+    ],
+    "choices": [
+      {
+        "id": "lad",
+        "label": "Anterior interventricular artery",
+        "correct": false
+      },
+      {
+        "id": "circumflex",
+        "label": "Circumflex artery",
+        "correct": false
+      },
+      {
+        "id": "obtuse-marginal",
+        "label": "Obtuse marginal artery",
+        "correct": false
+      },
+      {
+        "id": "pda",
+        "label": "Posterior interventricular artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "right-coronary-artery",
+      "left-coronary-artery",
+      "left-ventricle"
+    ],
+    "explanation": "Dominance is defined by which artery gives the posterior interventricular (descending) artery; in most people it is the right coronary artery. The anterior interventricular, circumflex and obtuse marginal arteries all come from the left coronary system.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-oesophageal-narrowing",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Apart from the aortic arch, which structure crosses and narrows the highlighted organ in the thorax?",
+    "markedIds": [
+      "oesophagus"
+    ],
+    "targetIds": [
+      "oesophagus"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "left-main-bronchus",
+        "label": "Left main bronchus",
+        "correct": true
+      },
+      {
+        "id": "right-main-bronchus",
+        "label": "Right main bronchus",
+        "correct": false
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "oesophagus",
+      "trachea",
+      "aortic-arch"
+    ],
+    "explanation": "The thoracic oesophagus is narrowed where the aortic arch and then the left main bronchus cross it. Swallowed objects and strictures tend to lodge at these points.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-horizontal-fissure",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "The horizontal fissure of the highlighted lung follows which costal cartilage anteriorly?",
+    "markedIds": [
+      "right-lung"
+    ],
+    "targetIds": [
+      "right-lung"
+    ],
+    "choices": [
+      {
+        "id": "cc2",
+        "label": "2nd costal cartilage",
+        "correct": false
+      },
+      {
+        "id": "cc4",
+        "label": "4th costal cartilage",
+        "correct": true
+      },
+      {
+        "id": "cc6",
+        "label": "6th costal cartilage",
+        "correct": false
+      },
+      {
+        "id": "cc8",
+        "label": "8th costal cartilage",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "right-lung",
+      "sternum"
+    ],
+    "explanation": "The horizontal fissure runs from the oblique fissure in the mid-axillary line forwards along the 4th rib and costal cartilage. It separates the right upper and middle lobes.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-right-rln",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "The right recurrent laryngeal branch of the highlighted nerve hooks under which artery?",
+    "markedIds": [
+      "vagus-nerve"
+    ],
+    "targetIds": [
+      "vagus-nerve"
+    ],
+    "choices": [
+      {
+        "id": "aortic-arch",
+        "label": "Aortic arch",
+        "correct": false
+      },
+      {
+        "id": "brachiocephalic",
+        "label": "Brachiocephalic trunk",
+        "correct": false
+      },
+      {
+        "id": "right-common-carotid",
+        "label": "Right common carotid artery",
+        "correct": false
+      },
+      {
+        "id": "right-subclavian",
+        "label": "Right subclavian artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "vagus-nerve",
+      "aortic-arch",
+      "trachea"
+    ],
+    "explanation": "The right recurrent laryngeal nerve loops under the right subclavian artery in the root of the neck. The left loops under the aortic arch beside the ligamentum arteriosum, so it has a longer intrathoracic course.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-mitral-auscultation",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Where is the highlighted valve best heard?",
+    "markedIds": [
+      "mitral-valve"
+    ],
+    "targetIds": [
+      "mitral-valve"
+    ],
+    "choices": [
+      {
+        "id": "apex",
+        "label": "Cardiac apex, left 5th intercostal space, midclavicular line",
+        "correct": true
+      },
+      {
+        "id": "left-2nd",
+        "label": "Left 2nd intercostal space, sternal edge",
+        "correct": false
+      },
+      {
+        "id": "lower-lse",
+        "label": "Lower left sternal edge",
+        "correct": false
+      },
+      {
+        "id": "right-2nd",
+        "label": "Right 2nd intercostal space, sternal edge",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "mitral-valve",
+      "left-ventricle",
+      "sternum"
+    ],
+    "explanation": "Valve sounds are heard downstream of the valve, not over it. The mitral valve is best heard at the apex, the aortic at the right 2nd space, the pulmonary at the left 2nd space and the tricuspid at the lower left sternal edge.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-l-sternal-angle-level",
+    "region": "thorax",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The angle on the highlighted bone lies level with which intervertebral disc?",
+    "markedIds": [
+      "sternum"
+    ],
+    "targetIds": [
+      "sternum"
+    ],
+    "choices": [
+      {
+        "id": "c7t1",
+        "label": "C7/T1",
+        "correct": false
+      },
+      {
+        "id": "t2t3",
+        "label": "T2/T3",
+        "correct": false
+      },
+      {
+        "id": "t4t5",
+        "label": "T4/T5",
+        "correct": true
+      },
+      {
+        "id": "t6t7",
+        "label": "T6/T7",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sternum",
+      "trachea",
+      "aortic-arch",
+      "azygos-vein"
+    ],
+    "explanation": "The sternal angle (manubriosternal joint) marks the T4/T5 plane and the second costal cartilage. At this plane the aortic arch begins and ends, the trachea bifurcates and the azygos vein enters the SVC.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-pda-ligation",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve was most likely injured?",
+    "clinicalContext": "A neonate has a patent ductus arteriosus ligated through a left thoracotomy. After extubation the baby has a weak, hoarse cry.",
+    "markedIds": [
+      "aortic-arch",
+      "pulmonary-arteries"
+    ],
+    "targetIds": [
+      "vagus-nerve"
+    ],
+    "choices": [
+      {
+        "id": "left-greater-splanchnic",
+        "label": "Left greater splanchnic nerve",
+        "correct": false
+      },
+      {
+        "id": "left-phrenic",
+        "label": "Left phrenic nerve",
+        "correct": false
+      },
+      {
+        "id": "left-rln",
+        "label": "Left recurrent laryngeal nerve",
+        "correct": true
+      },
+      {
+        "id": "cervical-sympathetic-trunk",
+        "label": "Left sympathetic trunk",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "vagus-nerve",
+      "aortic-arch",
+      "pulmonary-arteries"
+    ],
+    "explanation": "The left recurrent laryngeal nerve leaves the vagus and hooks under the aortic arch just lateral to the ductus (ligamentum) arteriosus. Phrenic injury paralyses the hemidiaphragm, not the voice.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-chylothorax-side",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "lymph",
+    "prompt": "Why does damage to the duct below about T5 cause a right-sided chylothorax?",
+    "clinicalContext": "After an oesophagectomy the right chest drain fills with milky fluid once the patient starts enteral feeding. The thoracic duct was damaged in the lower thorax.",
+    "targetIds": [
+      "thoracic-duct"
+    ],
+    "choices": [
+      {
+        "id": "front-oesophagus",
+        "label": "It lies in front of the oesophagus below T5",
+        "correct": false
+      },
+      {
+        "id": "right-below",
+        "label": "It lies on the right, between the aorta and azygos vein, below T5",
+        "correct": true
+      },
+      {
+        "id": "left-below",
+        "label": "It lies to the left of the aorta below T5",
+        "correct": false
+      },
+      {
+        "id": "pericardium",
+        "label": "It runs within the pericardium below T5",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "thoracic-duct",
+      "azygos-vein",
+      "aortic-arch",
+      "oesophagus"
+    ],
+    "explanation": "Below about T5 the duct ascends on the right of the vertebral bodies between the aorta and azygos vein, behind the oesophagus. It then crosses to the left, so injury higher up tends to cause a left chylothorax.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-inferior-mi",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which artery is most likely occluded?",
+    "clinicalContext": "A 62-year-old man has central chest pain with ST elevation in leads II, III and aVF and complete heart block.",
+    "targetIds": [
+      "right-coronary-artery"
+    ],
+    "choices": [
+      {
+        "id": "lad",
+        "label": "Anterior interventricular (LAD) artery",
+        "correct": false
+      },
+      {
+        "id": "circumflex",
+        "label": "Circumflex artery",
+        "correct": false
+      },
+      {
+        "id": "internal-thoracic-artery",
+        "label": "Internal thoracic artery",
+        "correct": false
+      },
+      {
+        "id": "right-coronary-artery",
+        "label": "Right coronary artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "right-coronary-artery",
+      "left-coronary-artery",
+      "left-ventricle"
+    ],
+    "explanation": "Inferior ST elevation with AV block points to the right coronary artery, which in most people supplies the inferior left ventricle and the AV node. The circumflex causes inferior infarction less often, usually in left-dominant hearts.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-pericardiocentesis",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which landmark-guided route for needle pericardiocentesis best avoids the pleura and the internal thoracic artery?",
+    "clinicalContext": "A woman with metastatic lung cancer is hypotensive with distended neck veins and muffled heart sounds. Her ECG shows low voltages with electrical alternans and a chest X-ray shows a large globular heart. No ultrasound is available.",
+    "targetIds": [
+      "pericardium"
+    ],
+    "choices": [
+      {
+        "id": "left-2nd",
+        "label": "Left 2nd intercostal space, midclavicular line",
+        "correct": false
+      },
+      {
+        "id": "right-2nd",
+        "label": "Right 2nd intercostal space, midclavicular line",
+        "correct": false
+      },
+      {
+        "id": "right-4th",
+        "label": "Right 4th intercostal space, parasternal",
+        "correct": false
+      },
+      {
+        "id": "subxiphoid",
+        "label": "Subxiphoid, aimed towards the left shoulder",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "pericardium",
+      "right-ventricle",
+      "diaphragm",
+      "internal-thoracic-artery"
+    ],
+    "explanation": "The subxiphoid route enters the pericardium where it lies on the diaphragm, avoiding the pleura, the internal thoracic artery and most coronary vessels. Parasternal punctures risk the internal thoracic artery. Where ultrasound is available, echo-guided puncture is preferred.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-parasternal-stab",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which vessel is most likely bleeding?",
+    "clinicalContext": "A stab wound 1 cm lateral to the left sternal edge in the third intercostal space causes a large haemothorax. Ultrasound shows no pericardial fluid.",
+    "targetIds": [
+      "internal-thoracic-artery"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "internal-thoracic-artery",
+        "label": "Internal thoracic artery",
+        "correct": true
+      },
+      {
+        "id": "pulmonary-arteries",
+        "label": "Pulmonary trunk",
+        "correct": false
+      },
+      {
+        "id": "superior-vena-cava",
+        "label": "Superior vena cava",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "internal-thoracic-artery",
+      "sternum",
+      "intercostal-muscles"
+    ],
+    "explanation": "The internal thoracic artery runs vertically about 1 cm from the sternal edge behind the costal cartilages. The pulmonary trunk and SVC lie within or beside the pericardium, and the azygos is posterior.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-inhaled-peanut",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Where is the peanut most likely to lodge?",
+    "clinicalContext": "A 4-year-old child chokes on a peanut and now has a unilateral wheeze.",
+    "markedIds": [
+      "trachea"
+    ],
+    "targetIds": [
+      "trachea"
+    ],
+    "choices": [
+      {
+        "id": "carina",
+        "label": "At the carina",
+        "correct": false
+      },
+      {
+        "id": "left-main",
+        "label": "Left main bronchus",
+        "correct": false
+      },
+      {
+        "id": "lul",
+        "label": "Left upper lobe bronchus",
+        "correct": false
+      },
+      {
+        "id": "right-main",
+        "label": "Right main bronchus",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "trachea",
+      "right-lung",
+      "left-lung"
+    ],
+    "explanation": "The right main bronchus is wider, shorter and more vertical than the left, so inhaled objects usually enter it. The left main bronchus leaves at a sharper angle to pass under the aortic arch.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-pancoast-horner",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which structure has the tumour involved?",
+    "clinicalContext": "A smoker with an apical lung mass has a right-sided partial ptosis, a small pupil and a dry face.",
+    "markedIds": [
+      "right-lung"
+    ],
+    "targetIds": [
+      "cervical-sympathetic-trunk"
+    ],
+    "choices": [
+      {
+        "id": "phrenic",
+        "label": "Phrenic nerve",
+        "correct": false
+      },
+      {
+        "id": "rln",
+        "label": "Recurrent laryngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "cervical-sympathetic-trunk",
+        "label": "Sympathetic trunk (stellate ganglion)",
+        "correct": true
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "cervical-sympathetic-trunk",
+      "right-lung",
+      "first-rib"
+    ],
+    "explanation": "An apical (Pancoast) tumour can invade the sympathetic trunk and stellate ganglion on the neck of the first rib, causing Horner's syndrome. The lower brachial plexus is often involved too.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-svc-obstruction",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which vein carries the main collateral flow back to the heart?",
+    "clinicalContext": "A man with right hilar lung cancer has facial swelling and distended neck and chest wall veins. CT shows the superior vena cava blocked above the entry of the azygos vein.",
+    "targetIds": [
+      "azygos-vein"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": true
+      },
+      {
+        "id": "coronary-sinus",
+        "label": "Coronary sinus",
+        "correct": false
+      },
+      {
+        "id": "pulmonary-veins",
+        "label": "Pulmonary veins",
+        "correct": false
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "azygos-vein",
+      "superior-vena-cava",
+      "right-atrium"
+    ],
+    "explanation": "With the block above the azygos, blood from the head and arms reaches the azygos through intercostal and chest wall veins and enters the SVC below the block. A block below the azygos is worse, as blood must reach the IVC.",
+    "source": "Gray's Anatomy, 42nd ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-mitral-dysphagia",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which enlarged chamber is causing it?",
+    "clinicalContext": "A woman with long-standing rheumatic mitral stenosis develops difficulty swallowing solids. A barium swallow shows a smooth indentation of the mid-oesophagus from the front.",
+    "markedIds": [
+      "mitral-valve"
+    ],
+    "targetIds": [
+      "left-atrium"
+    ],
+    "choices": [
+      {
+        "id": "left-atrium",
+        "label": "Left atrium",
+        "correct": true
+      },
+      {
+        "id": "left-ventricle",
+        "label": "Left ventricle",
+        "correct": false
+      },
+      {
+        "id": "right-atrium",
+        "label": "Right atrium",
+        "correct": false
+      },
+      {
+        "id": "right-ventricle",
+        "label": "Right ventricle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "left-atrium",
+      "oesophagus",
+      "mitral-valve"
+    ],
+    "explanation": "The left atrium forms the base of the heart and lies directly in front of the oesophagus. In mitral stenosis it enlarges and can indent or compress the oesophagus.",
+    "source": "Gray's Anatomy, 42nd ed. (Heart and mediastinum)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-shingles-t4",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which intercostal nerve's dermatome is affected?",
+    "clinicalContext": "A 70-year-old woman has a painful band of vesicles on one side of the chest that passes around at the level of the nipple.",
+    "targetIds": [
+      "intercostal-nerves"
+    ],
+    "choices": [
+      {
+        "id": "t10",
+        "label": "T10",
+        "correct": false
+      },
+      {
+        "id": "t2",
+        "label": "T2",
+        "correct": false
+      },
+      {
+        "id": "t4",
+        "label": "T4",
+        "correct": true
+      },
+      {
+        "id": "t7",
+        "label": "T7",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "intercostal-nerves",
+      "intercostal-muscles"
+    ],
+    "explanation": "The nipple usually lies in the T4 dermatome, the xiphisternum at about T6 to T7 and the umbilicus at T10. Shingles reactivates in one dorsal root ganglion and follows its dermatome.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-rib-notching",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which enlarged vessels cause the rib notching?",
+    "clinicalContext": "A 19-year-old has hypertension in the arms with weak, delayed femoral pulses. The chest X-ray shows notching of the lower borders of the posterior ribs.",
+    "targetIds": [
+      "internal-thoracic-artery",
+      "aortic-arch"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "intercostal-nerves",
+        "label": "Intercostal nerves",
+        "correct": false
+      },
+      {
+        "id": "intercostal-arteries",
+        "label": "Posterior intercostal arteries",
+        "correct": true
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "aortic-arch",
+      "internal-thoracic-artery",
+      "intercostal-nerves"
+    ],
+    "explanation": "In coarctation, blood bypasses the narrowing from the subclavian and internal thoracic arteries through the anterior intercostals into the posterior intercostal arteries. These dilate and erode the costal grooves.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-ivor-lewis-azygos",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which vein, arching over the right lung root, is routinely divided to expose the oesophagus?",
+    "clinicalContext": "During an Ivor Lewis oesophagectomy the surgeon opens the right chest and mobilises the oesophagus.",
+    "targetIds": [
+      "azygos-vein"
+    ],
+    "choices": [
+      {
+        "id": "azygos-vein",
+        "label": "Azygos vein",
+        "correct": true
+      },
+      {
+        "id": "hemiazygos",
+        "label": "Hemiazygos vein",
+        "correct": false
+      },
+      {
+        "id": "right-brachiocephalic",
+        "label": "Right brachiocephalic vein",
+        "correct": false
+      },
+      {
+        "id": "superior-vena-cava",
+        "label": "Superior vena cava",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "azygos-vein",
+      "superior-vena-cava",
+      "oesophagus",
+      "right-lung"
+    ],
+    "explanation": "The arch of the azygos passes forwards over the right main bronchus at about T4 to join the SVC, and crosses the oesophagus. It is ligated and divided in a right thoracotomy. The hemiazygos lies on the left.",
+    "source": "Last's Anatomy, 12th ed. (Thorax)",
+    "status": "draft"
+  },
+  {
+    "id": "thx-c-parasternal-nodes",
+    "region": "thorax",
+    "kind": "clinical",
+    "category": "lymph",
+    "prompt": "Apart from the axillary nodes, which nodes commonly receive lymph directly from this part of the breast?",
+    "clinicalContext": "A woman has a breast cancer in the upper inner quadrant of the left breast.",
+    "targetIds": [
+      "mediastinal-nodes"
+    ],
+    "choices": [
+      {
+        "id": "contralateral-axillary",
+        "label": "Contralateral axillary nodes",
+        "correct": false
+      },
+      {
+        "id": "mediastinal-nodes",
+        "label": "Parasternal (internal thoracic) nodes",
+        "correct": true
+      },
+      {
+        "id": "posterior-mediastinal",
+        "label": "Posterior mediastinal nodes",
+        "correct": false
+      },
+      {
+        "id": "supraclavicular",
+        "label": "Supraclavicular nodes",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "mediastinal-nodes",
+      "internal-thoracic-artery",
+      "pectoralis-major"
+    ],
+    "explanation": "Most breast lymph drains to the axillary nodes, but the medial part also drains through the intercostal spaces to the parasternal nodes along the internal thoracic vessels. These are not reached by axillary surgery. The lit-up group also includes the tracheobronchial nodes, which drain the lungs, not the breast.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Thorax)",
+    "status": "draft"
+  }
+]
