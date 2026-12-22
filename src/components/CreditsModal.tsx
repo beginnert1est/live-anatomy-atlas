@@ -48,7 +48,11 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://doi.org/10.1038/sdata.2018.297" target="_blank" rel="noreferrer" className="underline">
                 Sieber et al., Scientific Data 2019
               </a>
-              ), CC BY 4.0.
+              ), CC BY 4.0. The gyri and sulci of the cerebral cortex and its white matter are from{' '}
+              <a href="https://brainder.org/research/brain-for-blender/" target="_blank" rel="noreferrer" className="underline">
+                Brain for Blender
+              </a>{' '}
+              by Anderson M. Winkler (Brainder), CC BY-SA 3.0.
             </p>
           </div>
 

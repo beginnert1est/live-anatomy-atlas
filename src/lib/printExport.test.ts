@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { strFromU8, unzipSync } from 'three/examples/jsm/libs/fflate.module.js';
 import { describe, expect, it } from 'vitest';
-import { buildPrintFile, buildStl, getCreditsText, getPrintSize, isFromOpenEar, preparePart, type PrintPart } from './printExport';
+import { buildPrintFile, buildStl, getCreditsText, getPrintSize, isFromBrainder, isFromOpenEar, preparePart, type PrintPart } from './printExport';
 
 const part = (geometry: THREE.BufferGeometry, name = 'Humerus.l', matrixWorld = new THREE.Matrix4()): PrintPart => ({
   name,
@@ -114,5 +114,13 @@ describe('print files', () => {
     expect(getCreditsText([meshes[0]])).not.toContain('OpenEar');
     expect(isFromOpenEar('Stapes.l')).toBe(true);
     expect(isFromOpenEar('Kidney.r')).toBe(false);
+  });
+
+  it('credits Brainder only when the cortex or white matter is in the file', () => {
+    expect(isFromBrainder('Angular gyrus.l')).toBe(true);
+    expect(isFromBrainder('White matter of telencephalon.r')).toBe(true);
+    expect(isFromBrainder('Thalamus.l')).toBe(false);
+    expect(getCreditsText([meshes[0]])).not.toContain('Winkler');
+    expect(getCreditsText([{ ...meshes[0], name: 'Precentral gyrus.l' }])).toContain('Brain for Blender, Anderson M. Winkler');
   });
 });

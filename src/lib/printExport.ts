@@ -405,6 +405,76 @@ const FROM_OPENEAR = /^(Cochlea|Vestibule|Malleus|Incus|Stapes|Tympanic membrane
 
 export const isFromOpenEar = (name: string) => FROM_OPENEAR.test(name.replace(/\.[lr]$/, ''));
 
+/** Parts from Brainder's "Brain for Blender" (CC BY-SA 3.0): the cortex gyri and sulci and the white matter. See LICENSES/CREDITS.md. */
+const FROM_BRAINDER = new Set([
+  " Posterior transverse collateral sulcus",
+  "Angular gyrus",
+  "Anterior occipital sulcus*",
+  "Calcarine sulcus",
+  "Central sulcus",
+  "Cingulate gyrus (Posteroventral part*)",
+  "Cingulate gyrus and sulcus (Middle anterior part)",
+  "Cingulate gyrus and sulcus (Middle posterior part)",
+  "Cingulate gyrus and sulcus (Posterior dorsal part)",
+  "Cingulate sulcus (Marginal part*)",
+  "Circular sulcus of insula",
+  "Collateral sulcus",
+  "Cuneus",
+  "Inferior frontal sulcus",
+  "Inferior occipital gyrus and sulcus*",
+  "Inferior temporal gyrus",
+  "Inferior temporal sulcus",
+  "Insula (Subcentral gyrus and ant. and post. sulci*)",
+  "Intraparietal sulcus",
+  "Lat_Fis-ant-Horizont",
+  "Lat_Fis-ant-Vertical",
+  "Lat_Fis-post",
+  "Lateral occipital gyrus (Middle occipital gyrus*)",
+  "Lateral occipitotemporal gyrus",
+  "Lingual gyrus",
+  "Lunate sulcus",
+  "Medial occipitotemporal gyrus (Parahippocampal*)",
+  "Middle frontal gyrus",
+  "Middle temporal gyrus",
+  "Occipital pole",
+  "Occipitotemporal sulcus (Lateral part*)",
+  "Olfactory sulcus",
+  "Opercular part of inferior frontal gyrus",
+  "Orbital gyri",
+  "Orbital gyri (Frontomarginal gyrus and sulcus*)",
+  "Orbital part of  inferior frontal gyrus",
+  "Orbital sulci (H-shaped orbital sulci*)",
+  "Orbital sulci (Lateral Orbital sulcus*)",
+  "Paracentral gyrus and sulcus*",
+  "Paracentral sulcus",
+  "Parieto-occipital sulcus",
+  "Postcentral gyrus",
+  "Postcentral sulcus",
+  "Precentral gyrus",
+  "Precentral sulcus (Superior part)*",
+  "Precentral sulcus (inferior part)*",
+  "Precuneus",
+  "Straight gyrus (Gyrus rectus)",
+  "Subparietal sulcus",
+  "Sulcus interm_prim-Jensen",
+  "Superior frontal gyrus",
+  "Superior frontal sulcus",
+  "Superior occipital gyri",
+  "Superior parietal lobule",
+  "Superior temporal gyrus (Lateral part)",
+  "Superior temporal sulcus",
+  "Supramarginal gyrus",
+  "Temporal plane",
+  "Temporal pole",
+  "Transverse frontopolar gyrus and sulcus*",
+  "Transverse occipital sulcus",
+  "Transverse temporal gyri",
+  "Triangular part of inferior frontal gyrus",
+  "White matter of telencephalon",
+]);
+
+export const isFromBrainder = (name: string) => FROM_BRAINDER.has(name.replace(/\.[lr]$/, ''));
+
 export function getCreditsText(meshes: PrintMesh[]): string {
   const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
   return [
@@ -414,6 +484,9 @@ export function getCreditsText(meshes: PrintMesh[]): string {
     'Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
     ...(meshes.some((m) => isFromOpenEar(m.name))
       ? ['Inner ear, ossicles and eardrum: OpenEar, Sieber et al. 2019, Scientific Data 6:180297 (https://doi.org/10.1038/sdata.2018.297), CC BY 4.0.']
+      : []),
+    ...(meshes.some((m) => isFromBrainder(m.name))
+      ? ['Cerebral cortex and white matter: Brain for Blender, Anderson M. Winkler (https://brainder.org/research/brain-for-blender/), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), shared here under CC BY-SA 4.0.']
       : []),
     'Changed for this file: simplified for the web, openings closed, turned upright and converted to millimetres.',
     'If you share this file or a changed version, keep these credits and use the same licence.',
