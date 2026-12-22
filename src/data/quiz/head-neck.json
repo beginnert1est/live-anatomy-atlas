@@ -1,1 +1,1363 @@
-[]
+[
+  {
+    "id": "hn-f-vocal-fold-abductor",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the only muscle that abducts the vocal folds.",
+    "clinicalContext": "It lies on the back of the cricoid lamina. Hide the pharyngeal constrictors if they cover it.",
+    "targetIds": [
+      "posterior-cricoarytenoid"
+    ],
+    "highlightIds": [
+      "posterior-cricoarytenoid",
+      "recurrent-laryngeal-nerve",
+      "vocal-folds"
+    ],
+    "explanation": "Posterior cricoarytenoid rotates the arytenoids to open the rima glottidis. It is the sole abductor, so bilateral recurrent laryngeal nerve palsy leaves the folds near the midline and the airway at risk.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-external-laryngeal-muscle",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the intrinsic laryngeal muscle supplied by the external laryngeal nerve.",
+    "clinicalContext": "Its nerve runs close to the superior thyroid artery and is at risk when the upper pole of the thyroid is ligated.",
+    "targetIds": [
+      "cricothyroid"
+    ],
+    "highlightIds": [
+      "cricothyroid",
+      "thyroid-cricoid-cartilage",
+      "vagus-nerve"
+    ],
+    "explanation": "Cricothyroid tilts the thyroid cartilage forward on the cricoid to lengthen and tense the vocal folds. It is the only intrinsic laryngeal muscle not supplied by the recurrent laryngeal nerve.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-mastication",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle of mastication.",
+    "clinicalContext": "All four develop from the first pharyngeal arch.",
+    "targetIds": [
+      "masseter",
+      "temporalis",
+      "lateral-pterygoid",
+      "medial-pterygoid"
+    ],
+    "highlightIds": [
+      "masseter",
+      "temporalis",
+      "lateral-pterygoid",
+      "medial-pterygoid",
+      "trigeminal-nerve"
+    ],
+    "explanation": "The four muscles of mastication are masseter, temporalis and the medial and lateral pterygoids, all supplied by the mandibular division of the trigeminal nerve. Buccinator helps keep food between the teeth but is a facial muscle supplied by CN VII.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-eye-closure",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscle whose paralysis stops a patient with Bell's palsy closing the eye on the affected side.",
+    "targetIds": [
+      "orbicularis-oculi"
+    ],
+    "highlightIds": [
+      "orbicularis-oculi",
+      "facial-nerve"
+    ],
+    "explanation": "Orbicularis oculi closes the eyelids and is supplied by the temporal and zygomatic branches of the facial nerve. Corneal exposure is the main early risk in facial palsy.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: face)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-ansa-strap",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap an infrahyoid strap muscle supplied by the ansa cervicalis.",
+    "clinicalContext": "These muscles are retracted or divided to reach the thyroid gland. Thyrohyoid does not count here.",
+    "targetIds": [
+      "sternohyoid",
+      "sternothyroid",
+      "omohyoid"
+    ],
+    "highlightIds": [
+      "sternohyoid",
+      "sternothyroid",
+      "omohyoid",
+      "thyrohyoid"
+    ],
+    "explanation": "The ansa cervicalis (C1 to C3) supplies sternohyoid, sternothyroid and omohyoid. Thyrohyoid is the trap: it gets C1 fibres that run with the hypoglossal nerve, not from the ansa.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: anterior triangle)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-subclavian-divider",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscle that separates the subclavian vein, in front of it, from the subclavian artery, behind it.",
+    "clinicalContext": "The phrenic nerve descends on its anterior surface.",
+    "targetIds": [
+      "scalenus-anterior"
+    ],
+    "highlightIds": [
+      "scalenus-anterior",
+      "scalenus-medius",
+      "brachial-plexus-roots"
+    ],
+    "explanation": "Scalenus anterior runs from the cervical transverse processes to the scalene tubercle of the first rib. The subclavian vein crosses in front of it, while the subclavian artery and the roots of the brachial plexus emerge between it and scalenus medius.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: root of the neck)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-hyoglossus-relations",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the tongue muscle on whose lateral surface the lingual nerve, the submandibular duct and the hypoglossal nerve all lie.",
+    "clinicalContext": "Hide mylohyoid and the submandibular gland if they cover it.",
+    "targetIds": [
+      "hyoglossus"
+    ],
+    "highlightIds": [
+      "hyoglossus",
+      "tongue",
+      "mylohyoid",
+      "submandibular-gland"
+    ],
+    "explanation": "Hyoglossus is the key landmark of the submandibular region: the lingual nerve, submandibular duct and hypoglossal nerve lie on its lateral surface, while the lingual artery passes deep to it.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: floor of the mouth)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-suboccipital-triangle",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle that forms a boundary of the suboccipital triangle.",
+    "clinicalContext": "Hide the splenius and semispinalis muscles if they cover it.",
+    "targetIds": [
+      "rectus-capitis-posterior-major",
+      "obliquus-capitis-superior",
+      "obliquus-capitis-inferior"
+    ],
+    "highlightIds": [
+      "rectus-capitis-posterior-major",
+      "obliquus-capitis-superior",
+      "obliquus-capitis-inferior",
+      "rectus-capitis-posterior-minor",
+      "atlas-axis"
+    ],
+    "explanation": "The triangle is bounded by rectus capitis posterior major, obliquus capitis superior and obliquus capitis inferior. Its floor holds the posterior arch of the atlas with the vertebral artery and the suboccipital nerve (C1). Rectus capitis posterior minor lies medial to it and is not a boundary.",
+    "source": "Gray's Anatomy, 42nd ed. (Back: suboccipital region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-floor-of-mouth",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscular diaphragm of the floor of the mouth, around whose free posterior border the submandibular gland folds.",
+    "targetIds": [
+      "mylohyoid"
+    ],
+    "highlightIds": [
+      "mylohyoid",
+      "submandibular-gland",
+      "digastric",
+      "hyoglossus"
+    ],
+    "explanation": "Mylohyoid runs from the mylohyoid line of the mandible to the hyoid. The submandibular gland hooks around its posterior border, so the gland has a large superficial part and a small deep part.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: floor of the mouth)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-surgical-airway",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the membrane you would cut in an emergency front-of-neck airway when a patient cannot be intubated or oxygenated.",
+    "clinicalContext": "Feel for the soft gap between the two largest laryngeal cartilages.",
+    "targetIds": [
+      "cricothyroid-ligament"
+    ],
+    "highlightIds": [
+      "cricothyroid-ligament",
+      "conus-elasticus",
+      "thyroid-cricoid-cartilage",
+      "vocal-folds"
+    ],
+    "explanation": "Cricothyroidotomy goes through the median cricothyroid ligament, the thickened front of the conus elasticus between the thyroid and cricoid cartilages. It lies below the vocal folds and is fairly avascular, so it is quicker and safer than a tracheostomy in an emergency.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Neck: viscera of the neck)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-f-parathyroids",
+    "region": "head-neck",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the glands that must be preserved during total thyroidectomy to avoid hypocalcaemia.",
+    "clinicalContext": "Hide the thyroid gland if it covers them.",
+    "targetIds": [
+      "parathyroid-glands"
+    ],
+    "highlightIds": [
+      "parathyroid-glands",
+      "thyroid-gland",
+      "recurrent-laryngeal-nerve"
+    ],
+    "explanation": "There are usually four parathyroid glands on the back of the thyroid lobes, supplied mostly by the inferior thyroid artery. Removing or devascularising them causes hypocalcaemia, with perioral tingling and tetany in the days after surgery.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: thyroid and parathyroid glands)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-submandibular-gland",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Its duct opens beside the frenulum of the tongue. Removing it through a neck incision puts the marginal mandibular nerve at risk.",
+    "markedIds": [
+      "submandibular-gland"
+    ],
+    "targetIds": [
+      "submandibular-gland"
+    ],
+    "highlightIds": [
+      "submandibular-gland",
+      "mylohyoid",
+      "hyoglossus"
+    ],
+    "explanation": "Submandibular gland: a mixed salivary gland that wraps around the posterior border of mylohyoid. It is the commonest site of salivary stones because its secretion is thick and its duct runs uphill.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: submandibular region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-masseter",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Palpable over the ramus when the patient clenches the teeth. The parotid duct crosses its outer surface.",
+    "markedIds": [
+      "masseter"
+    ],
+    "targetIds": [
+      "masseter"
+    ],
+    "highlightIds": [
+      "masseter",
+      "parotid-gland",
+      "mandible"
+    ],
+    "explanation": "Masseter: a muscle of mastication from the zygomatic arch to the lateral ramus and angle of the mandible, supplied by the mandibular division of the trigeminal nerve. It elevates the mandible.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-vocal-folds",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The gap between them is the narrowest part of the adult larynx. Their free edge is the upper border of the conus elasticus.",
+    "markedIds": [
+      "vocal-folds"
+    ],
+    "targetIds": [
+      "vocal-folds"
+    ],
+    "highlightIds": [
+      "vocal-folds",
+      "conus-elasticus",
+      "vestibular-folds"
+    ],
+    "explanation": "Vocal folds (true cords): mucosa over the vocal ligament, running from the thyroid cartilage to the vocal processes of the arytenoids. Sensation above them comes from the internal laryngeal nerve and below them from the recurrent laryngeal nerve.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-rln",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Ascends in the groove between the trachea and oesophagus and enters the larynx behind the cricothyroid joint.",
+    "markedIds": [
+      "recurrent-laryngeal-nerve"
+    ],
+    "targetIds": [
+      "recurrent-laryngeal-nerve"
+    ],
+    "highlightIds": [
+      "recurrent-laryngeal-nerve",
+      "vagus-nerve",
+      "thyroid-gland"
+    ],
+    "explanation": "Recurrent laryngeal nerve: a branch of the vagus that hooks under the subclavian artery on the right and the arch of the aorta on the left. It supplies all intrinsic laryngeal muscles except cricothyroid.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-facial-nerve",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Leaves the skull through the stylomastoid foramen and divides into its terminal branches inside the parotid gland.",
+    "markedIds": [
+      "facial-nerve"
+    ],
+    "targetIds": [
+      "facial-nerve"
+    ],
+    "highlightIds": [
+      "facial-nerve",
+      "parotid-gland"
+    ],
+    "explanation": "Facial nerve (CN VII): motor to the muscles of facial expression, posterior belly of digastric and stylohyoid. Its five terminal branches are temporal, zygomatic, buccal, marginal mandibular and cervical.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: parotid region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-sympathetic-trunk",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Lies on longus colli and longus capitis, behind the carotid sheath. Damage gives ptosis, miosis and anhidrosis on the same side.",
+    "markedIds": [
+      "cervical-sympathetic-trunk"
+    ],
+    "targetIds": [
+      "cervical-sympathetic-trunk"
+    ],
+    "highlightIds": [
+      "cervical-sympathetic-trunk",
+      "longus-colli",
+      "longus-capitis"
+    ],
+    "explanation": "Cervical sympathetic trunk: it has superior, middle and inferior (often stellate) ganglia. Injury causes Horner's syndrome.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: prevertebral region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-digastric",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Two bellies joined by a tendon held to the hyoid by a fibrous sling. Each belly has a different nerve supply.",
+    "markedIds": [
+      "digastric"
+    ],
+    "targetIds": [
+      "digastric"
+    ],
+    "highlightIds": [
+      "digastric",
+      "hyoid-bone",
+      "stylohyoid"
+    ],
+    "explanation": "Digastric: the anterior belly is supplied by the nerve to mylohyoid (CN V3) and the posterior belly by the facial nerve. With the mandible it bounds the submandibular (digastric) triangle.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: anterior triangle)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-tmj",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A synovial joint with an articular disc. It may dislocate forwards during a wide yawn.",
+    "markedIds": [
+      "tmj"
+    ],
+    "targetIds": [
+      "tmj"
+    ],
+    "highlightIds": [
+      "tmj",
+      "lateral-pterygoid",
+      "mandible",
+      "temporal-bone"
+    ],
+    "explanation": "Temporomandibular joint: the mandibular condyle articulates with the mandibular fossa and articular eminence of the temporal bone, with a disc dividing the joint into upper and lower cavities. Lateral pterygoid pulls the condyle and disc forwards on opening.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-omohyoid",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Its intermediate tendon crosses the internal jugular vein, and its inferior belly divides the posterior triangle into two smaller triangles.",
+    "markedIds": [
+      "omohyoid"
+    ],
+    "targetIds": [
+      "omohyoid"
+    ],
+    "highlightIds": [
+      "omohyoid",
+      "internal-jugular-vein",
+      "cervical-lymph-nodes"
+    ],
+    "explanation": "Omohyoid: an infrahyoid muscle with two bellies, supplied by the ansa cervicalis. The deep cervical node lying where it crosses the internal jugular vein is the jugulo-omohyoid node, which drains the tongue.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: posterior triangle)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-n-buccinator",
+    "region": "head-neck",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Pierced by the parotid duct opposite the upper second molar. It keeps food between the teeth while chewing.",
+    "markedIds": [
+      "buccinator"
+    ],
+    "targetIds": [
+      "buccinator"
+    ],
+    "highlightIds": [
+      "buccinator",
+      "parotid-gland",
+      "facial-nerve"
+    ],
+    "explanation": "Buccinator: the muscle of the cheek, from the pterygomandibular raphe and the alveolar processes of both jaws to the angle of the mouth. It is a muscle of facial expression supplied by the buccal branch of the facial nerve, not by the buccal nerve of CN V3, which is sensory.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: face)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-pca-nerve",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "posterior-cricoarytenoid"
+    ],
+    "targetIds": [
+      "recurrent-laryngeal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "external-laryngeal",
+        "label": "External laryngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": false
+      },
+      {
+        "id": "internal-laryngeal",
+        "label": "Internal laryngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "recurrent-laryngeal-nerve",
+        "label": "Recurrent laryngeal nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "posterior-cricoarytenoid",
+      "recurrent-laryngeal-nerve",
+      "vagus-nerve"
+    ],
+    "explanation": "Posterior cricoarytenoid, like all intrinsic laryngeal muscles except cricothyroid, is supplied by the recurrent laryngeal nerve. The internal laryngeal nerve is sensory and the external laryngeal nerve supplies only cricothyroid.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-stylopharyngeus-nerve",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "stylopharyngeus"
+    ],
+    "targetIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": true
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "stylopharyngeus",
+      "glossopharyngeal-nerve",
+      "superior-pharyngeal-constrictor",
+      "middle-pharyngeal-constrictor"
+    ],
+    "explanation": "Stylopharyngeus is the only muscle supplied by the glossopharyngeal nerve, which curves around it on its way to the tongue. The other pharyngeal muscles are supplied by the vagus through the pharyngeal plexus.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: pharynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-lateral-pterygoid-action",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "What is the main action of the highlighted muscle?",
+    "markedIds": [
+      "lateral-pterygoid"
+    ],
+    "targetIds": [
+      "lateral-pterygoid"
+    ],
+    "choices": [
+      {
+        "id": "elevate",
+        "label": "Elevates the mandible to close the mouth",
+        "correct": false
+      },
+      {
+        "id": "protrude-open",
+        "label": "Protrudes the mandible and opens the mouth",
+        "correct": true
+      },
+      {
+        "id": "raise-hyoid",
+        "label": "Raises the hyoid bone",
+        "correct": false
+      },
+      {
+        "id": "retract",
+        "label": "Retracts the mandible",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "lateral-pterygoid",
+      "tmj",
+      "medial-pterygoid"
+    ],
+    "explanation": "Lateral pterygoid pulls the condyle and articular disc forwards onto the articular eminence, protruding the jaw and starting mouth opening. Masseter, temporalis and medial pterygoid elevate, and the posterior fibres of temporalis retract.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-superior-oblique-nerve",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "superior-oblique"
+    ],
+    "targetIds": [
+      "trochlear-nerve"
+    ],
+    "choices": [
+      {
+        "id": "abducens-nerve",
+        "label": "Abducens nerve (CN VI)",
+        "correct": false
+      },
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve (CN III)",
+        "correct": false
+      },
+      {
+        "id": "trigeminal-nerve",
+        "label": "Ophthalmic division of the trigeminal nerve (CN V1)",
+        "correct": false
+      },
+      {
+        "id": "trochlear-nerve",
+        "label": "Trochlear nerve (CN IV)",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "superior-oblique",
+      "trochlear-nerve",
+      "trochlea-superior-oblique"
+    ],
+    "explanation": "Superior oblique is supplied by the trochlear nerve (remember SO4 LR6, the rest 3). Its tendon passes through the trochlea, so it depresses the eye most strongly when the eye is adducted, as when reading or going downstairs.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-thyrohyoid-nerve",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "thyrohyoid"
+    ],
+    "targetIds": [
+      "thyrohyoid"
+    ],
+    "choices": [
+      {
+        "id": "ansa",
+        "label": "Ansa cervicalis",
+        "correct": false
+      },
+      {
+        "id": "c1-via-xii",
+        "label": "C1 fibres running with the hypoglossal nerve",
+        "correct": true
+      },
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "mylohyoid-nerve",
+        "label": "Nerve to mylohyoid (CN V3)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "thyrohyoid",
+      "sternohyoid",
+      "omohyoid",
+      "geniohyoid"
+    ],
+    "explanation": "Thyrohyoid and geniohyoid are supplied by C1 fibres that hitch a ride with the hypoglossal nerve. The other infrahyoid muscles are supplied by the ansa cervicalis.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: anterior triangle)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-parotid-secretomotor",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Which cranial nerve carries the preganglionic secretomotor fibres to the highlighted gland?",
+    "markedIds": [
+      "parotid-gland"
+    ],
+    "targetIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": true
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "parotid-gland",
+      "glossopharyngeal-nerve",
+      "facial-nerve"
+    ],
+    "explanation": "Parotid secretomotor fibres leave in CN IX, travel through the lesser petrosal nerve to the otic ganglion, then reach the gland with the auriculotemporal nerve. The facial nerve passes through the parotid but does not supply it.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: parotid region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-submandibular-secretomotor",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Which cranial nerve carries the preganglionic secretomotor fibres to the highlighted gland?",
+    "markedIds": [
+      "submandibular-gland"
+    ],
+    "targetIds": [
+      "facial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": true
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": false
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "submandibular-gland",
+      "facial-nerve",
+      "trigeminal-nerve"
+    ],
+    "explanation": "Fibres for the submandibular and sublingual glands leave in the facial nerve, run in the chorda tympani and lingual nerve, and synapse in the submandibular ganglion. The glossopharyngeal nerve supplies the parotid instead.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: submandibular region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-supraglottic-sensation",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerve carries sensation from the laryngeal mucosa at the level of the highlighted folds?",
+    "markedIds": [
+      "vestibular-folds"
+    ],
+    "targetIds": [
+      "vestibular-folds"
+    ],
+    "choices": [
+      {
+        "id": "external-laryngeal",
+        "label": "External laryngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": false
+      },
+      {
+        "id": "internal-laryngeal",
+        "label": "Internal laryngeal nerve",
+        "correct": true
+      },
+      {
+        "id": "recurrent-laryngeal-nerve",
+        "label": "Recurrent laryngeal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "vestibular-folds",
+      "vocal-folds",
+      "thyrohyoid-membrane",
+      "vagus-nerve"
+    ],
+    "explanation": "The internal laryngeal nerve pierces the thyrohyoid membrane and supplies the mucosa above the vocal folds, which includes the vestibular folds. Below the vocal folds the recurrent laryngeal nerve takes over.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: larynx)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-right-lymphatic-duct-ending",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "Where does the highlighted vessel usually end?",
+    "markedIds": [
+      "right-lymphatic-duct"
+    ],
+    "targetIds": [
+      "right-lymphatic-duct"
+    ],
+    "choices": [
+      {
+        "id": "azygos",
+        "label": "Azygos vein",
+        "correct": false
+      },
+      {
+        "id": "cisterna",
+        "label": "Cisterna chyli",
+        "correct": false
+      },
+      {
+        "id": "venous-angle",
+        "label": "Junction of the right internal jugular and right subclavian veins",
+        "correct": true
+      },
+      {
+        "id": "svc-atrium",
+        "label": "Right atrium",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "right-lymphatic-duct",
+      "right-lymph-trunks",
+      "internal-jugular-vein"
+    ],
+    "explanation": "The right lymphatic duct, when present as a single vessel, is short and ends at the right venous angle. Often the right jugular, subclavian and bronchomediastinal trunks open there separately instead.",
+    "source": "Gray's Anatomy, 42nd ed. (Neck: lymphatic drainage)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-l-temporalis-insertion",
+    "region": "head-neck",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Where does the highlighted muscle insert?",
+    "markedIds": [
+      "temporalis"
+    ],
+    "targetIds": [
+      "temporalis"
+    ],
+    "choices": [
+      {
+        "id": "coronoid",
+        "label": "Coronoid process and anterior border of the mandibular ramus",
+        "correct": true
+      },
+      {
+        "id": "lateral-angle",
+        "label": "Lateral surface of the ramus and angle of the mandible",
+        "correct": false
+      },
+      {
+        "id": "medial-angle",
+        "label": "Medial surface of the ramus and angle of the mandible",
+        "correct": false
+      },
+      {
+        "id": "pterygoid-fovea",
+        "label": "Pterygoid fovea on the neck of the condyle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "temporalis",
+      "mandible",
+      "masseter",
+      "medial-pterygoid"
+    ],
+    "explanation": "Temporalis passes deep to the zygomatic arch to insert on the coronoid process. The condylar neck takes lateral pterygoid, the medial angle takes medial pterygoid and the lateral angle takes masseter.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-external-laryngeal",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "A singer has a thyroid lobectomy in which the upper pole vessels were tied en masse. Afterwards their voice tires quickly and they cannot reach high notes. Both vocal folds move normally on laryngoscopy.",
+    "markedIds": [
+      "thyroid-gland"
+    ],
+    "targetIds": [
+      "cricothyroid"
+    ],
+    "choices": [
+      {
+        "id": "external-laryngeal",
+        "label": "External laryngeal nerve",
+        "correct": true
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": false
+      },
+      {
+        "id": "internal-laryngeal",
+        "label": "Internal laryngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "recurrent-laryngeal-nerve",
+        "label": "Recurrent laryngeal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "cricothyroid",
+      "thyroid-gland",
+      "vagus-nerve"
+    ],
+    "explanation": "The external laryngeal nerve runs with the superior thyroid artery to supply cricothyroid, which tenses the vocal folds. Losing it gives a weak voice that cannot reach high pitch, with normal fold movement. Recurrent nerve injury would give a hoarse voice with a fixed fold.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: thyroid gland)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-marginal-mandibular",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which branch of the facial nerve has been injured?",
+    "clinicalContext": "After excision of a submandibular gland through a skin crease incision just below the jaw, a patient has an asymmetrical smile: the lower lip on the operated side cannot be pulled down, and they cannot evert that side of the lower lip to show the lower teeth.",
+    "markedIds": [
+      "submandibular-gland"
+    ],
+    "targetIds": [
+      "facial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "buccal",
+        "label": "Buccal branch",
+        "correct": false
+      },
+      {
+        "id": "cervical",
+        "label": "Cervical branch",
+        "correct": false
+      },
+      {
+        "id": "marginal-mandibular",
+        "label": "Marginal mandibular branch",
+        "correct": true
+      },
+      {
+        "id": "zygomatic",
+        "label": "Zygomatic branch",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "facial-nerve",
+      "depressor-anguli-oris",
+      "depressor-labii-inferioris",
+      "submandibular-gland"
+    ],
+    "explanation": "The marginal mandibular branch loops below the lower border of the mandible, superficial to the submandibular gland, to supply the lower lip depressors. Inability to evert the lower lip separates this from cervical branch injury, where platysma weakness can mimic it. Incisions here are placed at least two finger breadths below the mandible.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: submandibular region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-freys",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve's regenerating fibres explain this?",
+    "clinicalContext": "Nine months after a superficial parotidectomy, a patient notices that the skin in front of the ear flushes and sweats whenever they eat.",
+    "markedIds": [
+      "parotid-gland"
+    ],
+    "targetIds": [
+      "parotid-gland"
+    ],
+    "choices": [
+      {
+        "id": "auriculotemporal",
+        "label": "Auriculotemporal nerve",
+        "correct": true
+      },
+      {
+        "id": "chorda",
+        "label": "Chorda tympani",
+        "correct": false
+      },
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "great-auricular",
+        "label": "Great auricular nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "parotid-gland",
+      "glossopharyngeal-nerve",
+      "trigeminal-nerve"
+    ],
+    "explanation": "In Frey's syndrome, parasympathetic fibres in the auriculotemporal nerve that once supplied the parotid regrow into the sweat glands of the overlying skin, so eating triggers sweating. The great auricular nerve is cut more often, but it gives numbness of the ear lobe, not sweating.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: parotid region)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-horner",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which structure has most likely been damaged?",
+    "clinicalContext": "After a stab wound to the left side of the neck, a patient has a mild left ptosis, a small left pupil and a dry, flushed left side of the face.",
+    "targetIds": [
+      "cervical-sympathetic-trunk"
+    ],
+    "choices": [
+      {
+        "id": "cervical-sympathetic-trunk",
+        "label": "Cervical sympathetic trunk",
+        "correct": true
+      },
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve (CN III)",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "cervical-sympathetic-trunk",
+      "longus-colli",
+      "common-carotid-artery"
+    ],
+    "explanation": "Ptosis, a small pupil and loss of sweating on one side of the face is Horner's syndrome from interruption of the sympathetic chain, which lies behind the carotid sheath on longus colli. An oculomotor palsy gives a dilated pupil and a much worse ptosis.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Neck: root of the neck)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-endarterectomy-xii",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "On the day after a right carotid endarterectomy, a patient's tongue deviates to the right when they stick it out, and their speech is slightly slurred.",
+    "markedIds": [
+      "tongue"
+    ],
+    "targetIds": [
+      "hypoglossal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "facial-nerve",
+        "label": "Facial nerve (CN VII)",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": false
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": true
+      },
+      {
+        "id": "trigeminal-nerve",
+        "label": "Lingual nerve (CN V3)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hypoglossal-nerve",
+      "tongue",
+      "genioglossus",
+      "external-carotid-artery"
+    ],
+    "explanation": "The hypoglossal nerve crosses superficial to the internal and external carotid arteries just above the bifurcation, so it is at risk in carotid endarterectomy. A weak genioglossus lets the tongue deviate towards the injured side when protruded. The lingual nerve is sensory and would not move the tongue.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: carotid triangle)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-third-molar",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "After removal of an impacted lower left wisdom tooth, a patient reports numbness of the left side of the front of the tongue and loss of taste there. The lower lip feels normal.",
+    "markedIds": [
+      "third-molars"
+    ],
+    "targetIds": [
+      "trigeminal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve (CN IX)",
+        "correct": false
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve (CN XII)",
+        "correct": false
+      },
+      {
+        "id": "inferior-alveolar",
+        "label": "Inferior alveolar nerve",
+        "correct": false
+      },
+      {
+        "id": "trigeminal-nerve",
+        "label": "Lingual nerve (CN V3)",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "third-molars",
+      "trigeminal-nerve",
+      "tongue",
+      "facial-nerve"
+    ],
+    "explanation": "The lingual nerve lies against the inner surface of the mandible beside the lower third molar. It carries general sensation from the front two thirds of the tongue and also carries chorda tympani taste fibres, so both are lost. The inferior alveolar nerve would numb the lower lip and chin instead.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: infratemporal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-chyle-leak",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "lymph",
+    "prompt": "Which structure has most likely been injured?",
+    "clinicalContext": "Two days after a left neck dissection that cleared the lower deep cervical nodes, the drain output becomes milky and increases after the patient starts eating.",
+    "markedIds": [
+      "cervical-lymph-nodes"
+    ],
+    "targetIds": [
+      "thoracic-duct"
+    ],
+    "choices": [
+      {
+        "id": "internal-jugular-vein",
+        "label": "Internal jugular vein",
+        "correct": false
+      },
+      {
+        "id": "right-lymphatic-duct",
+        "label": "Right lymphatic duct",
+        "correct": false
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": true
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "thoracic-duct",
+      "internal-jugular-vein",
+      "cervical-lymph-nodes"
+    ],
+    "explanation": "The thoracic duct arches up behind the left carotid sheath at about C7 and drains into the left venous angle, so it is at risk in a left level IV dissection. Milky fluid that rises with feeding is chyle. The right lymphatic duct is on the other side and carries little volume.",
+    "source": "Gray's Anatomy, 42nd ed. (Neck: lymphatic drainage)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-tmj-dislocation",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Where has the head of the mandible moved to?",
+    "clinicalContext": "A patient yawns widely and cannot close their mouth. There is a hollow in front of the ear on both sides and the chin juts forward.",
+    "markedIds": [
+      "tmj"
+    ],
+    "targetIds": [
+      "tmj"
+    ],
+    "choices": [
+      {
+        "id": "ear-canal",
+        "label": "Back into the external acoustic meatus",
+        "correct": false
+      },
+      {
+        "id": "anterior-eminence",
+        "label": "In front of the articular eminence",
+        "correct": true
+      },
+      {
+        "id": "medial",
+        "label": "Medially into the infratemporal fossa",
+        "correct": false
+      },
+      {
+        "id": "cranial-fossa",
+        "label": "Up into the middle cranial fossa",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "tmj",
+      "lateral-pterygoid",
+      "masseter",
+      "temporal-bone"
+    ],
+    "explanation": "The TMJ dislocates forwards: the condyle slides over the articular eminence and is held there by spasm of the elevator muscles. Reduction is by pressing down on the lower molars, then pushing backwards.",
+    "source": "Gray's Anatomy, 42nd ed. (Infratemporal and pterygopalatine fossae and temporomandibular joint)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-ijv-cannulation",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which structure lies immediately medial to the vein inside the carotid sheath?",
+    "clinicalContext": "A central line is placed in the right internal jugular vein through the triangle between the two heads of sternocleidomastoid.",
+    "markedIds": [
+      "internal-jugular-vein"
+    ],
+    "targetIds": [
+      "common-carotid-artery"
+    ],
+    "choices": [
+      {
+        "id": "cervical-sympathetic-trunk",
+        "label": "Cervical sympathetic trunk",
+        "correct": false
+      },
+      {
+        "id": "common-carotid-artery",
+        "label": "Common carotid artery",
+        "correct": true
+      },
+      {
+        "id": "accessory-nerve",
+        "label": "Spinal accessory nerve (CN XI)",
+        "correct": false
+      },
+      {
+        "id": "vagus-nerve",
+        "label": "Vagus nerve (CN X)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "common-carotid-artery",
+      "internal-jugular-vein",
+      "vagus-nerve",
+      "sternocleidomastoid"
+    ],
+    "explanation": "In the carotid sheath the internal jugular vein lies lateral, the common carotid artery medial, and the vagus behind and between them. The sympathetic trunk lies behind the sheath, not in it. Ultrasound guidance avoids puncturing the artery.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Neck: root of the neck)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-forehead-sparing",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which finding points to a lesion of the facial nerve itself rather than a stroke?",
+    "clinicalContext": "A patient wakes with weakness of the right side of the face. You need to decide whether this is a lower motor neurone facial palsy or a stroke.",
+    "markedIds": [
+      "facial-nerve"
+    ],
+    "targetIds": [
+      "facial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "drooling",
+        "label": "Drooling from the corner of the mouth",
+        "correct": false
+      },
+      {
+        "id": "mouth-droop",
+        "label": "Drooping of the angle of the mouth",
+        "correct": false
+      },
+      {
+        "id": "nasolabial",
+        "label": "Flattening of the nasolabial fold",
+        "correct": false
+      },
+      {
+        "id": "forehead",
+        "label": "Weakness of the forehead on the same side",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "facial-nerve",
+      "occipitofrontalis",
+      "orbicularis-oculi"
+    ],
+    "explanation": "The upper face has motor cortex input from both hemispheres, so a stroke spares the forehead. A lesion of the facial nerve or its nucleus paralyses the whole half of the face, forehead included. The other signs occur in both.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: face)",
+    "status": "draft"
+  },
+  {
+    "id": "hn-c-pharyngeal-pouch",
+    "region": "head-neck",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Where does a pharyngeal pouch (Zenker's diverticulum) herniate?",
+    "clinicalContext": "An elderly man has dysphagia, regurgitation of undigested food and a gurgling swelling on the left side of the neck. A barium swallow shows a pouch from the back of the lower pharynx.",
+    "markedIds": [
+      "inferior-pharyngeal-constrictor"
+    ],
+    "targetIds": [
+      "inferior-pharyngeal-constrictor"
+    ],
+    "choices": [
+      {
+        "id": "mid-inf",
+        "label": "Between the middle and inferior constrictors",
+        "correct": false
+      },
+      {
+        "id": "sup-mid",
+        "label": "Between the superior and middle constrictors",
+        "correct": false
+      },
+      {
+        "id": "killian",
+        "label": "Between the thyropharyngeal and cricopharyngeal parts of the inferior constrictor",
+        "correct": true
+      },
+      {
+        "id": "thyrohyoid",
+        "label": "Through the thyrohyoid membrane",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inferior-pharyngeal-constrictor",
+      "middle-pharyngeal-constrictor",
+      "thyroid-cricoid-cartilage"
+    ],
+    "explanation": "The pouch pushes through Killian's dehiscence, the weak area on the back wall between the oblique thyropharyngeus and the horizontal cricopharyngeus, both parts of the inferior constrictor. Poor relaxation of cricopharyngeus is thought to raise pressure above it.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: pharynx)",
+    "status": "draft"
+  }
+]
