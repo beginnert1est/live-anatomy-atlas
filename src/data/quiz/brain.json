@@ -1,1 +1,1453 @@
-[]
+[
+  {
+    "id": "brain-f-cribriform",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the cranial nerve whose fibres pass through the cribriform plate of the ethmoid bone.",
+    "targetIds": [
+      "olfactory-nerve"
+    ],
+    "highlightIds": [
+      "olfactory-nerve"
+    ],
+    "explanation": "The olfactory nerve fibres pass up through the cribriform plate to end in the olfactory bulb. A fracture of the anterior cranial fossa can tear them, giving anosmia and sometimes CSF rhinorrhoea.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-optic-canal",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve that passes through the optic canal together with the ophthalmic artery.",
+    "targetIds": [
+      "optic-nerve"
+    ],
+    "highlightIds": [
+      "optic-nerve"
+    ],
+    "explanation": "The optic nerve runs through the optic canal in the lesser wing of the sphenoid, with the ophthalmic artery inferolateral to it. The ophthalmic artery is usually the first branch of the internal carotid after it leaves the cavernous sinus. The nerve is a tract of the brain wrapped in all three meninges, which is why raised intracranial pressure causes papilloedema.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-dorsal-brainstem",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the only cranial nerve that emerges from the dorsal (back) surface of the brainstem.",
+    "clinicalContext": "Rotate the model to look at the back of the brainstem.",
+    "targetIds": [
+      "trochlear-nerve"
+    ],
+    "highlightIds": [
+      "trochlear-nerve",
+      "brainstem"
+    ],
+    "explanation": "The trochlear nerve leaves the dorsal midbrain just below the inferior colliculus and winds forwards round the cerebral peduncle. Its fibres cross before they emerge, so a nuclear lesion weakens the opposite superior oblique.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-gag-afferent",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the cranial nerve that carries the sensory (afferent) limb of the gag reflex.",
+    "targetIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "highlightIds": [
+      "glossopharyngeal-nerve",
+      "brainstem"
+    ],
+    "explanation": "The glossopharyngeal nerve carries general sensation from the oropharynx and the posterior third of the tongue, so it is the afferent limb. The vagus, through the pharyngeal plexus, is the efferent limb.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-occipital-canal",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve that leaves the skull through the canal in the occipital bone just above the occipital condyle.",
+    "targetIds": [
+      "hypoglossal-nerve"
+    ],
+    "highlightIds": [
+      "hypoglossal-nerve",
+      "brainstem"
+    ],
+    "explanation": "The hypoglossal nerve leaves the medulla between the pyramid and the olive and exits through the hypoglossal canal above the occipital condyle. It is purely motor to the tongue muscles.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-foramen-spinosum",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery that enters the skull through the foramen spinosum.",
+    "targetIds": [
+      "middle-meningeal-artery"
+    ],
+    "highlightIds": [
+      "middle-meningeal-artery"
+    ],
+    "explanation": "The middle meningeal artery enters through the foramen spinosum and runs between the dura and the skull. Its anterior branch lies deep to the pterion, where a fracture can tear it and cause an extradural haematoma.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-extraocular-nerves",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap a cranial nerve that supplies at least one extraocular muscle.",
+    "targetIds": [
+      "oculomotor-nerve",
+      "trochlear-nerve",
+      "abducens-nerve"
+    ],
+    "highlightIds": [
+      "oculomotor-nerve",
+      "trochlear-nerve",
+      "abducens-nerve"
+    ],
+    "explanation": "Remember LR6 SO4, the rest 3: the abducens supplies lateral rectus, the trochlear supplies superior oblique, and the oculomotor supplies the other recti, inferior oblique and levator palpebrae superioris.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-free-in-cavernous",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve that runs through the middle of the cavernous sinus beside the internal carotid artery, rather than in its lateral wall.",
+    "targetIds": [
+      "abducens-nerve"
+    ],
+    "highlightIds": [
+      "abducens-nerve",
+      "cavernous-sinus",
+      "internal-carotid-artery",
+      "oculomotor-nerve",
+      "trochlear-nerve"
+    ],
+    "explanation": "The abducens lies free in the sinus, lateral to the internal carotid artery, while the oculomotor, trochlear, ophthalmic and maxillary nerves run in the lateral wall. So the abducens is often the first nerve affected by cavernous sinus thrombosis or a carotid aneurysm there.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-through-cavernous",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery that runs through the cavernous sinus.",
+    "targetIds": [
+      "internal-carotid-artery"
+    ],
+    "highlightIds": [
+      "internal-carotid-artery",
+      "cavernous-sinus"
+    ],
+    "explanation": "The internal carotid artery leaves the carotid canal, runs forwards through the cavernous sinus surrounded by venous blood, then turns up beside the anterior clinoid process. A tear here gives a carotid-cavernous fistula.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-arachnoid-granulations",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the venous channels into which arachnoid granulations return cerebrospinal fluid to the blood.",
+    "targetIds": [
+      "dural-venous-sinuses"
+    ],
+    "highlightIds": [
+      "dural-venous-sinuses",
+      "ventricular-system"
+    ],
+    "explanation": "Arachnoid granulations project mainly into the superior sagittal sinus and its lateral lacunae, where CSF passes into venous blood. Poor absorption, for example after meningitis or subarachnoid haemorrhage, gives communicating hydrocephalus.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: ventricular system and cerebrospinal fluid)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-lateral-sulcus",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery that runs in the lateral sulcus (Sylvian fissure).",
+    "targetIds": [
+      "middle-cerebral-artery"
+    ],
+    "highlightIds": [
+      "middle-cerebral-artery",
+      "internal-carotid-artery",
+      "circle-of-willis"
+    ],
+    "explanation": "The middle cerebral artery is the larger terminal branch of the internal carotid. It runs in the lateral sulcus and supplies most of the lateral surface of the hemisphere, including the face and arm motor areas and, on the dominant side, the speech areas.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-f-interpeduncular",
+    "region": "brain",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the cranial nerve that emerges from the interpeduncular fossa of the midbrain.",
+    "targetIds": [
+      "oculomotor-nerve"
+    ],
+    "highlightIds": [
+      "oculomotor-nerve",
+      "brainstem",
+      "circle-of-willis"
+    ],
+    "explanation": "The oculomotor nerve leaves the interpeduncular fossa and passes forwards between the posterior cerebral and superior cerebellar arteries, then alongside the posterior communicating artery. That course explains why aneurysms there can compress it.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-olfactory",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted cranial nerve.",
+    "clinicalContext": "Its fibres can be sheared in a head injury; the patient may first notice that food tastes bland.",
+    "markedIds": [
+      "olfactory-nerve"
+    ],
+    "targetIds": [
+      "olfactory-nerve"
+    ],
+    "highlightIds": [
+      "olfactory-nerve"
+    ],
+    "explanation": "Olfactory nerve (CN I). The visible part is the olfactory bulb and tract on the floor of the anterior cranial fossa; the nerve filaments themselves are about 20 fine bundles that pass up through the cribriform plate into the bulb.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-oculomotor",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A complete palsy of this nerve leaves the eye looking down and out with a drooping upper lid.",
+    "markedIds": [
+      "oculomotor-nerve"
+    ],
+    "targetIds": [
+      "oculomotor-nerve"
+    ],
+    "highlightIds": [
+      "oculomotor-nerve"
+    ],
+    "explanation": "Oculomotor nerve (CN III). It supplies four of the six extraocular muscles and levator palpebrae superioris, and carries parasympathetic fibres to the pupil.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-trochlear",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A patient with a palsy of this nerve tilts the head away from the affected side to avoid double vision.",
+    "markedIds": [
+      "trochlear-nerve"
+    ],
+    "targetIds": [
+      "trochlear-nerve"
+    ],
+    "highlightIds": [
+      "trochlear-nerve"
+    ],
+    "explanation": "Trochlear nerve (CN IV). It supplies superior oblique only and is the thinnest cranial nerve.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-abducens",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A palsy of this nerve stops the eye moving outwards, giving horizontal double vision.",
+    "markedIds": [
+      "abducens-nerve"
+    ],
+    "targetIds": [
+      "abducens-nerve"
+    ],
+    "highlightIds": [
+      "abducens-nerve"
+    ],
+    "explanation": "Abducens nerve (CN VI). It supplies lateral rectus and has a long course along the clivus and over the petrous apex.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-vestibulocochlear",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Assessed at the bedside with Rinne and Weber tuning fork tests.",
+    "markedIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "targetIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "highlightIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "explanation": "Vestibulocochlear nerve (CN VIII). It carries hearing and balance from the inner ear to the brainstem at the cerebellopontine angle.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-hypoglossal",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Tested by asking the patient to stick out the tongue.",
+    "markedIds": [
+      "hypoglossal-nerve"
+    ],
+    "targetIds": [
+      "hypoglossal-nerve"
+    ],
+    "highlightIds": [
+      "hypoglossal-nerve"
+    ],
+    "explanation": "Hypoglossal nerve (CN XII). It supplies all the tongue muscles except palatoglossus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-internal-carotid",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "It gives no branches in the neck, which helps tell it apart from its neighbour during carotid surgery.",
+    "markedIds": [
+      "internal-carotid-artery"
+    ],
+    "targetIds": [
+      "internal-carotid-artery"
+    ],
+    "highlightIds": [
+      "internal-carotid-artery"
+    ],
+    "explanation": "Internal carotid artery. It enters the skull through the carotid canal, passes through the cavernous sinus and ends by dividing into the anterior and middle cerebral arteries.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: neck)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-middle-meningeal",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Grooves the inner surface of the skull deep to the pterion.",
+    "markedIds": [
+      "middle-meningeal-artery"
+    ],
+    "targetIds": [
+      "middle-meningeal-artery"
+    ],
+    "highlightIds": [
+      "middle-meningeal-artery"
+    ],
+    "explanation": "Middle meningeal artery. It supplies the dura and skull, and tearing it causes an extradural haematoma.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-cavernous",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A venous space lying on each side of the sella turcica and the body of the sphenoid.",
+    "markedIds": [
+      "cavernous-sinus"
+    ],
+    "targetIds": [
+      "cavernous-sinus"
+    ],
+    "highlightIds": [
+      "cavernous-sinus"
+    ],
+    "explanation": "Cavernous sinus. The internal carotid artery and abducens nerve pass through it; the oculomotor, trochlear, ophthalmic and maxillary nerves lie in its lateral wall.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-n-dural-sinuses",
+    "region": "brain",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted venous channels.",
+    "clinicalContext": "Thrombosis here can present with headache, papilloedema and seizures.",
+    "markedIds": [
+      "dural-venous-sinuses"
+    ],
+    "targetIds": [
+      "dural-venous-sinuses"
+    ],
+    "highlightIds": [
+      "dural-venous-sinuses"
+    ],
+    "explanation": "Dural venous sinuses. The superior sagittal sinus drains to the confluence, then the transverse and sigmoid sinuses carry blood to the internal jugular vein at the jugular foramen.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: cranial cavity and meninges)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn3-not-supplied",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which extraocular muscle is NOT supplied by the highlighted nerve?",
+    "markedIds": [
+      "oculomotor-nerve"
+    ],
+    "targetIds": [
+      "oculomotor-nerve"
+    ],
+    "choices": [
+      {
+        "id": "inferior-oblique-m",
+        "label": "Inferior oblique",
+        "correct": false
+      },
+      {
+        "id": "lateral-rectus-m",
+        "label": "Lateral rectus",
+        "correct": true
+      },
+      {
+        "id": "medial-rectus-m",
+        "label": "Medial rectus",
+        "correct": false
+      },
+      {
+        "id": "superior-rectus-m",
+        "label": "Superior rectus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "oculomotor-nerve",
+      "abducens-nerve"
+    ],
+    "explanation": "The oculomotor nerve supplies superior, inferior and medial recti, inferior oblique and levator palpebrae superioris. Lateral rectus is supplied by the abducens nerve.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn4-muscle",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which muscle does the highlighted nerve supply?",
+    "markedIds": [
+      "trochlear-nerve"
+    ],
+    "targetIds": [
+      "trochlear-nerve"
+    ],
+    "choices": [
+      {
+        "id": "inferior-oblique-m",
+        "label": "Inferior oblique",
+        "correct": false
+      },
+      {
+        "id": "lateral-rectus-m",
+        "label": "Lateral rectus",
+        "correct": false
+      },
+      {
+        "id": "superior-oblique-m",
+        "label": "Superior oblique",
+        "correct": true
+      },
+      {
+        "id": "superior-rectus-m",
+        "label": "Superior rectus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "trochlear-nerve"
+    ],
+    "explanation": "The trochlear nerve supplies only superior oblique. It enters the orbit through the superior orbital fissure above and outside the common tendinous ring.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn6-orbit-entry",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Through which opening does the highlighted nerve pass from the middle cranial fossa into the orbit?",
+    "markedIds": [
+      "abducens-nerve"
+    ],
+    "targetIds": [
+      "abducens-nerve"
+    ],
+    "choices": [
+      {
+        "id": "foramen-ovale",
+        "label": "Foramen ovale",
+        "correct": false
+      },
+      {
+        "id": "foramen-rotundum",
+        "label": "Foramen rotundum",
+        "correct": false
+      },
+      {
+        "id": "optic-canal",
+        "label": "Optic canal",
+        "correct": false
+      },
+      {
+        "id": "superior-orbital-fissure",
+        "label": "Superior orbital fissure",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "abducens-nerve",
+      "oculomotor-nerve",
+      "trochlear-nerve"
+    ],
+    "explanation": "The abducens enters the orbit through the superior orbital fissure, inside the common tendinous ring, to reach lateral rectus. Foramen rotundum carries the maxillary nerve, foramen ovale the mandibular nerve, and the optic canal the optic nerve.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: orbit)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn8-meatus",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Through which opening does the highlighted nerve pass to reach the inner ear?",
+    "markedIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "targetIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "choices": [
+      {
+        "id": "foramen-ovale",
+        "label": "Foramen ovale",
+        "correct": false
+      },
+      {
+        "id": "internal-acoustic-meatus",
+        "label": "Internal acoustic meatus",
+        "correct": true
+      },
+      {
+        "id": "jugular-foramen",
+        "label": "Jugular foramen",
+        "correct": false
+      },
+      {
+        "id": "stylomastoid-foramen",
+        "label": "Stylomastoid foramen",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "vestibulocochlear-nerve",
+      "brainstem"
+    ],
+    "explanation": "The vestibulocochlear nerve enters the internal acoustic meatus with the facial nerve and the labyrinthine artery. The stylomastoid foramen is where the facial nerve leaves the skull, not a route to the inner ear.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn9-muscle",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which is the only muscle supplied by the highlighted nerve?",
+    "markedIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "targetIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "genioglossus-m",
+        "label": "Genioglossus",
+        "correct": false
+      },
+      {
+        "id": "palatoglossus-m",
+        "label": "Palatoglossus",
+        "correct": false
+      },
+      {
+        "id": "stylohyoid-m",
+        "label": "Stylohyoid",
+        "correct": false
+      },
+      {
+        "id": "stylopharyngeus-m",
+        "label": "Stylopharyngeus",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "explanation": "The glossopharyngeal nerve supplies one muscle, stylopharyngeus, and winds round it on the way to the tongue. Palatoglossus is supplied by the vagus, genioglossus by the hypoglossal and stylohyoid by the facial nerve.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: pharynx)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-cn12-exception",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which tongue muscle is NOT supplied by the highlighted nerve?",
+    "markedIds": [
+      "hypoglossal-nerve"
+    ],
+    "targetIds": [
+      "hypoglossal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "genioglossus-m",
+        "label": "Genioglossus",
+        "correct": false
+      },
+      {
+        "id": "hyoglossus-m",
+        "label": "Hyoglossus",
+        "correct": false
+      },
+      {
+        "id": "palatoglossus-m",
+        "label": "Palatoglossus",
+        "correct": true
+      },
+      {
+        "id": "styloglossus-m",
+        "label": "Styloglossus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hypoglossal-nerve"
+    ],
+    "explanation": "The hypoglossal nerve supplies all the intrinsic and extrinsic tongue muscles except palatoglossus, which is supplied by the vagus through the pharyngeal plexus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-mma-parent",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "From which artery does the highlighted vessel arise directly?",
+    "markedIds": [
+      "middle-meningeal-artery"
+    ],
+    "targetIds": [
+      "middle-meningeal-artery"
+    ],
+    "choices": [
+      {
+        "id": "external-carotid",
+        "label": "External carotid artery",
+        "correct": false
+      },
+      {
+        "id": "maxillary",
+        "label": "Maxillary artery",
+        "correct": true
+      },
+      {
+        "id": "ophthalmic",
+        "label": "Ophthalmic artery",
+        "correct": false
+      },
+      {
+        "id": "superficial-temporal",
+        "label": "Superficial temporal artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "middle-meningeal-artery"
+    ],
+    "explanation": "The middle meningeal artery arises from the first part of the maxillary artery in the infratemporal fossa, then passes up through the foramen spinosum. The external carotid gives it only indirectly, through the maxillary artery.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: infratemporal region)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-circle-not-part",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which artery is NOT part of the highlighted arterial circle?",
+    "markedIds": [
+      "circle-of-willis"
+    ],
+    "targetIds": [
+      "middle-cerebral-artery"
+    ],
+    "choices": [
+      {
+        "id": "acom",
+        "label": "Anterior communicating artery",
+        "correct": false
+      },
+      {
+        "id": "middle-cerebral-artery",
+        "label": "Middle cerebral artery",
+        "correct": true
+      },
+      {
+        "id": "pca",
+        "label": "Posterior cerebral artery",
+        "correct": false
+      },
+      {
+        "id": "pcom",
+        "label": "Posterior communicating artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "circle-of-willis",
+      "middle-cerebral-artery",
+      "internal-carotid-artery"
+    ],
+    "explanation": "The circle is formed by the anterior cerebral, anterior communicating, internal carotid, posterior communicating and posterior cerebral arteries. The middle cerebral artery leaves the circle as a branch and is not part of the ring.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-vertebral-entry",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Through which opening do the highlighted vertebral arteries enter the cranial cavity?",
+    "markedIds": [
+      "vertebral-basilar-artery"
+    ],
+    "targetIds": [
+      "vertebral-basilar-artery"
+    ],
+    "choices": [
+      {
+        "id": "carotid-canal",
+        "label": "Carotid canal",
+        "correct": false
+      },
+      {
+        "id": "foramen-lacerum",
+        "label": "Foramen lacerum",
+        "correct": false
+      },
+      {
+        "id": "foramen-magnum",
+        "label": "Foramen magnum",
+        "correct": true
+      },
+      {
+        "id": "jugular-foramen",
+        "label": "Jugular foramen",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "vertebral-basilar-artery",
+      "brainstem"
+    ],
+    "explanation": "Each vertebral artery usually rises through the transverse foramina of C6 to C1, pierces the dura and enters through the foramen magnum. The two join at the lower border of the pons to form the basilar artery.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-straight-sinus",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which vein joins the inferior sagittal sinus to form the straight sinus?",
+    "markedIds": [
+      "dural-venous-sinuses"
+    ],
+    "targetIds": [
+      "dural-venous-sinuses"
+    ],
+    "choices": [
+      {
+        "id": "basal-vein",
+        "label": "Basal vein",
+        "correct": false
+      },
+      {
+        "id": "great-cerebral-vein",
+        "label": "Great cerebral vein",
+        "correct": true
+      },
+      {
+        "id": "internal-cerebral-vein",
+        "label": "Internal cerebral vein",
+        "correct": false
+      },
+      {
+        "id": "superior-ophthalmic-vein",
+        "label": "Superior ophthalmic vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "dural-venous-sinuses",
+      "ventricular-system"
+    ],
+    "explanation": "The great cerebral vein (of Galen) joins the inferior sagittal sinus to form the straight sinus, which runs along the junction of the falx cerebri and tentorium to the confluence of sinuses. The internal cerebral and basal veins drain into the great cerebral vein, not straight into the sinus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: cranial cavity and meninges)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-csf-exit",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Where does cerebrospinal fluid leave the highlighted ventricular system to enter the subarachnoid space?",
+    "markedIds": [
+      "ventricular-system"
+    ],
+    "targetIds": [
+      "ventricular-system"
+    ],
+    "choices": [
+      {
+        "id": "fourth-apertures",
+        "label": "Apertures of the fourth ventricle",
+        "correct": true
+      },
+      {
+        "id": "arachnoid-granulations",
+        "label": "Arachnoid granulations",
+        "correct": false
+      },
+      {
+        "id": "cerebral-aqueduct",
+        "label": "Cerebral aqueduct",
+        "correct": false
+      },
+      {
+        "id": "interventricular-foramina",
+        "label": "Interventricular foramina",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ventricular-system",
+      "brainstem",
+      "dural-venous-sinuses"
+    ],
+    "explanation": "CSF passes from the lateral ventricles through the interventricular foramina to the third ventricle, through the cerebral aqueduct to the fourth, then out through its median and two lateral apertures. Arachnoid granulations later return it to venous blood.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: ventricular system and cerebrospinal fluid)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-l-pituitary-approach",
+    "region": "brain",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Through which air sinus is the highlighted gland usually approached at surgery?",
+    "markedIds": [
+      "pituitary-gland"
+    ],
+    "targetIds": [
+      "pituitary-gland"
+    ],
+    "choices": [
+      {
+        "id": "ethmoidal-cells",
+        "label": "Ethmoidal air cells",
+        "correct": false
+      },
+      {
+        "id": "frontal-sinus",
+        "label": "Frontal sinus",
+        "correct": false
+      },
+      {
+        "id": "maxillary-sinus",
+        "label": "Maxillary sinus",
+        "correct": false
+      },
+      {
+        "id": "sphenoid-sinus",
+        "label": "Sphenoid sinus",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "pituitary-gland",
+      "cavernous-sinus",
+      "internal-carotid-artery"
+    ],
+    "explanation": "The pituitary sits in the sella turcica, which forms the roof of the sphenoid sinus, so a transsphenoidal approach reaches it without a craniotomy or brain retraction. The cavernous sinuses and internal carotid arteries lie on either side and limit lateral access.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-cavernous-spread",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "By which route has the infection most likely reached the cavernous sinus?",
+    "clinicalContext": "A 30-year-old squeezed an infected spot beside the nose. Four days later there is fever, a swollen and proptosed eye, and painful paralysis of eye movement.",
+    "markedIds": [
+      "cavernous-sinus"
+    ],
+    "targetIds": [
+      "cavernous-sinus"
+    ],
+    "choices": [
+      {
+        "id": "parietal-emissary",
+        "label": "Emissary vein through the parietal foramen",
+        "correct": false
+      },
+      {
+        "id": "superior-ophthalmic-vein",
+        "label": "Superior ophthalmic vein",
+        "correct": true
+      },
+      {
+        "id": "superior-petrosal-sinus",
+        "label": "Superior petrosal sinus",
+        "correct": false
+      },
+      {
+        "id": "vertebral-plexus",
+        "label": "Vertebral venous plexus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "cavernous-sinus",
+      "abducens-nerve",
+      "oculomotor-nerve"
+    ],
+    "explanation": "The facial vein connects with the superior ophthalmic vein at the medial angle of the eye, and blood can flow back along it into the cavernous sinus. The abducens, lying free in the sinus, is often the first nerve affected.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-false-localising",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which cranial nerve palsy is the classic false localising sign of raised intracranial pressure?",
+    "clinicalContext": "A patient with a large frontal tumour and papilloedema develops new horizontal double vision, with one eye failing to move outwards. Nothing is found near the nerve nuclei.",
+    "targetIds": [
+      "abducens-nerve"
+    ],
+    "choices": [
+      {
+        "id": "abducens-nerve",
+        "label": "Abducens nerve",
+        "correct": true
+      },
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve",
+        "correct": false
+      },
+      {
+        "id": "optic-nerve",
+        "label": "Optic nerve",
+        "correct": false
+      },
+      {
+        "id": "trochlear-nerve",
+        "label": "Trochlear nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "abducens-nerve",
+      "brainstem"
+    ],
+    "explanation": "The abducens has a long course in the subarachnoid space and bends sharply over the petrous apex. Downward shift of the brainstem stretches it there, so a sixth nerve palsy can appear far from the actual lesion.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-uncal-herniation",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Compression of which nerve explains the pupil change?",
+    "clinicalContext": "A patient with an expanding right acute subdural haematoma becomes drowsy, and the right pupil becomes large and unreactive to light.",
+    "targetIds": [
+      "oculomotor-nerve"
+    ],
+    "choices": [
+      {
+        "id": "abducens-nerve",
+        "label": "Abducens nerve",
+        "correct": false
+      },
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve",
+        "correct": true
+      },
+      {
+        "id": "optic-nerve",
+        "label": "Optic nerve",
+        "correct": false
+      },
+      {
+        "id": "trochlear-nerve",
+        "label": "Trochlear nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "oculomotor-nerve",
+      "brainstem",
+      "ventricular-system"
+    ],
+    "explanation": "The uncus herniates through the tentorial notch and presses the oculomotor nerve against the free edge of the tentorium. Its parasympathetic pupil fibres lie on the outside of the nerve, so the pupil dilates first.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: cranial cavity and meninges)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-trochlear-palsy",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely damaged?",
+    "clinicalContext": "After a head injury, a 60-year-old reports vertical double vision that is worst when reading or walking downstairs, and holds the head tilted to one side.",
+    "targetIds": [
+      "trochlear-nerve"
+    ],
+    "choices": [
+      {
+        "id": "abducens-nerve",
+        "label": "Abducens nerve",
+        "correct": false
+      },
+      {
+        "id": "oculomotor-nerve",
+        "label": "Oculomotor nerve",
+        "correct": false
+      },
+      {
+        "id": "optic-nerve",
+        "label": "Optic nerve",
+        "correct": false
+      },
+      {
+        "id": "trochlear-nerve",
+        "label": "Trochlear nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "trochlear-nerve",
+      "brainstem"
+    ],
+    "explanation": "Superior oblique depresses the eye when it is turned in, as in reading or going down stairs. The thin trochlear nerve has a long course round the midbrain and is easily injured in head trauma; tilting the head away from the weak side eases the double vision.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-vestibular-schwannoma",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "The tumour most likely arises from which nerve?",
+    "clinicalContext": "A 50-year-old has gradual hearing loss in the left ear with tinnitus and unsteadiness. MRI shows an enhancing mass at the left cerebellopontine angle extending into the internal acoustic meatus.",
+    "targetIds": [
+      "vestibulocochlear-nerve"
+    ],
+    "choices": [
+      {
+        "id": "facial-n",
+        "label": "Facial nerve",
+        "correct": false
+      },
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "trigeminal-n",
+        "label": "Trigeminal nerve",
+        "correct": false
+      },
+      {
+        "id": "vestibulocochlear-nerve",
+        "label": "Vestibulocochlear nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "vestibulocochlear-nerve",
+      "brainstem"
+    ],
+    "explanation": "A vestibular schwannoma (acoustic neuroma) arises from the vestibular part of the vestibulocochlear nerve. As it grows it can stretch the facial nerve in the meatus and press on the trigeminal nerve, causing loss of the corneal reflex.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cranial nerves)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-tongue-deviation",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has been injured?",
+    "clinicalContext": "The day after a right carotid endarterectomy, the patient's tongue deviates to the right when they stick it out.",
+    "targetIds": [
+      "hypoglossal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "left-xii",
+        "label": "Left hypoglossal nerve",
+        "correct": false
+      },
+      {
+        "id": "right-ix",
+        "label": "Right glossopharyngeal nerve",
+        "correct": false
+      },
+      {
+        "id": "right-xii",
+        "label": "Right hypoglossal nerve",
+        "correct": true
+      },
+      {
+        "id": "right-lingual",
+        "label": "Right lingual nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hypoglossal-nerve",
+      "internal-carotid-artery"
+    ],
+    "explanation": "The hypoglossal nerve crosses the internal and external carotid arteries above the bifurcation. With a lower motor neurone lesion, the healthy genioglossus pushes the tongue towards the weak side, so it deviates to the side of the injury.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: neck)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-tonsil-bed",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve, lying just deep to the tonsil bed, was most likely injured?",
+    "clinicalContext": "After a difficult tonsillectomy, a patient notices loss of taste and general sensation over the back third of the tongue on one side.",
+    "targetIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "glossopharyngeal-nerve",
+        "label": "Glossopharyngeal nerve",
+        "correct": true
+      },
+      {
+        "id": "hypoglossal-nerve",
+        "label": "Hypoglossal nerve",
+        "correct": false
+      },
+      {
+        "id": "lingual-n",
+        "label": "Lingual nerve",
+        "correct": false
+      },
+      {
+        "id": "vagus-n",
+        "label": "Vagus nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "glossopharyngeal-nerve"
+    ],
+    "explanation": "The glossopharyngeal nerve passes just deep to the tonsil bed on its way to the tongue and carries taste and general sensation from the posterior third. The lingual nerve serves the anterior two thirds.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: pharynx)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-mca-stroke",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Occlusion of which artery best explains this?",
+    "clinicalContext": "A 70-year-old right-handed patient suddenly develops weakness of the right face and arm, with the leg less affected, and struggles to find words though understanding is preserved.",
+    "targetIds": [
+      "middle-cerebral-artery"
+    ],
+    "choices": [
+      {
+        "id": "left-aca",
+        "label": "Left anterior cerebral artery",
+        "correct": false
+      },
+      {
+        "id": "left-mca",
+        "label": "Left middle cerebral artery",
+        "correct": true
+      },
+      {
+        "id": "left-pca",
+        "label": "Left posterior cerebral artery",
+        "correct": false
+      },
+      {
+        "id": "right-mca",
+        "label": "Right middle cerebral artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "middle-cerebral-artery",
+      "internal-carotid-artery",
+      "circle-of-willis"
+    ],
+    "explanation": "The left middle cerebral artery supplies the lateral surface of the dominant hemisphere, including the face and arm motor areas and Broca's area. The leg area lies on the medial surface, in the anterior cerebral territory.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-aca-stroke",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which artery is most likely occluded?",
+    "clinicalContext": "A patient suddenly develops weakness and numbness of the left leg, with the left arm and face much less affected.",
+    "targetIds": [
+      "circle-of-willis"
+    ],
+    "choices": [
+      {
+        "id": "left-aca",
+        "label": "Left anterior cerebral artery",
+        "correct": false
+      },
+      {
+        "id": "right-aca",
+        "label": "Right anterior cerebral artery",
+        "correct": true
+      },
+      {
+        "id": "right-mca",
+        "label": "Right middle cerebral artery",
+        "correct": false
+      },
+      {
+        "id": "right-pca",
+        "label": "Right posterior cerebral artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "circle-of-willis"
+    ],
+    "explanation": "The leg and foot areas of the motor and sensory cortex lie on the medial surface of the hemisphere, supplied by the anterior cerebral artery. Signs are on the opposite side of the body, so the right artery is blocked.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-acom-aneurysm",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "At which site do ruptured saccular (berry) aneurysms most commonly arise?",
+    "clinicalContext": "A 48-year-old collapses with a sudden severe headache and neck stiffness. CT shows blood in the subarachnoid space.",
+    "markedIds": [
+      "circle-of-willis"
+    ],
+    "targetIds": [
+      "circle-of-willis"
+    ],
+    "choices": [
+      {
+        "id": "acom",
+        "label": "Anterior communicating artery",
+        "correct": true
+      },
+      {
+        "id": "basilar-tip",
+        "label": "Basilar artery tip",
+        "correct": false
+      },
+      {
+        "id": "mca-bifurcation",
+        "label": "Middle cerebral artery bifurcation",
+        "correct": false
+      },
+      {
+        "id": "pcom-junction",
+        "label": "Posterior communicating artery junction",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "circle-of-willis",
+      "internal-carotid-artery",
+      "middle-cerebral-artery"
+    ],
+    "explanation": "In most series of ruptured aneurysms the anterior communicating artery is the commonest single site, closely followed by the internal carotid and posterior communicating junction, then the middle cerebral bifurcation. Berry aneurysms form at branch points where the arterial wall is weakest.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: vascular supply of the brain)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-subdural-bridging",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which vessels are the usual source of the bleeding?",
+    "clinicalContext": "An 82-year-old on anticoagulants becomes increasingly confused over three weeks after a minor fall. CT shows a crescent-shaped collection over one hemisphere.",
+    "markedIds": [
+      "dural-venous-sinuses"
+    ],
+    "targetIds": [
+      "dural-venous-sinuses"
+    ],
+    "choices": [
+      {
+        "id": "acom-aneurysm",
+        "label": "Anterior communicating artery aneurysm",
+        "correct": false
+      },
+      {
+        "id": "bridging-veins",
+        "label": "Bridging veins entering the superior sagittal sinus",
+        "correct": true
+      },
+      {
+        "id": "mca-branches",
+        "label": "Middle cerebral artery branches",
+        "correct": false
+      },
+      {
+        "id": "middle-meningeal-artery",
+        "label": "Middle meningeal artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "dural-venous-sinuses",
+      "middle-meningeal-artery"
+    ],
+    "explanation": "Superficial cerebral veins cross the subdural space to drain into the superior sagittal sinus. As the brain shrinks with age they are stretched, so a minor fall can tear them. An extradural bleed from the middle meningeal artery is lens-shaped instead.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Head: cranial cavity and meninges)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-aqueduct-stenosis",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which parts of the ventricular system will be dilated?",
+    "clinicalContext": "An infant has a rapidly enlarging head. MRI shows a congenital narrowing of the channel that runs through the midbrain.",
+    "markedIds": [
+      "ventricular-system"
+    ],
+    "targetIds": [
+      "ventricular-system"
+    ],
+    "choices": [
+      {
+        "id": "all-four",
+        "label": "All four ventricles",
+        "correct": false
+      },
+      {
+        "id": "fourth-only",
+        "label": "Fourth ventricle only",
+        "correct": false
+      },
+      {
+        "id": "lateral-third",
+        "label": "Lateral and third ventricles only",
+        "correct": true
+      },
+      {
+        "id": "lateral-only",
+        "label": "Lateral ventricles only",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ventricular-system",
+      "brainstem"
+    ],
+    "explanation": "The cerebral aqueduct runs through the midbrain from the third to the fourth ventricle. Blocking it dilates the lateral and third ventricles while the fourth stays normal: a non-communicating hydrocephalus.",
+    "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: ventricular system and cerebrospinal fluid)",
+    "status": "draft"
+  },
+  {
+    "id": "brain-c-bitemporal",
+    "region": "brain",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which visual field defect is most likely?",
+    "clinicalContext": "A 40-year-old keeps bumping into door frames on both sides. MRI shows a large mass rising out of the sella turcica.",
+    "markedIds": [
+      "pituitary-gland"
+    ],
+    "targetIds": [
+      "pituitary-gland"
+    ],
+    "choices": [
+      {
+        "id": "bitemporal",
+        "label": "Bitemporal hemianopia",
+        "correct": true
+      },
+      {
+        "id": "central-scotoma",
+        "label": "Central scotoma in one eye",
+        "correct": false
+      },
+      {
+        "id": "homonymous",
+        "label": "Homonymous hemianopia",
+        "correct": false
+      },
+      {
+        "id": "monocular",
+        "label": "Monocular blindness",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "pituitary-gland",
+      "optic-nerve"
+    ],
+    "explanation": "A pituitary macroadenoma grows up through the diaphragma sellae and presses on the optic chiasm from below. The crossing fibres from the nasal half of each retina are hit first, so both temporal fields are lost.",
+    "source": "Last's Anatomy, 12th ed. (Head and neck: cranial cavity)",
+    "status": "draft"
+  }
+]
