@@ -84,7 +84,7 @@ describe('quiz questions kept as data', () => {
       expect(q.explanation.trim(), q.id).not.toBe('');
       for (const t of texts(q)) expect(t, q.id).not.toMatch(/\u2014/);
       if (q.kind === 'name_it') expect(q.markedIds, q.id).toEqual(q.targetIds);
-      if (q.kind === 'find_it') expect(q.choices, q.id).toBeUndefined();
+      if (q.kind === 'find_it') expect([q.choices, q.markedIds], q.id).toEqual([undefined, undefined]);
       if (q.kind === 'link_it' || q.kind === 'clinical') {
         expect(q.choices!.length, q.id).toBeGreaterThanOrEqual(3);
         expect(new Set(q.choices!.map((c) => c.id)).size, q.id).toBe(q.choices!.length);
