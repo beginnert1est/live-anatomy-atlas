@@ -1,1 +1,1364 @@
-[]
+[
+  {
+    "id": "knee-f-pcl",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the ligament that is the main restraint to the tibia sliding backwards on the femur.",
+    "clinicalContext": "It lies inside the intercondylar notch. Hide the muscles and capsule if they cover it.",
+    "targetIds": [
+      "posterior-cruciate-ligament"
+    ],
+    "highlightIds": [
+      "posterior-cruciate-ligament",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "The posterior cruciate ligament runs from the lateral surface of the medial femoral condyle to the back of the tibial intercondylar area. It is the stronger cruciate and stops posterior translation of the tibia.",
+    "source": "Gray's Anatomy, 42nd ed. (Knee)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-lateral-meniscus",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the more mobile of the two menisci.",
+    "clinicalContext": "Hide the muscles and capsule if they cover it.",
+    "targetIds": [
+      "lateral-meniscus"
+    ],
+    "highlightIds": [
+      "lateral-meniscus",
+      "popliteus",
+      "lateral-collateral-ligament"
+    ],
+    "explanation": "The lateral meniscus is not attached to the lateral collateral ligament, because the popliteus tendon passes between them. It moves more than the medial meniscus, which is one reason it is torn less often.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-pes-anserinus",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle whose tendon forms the pes anserinus on the upper medial tibia.",
+    "targetIds": [
+      "sartorius",
+      "gracilis",
+      "semitendinosus"
+    ],
+    "highlightIds": [
+      "sartorius",
+      "gracilis",
+      "semitendinosus",
+      "anserine-bursa"
+    ],
+    "explanation": "Sartorius, gracilis and semitendinosus insert together on the upper medial tibia, in that order from front to back. They have three different nerves: femoral, obturator and the tibial part of the sciatic nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-fossa-upper-borders",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle that forms one of the upper borders of the popliteal fossa.",
+    "targetIds": [
+      "biceps-femoris",
+      "semimembranosus",
+      "semitendinosus"
+    ],
+    "highlightIds": [
+      "biceps-femoris",
+      "semimembranosus",
+      "semitendinosus",
+      "popliteal-fossa"
+    ],
+    "explanation": "Biceps femoris forms the upper lateral border and semimembranosus, with semitendinosus on it, the upper medial border. The two heads of gastrocnemius form the lower borders.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-popliteus",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscle that unlocks the fully extended knee at the start of flexion.",
+    "clinicalContext": "It lies deep in the floor of the popliteal fossa.",
+    "targetIds": [
+      "popliteus"
+    ],
+    "highlightIds": [
+      "popliteus",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "Popliteus laterally rotates the femur on the fixed tibia, undoing the screw-home locking of full extension. It lies in the floor of the popliteal fossa.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-iliotibial-tract",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the structure implicated in lateral knee pain in distance runners, felt over the lateral femoral epicondyle.",
+    "targetIds": [
+      "iliotibial-tract"
+    ],
+    "highlightIds": [
+      "iliotibial-tract",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "Iliotibial band syndrome is pain where the iliotibial tract crosses the lateral femoral epicondyle, worst at about 30 degrees of flexion. It was long put down to friction, but compression of the fat and connective tissue beneath the tract is now thought more likely. The tract is a thickening of the fascia lata.",
+    "source": "Fairclough et al., J Anat 2006;208(3):309-316",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-infrapatellar-bursae",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the bursae that lie in front of and behind the patellar ligament.",
+    "targetIds": [
+      "infrapatellar-bursae"
+    ],
+    "highlightIds": [
+      "infrapatellar-bursae",
+      "patellar-ligament",
+      "tibia"
+    ],
+    "explanation": "The superficial infrapatellar bursa lies between the skin and the lower patellar ligament and tibial tuberosity. The deep one lies between the ligament and the upper tibia.",
+    "source": "Gray's Anatomy, 42nd ed. (Knee)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-gracilis-obturator",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the only muscle crossing the knee that is supplied by the obturator nerve.",
+    "targetIds": [
+      "gracilis"
+    ],
+    "highlightIds": [
+      "gracilis",
+      "sartorius",
+      "semitendinosus"
+    ],
+    "explanation": "Gracilis is the only adductor that crosses the knee. It is supplied by the anterior branch of the obturator nerve (L2, L3) and inserts into the pes anserinus.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-femoral-nerve-muscles",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle crossing the knee that is supplied by the femoral nerve.",
+    "targetIds": [
+      "sartorius",
+      "quadriceps-femoris"
+    ],
+    "highlightIds": [
+      "sartorius",
+      "quadriceps-femoris",
+      "quadriceps-tendon"
+    ],
+    "explanation": "Sartorius and quadriceps femoris both cross the knee and are supplied by the femoral nerve (L2 to L4). Gracilis is supplied by the obturator nerve and the hamstrings by the sciatic nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-f-gastrocnemius-bursae",
+    "region": "left-knee",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the bursae behind the knee from which a popliteal cyst usually arises.",
+    "clinicalContext": "Look at the back of the knee. Hide the muscles if they cover it.",
+    "targetIds": [
+      "gastrocnemius-bursae"
+    ],
+    "highlightIds": [
+      "gastrocnemius-bursae",
+      "semimembranosus",
+      "knee-capsule"
+    ],
+    "explanation": "A popliteal (Baker's) cyst usually forms from the bursa between the medial head of gastrocnemius and semimembranosus. This bursa often communicates with the joint, so a knee effusion can fill it.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-acl",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Runs from the front of the tibial intercondylar area upwards and backwards into the intercondylar notch. The Lachman test checks it.",
+    "markedIds": [
+      "anterior-cruciate-ligament"
+    ],
+    "targetIds": [
+      "anterior-cruciate-ligament"
+    ],
+    "highlightIds": [
+      "anterior-cruciate-ligament",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "The anterior cruciate ligament stops the tibia sliding forwards on the femur and resists its internal rotation. It is named by its tibial attachment.",
+    "source": "Gray's Anatomy, 42nd ed. (Knee)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-medial-meniscus",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "C-shaped fibrocartilage, wider behind than in front, whose edge is attached to the deep part of a collateral ligament.",
+    "markedIds": [
+      "medial-meniscus"
+    ],
+    "targetIds": [
+      "medial-meniscus"
+    ],
+    "highlightIds": [
+      "medial-meniscus",
+      "medial-collateral-ligament",
+      "tibia"
+    ],
+    "explanation": "The medial meniscus is fixed to the deep medial collateral ligament, so it moves little and is torn more often than the lateral meniscus.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-mcl",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A flat band on the inner side of the joint. It resists valgus stress and is tested with the knee bent to 30 degrees.",
+    "markedIds": [
+      "medial-collateral-ligament"
+    ],
+    "targetIds": [
+      "medial-collateral-ligament"
+    ],
+    "highlightIds": [
+      "medial-collateral-ligament",
+      "medial-meniscus",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "The medial (tibial) collateral ligament runs from the medial femoral epicondyle to the upper medial tibia. Its deep part is attached to the medial meniscus.",
+    "source": "Gray's Anatomy, 42nd ed. (Knee)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-popliteal-vein",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Lies between the tibial nerve superficially and the artery deeply behind the knee. A common site for deep vein thrombosis.",
+    "markedIds": [
+      "popliteal-vein"
+    ],
+    "targetIds": [
+      "popliteal-vein"
+    ],
+    "highlightIds": [
+      "popliteal-vein",
+      "popliteal-artery"
+    ],
+    "explanation": "The popliteal vein lies between the tibial nerve and the popliteal artery. It passes through the adductor hiatus to become the femoral vein.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-semimembranosus",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Forms the upper medial border of the popliteal fossa. Its expansion to the back of the capsule forms the oblique popliteal ligament.",
+    "markedIds": [
+      "semimembranosus"
+    ],
+    "targetIds": [
+      "semimembranosus"
+    ],
+    "highlightIds": [
+      "semimembranosus",
+      "semitendinosus",
+      "popliteal-fossa"
+    ],
+    "explanation": "Semimembranosus inserts mainly into the back of the medial tibial condyle. It is supplied by the tibial part of the sciatic nerve.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-biceps-femoris",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Forms the upper lateral border of the popliteal fossa. Its two heads have different nerve supplies.",
+    "markedIds": [
+      "biceps-femoris"
+    ],
+    "targetIds": [
+      "biceps-femoris"
+    ],
+    "highlightIds": [
+      "biceps-femoris",
+      "fibula",
+      "common-fibular-nerve"
+    ],
+    "explanation": "Biceps femoris inserts into the head of the fibula. The long head is supplied by the tibial part and the short head by the common fibular part of the sciatic nerve.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-n-suprapatellar-bursa",
+    "region": "left-knee",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Lies between quadriceps and the front of the lower femur. In most people it is continuous with the joint cavity, so it fills with a knee effusion.",
+    "markedIds": [
+      "suprapatellar-bursa"
+    ],
+    "targetIds": [
+      "suprapatellar-bursa"
+    ],
+    "highlightIds": [
+      "suprapatellar-bursa",
+      "quadriceps-tendon",
+      "femur"
+    ],
+    "explanation": "The suprapatellar bursa extends the synovial cavity of the knee about a hand's breadth above the patella. It is the usual target when a knee effusion is aspirated.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-semimembranosus-nerve",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "semimembranosus"
+    ],
+    "targetIds": [
+      "semimembranosus"
+    ],
+    "choices": [
+      {
+        "id": "cfn-part",
+        "label": "Common fibular part of the sciatic nerve",
+        "correct": false
+      },
+      {
+        "id": "femoral-n",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-n",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "tibial-part",
+        "label": "Tibial part of the sciatic nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "semimembranosus",
+      "semitendinosus",
+      "biceps-femoris"
+    ],
+    "explanation": "Semimembranosus, semitendinosus and the long head of biceps femoris are supplied by the tibial part of the sciatic nerve. Only the short head of biceps uses the common fibular part.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-biceps-short-head-nerve",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerve supplies the short head of the highlighted muscle?",
+    "markedIds": [
+      "biceps-femoris"
+    ],
+    "targetIds": [
+      "common-fibular-nerve"
+    ],
+    "choices": [
+      {
+        "id": "common-fibular-nerve",
+        "label": "Common fibular part of the sciatic nerve",
+        "correct": true
+      },
+      {
+        "id": "femoral-n",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-n",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "tibial-n",
+        "label": "Tibial part of the sciatic nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "biceps-femoris",
+      "common-fibular-nerve"
+    ],
+    "explanation": "The short head of biceps femoris is the only thigh muscle supplied by the common fibular part of the sciatic nerve. The long head is supplied by the tibial part.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-popliteus-origin",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Where does the tendon of the highlighted muscle arise?",
+    "markedIds": [
+      "popliteus"
+    ],
+    "targetIds": [
+      "popliteus"
+    ],
+    "choices": [
+      {
+        "id": "med-tib",
+        "label": "Back of the medial tibial condyle",
+        "correct": false
+      },
+      {
+        "id": "fib-head",
+        "label": "Head of the fibula",
+        "correct": false
+      },
+      {
+        "id": "lat-fem",
+        "label": "Lateral surface of the lateral femoral condyle",
+        "correct": true
+      },
+      {
+        "id": "med-fem",
+        "label": "Medial surface of the medial femoral condyle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteus",
+      "femur",
+      "lateral-meniscus",
+      "lateral-collateral-ligament"
+    ],
+    "explanation": "The popliteus tendon arises from a groove on the lateral femoral condyle, inside the capsule, passing between the lateral meniscus and the lateral collateral ligament. The fleshy belly inserts into the back of the tibia above the soleal line.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-anserine-bursa-mcl",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted bursa separates the pes anserinus tendons from which ligament?",
+    "markedIds": [
+      "anserine-bursa"
+    ],
+    "targetIds": [
+      "medial-collateral-ligament"
+    ],
+    "choices": [
+      {
+        "id": "anterior-cruciate-ligament",
+        "label": "Anterior cruciate ligament",
+        "correct": false
+      },
+      {
+        "id": "lateral-collateral-ligament",
+        "label": "Lateral collateral ligament",
+        "correct": false
+      },
+      {
+        "id": "medial-collateral-ligament",
+        "label": "Medial collateral ligament",
+        "correct": true
+      },
+      {
+        "id": "patellar-ligament",
+        "label": "Patellar ligament",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "anserine-bursa",
+      "medial-collateral-ligament",
+      "sartorius",
+      "gracilis",
+      "semitendinosus"
+    ],
+    "explanation": "The anserine bursa lies on the upper medial tibia between the medial collateral ligament and the joined tendons of sartorius, gracilis and semitendinosus.",
+    "source": "Gray's Anatomy, 42nd ed. (Knee)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-medial-meniscus-horn",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which part of the highlighted meniscus is torn most often?",
+    "markedIds": [
+      "medial-meniscus"
+    ],
+    "targetIds": [
+      "medial-meniscus"
+    ],
+    "choices": [
+      {
+        "id": "ant-horn",
+        "label": "Anterior horn",
+        "correct": false
+      },
+      {
+        "id": "body",
+        "label": "Middle third (body)",
+        "correct": false
+      },
+      {
+        "id": "outer-rim",
+        "label": "Outer rim at the capsule",
+        "correct": false
+      },
+      {
+        "id": "post-horn",
+        "label": "Posterior horn",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "medial-meniscus",
+      "medial-collateral-ligament"
+    ],
+    "explanation": "The posterior horn of the medial meniscus is wider, carries more load in flexion and is held still by the capsule and deep medial collateral ligament, so it is the commonest site of tear.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-popliteal-artery-end",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "At the lower border of which muscle does the highlighted artery end by dividing?",
+    "markedIds": [
+      "popliteal-artery"
+    ],
+    "targetIds": [
+      "popliteus"
+    ],
+    "choices": [
+      {
+        "id": "gastrocnemius",
+        "label": "Gastrocnemius",
+        "correct": false
+      },
+      {
+        "id": "plantaris",
+        "label": "Plantaris",
+        "correct": false
+      },
+      {
+        "id": "popliteus",
+        "label": "Popliteus",
+        "correct": true
+      },
+      {
+        "id": "soleus",
+        "label": "Soleus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-artery",
+      "popliteus"
+    ],
+    "explanation": "The popliteal artery ends at the lower border of popliteus by dividing into the anterior and posterior tibial arteries. The posterior tibial artery then passes deep to the tendinous arch of soleus.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-popliteal-artery-start",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted artery begins where the femoral artery passes through which opening?",
+    "markedIds": [
+      "popliteal-artery"
+    ],
+    "targetIds": [
+      "popliteal-artery"
+    ],
+    "choices": [
+      {
+        "id": "adductor-hiatus",
+        "label": "Adductor hiatus",
+        "correct": true
+      },
+      {
+        "id": "femoral-ring",
+        "label": "Femoral ring",
+        "correct": false
+      },
+      {
+        "id": "saphenous-opening",
+        "label": "Saphenous opening",
+        "correct": false
+      },
+      {
+        "id": "soleal-arch",
+        "label": "Tendinous arch of soleus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-artery",
+      "popliteal-vein",
+      "femur"
+    ],
+    "explanation": "The femoral artery becomes the popliteal artery as it passes through the adductor hiatus in adductor magnus. The artery is tethered here and at the soleal arch, which is why knee dislocation can tear it.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-small-saphenous",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which superficial vein usually drains into the highlighted vein?",
+    "markedIds": [
+      "popliteal-vein"
+    ],
+    "targetIds": [
+      "popliteal-vein"
+    ],
+    "choices": [
+      {
+        "id": "gsv",
+        "label": "Great saphenous vein",
+        "correct": false
+      },
+      {
+        "id": "lmv",
+        "label": "Lateral marginal vein of the foot",
+        "correct": false
+      },
+      {
+        "id": "ssv",
+        "label": "Small saphenous vein",
+        "correct": true
+      },
+      {
+        "id": "sev",
+        "label": "Superficial epigastric vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-vein",
+      "popliteal-fossa"
+    ],
+    "explanation": "The small saphenous vein usually pierces the deep fascia of the popliteal fossa to join the popliteal vein, though its termination varies. The great saphenous vein joins the femoral vein in the groin.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: popliteal fossa and leg)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-cfn-biceps",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "As it leaves the popliteal fossa, the highlighted nerve follows the tendon of which muscle?",
+    "markedIds": [
+      "common-fibular-nerve"
+    ],
+    "targetIds": [
+      "biceps-femoris"
+    ],
+    "choices": [
+      {
+        "id": "biceps-femoris",
+        "label": "Biceps femoris",
+        "correct": true
+      },
+      {
+        "id": "gastrocnemius",
+        "label": "Gastrocnemius",
+        "correct": false
+      },
+      {
+        "id": "popliteus",
+        "label": "Popliteus",
+        "correct": false
+      },
+      {
+        "id": "semimembranosus",
+        "label": "Semimembranosus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "common-fibular-nerve",
+      "biceps-femoris",
+      "fibula"
+    ],
+    "explanation": "The common fibular nerve runs along the medial border of the biceps femoris tendon, then winds round the neck of the fibula. In lateral knee surgery the biceps tendon is the guide to finding and protecting it.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-itb-insertion",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Where does the highlighted structure insert?",
+    "markedIds": [
+      "iliotibial-tract"
+    ],
+    "targetIds": [
+      "iliotibial-tract"
+    ],
+    "choices": [
+      {
+        "id": "fib-head",
+        "label": "Head of the fibula",
+        "correct": false
+      },
+      {
+        "id": "lat-epi",
+        "label": "Lateral femoral epicondyle",
+        "correct": false
+      },
+      {
+        "id": "gerdy",
+        "label": "Lateral tibial condyle (Gerdy's tubercle)",
+        "correct": true
+      },
+      {
+        "id": "tib-tub",
+        "label": "Tibial tuberosity",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "iliotibial-tract",
+      "tibia"
+    ],
+    "explanation": "The iliotibial tract inserts on Gerdy's tubercle on the front of the lateral tibial condyle. The patellar ligament takes the tibial tuberosity and the lateral collateral ligament the fibular head.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-vmo",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which part of the highlighted muscle resists lateral displacement of the patella?",
+    "markedIds": [
+      "quadriceps-femoris"
+    ],
+    "targetIds": [
+      "quadriceps-femoris"
+    ],
+    "choices": [
+      {
+        "id": "vmo",
+        "label": "Lower oblique fibres of vastus medialis",
+        "correct": true
+      },
+      {
+        "id": "rf",
+        "label": "Rectus femoris",
+        "correct": false
+      },
+      {
+        "id": "vi",
+        "label": "Vastus intermedius",
+        "correct": false
+      },
+      {
+        "id": "vl",
+        "label": "Vastus lateralis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "quadriceps-femoris",
+      "patella",
+      "quadriceps-tendon"
+    ],
+    "explanation": "The low, nearly horizontal fibres of vastus medialis pull the patella medially and help keep it in the trochlear groove. Vastus lateralis pulls it the other way.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-l-articularis-genus",
+    "region": "left-knee",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which muscle pulls the highlighted structure upwards as the knee straightens?",
+    "markedIds": [
+      "suprapatellar-bursa"
+    ],
+    "targetIds": [
+      "suprapatellar-bursa"
+    ],
+    "choices": [
+      {
+        "id": "art-genus",
+        "label": "Articularis genus",
+        "correct": true
+      },
+      {
+        "id": "plantaris",
+        "label": "Plantaris",
+        "correct": false
+      },
+      {
+        "id": "popliteus",
+        "label": "Popliteus",
+        "correct": false
+      },
+      {
+        "id": "sartorius",
+        "label": "Sartorius",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "suprapatellar-bursa",
+      "quadriceps-femoris",
+      "femur"
+    ],
+    "explanation": "Articularis genus is a small slip deep to vastus intermedius that lifts the suprapatellar bursa during extension, so it is not trapped. It is supplied by the femoral nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-osgood",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Traction from which structure causes this condition?",
+    "clinicalContext": "A 13-year-old who plays football has pain and a tender bony lump just below the front of the knee, worse after kneeling and jumping.",
+    "targetIds": [
+      "patellar-ligament"
+    ],
+    "choices": [
+      {
+        "id": "anserine-bursa",
+        "label": "Anserine bursa",
+        "correct": false
+      },
+      {
+        "id": "patellar-ligament",
+        "label": "Patellar ligament",
+        "correct": true
+      },
+      {
+        "id": "prepatellar-bursae",
+        "label": "Prepatellar bursa",
+        "correct": false
+      },
+      {
+        "id": "quadriceps-tendon",
+        "label": "Quadriceps tendon",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "patellar-ligament",
+      "tibia",
+      "patella"
+    ],
+    "explanation": "Osgood-Schlatter disease is a traction apophysitis of the tibial tuberosity, where the patellar ligament inserts, in growing adolescents. The prepatellar bursa lies over the patella, not the tuberosity.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-pes-anserine",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure is most likely inflamed?",
+    "clinicalContext": "A 62-year-old with obesity and knee osteoarthritis has pain and tenderness on the inner side of the upper tibia, a few centimetres below the joint line. It is worst on stairs.",
+    "targetIds": [
+      "anserine-bursa"
+    ],
+    "choices": [
+      {
+        "id": "anserine-bursa",
+        "label": "Anserine bursa",
+        "correct": true
+      },
+      {
+        "id": "mcl",
+        "label": "Medial collateral ligament at the femur",
+        "correct": false
+      },
+      {
+        "id": "medial-meniscus",
+        "label": "Medial meniscus",
+        "correct": false
+      },
+      {
+        "id": "suprapatellar-bursa",
+        "label": "Suprapatellar bursa",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "anserine-bursa",
+      "sartorius",
+      "gracilis",
+      "semitendinosus"
+    ],
+    "explanation": "The anserine bursa lies below the joint line on the medial tibia, under the pes anserinus tendons. Meniscal pain is at the joint line, and the suprapatellar bursa lies above the patella.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-clergymans-knee",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure is most likely inflamed?",
+    "clinicalContext": "A 55-year-old floor tiler kneels upright for long periods. There is a soft, fluctuant swelling over the patellar ligament and tibial tuberosity, below the patella. The joint has no effusion.",
+    "targetIds": [
+      "infrapatellar-bursae"
+    ],
+    "choices": [
+      {
+        "id": "anserine-bursa",
+        "label": "Anserine bursa",
+        "correct": false
+      },
+      {
+        "id": "prepatellar-bursae",
+        "label": "Prepatellar bursa",
+        "correct": false
+      },
+      {
+        "id": "infrapatellar-bursae",
+        "label": "Superficial infrapatellar bursa",
+        "correct": true
+      },
+      {
+        "id": "suprapatellar-bursa",
+        "label": "Suprapatellar bursa",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "infrapatellar-bursae",
+      "patellar-ligament",
+      "prepatellar-bursae"
+    ],
+    "explanation": "Kneeling upright loads the tibial tuberosity and inflames the superficial infrapatellar bursa (clergyman's knee). Leaning forward onto the patella inflames the prepatellar bursa (housemaid's knee).",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-knee-dislocation",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which vessel is most likely injured?",
+    "clinicalContext": "A 30-year-old motorcyclist has a posterior dislocation of the knee. After reduction the foot is cool and pale, and the foot pulses cannot be felt.",
+    "targetIds": [
+      "popliteal-artery"
+    ],
+    "choices": [
+      {
+        "id": "ata",
+        "label": "Anterior tibial artery",
+        "correct": false
+      },
+      {
+        "id": "fa",
+        "label": "Femoral artery in the adductor canal",
+        "correct": false
+      },
+      {
+        "id": "popliteal-artery",
+        "label": "Popliteal artery",
+        "correct": true
+      },
+      {
+        "id": "popliteal-vein",
+        "label": "Popliteal vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-artery",
+      "popliteal-vein",
+      "femur",
+      "tibia"
+    ],
+    "explanation": "The popliteal artery is held at the adductor hiatus above and the soleal arch below, and lies directly on the back of the capsule, so it is stretched or torn when the knee dislocates. A cold, pulseless foot points to the artery, not the vein.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-patellar-dislocation",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which bony feature normally does most to stop the patella moving this way?",
+    "clinicalContext": "A 15-year-old dancer twists on a bent knee. The patella displaces to the outer side and then slips back. The other knee is lax and the patella sits high.",
+    "targetIds": [
+      "patella"
+    ],
+    "choices": [
+      {
+        "id": "fib-head",
+        "label": "Head of the fibula",
+        "correct": false
+      },
+      {
+        "id": "med-condyle",
+        "label": "Medial femoral condyle",
+        "correct": false
+      },
+      {
+        "id": "lat-lip",
+        "label": "Raised lateral lip of the femoral trochlea",
+        "correct": true
+      },
+      {
+        "id": "tib-tub",
+        "label": "Tibial tuberosity",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "patella",
+      "femur",
+      "quadriceps-femoris"
+    ],
+    "explanation": "The patella almost always dislocates laterally. The higher lateral lip of the trochlear groove is the main bony block, helped by the lower fibres of vastus medialis and the medial retinaculum.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-aspiration",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which space is the needle entering?",
+    "clinicalContext": "A 70-year-old has a hot, swollen knee and septic arthritis is suspected. The knee is to be aspirated from the outer side just above and behind the upper pole of the patella.",
+    "targetIds": [
+      "suprapatellar-bursa"
+    ],
+    "choices": [
+      {
+        "id": "anserine-bursa",
+        "label": "Anserine bursa",
+        "correct": false
+      },
+      {
+        "id": "infrapatellar-bursae",
+        "label": "Deep infrapatellar bursa",
+        "correct": false
+      },
+      {
+        "id": "prepatellar-bursae",
+        "label": "Prepatellar bursa",
+        "correct": false
+      },
+      {
+        "id": "suprapatellar-bursa",
+        "label": "Suprapatellar bursa",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "suprapatellar-bursa",
+      "patella",
+      "quadriceps-tendon"
+    ],
+    "explanation": "The suprapatellar bursa usually communicates with the knee joint, so a needle here samples joint fluid. The other bursae do not usually open into the joint.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-popliteal-aneurysm",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which other condition should this patient be screened for?",
+    "clinicalContext": "A 72-year-old man has a painless, pulsatile swelling behind the knee. Duplex ultrasound shows a popliteal artery aneurysm.",
+    "markedIds": [
+      "popliteal-artery"
+    ],
+    "targetIds": [
+      "popliteal-artery"
+    ],
+    "choices": [
+      {
+        "id": "aaa",
+        "label": "Abdominal aortic aneurysm",
+        "correct": true
+      },
+      {
+        "id": "cfn-palsy",
+        "label": "Common fibular nerve palsy",
+        "correct": false
+      },
+      {
+        "id": "berry",
+        "label": "Intracranial berry aneurysm",
+        "correct": false
+      },
+      {
+        "id": "bakers",
+        "label": "Ruptured popliteal cyst",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-artery",
+      "popliteal-fossa"
+    ],
+    "explanation": "The popliteal artery is the commonest site of peripheral aneurysm. Many patients have one in the other knee or an abdominal aortic aneurysm, so both are screened for.",
+    "source": "Bailey & Love's Short Practice of Surgery, 28th ed. (Arterial disorders)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-hamstring-graft",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which tendons are usually taken?",
+    "clinicalContext": "A 24-year-old is having an anterior cruciate ligament reconstruction. The surgeon harvests two tendons through a small incision over the upper medial tibia.",
+    "targetIds": [
+      "semitendinosus",
+      "gracilis"
+    ],
+    "choices": [
+      {
+        "id": "bf-st",
+        "label": "Biceps femoris and semitendinosus",
+        "correct": false
+      },
+      {
+        "id": "s-g",
+        "label": "Sartorius and gracilis",
+        "correct": false
+      },
+      {
+        "id": "sm-bf",
+        "label": "Semimembranosus and biceps femoris",
+        "correct": false
+      },
+      {
+        "id": "st-g",
+        "label": "Semitendinosus and gracilis",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "semitendinosus",
+      "gracilis",
+      "sartorius",
+      "anterior-cruciate-ligament"
+    ],
+    "explanation": "The hamstring graft uses semitendinosus and gracilis, found deep to sartorius in the pes anserinus. Their loss is well tolerated because the other hamstrings still flex the knee.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-posterior-approach",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which of these structures will be met first?",
+    "clinicalContext": "A surgeon opens the popliteal fossa from behind to reach the back of the knee capsule, working from superficial to deep in the midline.",
+    "targetIds": [
+      "popliteal-fossa"
+    ],
+    "choices": [
+      {
+        "id": "popliteal-artery",
+        "label": "Popliteal artery",
+        "correct": false
+      },
+      {
+        "id": "popliteal-vein",
+        "label": "Popliteal vein",
+        "correct": false
+      },
+      {
+        "id": "popliteus",
+        "label": "Popliteus",
+        "correct": false
+      },
+      {
+        "id": "tibial-n",
+        "label": "Tibial nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "popliteal-fossa",
+      "popliteal-vein",
+      "popliteal-artery",
+      "popliteus"
+    ],
+    "explanation": "From superficial to deep in the fossa lie the tibial nerve, the popliteal vein and then the popliteal artery on the capsule and popliteus. The artery is the deepest.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: popliteal fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-meniscal-zone",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which tear is most likely to heal after repair?",
+    "clinicalContext": "A 20-year-old has an arthroscopy for a recent longitudinal tear of the medial meniscus.",
+    "markedIds": [
+      "medial-meniscus"
+    ],
+    "targetIds": [
+      "medial-meniscus"
+    ],
+    "choices": [
+      {
+        "id": "junction",
+        "label": "Tear at the junction of the middle and inner thirds",
+        "correct": false
+      },
+      {
+        "id": "inner",
+        "label": "Tear in the inner free edge",
+        "correct": false
+      },
+      {
+        "id": "outer",
+        "label": "Tear in the outer third, near the capsule",
+        "correct": true
+      },
+      {
+        "id": "middle",
+        "label": "Tear through the middle third of its width",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "medial-meniscus",
+      "knee-capsule"
+    ],
+    "explanation": "In adults only the outer part of the meniscus has a blood supply, from the genicular arteries through the capsule. Tears there can heal, while inner tears usually need trimming.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-cfn-deficit",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which movement is still normal?",
+    "clinicalContext": "A 40-year-old wakes after a long operation with the legs crossed and has a foot drop on one side. There is numbness over the outer leg and the top of the foot.",
+    "markedIds": [
+      "common-fibular-nerve"
+    ],
+    "targetIds": [
+      "common-fibular-nerve"
+    ],
+    "choices": [
+      {
+        "id": "df",
+        "label": "Ankle dorsiflexion",
+        "correct": false
+      },
+      {
+        "id": "ev",
+        "label": "Eversion of the foot",
+        "correct": false
+      },
+      {
+        "id": "te",
+        "label": "Extension of the toes",
+        "correct": false
+      },
+      {
+        "id": "pf",
+        "label": "Plantarflexion of the ankle",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "common-fibular-nerve",
+      "fibula"
+    ],
+    "explanation": "Compression of the common fibular nerve at the neck of the fibula weakens dorsiflexion and toe extension (deep fibular) and eversion (superficial fibular). Plantarflexion uses muscles supplied by the tibial nerve, so it is spared.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: popliteal fossa and leg)",
+    "status": "draft"
+  },
+  {
+    "id": "knee-c-patellar-ligament-rupture",
+    "region": "left-knee",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure has ruptured?",
+    "clinicalContext": "A 28-year-old basketball player lands from a jump and feels a tear at the front of the knee. They cannot straighten the knee against gravity. There is a gap below the patella, and the patella sits higher than on the other side.",
+    "targetIds": [
+      "patellar-ligament"
+    ],
+    "choices": [
+      {
+        "id": "acl",
+        "label": "Anterior cruciate ligament",
+        "correct": false
+      },
+      {
+        "id": "patellar-ligament",
+        "label": "Patellar ligament",
+        "correct": true
+      },
+      {
+        "id": "pcl",
+        "label": "Posterior cruciate ligament",
+        "correct": false
+      },
+      {
+        "id": "quadriceps-tendon",
+        "label": "Quadriceps tendon",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "patellar-ligament",
+      "patella",
+      "tibia"
+    ],
+    "explanation": "Patellar ligament rupture is usually in people under 40 and leaves the patella high (patella alta) with a gap below it. Quadriceps tendon rupture is usually older and leaves the gap above the patella.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: knee joint)",
+    "status": "draft"
+  }
+]
