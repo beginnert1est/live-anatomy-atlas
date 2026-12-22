@@ -31,10 +31,10 @@ Built-in question changes that apply to all of them: clinical choices no longer 
 
 ## Open points
 
-- Record names "Axillary lymph nodes — Level I/II/III" contain em dashes and show as part labels. Renaming records was out of scope.
-- The `puborectalis` record's label needs a decision: puborectalis sling or pubo-analis fibres.
+- Done (22 December 2026): the axillary node records no longer have em dashes in their names.
+- Done (22 December 2026): the `puborectalis` record is now labelled Puborectalis; see the follow-up section.
 - Some answers are not parts in the model (phrenic, recurrent laryngeal in the thorax, trapezius in head and neck, inferior gluteal nerve, plantar nerves, uterus and ovaries). Those questions use text choices and say so.
-- Citations were written from memory by the writers. Journal citations (e.g. Fairclough et al., J Anat 2006; Stiell et al., JAMA 1993) were not checked against the papers.
+- Citations were written from memory by the writers. The two journal citations (Fairclough 2006, Stiell 1993) were checked on PubMed on 22 December 2026; textbook section references were not checked page by page.
 
 ## Region: upper-limb
 
@@ -1374,3 +1374,15 @@ clin-pcom-cn3 | fixed | The MCA and PICA teaching is replaced with "MCA and PICA
 - Suggested fix: "MCA and PICA aneurysms usually present with subarachnoid haemorrhage. They do not cause an isolated third nerve palsy."
 
 Total flagged: 6 of 86
+
+## Follow-up: puborectalis label and citations (22 December 2026)
+
+- The `puborectalis` record's mesh ("Pubo-analis muscle" in Z-Anatomy) was measured from the model file. Each half runs from the back of the pubis, and the halves meet in the midline behind the anal canal, just above the external anal sphincter: the U-shaped puborectalis sling. The record is now labelled "Puborectalis" (Musculus puborectalis). "puboanalis" was removed as a synonym so it is not accepted as a typed answer for puborectalis.
+- pp-f-puborectalis is restored. pp-c-fistula-puborectalis now keys the `puborectalis` record. pp-n-levator-ani lights puborectalis after answering and explains that it is a separate part in this model.
+- The axillary node records are now "Axillary lymph nodes, level I / level II / level III (apical)", without em dashes.
+- Citations were checked on PubMed. Fairclough et al., J Anat 2006;208(3):309-316 (PMID 16533314): the abstract supports fat compression rather than friction. Stiell et al., JAMA 1993;269(9):1127-1132 (PMID 8433468): this is the refinement and validation paper. Both sources now give the full title and PMID.
+
+### Round 3 check (fresh reviewer, 4 questions)
+
+pp-f-puborectalis, pp-l-tendinous-arch and pp-c-fistula-puborectalis: OK.
+pp-n-levator-ani: flagged that typed "levator ani" must be accepted. It already is, as part of the record name, so this was closed (same as round 2). The reviewer's optional wording change was made: the context now says the sheet "can be stretched or torn in childbirth".

@@ -106,6 +106,25 @@
     "status": "draft"
   },
   {
+    "id": "pp-f-puborectalis",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the U-shaped muscle sling that loops behind the anorectal junction and pulls it forward to keep the anorectal angle.",
+    "clinicalContext": "Hide the other muscles if they cover it.",
+    "targetIds": [
+      "puborectalis"
+    ],
+    "highlightIds": [
+      "puborectalis",
+      "rectum",
+      "anal-canal"
+    ],
+    "explanation": "Puborectalis arises from the back of the pubis on each side and the two halves meet behind the anorectal junction. Its resting tone keeps the anorectal angle, which matters for faecal continence, and it relaxes to let the angle straighten for defecation.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
     "id": "pp-f-prostate",
     "region": "pelvis-perineum",
     "kind": "find_it",
@@ -222,7 +241,7 @@
     "kind": "name_it",
     "category": "muscle",
     "prompt": "Name the highlighted structure.",
-    "clinicalContext": "A broad muscular sheet torn or stretched in childbirth, predisposing to pelvic organ prolapse.",
+    "clinicalContext": "A broad muscular sheet that can be stretched or torn in childbirth, predisposing to pelvic organ prolapse.",
     "markedIds": [
       "levator-ani"
     ],
@@ -231,9 +250,10 @@
     ],
     "highlightIds": [
       "levator-ani",
+      "puborectalis",
       "levator-ani-arch"
     ],
-    "explanation": "Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. The external anal sphincter is shown with it in this model.",
+    "explanation": "Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. In this model the part labelled levator ani also includes coccygeus and the external anal sphincter, and puborectalis is a separate part.",
     "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
     "status": "draft"
   },
@@ -1150,7 +1170,7 @@
       "anal-canal"
     ],
     "targetIds": [
-      "levator-ani"
+      "puborectalis"
     ],
     "choices": [
       {
@@ -1164,7 +1184,7 @@
         "correct": false
       },
       {
-        "id": "puborectalis-ring",
+        "id": "puborectalis",
         "label": "Puborectalis",
         "correct": true
       },
@@ -1175,10 +1195,11 @@
       }
     ],
     "highlightIds": [
+      "puborectalis",
       "levator-ani",
       "anal-canal"
     ],
-    "explanation": "Puborectalis forms the anorectal ring with the deep external and upper internal sphincters. A fistula above this ring cannot be laid open safely. The lower sphincter fibres can usually be divided with little loss of control. Puborectalis is part of levator ani, shown here with the external anal sphincter.",
+    "explanation": "Puborectalis forms the anorectal ring with the deep external and upper internal sphincters. A fistula above this ring cannot be laid open safely. The lower sphincter fibres can usually be divided with little loss of control. Puborectalis is the part of levator ani that slings behind the anorectal junction.",
     "source": "Last's Anatomy, 12th ed. (Perineum)",
     "status": "draft"
   },
