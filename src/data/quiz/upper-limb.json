@@ -1,1 +1,935 @@
-[]
+[
+  {
+    "id": "ul-f-median-forearm-muscle",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a forearm muscle supplied, wholly or in part, by the median nerve or its anterior interosseous branch.",
+    "clinicalContext": "Hide the superficial flexors if they cover the deep layer.",
+    "targetIds": [
+      "pronator-teres",
+      "flexor-carpi-radialis",
+      "palmaris-longus",
+      "flexor-digitorum-superficialis",
+      "flexor-digitorum-profundus",
+      "flexor-pollicis-longus",
+      "pronator-quadratus"
+    ],
+    "highlightIds": [
+      "median-nerve",
+      "anterior-interosseous-nerve",
+      "pronator-teres",
+      "flexor-digitorum-superficialis",
+      "flexor-pollicis-longus"
+    ],
+    "explanation": "The median nerve supplies all the anterior forearm muscles except flexor carpi ulnaris and the medial half of flexor digitorum profundus, which are ulnar. Its anterior interosseous branch supplies flexor pollicis longus, pronator quadratus and the lateral half of flexor digitorum profundus.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-f-quadrangular-space-boundary",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle that forms a boundary of the quadrangular space.",
+    "targetIds": [
+      "teres-minor",
+      "subscapularis",
+      "teres-major",
+      "triceps-brachii"
+    ],
+    "highlightIds": [
+      "teres-minor",
+      "teres-major",
+      "triceps-brachii",
+      "axillary-nerve"
+    ],
+    "explanation": "The space is bounded above by teres minor (subscapularis from the front), below by teres major, medially by the long head of triceps and laterally by the surgical neck of the humerus. The axillary nerve and posterior circumflex humeral artery pass through it.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and scapular region)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-f-cubital-fossa-boundary",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle that forms the lateral or medial boundary of the cubital fossa.",
+    "targetIds": [
+      "brachioradialis",
+      "pronator-teres"
+    ],
+    "highlightIds": [
+      "brachioradialis",
+      "pronator-teres",
+      "brachialis",
+      "supinator"
+    ],
+    "explanation": "Brachioradialis forms the lateral border and pronator teres the medial border. Brachialis and supinator form the floor, so they are not boundaries.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: cubital fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-f-common-flexor-origin",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle that arises, at least in part, from the common flexor origin on the medial epicondyle.",
+    "clinicalContext": "Pain here on resisted wrist flexion is the classic sign of medial epicondylitis (golfer's elbow).",
+    "targetIds": [
+      "pronator-teres",
+      "flexor-carpi-radialis",
+      "palmaris-longus",
+      "flexor-digitorum-superficialis",
+      "flexor-carpi-ulnaris"
+    ],
+    "highlightIds": [
+      "pronator-teres",
+      "flexor-carpi-radialis",
+      "palmaris-longus",
+      "flexor-carpi-ulnaris",
+      "humerus"
+    ],
+    "explanation": "The superficial flexor group (pronator teres, flexor carpi radialis, palmaris longus, flexor digitorum superficialis and flexor carpi ulnaris) shares the common flexor origin. The deep flexors arise from the radius, ulna and interosseous membrane instead.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-f-common-extensor-origin",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a superficial extensor muscle that arises from the common extensor tendon on the lateral epicondyle.",
+    "clinicalContext": "Lateral epicondylitis (tennis elbow) is a tendinopathy of this origin.",
+    "targetIds": [
+      "extensor-carpi-radialis-brevis",
+      "extensor-digitorum",
+      "extensor-digiti-minimi",
+      "extensor-carpi-ulnaris"
+    ],
+    "highlightIds": [
+      "extensor-carpi-radialis-brevis",
+      "extensor-digitorum",
+      "extensor-digiti-minimi",
+      "extensor-carpi-ulnaris"
+    ],
+    "explanation": "Extensor carpi radialis brevis, extensor digitorum, extensor digiti minimi and extensor carpi ulnaris share the common extensor tendon; brevis is the tendon most involved in tennis elbow. Brachioradialis and extensor carpi radialis longus arise higher, from the lateral supracondylar ridge. Supinator, a deep muscle, also takes fibres from the lateral epicondyle but is not one of the superficial group.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-f-greater-tubercle-insertion",
+    "region": "upper-limb",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a rotator cuff muscle that inserts on the greater tubercle of the humerus.",
+    "targetIds": [
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor"
+    ],
+    "highlightIds": [
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis"
+    ],
+    "explanation": "Supraspinatus, infraspinatus and teres minor insert in order on the three facets of the greater tubercle. Subscapularis is the odd one out: it inserts on the lesser tubercle.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and scapular region)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-profunda",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted artery.",
+    "clinicalContext": "It runs in the spiral groove with a nerve that is at risk in mid-shaft humeral fractures.",
+    "markedIds": [
+      "profunda-brachii-artery"
+    ],
+    "targetIds": [
+      "profunda-brachii-artery"
+    ],
+    "highlightIds": [
+      "profunda-brachii-artery",
+      "radial-nerve",
+      "brachial-artery",
+      "humerus"
+    ],
+    "explanation": "The profunda brachii (deep brachial) artery is the largest branch of the brachial artery. It runs with the radial nerve in the radial (spiral) groove and supplies the posterior compartment of the arm.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: arm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-median-cubital-vein",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted vein.",
+    "clinicalContext": "It is the usual site for venepuncture at the elbow.",
+    "markedIds": [
+      "median-cubital-vein"
+    ],
+    "targetIds": [
+      "median-cubital-vein"
+    ],
+    "highlightIds": [
+      "median-cubital-vein",
+      "cephalic-vein",
+      "basilic-vein",
+      "brachial-artery"
+    ],
+    "explanation": "The median cubital vein links the cephalic vein to the basilic vein across the cubital fossa. The bicipital aponeurosis lies deep to it and separates it from the brachial artery and median nerve.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: cubital fossa)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-coracoacromial-ligament",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted ligament.",
+    "clinicalContext": "With the acromion and coracoid it forms the arch under which the supraspinatus tendon can impinge.",
+    "markedIds": [
+      "coracoacromial-ligament"
+    ],
+    "targetIds": [
+      "coracoacromial-ligament"
+    ],
+    "highlightIds": [
+      "coracoacromial-ligament",
+      "subacromial-bursa",
+      "supraspinatus"
+    ],
+    "explanation": "The coracoacromial ligament joins the coracoid process to the acromion. Together they form the coracoacromial arch over the subacromial bursa and supraspinatus tendon.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder joint)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-ulnar-nerve",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted nerve.",
+    "clinicalContext": "Tapping it behind the elbow gives the \"funny bone\" tingling in the little finger.",
+    "markedIds": [
+      "ulnar-nerve"
+    ],
+    "targetIds": [
+      "ulnar-nerve"
+    ],
+    "highlightIds": [
+      "ulnar-nerve",
+      "flexor-carpi-ulnaris",
+      "flexor-digitorum-profundus"
+    ],
+    "explanation": "The ulnar nerve (C8, T1, often with C7 fibres) passes behind the medial epicondyle, then between the two heads of flexor carpi ulnaris into the forearm. It supplies flexor carpi ulnaris and the medial half of flexor digitorum profundus.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-supinator",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted muscle.",
+    "clinicalContext": "The posterior interosseous nerve passes through it and can be compressed at its upper edge.",
+    "markedIds": [
+      "supinator"
+    ],
+    "targetIds": [
+      "supinator"
+    ],
+    "highlightIds": [
+      "supinator",
+      "posterior-interosseous-nerve",
+      "radius"
+    ],
+    "explanation": "Supinator wraps around the upper radius and forms part of the floor of the cubital fossa. The deep branch of the radial nerve passes through it and emerges as the posterior interosseous nerve.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-n-pronator-teres",
+    "region": "upper-limb",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted muscle.",
+    "clinicalContext": "It forms the medial border of the cubital fossa and the median nerve passes between its two heads.",
+    "markedIds": [
+      "pronator-teres"
+    ],
+    "targetIds": [
+      "pronator-teres"
+    ],
+    "highlightIds": [
+      "pronator-teres",
+      "median-nerve",
+      "ulnar-artery"
+    ],
+    "explanation": "Pronator teres arises by humeral and ulnar heads and inserts on the lateral surface of the mid-radius. The median nerve passes between the heads, and the ulnar head separates it from the ulnar artery.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-suprascapular-notch",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which structure passes beneath the highlighted ligament, through the suprascapular notch?",
+    "markedIds": [
+      "transverse-scapular-ligament"
+    ],
+    "targetIds": [
+      "suprascapular-nerve"
+    ],
+    "choices": [
+      {
+        "id": "axillary-nerve",
+        "label": "Axillary nerve",
+        "correct": false
+      },
+      {
+        "id": "dorsal-scapular-nerve",
+        "label": "Dorsal scapular nerve",
+        "correct": false
+      },
+      {
+        "id": "suprascapular-artery",
+        "label": "Suprascapular artery",
+        "correct": false
+      },
+      {
+        "id": "suprascapular-nerve",
+        "label": "Suprascapular nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "suprascapular-nerve",
+      "transverse-scapular-ligament",
+      "supraspinatus",
+      "infraspinatus"
+    ],
+    "explanation": "The suprascapular nerve passes below the superior transverse scapular ligament, while the suprascapular artery usually passes above it (\"Army over the bridge, Navy under\": artery above, nerve below). Compression here weakens both supraspinatus and infraspinatus.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and scapular region)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-teres-minor-nerve",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted rotator cuff muscle?",
+    "markedIds": [
+      "teres-minor"
+    ],
+    "targetIds": [
+      "axillary-nerve"
+    ],
+    "choices": [
+      {
+        "id": "axillary-nerve",
+        "label": "Axillary nerve",
+        "correct": true
+      },
+      {
+        "id": "suprascapular-nerve",
+        "label": "Suprascapular nerve",
+        "correct": false
+      },
+      {
+        "id": "thoracodorsal-nerve",
+        "label": "Thoracodorsal nerve",
+        "correct": false
+      },
+      {
+        "id": "superior-subscapular-nerve",
+        "label": "Upper subscapular nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "teres-minor",
+      "axillary-nerve",
+      "infraspinatus",
+      "suprascapular-nerve"
+    ],
+    "explanation": "Teres minor is supplied by the axillary nerve (C5, C6), unlike its neighbour infraspinatus, which is supplied by the suprascapular nerve. The upper subscapular nerve supplies subscapularis and the thoracodorsal nerve supplies latissimus dorsi.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and scapular region)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-cephalic-termination",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "After running in the deltopectoral groove and piercing the clavipectoral fascia, the highlighted vein drains into which vein?",
+    "markedIds": [
+      "cephalic-vein"
+    ],
+    "targetIds": [
+      "axillary-vein"
+    ],
+    "choices": [
+      {
+        "id": "axillary-vein",
+        "label": "Axillary vein",
+        "correct": true
+      },
+      {
+        "id": "basilic-vein",
+        "label": "Basilic vein",
+        "correct": false
+      },
+      {
+        "id": "brachial-veins",
+        "label": "Brachial veins",
+        "correct": false
+      },
+      {
+        "id": "subclavian-vein",
+        "label": "Subclavian vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "cephalic-vein",
+      "axillary-vein",
+      "basilic-vein",
+      "deltoid"
+    ],
+    "explanation": "The cephalic vein ends in the axillary vein just below the clavicle. The basilic vein joins the brachial veins at the lower border of teres major to form the axillary vein, which becomes the subclavian vein at the outer border of the first rib.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-profunda-radial-groove",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which nerve accompanies the highlighted artery in the radial (spiral) groove of the humerus?",
+    "markedIds": [
+      "profunda-brachii-artery"
+    ],
+    "targetIds": [
+      "radial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "axillary-nerve",
+        "label": "Axillary nerve",
+        "correct": false
+      },
+      {
+        "id": "musculocutaneous-nerve",
+        "label": "Musculocutaneous nerve",
+        "correct": false
+      },
+      {
+        "id": "radial-nerve",
+        "label": "Radial nerve",
+        "correct": true
+      },
+      {
+        "id": "ulnar-nerve",
+        "label": "Ulnar nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "profunda-brachii-artery",
+      "radial-nerve",
+      "humerus",
+      "triceps-brachii"
+    ],
+    "explanation": "The profunda brachii artery and radial nerve spiral together between the heads of triceps in the radial groove. The axillary nerve lies higher, at the surgical neck, and the ulnar and musculocutaneous nerves stay anterior or medial.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: arm)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-ulnar-nerve-elbow",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "At the elbow, the highlighted nerve lies directly behind which bony landmark?",
+    "markedIds": [
+      "ulnar-nerve"
+    ],
+    "targetIds": [
+      "ulnar-nerve"
+    ],
+    "choices": [
+      {
+        "id": "radial-head",
+        "label": "Head of radius",
+        "correct": false
+      },
+      {
+        "id": "lateral-epicondyle",
+        "label": "Lateral epicondyle of humerus",
+        "correct": false
+      },
+      {
+        "id": "medial-epicondyle",
+        "label": "Medial epicondyle of humerus",
+        "correct": true
+      },
+      {
+        "id": "olecranon-tip",
+        "label": "Tip of olecranon",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ulnar-nerve",
+      "humerus",
+      "flexor-carpi-ulnaris",
+      "ulna"
+    ],
+    "explanation": "The ulnar nerve runs in the groove behind the medial epicondyle, where it is easily bruised or stretched. It then enters the forearm between the two heads of flexor carpi ulnaris.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: elbow)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-axillary-level-3",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "How are the highlighted (level III) axillary nodes defined relative to pectoralis minor?",
+    "markedIds": [
+      "axillary-nodes-level-3"
+    ],
+    "targetIds": [
+      "axillary-nodes-level-3"
+    ],
+    "choices": [
+      {
+        "id": "interpectoral",
+        "label": "Between pectoralis major and minor",
+        "correct": false
+      },
+      {
+        "id": "behind",
+        "label": "Directly behind the muscle",
+        "correct": false
+      },
+      {
+        "id": "lateral",
+        "label": "Lateral to (below) its lower border",
+        "correct": false
+      },
+      {
+        "id": "medial",
+        "label": "Medial to (above) its upper border",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "axillary-nodes-level-3",
+      "axillary-nodes-level-2",
+      "axillary-nodes-level-1",
+      "axillary-vein"
+    ],
+    "explanation": "Level I nodes lie lateral to pectoralis minor, level II behind it and level III (apical) medial to it. Nodes between the two pectoral muscles are the interpectoral (Rotter's) nodes, usually counted with level II.",
+    "source": "Gray's Anatomy, 42nd ed. (Pectoral girdle, shoulder region and axilla)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-l-posterior-cord-branch",
+    "region": "upper-limb",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which of these nerves is a terminal branch of the highlighted cord?",
+    "markedIds": [
+      "posterior-cord"
+    ],
+    "targetIds": [
+      "axillary-nerve"
+    ],
+    "choices": [
+      {
+        "id": "axillary-nerve",
+        "label": "Axillary nerve",
+        "correct": true
+      },
+      {
+        "id": "medial-antebrachial-cutaneous-nerve",
+        "label": "Medial cutaneous nerve of forearm",
+        "correct": false
+      },
+      {
+        "id": "musculocutaneous-nerve",
+        "label": "Musculocutaneous nerve",
+        "correct": false
+      },
+      {
+        "id": "ulnar-nerve",
+        "label": "Ulnar nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "posterior-cord",
+      "axillary-nerve",
+      "radial-nerve",
+      "thoracodorsal-nerve"
+    ],
+    "explanation": "The posterior cord ends as the axillary and radial nerves, after giving the upper subscapular, thoracodorsal and lower subscapular nerves. The musculocutaneous nerve comes from the lateral cord; the ulnar and medial cutaneous nerve of forearm come from the medial cord.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-erb-palsy",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which part of the brachial plexus is most likely injured?",
+    "clinicalContext": "A motorcyclist lands on his shoulder with the head forced to the opposite side. The arm hangs adducted and medially rotated, the elbow is extended and the forearm pronated. Sensation is lost over the lateral arm.",
+    "targetIds": [
+      "superior-trunk"
+    ],
+    "choices": [
+      {
+        "id": "inferior-trunk",
+        "label": "Inferior (lower) trunk",
+        "correct": false
+      },
+      {
+        "id": "middle-trunk",
+        "label": "Middle trunk",
+        "correct": false
+      },
+      {
+        "id": "posterior-cord",
+        "label": "Posterior cord",
+        "correct": false
+      },
+      {
+        "id": "superior-trunk",
+        "label": "Superior (upper) trunk",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "superior-trunk",
+      "suprascapular-nerve",
+      "musculocutaneous-nerve",
+      "axillary-nerve"
+    ],
+    "explanation": "This is Erb's palsy: an upper trunk (C5, C6) traction injury. Loss of the suprascapular, axillary and musculocutaneous supply leaves the \"waiter's tip\" posture.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-klumpke-palsy",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which part of the brachial plexus is most likely injured?",
+    "clinicalContext": "A man falling from a ladder grabs a branch and his arm is wrenched upwards. He now has clawing of the fingers, wasting of the small hand muscles and numbness along the medial forearm. Pupils and eyelids are normal.",
+    "targetIds": [
+      "inferior-trunk"
+    ],
+    "choices": [
+      {
+        "id": "inferior-trunk",
+        "label": "Inferior (lower) trunk",
+        "correct": true
+      },
+      {
+        "id": "middle-trunk",
+        "label": "Middle trunk",
+        "correct": false
+      },
+      {
+        "id": "posterior-cord",
+        "label": "Posterior cord",
+        "correct": false
+      },
+      {
+        "id": "superior-trunk",
+        "label": "Superior (upper) trunk",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inferior-trunk",
+      "ulnar-nerve",
+      "median-nerve",
+      "medial-antebrachial-cutaneous-nerve"
+    ],
+    "explanation": "Forced abduction stretches the lower trunk (C8, T1): Klumpke's palsy. All the intrinsic hand muscles (T1) fail. If Horner's syndrome were present it would point to a preganglionic T1 root avulsion, proximal to the trunk.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: brachial plexus)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-surgical-neck",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely injured?",
+    "clinicalContext": "An 80-year-old woman fractured the surgical neck of the humerus in a fall onto her outstretched hand. Six weeks later, once the fracture has united, she can begin abduction through the first 15 degrees or so but cannot raise the arm further, and has a patch of numbness over the lower deltoid.",
+    "markedIds": [
+      "humerus"
+    ],
+    "targetIds": [
+      "axillary-nerve"
+    ],
+    "choices": [
+      {
+        "id": "axillary-nerve",
+        "label": "Axillary nerve",
+        "correct": true
+      },
+      {
+        "id": "musculocutaneous-nerve",
+        "label": "Musculocutaneous nerve",
+        "correct": false
+      },
+      {
+        "id": "radial-nerve",
+        "label": "Radial nerve",
+        "correct": false
+      },
+      {
+        "id": "suprascapular-nerve",
+        "label": "Suprascapular nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "axillary-nerve",
+      "humerus",
+      "deltoid",
+      "teres-minor"
+    ],
+    "explanation": "The axillary nerve winds round the surgical neck with the posterior circumflex humeral artery. Injury paralyses deltoid and teres minor and numbs the \"regimental badge\" area. The radial nerve is the one at risk in mid-shaft fractures.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and scapular region)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-carpal-tunnel-palm-spared",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Why is the skin of the thenar eminence spared?",
+    "clinicalContext": "A 52-year-old woman has night-time tingling in the thumb, index and middle fingers, and wasting of the thenar eminence. Sensation over the thenar skin of the palm is normal.",
+    "markedIds": [
+      "median-nerve",
+      "flexor-retinaculum-wrist"
+    ],
+    "targetIds": [
+      "median-nerve"
+    ],
+    "choices": [
+      {
+        "id": "palmar-cut",
+        "label": "Its palmar cutaneous branch passes superficial to the flexor retinaculum",
+        "correct": true
+      },
+      {
+        "id": "recurrent",
+        "label": "The recurrent motor branch carries the sensory fibres and escapes compression",
+        "correct": false
+      },
+      {
+        "id": "ulnar-supply",
+        "label": "The thenar skin is supplied by the ulnar nerve",
+        "correct": false
+      },
+      {
+        "id": "radial-supply",
+        "label": "The thenar skin is supplied only by the superficial radial nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "median-nerve",
+      "flexor-retinaculum-wrist",
+      "abductor-pollicis-brevis",
+      "opponens-pollicis"
+    ],
+    "explanation": "The palmar cutaneous branch leaves the median nerve above the wrist and runs over, not through, the carpal tunnel, so the thenar skin keeps its sensation. The recurrent branch is purely motor, to the thenar muscles.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-ulnar-paradox",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "What explains the milder clawing?",
+    "clinicalContext": "A man has an ulnar nerve lesion at the elbow after a fracture of the medial epicondyle. His ring and little fingers are less clawed than in a patient with an ulnar nerve cut at the wrist.",
+    "markedIds": [
+      "ulnar-nerve"
+    ],
+    "targetIds": [
+      "ulnar-nerve"
+    ],
+    "choices": [
+      {
+        "id": "fds",
+        "label": "Flexor digitorum superficialis is also paralysed",
+        "correct": false
+      },
+      {
+        "id": "extensors",
+        "label": "The finger extensors are also weakened",
+        "correct": false
+      },
+      {
+        "id": "fdp",
+        "label": "The medial half of flexor digitorum profundus is also paralysed",
+        "correct": true
+      },
+      {
+        "id": "lumbricals",
+        "label": "The medial two lumbricals are spared",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ulnar-nerve",
+      "flexor-digitorum-profundus",
+      "flexor-carpi-ulnaris",
+      "lumbricals"
+    ],
+    "explanation": "Clawing needs an active long flexor pulling on the fingers. A high lesion also paralyses the ulnar half of flexor digitorum profundus, so the distal joints flex less (the \"ulnar paradox\"). Superficialis and the extensors are not ulnar-supplied, and the medial lumbricals are lost at both levels.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-pulled-elbow",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "The radial head has slipped partly out of which structure?",
+    "clinicalContext": "A 3-year-old is lifted by the hand to stop a fall. She now holds the arm still with the elbow slightly flexed and forearm pronated, and will not use it. X-rays are normal.",
+    "markedIds": [
+      "radius"
+    ],
+    "targetIds": [
+      "annular-ligament-radius"
+    ],
+    "choices": [
+      {
+        "id": "annular-ligament-radius",
+        "label": "Annular ligament of radius",
+        "correct": true
+      },
+      {
+        "id": "quadrate-ligament",
+        "label": "Quadrate ligament",
+        "correct": false
+      },
+      {
+        "id": "radial-collateral-ligament-elbow",
+        "label": "Radial collateral ligament of elbow",
+        "correct": false
+      },
+      {
+        "id": "ulnar-collateral-ligament-elbow",
+        "label": "Ulnar collateral ligament of elbow",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "annular-ligament-radius",
+      "radius",
+      "ulna",
+      "quadrate-ligament"
+    ],
+    "explanation": "In a pulled elbow the small radial head is drawn partly through the annular ligament, which holds it against the radial notch of the ulna. It is reduced by hyperpronation (now often preferred first-line) or by supination with flexion.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: elbow)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-subacromial-impingement",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which tendon is most likely being compressed under the coracoacromial arch?",
+    "clinicalContext": "A 45-year-old painter has shoulder pain on active abduction between about 60 and 120 degrees, easing above and below this arc.",
+    "markedIds": [
+      "coracoacromial-ligament",
+      "subacromial-bursa"
+    ],
+    "targetIds": [
+      "supraspinatus"
+    ],
+    "choices": [
+      {
+        "id": "infraspinatus",
+        "label": "Infraspinatus",
+        "correct": false
+      },
+      {
+        "id": "subscapularis",
+        "label": "Subscapularis",
+        "correct": false
+      },
+      {
+        "id": "supraspinatus",
+        "label": "Supraspinatus",
+        "correct": true
+      },
+      {
+        "id": "teres-minor",
+        "label": "Teres minor",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "supraspinatus",
+      "subacromial-bursa",
+      "coracoacromial-ligament",
+      "scapula"
+    ],
+    "explanation": "A painful arc points to subacromial impingement: the supraspinatus tendon and subacromial bursa are squeezed between the greater tubercle and the coracoacromial arch. Supraspinatus is also the cuff tendon most often torn. This is now often termed subacromial pain syndrome, as the purely mechanical impingement model is debated.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder joint)",
+    "status": "draft"
+  },
+  {
+    "id": "ul-c-superficial-radial-cannula",
+    "region": "upper-limb",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "After a large cannula is placed in the cephalic vein on the radial side of the wrist, a patient has burning and numbness over the back of the hand at the base of the thumb and first web space. Grip and finger extension are normal.",
+    "targetIds": [
+      "superficial-radial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "median-nerve",
+        "label": "Median nerve",
+        "correct": false
+      },
+      {
+        "id": "posterior-interosseous-nerve",
+        "label": "Posterior interosseous nerve",
+        "correct": false
+      },
+      {
+        "id": "superficial-radial-nerve",
+        "label": "Superficial branch of radial nerve",
+        "correct": true
+      },
+      {
+        "id": "ulnar-nerve",
+        "label": "Ulnar nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "superficial-radial-nerve",
+      "cephalic-vein",
+      "radial-nerve",
+      "brachioradialis"
+    ],
+    "explanation": "The superficial radial nerve emerges from under brachioradialis and runs close to the cephalic vein at the wrist. It is purely sensory to the dorsum of the first web space. The posterior interosseous nerve is motor, so extension would be weak.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    "status": "draft"
+  }
+]
