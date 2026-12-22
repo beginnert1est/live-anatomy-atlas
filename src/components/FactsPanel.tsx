@@ -243,11 +243,7 @@ const MOVED_FOR_ATLAS = new Set([
   'Transverse colon',
   'Suprarenal gland',
   'Obturator nerve',
-  'Kidney',
   'Juxta-intestinal mesenteric nodes',
-  'Intrarenal arteries of right kidney',
-  'Intrarenal veins of right kidney',
-  'Renal pelvis',
   'Right colic artery',
   'Mucosa of stomach',
   'Stomach',
@@ -258,8 +254,6 @@ const MOVED_FOR_ATLAS = new Set([
   'Superior mesenteric vein',
   'Intermediate external iliac nodes',
   'Superior mesenteric artery',
-  'Intrarenal arteries of left kidney',
-  'Intrarenal veins of left kidney',
   'Descending genicular artery',
   'Superior medial genicular artery',
   'Perforating femoral arteries',
@@ -320,6 +314,25 @@ const MOVED_FOR_ATLAS = new Set([
   'Splenic artery',
   'Left brachiocephalic vein',
   'Left main bronchus',
+  'Temporal bone',
+]);
+
+/** Parts whose Z-Anatomy models may not be used commercially, so we replaced them. See LICENSES/CREDITS.md. */
+const REPLACED_FOR_ATLAS = new Set([
+  'Kidney',
+  'Renal pelvis',
+  'Intrarenal arteries of left kidney',
+  'Intrarenal veins of left kidney',
+  'Intrarenal arteries of right kidney',
+  'Intrarenal veins of right kidney',
+  'Cochlea',
+  'Vestibule',
+  'Cochlear nerve',
+  'Vestibular nerve',
+  'Malleus',
+  'Incus',
+  'Stapes',
+  'Tympanic membrane',
 ]);
 
 /** Parts that hold several muscles, of which Z-Anatomy has only one on each side. See MODEL_CHANGES.md. */
@@ -329,11 +342,15 @@ const COMPLETED_FOR_ATLAS = new Set(['Palmar interossei muscles', 'Lumbrical mus
 function originNote(meshes: string[]): string {
   const built = meshes.filter((m) => BUILT_FOR_ATLAS.has(m));
   const moved = meshes.filter((m) => MOVED_FOR_ATLAS.has(m));
+  const replaced = meshes.filter((m) => REPLACED_FOR_ATLAS.has(m));
   if (meshes.some((m) => COMPLETED_FOR_ATLAS.has(m))) {
     return 'We built all but one of these muscles on each side, because Z-Anatomy does not have them. Their shapes have not been checked by an anatomist.';
   }
   if (built.length === meshes.length) {
     return 'We built this structure for the atlas, because Z-Anatomy does not have it. Its shape has not been checked by an anatomist.';
+  }
+  if (replaced.length === meshes.length) {
+    return 'We replaced this structure, because the model in Z-Anatomy may not be used commercially (see Credits). The new one is fitted to the parts around it and has not been checked by an anatomist.';
   }
   if (moved.length === meshes.length) {
     return 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. The change has not been checked by an anatomist.';
@@ -342,6 +359,7 @@ function originNote(meshes: string[]): string {
   return [
     built.length > 0 && `We built part of this structure for the atlas, because Z-Anatomy does not have it: ${list(built)}.`,
     moved.length > 0 && `We changed part of it, because Z-Anatomy has it in the wrong shape or place: ${list(moved)}.`,
+    replaced.length > 0 && `We replaced part of it, because the model in Z-Anatomy may not be used commercially: ${list(replaced)}.`,
     'An anatomist has not checked this.',
   ]
     .filter(Boolean)
@@ -674,7 +692,9 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             ? 'We built this structure for the atlas, because Z-Anatomy does not have it. It is fitted to the parts around it and has not been checked by an anatomist.'
             : MOVED_FOR_ATLAS.has(displayName)
               ? 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. It is fitted to the parts around it and has not been checked by an anatomist.'
-              : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
+              : REPLACED_FOR_ATLAS.has(displayName)
+                ? 'We replaced this structure, because the model in Z-Anatomy may not be used commercially (see Credits). The new one is fitted to the parts around it and has not been checked by an anatomist.'
+                : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
           Detailed surgical revision notes are curated for the{' '}
           <strong className="text-atlas-ink">{STRUCTURE_RECORDS.length}</strong> highest-yield MRCS structures across all 5 body regions.
         </div>
@@ -784,7 +804,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
-        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m)) && (
+        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || REPLACED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m)) && (
           <p className="text-xs text-atlas-muted leading-relaxed">{originNote(rec.meshes)}</p>
         )}
 

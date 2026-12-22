@@ -400,25 +400,23 @@ export function build3mf(meshes: PrintMesh[], title: string, credits: string): U
   });
 }
 
-/** Inner ear parts, whose licence does not allow commercial use. See LICENSES/CREDITS.md. */
-const NON_COMMERCIAL =
-  /^(Cochlea|Vestibule|Cochlear nerve|Vestibular nerve|Malleus|Incus|Stapes|Tympanic membrane)$/;
+/** Parts from the OpenEar data set, which needs its own credit. See LICENSES/CREDITS.md. */
+const FROM_OPENEAR = /^(Cochlea|Vestibule|Malleus|Incus|Stapes|Tympanic membrane)$/;
 
-export const isNonCommercial = (name: string) => NON_COMMERCIAL.test(name.replace(/\.[lr]$/, ''));
+export const isFromOpenEar = (name: string) => FROM_OPENEAR.test(name.replace(/\.[lr]$/, ''));
 
 export function getCreditsText(meshes: PrintMesh[]): string {
-  const restricted = meshes.filter((m) => isNonCommercial(m.name)).map((m) => m.name);
   const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
   return [
     'From the Live Anatomy Atlas: https://github.com/musi27/live-anatomy-atlas',
     '',
     'Anatomy: Z-Anatomy (https://www.z-anatomy.com), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
     'Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
+    ...(meshes.some((m) => isFromOpenEar(m.name))
+      ? ['Inner ear, ossicles and eardrum: OpenEar, Sieber et al. 2019, Scientific Data 6:180297 (https://doi.org/10.1038/sdata.2018.297), CC BY 4.0.']
+      : []),
     'Changed for this file: simplified for the web, openings closed, turned upright and converted to millimetres.',
     'If you share this file or a changed version, keep these credits and use the same licence.',
-    ...(restricted.length > 0
-      ? ['', `Non-commercial use only (CC BY-NC-SA 4.0): ${restricted.join(', ')}.`]
-      : []),
     '',
     ...(walled.length > 0 ? [`Thin surfaces given a ${WALL_MM} mm wall for printing: ${walled.join(', ')}.`, ''] : []),
     `Parts: ${meshes.map((m) => m.name).join(', ')}.`,

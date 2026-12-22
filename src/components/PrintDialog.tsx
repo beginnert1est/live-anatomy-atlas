@@ -4,7 +4,6 @@ import { getMeshInfo } from '../lib/anatomyGraph';
 import {
   buildPrintFile,
   getPrintSize,
-  isNonCommercial,
   preparePart,
   type PrintFormat,
   type PrintPart,
@@ -63,7 +62,6 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ parts, title, onClose 
   const thin = meshes.filter((m) => m.isThin).map((m) => m.name);
   const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
   const open = meshes.filter((m) => m.needsRepair).map((m) => m.name);
-  const restricted = meshes.filter((m) => isNonCommercial(m.name)).map((m) => m.name);
 
   const download = () => {
     const file = buildPrintFile(meshes, hasBothSides && side !== 'both' ? `${title} ${side}` : title, format);
@@ -145,13 +143,12 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ parts, title, onClose 
               </dd>
             </dl>
 
-            {(meshes.length > 1 || thin.length > 0 || walled.length > 0 || open.length > 0 || restricted.length > 0) && (
+            {(meshes.length > 1 || thin.length > 0 || walled.length > 0 || open.length > 0) && (
               <ul className="rounded-md border border-atlas-border bg-atlas-panelSoft/70 p-2.5 pl-6 space-y-1.5 list-disc leading-relaxed text-atlas-muted">
                 {meshes.length > 1 && <li>Parts that do not touch will print as loose pieces.</li>}
                 {thin.length > 0 && <li>Under about 1 mm across, so may not print at life size: {listNames(thin)}.</li>}
                 {walled.length > 0 && <li>A surface with no thickness in the model, so it gets a 1 mm wall to print: {listNames(walled)}.</li>}
                 {open.length > 0 && <li>Has gaps your slicer may need to repair: {listNames(open)}.</li>}
-                {restricted.length > 0 && <li>Non-commercial use only: {listNames(restricted)}.</li>}
               </ul>
             )}
 
@@ -164,7 +161,7 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ parts, title, onClose 
               Download {format.toUpperCase()}
             </button>
             <p className="text-atlas-muted leading-relaxed">
-              Credits are included in the file. Licence: CC BY-SA 4.0{restricted.length > 0 ? ', except the non-commercial parts above' : ''}. For education only, not for medical devices or surgical planning.
+              Credits are included in the file. Licence: CC BY-SA 4.0. For education only, not for medical devices or surgical planning.
             </p>
           </>
         )}

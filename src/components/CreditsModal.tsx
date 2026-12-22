@@ -44,6 +44,11 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               Built with <strong>Z-Anatomy</strong> (commit{' '}
               <code className="font-mono text-atlas-ink">{MANIFEST.source.commit.slice(0, 10)}</code>,{' '}
               {MANIFEST.source.licence}) and <strong>BodyParts3D</strong>, © The Database Center for Life Science (DBCLS).
+              The inner ears, ossicles and eardrums are from <strong>OpenEar</strong> (
+              <a href="https://doi.org/10.1038/sdata.2018.297" target="_blank" rel="noreferrer" className="underline">
+                Sieber et al., Scientific Data 2019
+              </a>
+              ), CC BY 4.0.
             </p>
           </div>
 

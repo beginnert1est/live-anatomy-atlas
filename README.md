@@ -35,8 +35,8 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 ## Licences & Attribution
 
 - Application code: **GPL-3.0-or-later** (see `LICENSE`).
-- 3D models: **Z-Anatomy** (**CC BY-SA 4.0**; inner ear meshes **CC BY-NC-SA 4.0**) and **BodyParts3D** (DBCLS; the kidneys **CC BY 4.0**) — see `LICENSES/CREDITS.md`.
+- 3D models: **Z-Anatomy** (**CC BY-SA 4.0**), **BodyParts3D** (DBCLS; the kidneys **CC BY 4.0**) and **OpenEar** (Sieber et al. 2019; the inner ears, ossicles and eardrums **CC BY 4.0**) — see `LICENSES/CREDITS.md`.
 - CT scan and its outlines: **DEPICT-RH Multimodal-HC**, participant sub-044, Hinge et al., Scientific Data 2026 (**CC BY 4.0**).
-- The code may be used commercially under the GPL. The inner ear meshes may not, so remove or replace them before any commercial use of the whole atlas.
+- The code may be used commercially under the GPL, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).
 - For education only, not for clinical decision-making.

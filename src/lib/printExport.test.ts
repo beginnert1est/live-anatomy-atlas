@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { strFromU8, unzipSync } from 'three/examples/jsm/libs/fflate.module.js';
 import { describe, expect, it } from 'vitest';
-import { buildPrintFile, buildStl, getCreditsText, getPrintSize, isNonCommercial, preparePart, type PrintPart } from './printExport';
+import { buildPrintFile, buildStl, getCreditsText, getPrintSize, isFromOpenEar, preparePart, type PrintPart } from './printExport';
 
 const part = (geometry: THREE.BufferGeometry, name = 'Humerus.l', matrixWorld = new THREE.Matrix4()): PrintPart => ({
   name,
@@ -104,15 +104,15 @@ describe('print files', () => {
     expect(xml).toContain('CC BY-SA 4.0');
   });
 
-  it('puts the credits beside an STL and names restricted parts', () => {
+  it('puts the credits beside an STL and credits OpenEar for ear parts', () => {
     const { name, bytes } = buildPrintFile(meshes, 'Two parts', 'stl');
     expect(name).toBe('two-parts-stl.zip');
     const files = unzipSync(bytes);
     expect(Object.keys(files)).toEqual(['two-parts.stl', 'CREDITS.txt']);
-    expect(strFromU8(files['CREDITS.txt'])).toMatch(/Non-commercial use only.*Cochlea/);
-    expect(getCreditsText([meshes[0]])).not.toContain('Non-commercial');
-    expect(isNonCommercial('Kidney.r')).toBe(false);
-    expect(isNonCommercial('Renal pelvis.l')).toBe(false);
-    expect(isNonCommercial('Intrarenal arteries of left kidney')).toBe(false);
+    expect(strFromU8(files['CREDITS.txt'])).toContain('OpenEar');
+    expect(strFromU8(files['CREDITS.txt'])).not.toContain('Non-commercial');
+    expect(getCreditsText([meshes[0]])).not.toContain('OpenEar');
+    expect(isFromOpenEar('Stapes.l')).toBe(true);
+    expect(isFromOpenEar('Kidney.r')).toBe(false);
   });
 });
