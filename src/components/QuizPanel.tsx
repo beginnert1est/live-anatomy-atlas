@@ -289,7 +289,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                 {attempt.correct ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-atlas-teal shrink-0" />
-                    <span>Correct — {stripSide(attempt.submittedLabel)}</span>
+                    <span>Correct: {stripSide(attempt.submittedLabel)}</span>
                   </>
                 ) : (
                   <>
