@@ -1,1 +1,1293 @@
-[]
+[
+  {
+    "id": "ll-f-obturator-muscle",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle typically supplied by the obturator nerve.",
+    "clinicalContext": "Hide the superficial muscles if they cover the deeper adductors.",
+    "targetIds": [
+      "adductor-longus",
+      "adductor-brevis",
+      "adductor-magnus",
+      "adductor-minimus",
+      "gracilis",
+      "obturator-externus"
+    ],
+    "highlightIds": [
+      "obturator-nerve",
+      "adductor-longus",
+      "adductor-brevis",
+      "adductor-magnus",
+      "adductor-minimus",
+      "gracilis",
+      "obturator-externus"
+    ],
+    "explanation": "The obturator nerve (L2 to L4) supplies the medial compartment: adductor longus, brevis, the adductor part of adductor magnus, gracilis and obturator externus. Pectineus is usually supplied by the femoral nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-tibial-leg-muscle",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle of the back of the leg supplied by the tibial nerve.",
+    "targetIds": [
+      "gastrocnemius",
+      "soleus",
+      "plantaris",
+      "popliteus",
+      "tibialis-posterior",
+      "flexor-hallucis-longus",
+      "flexor-digitorum-longus"
+    ],
+    "highlightIds": [
+      "tibial-nerve",
+      "gastrocnemius",
+      "soleus",
+      "tibialis-posterior"
+    ],
+    "explanation": "The tibial nerve supplies every muscle of the superficial and deep posterior compartments of the leg: gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, flexor digitorum longus and flexor hallucis longus.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-superficial-fibular-muscle",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle supplied by the superficial fibular nerve.",
+    "targetIds": [
+      "fibularis-longus",
+      "fibularis-brevis"
+    ],
+    "highlightIds": [
+      "superficial-fibular-nerve",
+      "fibularis-longus",
+      "fibularis-brevis"
+    ],
+    "explanation": "The superficial fibular nerve supplies the lateral compartment of the leg: fibularis longus and brevis, the main evertors of the foot. Fibularis tertius belongs to the anterior compartment and is supplied by the deep fibular nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-tibial-division-thigh",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a thigh muscle that receives a branch from the tibial division of the sciatic nerve.",
+    "targetIds": [
+      "semitendinosus",
+      "semimembranosus",
+      "biceps-femoris",
+      "adductor-magnus"
+    ],
+    "highlightIds": [
+      "sciatic-nerve",
+      "semitendinosus",
+      "semimembranosus",
+      "biceps-femoris",
+      "adductor-magnus"
+    ],
+    "explanation": "The tibial division supplies semitendinosus, semimembranosus, the long head of biceps femoris and the hamstring (ischial) part of adductor magnus. The short head of biceps is the only hamstring muscle supplied by the common fibular division.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-short-lateral-rotators",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap one of the short lateral rotators of the hip.",
+    "clinicalContext": "Hide gluteus maximus if it covers them.",
+    "targetIds": [
+      "piriformis",
+      "gemelli",
+      "obturator-internus",
+      "quadratus-femoris",
+      "obturator-externus"
+    ],
+    "highlightIds": [
+      "piriformis",
+      "gemelli",
+      "obturator-internus",
+      "quadratus-femoris"
+    ],
+    "explanation": "Deep to gluteus maximus, from above down, lie piriformis, superior gemellus, obturator internus, inferior gemellus and quadratus femoris, with obturator externus deep to quadratus femoris. All laterally rotate the hip and steady the femoral head.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-femoral-triangle-lateral",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "In the femoral triangle, tap the most lateral of the three main contents.",
+    "targetIds": [
+      "femoral-nerve"
+    ],
+    "highlightIds": [
+      "femoral-nerve",
+      "femoral-artery",
+      "femoral-vein",
+      "inguinal-ligament"
+    ],
+    "explanation": "From lateral to medial the contents are nerve, artery, vein, then the femoral canal with its lymphatics. The femoral nerve lies outside the femoral sheath, on iliopsoas.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-adductor-canal-nerve",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the cutaneous nerve that runs through the adductor canal but does not pass through the adductor hiatus.",
+    "targetIds": [
+      "saphenous-nerve"
+    ],
+    "highlightIds": [
+      "saphenous-nerve",
+      "femoral-artery",
+      "sartorius",
+      "adductor-magnus"
+    ],
+    "explanation": "The saphenous nerve leaves the lower end of the adductor canal through its roof, then becomes superficial between sartorius and gracilis at the medial knee. The femoral vessels instead pass through the hiatus in adductor magnus into the popliteal fossa.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-hip-hyperextension-ligament",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the strongest ligament of the hip joint, the one that limits hyperextension.",
+    "targetIds": [
+      "iliofemoral-ligament"
+    ],
+    "highlightIds": [
+      "iliofemoral-ligament",
+      "pubofemoral-ligament",
+      "ischiofemoral-ligament",
+      "hip-capsule"
+    ],
+    "explanation": "The iliofemoral ligament runs from the anterior inferior iliac spine to the intertrochanteric line. It tightens in extension, so we can stand with the hip locked and little muscle effort.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-f-posterior-tibial-pulse",
+    "region": "lower-limbs",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery whose pulse is felt behind the medial malleolus.",
+    "clinicalContext": "Hide the calf muscles if they cover it.",
+    "targetIds": [
+      "posterior-tibial-artery"
+    ],
+    "highlightIds": [
+      "posterior-tibial-artery",
+      "tibial-nerve",
+      "flexor-digitorum-longus",
+      "flexor-hallucis-longus"
+    ],
+    "explanation": "The posterior tibial pulse lies about midway between the medial malleolus and the heel, with the tibial nerve just behind the artery, between the tendons of flexor digitorum longus and flexor hallucis longus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-femoral-nerve",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Damage to this nerve abolishes the knee jerk and leaves the patient unable to extend the knee.",
+    "markedIds": [
+      "femoral-nerve"
+    ],
+    "targetIds": [
+      "femoral-nerve"
+    ],
+    "highlightIds": [
+      "femoral-nerve"
+    ],
+    "explanation": "The femoral nerve (L2 to L4) enters the thigh lateral to the femoral artery, outside the femoral sheath, and supplies quadriceps, sartorius and the skin of the front of the thigh.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-deep-femoral-artery",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "This large branch arises in the femoral triangle and sends perforating branches to the back of the thigh.",
+    "markedIds": [
+      "deep-femoral-artery"
+    ],
+    "targetIds": [
+      "deep-femoral-artery"
+    ],
+    "highlightIds": [
+      "deep-femoral-artery"
+    ],
+    "explanation": "The deep femoral (profunda femoris) artery arises from the lateral side of the femoral artery a few centimetres below the inguinal ligament. Its circumflex and perforating branches supply most of the thigh.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-small-saphenous-vein",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "This vein runs behind the lateral malleolus with the sural nerve.",
+    "markedIds": [
+      "small-saphenous-vein"
+    ],
+    "targetIds": [
+      "small-saphenous-vein"
+    ],
+    "highlightIds": [
+      "small-saphenous-vein"
+    ],
+    "explanation": "The small saphenous vein begins on the lateral side of the foot, passes behind the lateral malleolus and up the back of the calf, and most often ends in the popliteal vein.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-tibial-nerve",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "This nerve runs down the middle of the popliteal fossa, then deep to soleus, to reach the sole.",
+    "markedIds": [
+      "tibial-nerve"
+    ],
+    "targetIds": [
+      "tibial-nerve"
+    ],
+    "highlightIds": [
+      "tibial-nerve"
+    ],
+    "explanation": "The tibial nerve is the larger terminal branch of the sciatic nerve. It supplies the posterior compartment of the leg and, through the plantar nerves, most of the sole.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-piriformis",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The key landmark of the gluteal region: vessels and nerves are described as passing above or below it.",
+    "markedIds": [
+      "piriformis"
+    ],
+    "targetIds": [
+      "piriformis"
+    ],
+    "highlightIds": [
+      "piriformis"
+    ],
+    "explanation": "Piriformis leaves the pelvis through the greater sciatic foramen and inserts on the greater trochanter. The superior gluteal vessels and nerve pass above it; the sciatic nerve usually passes below it.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-n-obturator-nerve",
+    "region": "lower-limbs",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Ovarian or pelvic disease can irritate this nerve and refer pain to the medial knee.",
+    "markedIds": [
+      "obturator-nerve"
+    ],
+    "targetIds": [
+      "obturator-nerve"
+    ],
+    "highlightIds": [
+      "obturator-nerve"
+    ],
+    "explanation": "The obturator nerve (L2 to L4) runs on the lateral pelvic wall, leaves through the obturator canal and supplies the adductor compartment and skin of the medial thigh.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-gluteus-maximus-nerve",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "gluteus-maximus"
+    ],
+    "targetIds": [
+      "gluteus-maximus"
+    ],
+    "choices": [
+      {
+        "id": "inferior-gluteal-nerve",
+        "label": "Inferior gluteal nerve",
+        "correct": true
+      },
+      {
+        "id": "nerve-to-obturator-internus",
+        "label": "Nerve to obturator internus",
+        "correct": false
+      },
+      {
+        "id": "sciatic-nerve",
+        "label": "Sciatic nerve",
+        "correct": false
+      },
+      {
+        "id": "superior-gluteal-nerve",
+        "label": "Superior gluteal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "gluteus-maximus",
+      "piriformis"
+    ],
+    "explanation": "Gluteus maximus is the only muscle supplied by the inferior gluteal nerve (L5 to S2), which leaves the pelvis below piriformis. That nerve is not in the model, so piriformis is lit as its landmark. The superior gluteal nerve supplies gluteus medius, minimus and tensor fasciae latae.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-piriformis-sciatic",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerve usually enters the gluteal region by passing below the highlighted muscle?",
+    "markedIds": [
+      "piriformis"
+    ],
+    "targetIds": [
+      "sciatic-nerve"
+    ],
+    "choices": [
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "sciatic-nerve",
+        "label": "Sciatic nerve",
+        "correct": true
+      },
+      {
+        "id": "superior-gluteal-nerve",
+        "label": "Superior gluteal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sciatic-nerve",
+      "piriformis",
+      "superior-gluteal-nerve"
+    ],
+    "explanation": "The sciatic nerve usually emerges below piriformis. The superior gluteal nerve and vessels are the only structures that pass above it. The obturator and femoral nerves never enter the gluteal region.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-femoral-artery-medial",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "In the femoral triangle, which structure lies immediately medial to the highlighted vessel?",
+    "markedIds": [
+      "femoral-artery"
+    ],
+    "targetIds": [
+      "femoral-vein"
+    ],
+    "choices": [
+      {
+        "id": "deep-femoral-artery",
+        "label": "Deep femoral artery",
+        "correct": false
+      },
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "femoral-vein",
+        "label": "Femoral vein",
+        "correct": true
+      },
+      {
+        "id": "great-saphenous-vein",
+        "label": "Great saphenous vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "femoral-vein",
+      "femoral-artery",
+      "femoral-nerve"
+    ],
+    "explanation": "Lateral to medial: femoral nerve, femoral artery, femoral vein, femoral canal. This is why femoral venous access is just medial to the palpable arterial pulse.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-gsv-ankle",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Where can the highlighted vein be found reliably at the ankle, for example for a venous cut-down?",
+    "markedIds": [
+      "great-saphenous-vein"
+    ],
+    "targetIds": [
+      "great-saphenous-vein"
+    ],
+    "choices": [
+      {
+        "id": "ant-lat-mall",
+        "label": "Anterior to the lateral malleolus",
+        "correct": false
+      },
+      {
+        "id": "ant-med-mall",
+        "label": "Anterior to the medial malleolus",
+        "correct": true
+      },
+      {
+        "id": "post-lat-mall",
+        "label": "Posterior to the lateral malleolus",
+        "correct": false
+      },
+      {
+        "id": "post-med-mall",
+        "label": "Posterior to the medial malleolus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "great-saphenous-vein",
+      "saphenous-nerve",
+      "tibia"
+    ],
+    "explanation": "The great saphenous vein lies constantly just anterior to the medial malleolus, with the saphenous nerve beside it. The small saphenous vein passes behind the lateral malleolus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-ssv-termination",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted vein most often drains into which vein?",
+    "markedIds": [
+      "small-saphenous-vein"
+    ],
+    "targetIds": [
+      "popliteal-vein"
+    ],
+    "choices": [
+      {
+        "id": "femoral-vein",
+        "label": "Femoral vein",
+        "correct": false
+      },
+      {
+        "id": "great-saphenous-vein",
+        "label": "Great saphenous vein",
+        "correct": false
+      },
+      {
+        "id": "popliteal-vein",
+        "label": "Popliteal vein",
+        "correct": true
+      },
+      {
+        "id": "posterior-tibial-veins",
+        "label": "Posterior tibial veins",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "popliteal-vein",
+      "small-saphenous-vein",
+      "popliteal-fossa"
+    ],
+    "explanation": "The small saphenous vein usually pierces the deep fascia and joins the popliteal vein in the popliteal fossa. The level of this junction varies, so it is marked with duplex ultrasound before surgery.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-femoral-triangle-lateral-border",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The medial border of the highlighted muscle forms the medial border of the femoral triangle. Which muscle forms its lateral border?",
+    "markedIds": [
+      "adductor-longus"
+    ],
+    "targetIds": [
+      "sartorius"
+    ],
+    "choices": [
+      {
+        "id": "iliopsoas",
+        "label": "Iliopsoas",
+        "correct": false
+      },
+      {
+        "id": "pectineus",
+        "label": "Pectineus",
+        "correct": false
+      },
+      {
+        "id": "sartorius",
+        "label": "Sartorius",
+        "correct": true
+      },
+      {
+        "id": "tensor-fasciae-latae",
+        "label": "Tensor fasciae latae",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sartorius",
+      "adductor-longus",
+      "inguinal-ligament"
+    ],
+    "explanation": "The femoral triangle is bounded by the inguinal ligament above, the medial border of sartorius laterally and the medial border of adductor longus medially. Iliopsoas and pectineus form part of its floor.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-popliteal-nodes-drainage",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "The highlighted nodes receive superficial lymph that travels with which vein?",
+    "markedIds": [
+      "popliteal-nodes"
+    ],
+    "targetIds": [
+      "small-saphenous-vein"
+    ],
+    "choices": [
+      {
+        "id": "femoral-vein",
+        "label": "Femoral vein",
+        "correct": false
+      },
+      {
+        "id": "great-saphenous-vein",
+        "label": "Great saphenous vein",
+        "correct": false
+      },
+      {
+        "id": "popliteal-vein",
+        "label": "Popliteal vein",
+        "correct": false
+      },
+      {
+        "id": "small-saphenous-vein",
+        "label": "Small saphenous vein",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "popliteal-nodes",
+      "small-saphenous-vein",
+      "great-saphenous-vein"
+    ],
+    "explanation": "Superficial lymphatics from the lateral foot, heel and back of the calf follow the small saphenous vein to the popliteal nodes. Those following the great saphenous vein bypass them and go to the superficial inguinal nodes.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-superficial-fibular-skin",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which area of skin does the highlighted nerve mainly supply?",
+    "markedIds": [
+      "superficial-fibular-nerve"
+    ],
+    "targetIds": [
+      "superficial-fibular-nerve"
+    ],
+    "choices": [
+      {
+        "id": "first-web",
+        "label": "First web space only",
+        "correct": false
+      },
+      {
+        "id": "lateral-border",
+        "label": "Lateral border of the foot and little toe",
+        "correct": false
+      },
+      {
+        "id": "dorsum",
+        "label": "Most of the dorsum of the foot",
+        "correct": true
+      },
+      {
+        "id": "sole",
+        "label": "Sole of the foot",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "superficial-fibular-nerve",
+      "deep-fibular-nerve",
+      "sural-nerve",
+      "saphenous-nerve"
+    ],
+    "explanation": "The superficial fibular nerve supplies the lower lateral leg and most of the dorsum of the foot. The deep fibular nerve supplies only the first web space, the sural nerve the lateral border, and the saphenous nerve the medial side of the foot.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-adductor-hiatus",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which vessel passes through the hiatus in the highlighted muscle and is renamed as it does so?",
+    "markedIds": [
+      "adductor-magnus"
+    ],
+    "targetIds": [
+      "femoral-artery"
+    ],
+    "choices": [
+      {
+        "id": "deep-femoral-artery",
+        "label": "Deep femoral artery",
+        "correct": false
+      },
+      {
+        "id": "femoral-artery",
+        "label": "Femoral artery",
+        "correct": true
+      },
+      {
+        "id": "great-saphenous-vein",
+        "label": "Great saphenous vein",
+        "correct": false
+      },
+      {
+        "id": "obturator-artery",
+        "label": "Obturator artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "femoral-artery",
+      "adductor-magnus",
+      "popliteal-artery"
+    ],
+    "explanation": "The femoral artery and vein pass through the adductor hiatus, a gap between the adductor and hamstring parts of adductor magnus, and become the popliteal vessels behind the knee.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-iliopsoas-insertion",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Where does the highlighted muscle insert?",
+    "markedIds": [
+      "iliopsoas"
+    ],
+    "targetIds": [
+      "iliopsoas"
+    ],
+    "choices": [
+      {
+        "id": "gluteal-tuberosity",
+        "label": "Gluteal tuberosity",
+        "correct": false
+      },
+      {
+        "id": "greater-trochanter",
+        "label": "Greater trochanter",
+        "correct": false
+      },
+      {
+        "id": "intertrochanteric-line",
+        "label": "Intertrochanteric line",
+        "correct": false
+      },
+      {
+        "id": "lesser-trochanter",
+        "label": "Lesser trochanter",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "iliopsoas",
+      "femur"
+    ],
+    "explanation": "Iliopsoas inserts on the lesser trochanter of the femur. Gluteus medius and minimus go to the greater trochanter and gluteus maximus partly to the gluteal tuberosity. Avulsion of the lesser trochanter in an adult should raise suspicion of a pathological fracture.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-l-ligament-head-artery",
+    "region": "lower-limbs",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The small artery in the highlighted ligament is usually a branch of which artery?",
+    "markedIds": [
+      "ligament-head-femur"
+    ],
+    "targetIds": [
+      "ligament-head-femur"
+    ],
+    "choices": [
+      {
+        "id": "inferior-epigastric",
+        "label": "Inferior epigastric artery",
+        "correct": false
+      },
+      {
+        "id": "lateral-circumflex",
+        "label": "Lateral circumflex femoral artery",
+        "correct": false
+      },
+      {
+        "id": "obturator-artery",
+        "label": "Obturator artery",
+        "correct": true
+      },
+      {
+        "id": "superior-gluteal-artery",
+        "label": "Superior gluteal artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ligament-head-femur",
+      "femur"
+    ],
+    "explanation": "The artery of the ligament of the head of the femur usually arises from the acetabular branch of the obturator artery. It matters in children but supplies little of the adult femoral head.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-posterior-hip-dislocation",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most at risk?",
+    "clinicalContext": "A front-seat passenger strikes the dashboard with the knee. The hip is flexed, adducted and internally rotated, and the leg is short.",
+    "markedIds": [
+      "hip-capsule"
+    ],
+    "targetIds": [
+      "sciatic-nerve"
+    ],
+    "choices": [
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "sciatic-nerve",
+        "label": "Sciatic nerve",
+        "correct": true
+      },
+      {
+        "id": "superior-gluteal-nerve",
+        "label": "Superior gluteal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sciatic-nerve",
+      "hip-capsule",
+      "femur"
+    ],
+    "explanation": "Posterior dislocation drives the femoral head back onto the sciatic nerve. The common fibular division is the part most often damaged, giving foot drop.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-femoral-hernia",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which structure lies immediately lateral to the femoral canal?",
+    "clinicalContext": "An elderly woman has a tender irreducible lump in the groin, below and lateral to the pubic tubercle.",
+    "targetIds": [
+      "femoral-vein"
+    ],
+    "choices": [
+      {
+        "id": "femoral-artery",
+        "label": "Femoral artery",
+        "correct": false
+      },
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "femoral-vein",
+        "label": "Femoral vein",
+        "correct": true
+      },
+      {
+        "id": "lacunar-ligament",
+        "label": "Lacunar ligament",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "femoral-vein",
+      "inguinal-ligament",
+      "femoral-artery"
+    ],
+    "explanation": "The femoral canal is the medial compartment of the femoral sheath. The femoral vein lies lateral to it, the inguinal ligament in front and the lacunar ligament medially, so the neck of a femoral hernia is narrow and prone to strangulation.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-meralgia",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is compressed?",
+    "clinicalContext": "An overweight man who wears a tight belt has burning pain and numbness over the outer thigh. Power and reflexes are normal.",
+    "targetIds": [
+      "lateral-femoral-cutaneous-nerve"
+    ],
+    "choices": [
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "genitofemoral-nerve",
+        "label": "Genitofemoral nerve",
+        "correct": false
+      },
+      {
+        "id": "lateral-femoral-cutaneous-nerve",
+        "label": "Lateral femoral cutaneous nerve",
+        "correct": true
+      },
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "lateral-femoral-cutaneous-nerve",
+      "inguinal-ligament"
+    ],
+    "explanation": "This is meralgia paraesthetica. The lateral femoral cutaneous nerve (L2, L3) enters the thigh under or through the inguinal ligament close to the anterior superior iliac spine. It is purely sensory, so there is no weakness.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-gsv-stripping",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "After stripping of the great saphenous vein from groin to ankle, a patient has numbness along the medial side of the leg and foot.",
+    "markedIds": [
+      "great-saphenous-vein"
+    ],
+    "targetIds": [
+      "saphenous-nerve"
+    ],
+    "choices": [
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "saphenous-nerve",
+        "label": "Saphenous nerve",
+        "correct": true
+      },
+      {
+        "id": "superficial-fibular-nerve",
+        "label": "Superficial fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "sural-nerve",
+        "label": "Sural nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "saphenous-nerve",
+      "great-saphenous-vein"
+    ],
+    "explanation": "Below the knee the saphenous nerve runs close beside the great saphenous vein, so stripping the vein to the ankle risks it. For this reason the vein is usually stripped only to just below the knee.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-ssv-surgery",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve has most likely been injured?",
+    "clinicalContext": "After surgery for varicose veins on the back of the calf, a patient has numbness along the lateral border of the foot.",
+    "markedIds": [
+      "small-saphenous-vein"
+    ],
+    "targetIds": [
+      "sural-nerve"
+    ],
+    "choices": [
+      {
+        "id": "deep-fibular-nerve",
+        "label": "Deep fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "saphenous-nerve",
+        "label": "Saphenous nerve",
+        "correct": false
+      },
+      {
+        "id": "superficial-fibular-nerve",
+        "label": "Superficial fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "sural-nerve",
+        "label": "Sural nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "sural-nerve",
+      "small-saphenous-vein"
+    ],
+    "explanation": "The sural nerve runs with the small saphenous vein down the back of the calf and behind the lateral malleolus, and supplies the skin of the lateral border of the foot.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-deep-posterior-compartment",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve runs in the compartment affected?",
+    "clinicalContext": "After a tibial shaft fracture, a man has severe calf pain made worse by passive extension of the toes, and numbness of the sole.",
+    "targetIds": [
+      "tibial-nerve"
+    ],
+    "choices": [
+      {
+        "id": "deep-fibular-nerve",
+        "label": "Deep fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "superficial-fibular-nerve",
+        "label": "Superficial fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "sural-nerve",
+        "label": "Sural nerve",
+        "correct": false
+      },
+      {
+        "id": "tibial-nerve",
+        "label": "Tibial nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "tibial-nerve",
+      "tibialis-posterior",
+      "flexor-digitorum-longus",
+      "flexor-hallucis-longus"
+    ],
+    "explanation": "Pain on passive toe extension stretches the long toe flexors, and numbness of the sole points to the tibial nerve: this is the deep posterior compartment. The deep fibular nerve lies in the anterior compartment and the superficial fibular in the lateral.",
+    "source": "Gray's Anatomy, 42nd ed. (Leg)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-fasciotomy-lateral",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most at risk in the distal part of the lateral incision?",
+    "clinicalContext": "A surgeon performs a two-incision fasciotomy. The lateral incision is used to open the anterior and lateral compartments.",
+    "targetIds": [
+      "superficial-fibular-nerve"
+    ],
+    "choices": [
+      {
+        "id": "common-fibular-nerve",
+        "label": "Common fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "saphenous-nerve",
+        "label": "Saphenous nerve",
+        "correct": false
+      },
+      {
+        "id": "superficial-fibular-nerve",
+        "label": "Superficial fibular nerve",
+        "correct": true
+      },
+      {
+        "id": "sural-nerve",
+        "label": "Sural nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "superficial-fibular-nerve",
+      "fibularis-longus",
+      "fibularis-brevis",
+      "fibula"
+    ],
+    "explanation": "The superficial fibular nerve pierces the deep fascia on the anterolateral leg in its lower third, so it lies right where the anterior and lateral compartments are opened.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-nof-avn",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Interruption of which artery's branches best explains the risk?",
+    "clinicalContext": "An 80-year-old woman has a displaced intracapsular fracture of the femoral neck. The surgeon worries about avascular necrosis of the femoral head.",
+    "markedIds": [
+      "hip-capsule"
+    ],
+    "targetIds": [
+      "deep-femoral-artery"
+    ],
+    "choices": [
+      {
+        "id": "ligament-head-artery",
+        "label": "Artery of the ligament of the head of the femur",
+        "correct": false
+      },
+      {
+        "id": "perforating",
+        "label": "First perforating artery",
+        "correct": false
+      },
+      {
+        "id": "lateral-circumflex",
+        "label": "Lateral circumflex femoral artery",
+        "correct": false
+      },
+      {
+        "id": "medial-circumflex",
+        "label": "Medial circumflex femoral artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "deep-femoral-artery",
+      "hip-capsule",
+      "femur"
+    ],
+    "explanation": "In adults the femoral head is supplied mainly by retinacular arteries from the medial circumflex femoral artery, usually a branch of the deep femoral near its origin, that run up the neck inside the capsule. A displaced intracapsular fracture tears them; the artery of the ligament of the head adds little.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-femoral-pulse",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Where should the femoral pulse be sought?",
+    "clinicalContext": "A trainee needs femoral arterial access in a shocked patient.",
+    "targetIds": [
+      "femoral-artery"
+    ],
+    "choices": [
+      {
+        "id": "pubic-tubercle",
+        "label": "Just lateral to the pubic tubercle",
+        "correct": false
+      },
+      {
+        "id": "mid-inguinal",
+        "label": "Mid-inguinal point",
+        "correct": true
+      },
+      {
+        "id": "deep-ring",
+        "label": "Midpoint of the inguinal ligament",
+        "correct": false
+      },
+      {
+        "id": "asis",
+        "label": "Two finger-breadths medial to the anterior superior iliac spine",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "femoral-artery",
+      "inguinal-ligament",
+      "femoral-vein"
+    ],
+    "explanation": "The femoral artery lies at the mid-inguinal point, halfway between the anterior superior iliac spine and the pubic symphysis. The midpoint of the inguinal ligament (to the pubic tubercle) marks the deep inguinal ring, a classic trap.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-obturator-hernia",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is being compressed?",
+    "clinicalContext": "A thin elderly woman has small bowel obstruction and pain down the inner thigh to the knee, made worse by extending and medially rotating the hip.",
+    "targetIds": [
+      "obturator-nerve"
+    ],
+    "choices": [
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "genitofemoral-nerve",
+        "label": "Genitofemoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": true
+      },
+      {
+        "id": "saphenous-nerve",
+        "label": "Saphenous nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "obturator-nerve",
+      "obturator-externus",
+      "adductor-longus"
+    ],
+    "explanation": "An obturator hernia passes through the obturator canal with the obturator nerve. Compression gives pain down the medial thigh to the knee (the Howship-Romberg sign).",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-femoral-nerve-haematoma",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is affected?",
+    "clinicalContext": "A patient on warfarin develops a large retroperitoneal haematoma. They cannot extend the knee, the knee jerk is absent, and the front of the thigh and medial leg are numb.",
+    "targetIds": [
+      "femoral-nerve"
+    ],
+    "choices": [
+      {
+        "id": "femoral-nerve",
+        "label": "Femoral nerve",
+        "correct": true
+      },
+      {
+        "id": "lateral-femoral-cutaneous-nerve",
+        "label": "Lateral femoral cutaneous nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator-nerve",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "sciatic-nerve",
+        "label": "Sciatic nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "femoral-nerve",
+      "iliopsoas",
+      "quadriceps-femoris"
+    ],
+    "explanation": "The femoral nerve runs in the groove between psoas and iliacus, so an iliacus haematoma can compress it. Loss of knee extension and the knee jerk, with numbness of the anterior thigh and medial leg (saphenous branch), fits the femoral nerve.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  },
+  {
+    "id": "ll-c-trochanteric-bursitis",
+    "region": "lower-limbs",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which bursa is classically blamed for this pain?",
+    "clinicalContext": "A middle-aged runner has pain over the outer hip, worse lying on that side, with point tenderness over the bony prominence on the side of the upper thigh.",
+    "targetIds": [
+      "trochanteric-bursae"
+    ],
+    "choices": [
+      {
+        "id": "obturator-internus-bursa",
+        "label": "Bursae of obturator internus",
+        "correct": false
+      },
+      {
+        "id": "iliopectineal-bursa",
+        "label": "Iliopectineal bursa",
+        "correct": false
+      },
+      {
+        "id": "ischial-bursa",
+        "label": "Ischial bursa",
+        "correct": false
+      },
+      {
+        "id": "trochanteric-bursae",
+        "label": "Trochanteric bursae",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "trochanteric-bursae",
+      "gluteus-maximus",
+      "iliotibial-tract",
+      "femur"
+    ],
+    "explanation": "The trochanteric bursae lie between gluteus maximus and the iliotibial tract superficially and the greater trochanter deep. This presentation is now called greater trochanteric pain syndrome, and gluteus medius and minimus tendinopathy is usually the main problem. The ischial bursa lies over the ischial tuberosity, the iliopectineal bursa in front of the hip joint and the obturator internus bursa deep to that tendon near the lesser sciatic notch.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb)",
+    "status": "draft"
+  }
+]
