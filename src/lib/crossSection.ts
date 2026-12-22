@@ -7,12 +7,18 @@ const MAX_LID_DIAMETER = 0.03;
 /** A ligament with more open edge than this is a joint capsule or similar thin sheet. */
 const SHEET_EDGE_SHARE = 0.02;
 /** Linings and folds: drawn as a line, because filling them would hide what they enclose. */
-const MEMBRANE_NAME = /^(Pleura|Pericardium|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
+const MEMBRANE_NAME = /^(Pleura|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
 /**
  * Heart chambers are modelled as casts with their valve and vessel openings left open, wider than a
  * tube end. They are solid in a cut, so every opening gets a lid, however wide.
  */
 const SOLID_CHAMBER_NAME = /^(Left|Right) (ventricle|atrium)$/;
+/**
+ * The pericardium is a sac around the heart. In life the heart fills it, with only a film of fluid
+ * between them, but the model's sac is larger than its chambers and has no heart wall. So everything
+ * inside it is filled, as the heart wall that atlases draw, and the chambers are painted on top.
+ */
+const FILLED_SAC_NAME = /^Pericardium$/;
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
 
 export function isAirway(baseName: string): boolean {
@@ -27,6 +33,8 @@ export interface SliceablePart {
   tendon: Uint8Array;
   /** Thin sheets are outlined, never filled. */
   isSheet: boolean;
+  /** Filled right across, inner outlines included: a sac standing for what it holds. */
+  fillsWhole: boolean;
   lidCount: number;
   box: THREE.Box3;
 }
@@ -139,7 +147,7 @@ export function prepareForSlicing(
       rims.push(rim);
     }
     const size = new THREE.Vector3();
-    const lidsAnyOpening = SOLID_CHAMBER_NAME.test(baseName);
+    const lidsAnyOpening = SOLID_CHAMBER_NAME.test(baseName) || FILLED_SAC_NAME.test(baseName);
     if (!lidsAnyOpening && rims.some((r) => Math.max(...r.box.getSize(size).toArray()) > MAX_LID_DIAMETER)) {
       isSheet = true;
     } else {
@@ -163,6 +171,7 @@ export function prepareForSlicing(
     triangles: new Uint32Array(tris),
     tendon: new Uint8Array(tendon),
     isSheet,
+    fillsWhole: FILLED_SAC_NAME.test(baseName),
     lidCount,
     box: new THREE.Box3().setFromArray(positions),
   };
@@ -326,6 +335,7 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
           break;
         }
       }
+      if (parent && part.fillsWhole) continue;
       if (parent && holes.has(parent) && parent.facing !== solid[i].facing) {
         holes.get(parent)!.push(solid[i]);
       } else {

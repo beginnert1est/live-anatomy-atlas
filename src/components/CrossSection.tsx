@@ -170,7 +170,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     for (let i = 0; i < entries.length; i++) {
       if (boxes[i * 6 + normal] > height || boxes[i * 6 + 3 + normal] < height) continue;
       const { mesh } = entries[i];
-      if (!mesh.visible) continue;
+      if (!mesh.visible && !mesh.userData.cutWhenHidden) continue;
       crossing.push(entries[i]);
       look.push(mesh, mesh.material);
     }
