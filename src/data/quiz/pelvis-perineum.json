@@ -1,1 +1,1666 @@
-[]
+[
+  {
+    "id": "pp-f-ureter",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the muscular tube that carries urine down from the kidney and enters the posterolateral base of the bladder.",
+    "targetIds": [
+      "ureter"
+    ],
+    "highlightIds": [
+      "ureter",
+      "urinary-bladder"
+    ],
+    "explanation": "The ureter runs down on psoas, crosses into the pelvis at the pelvic brim and enters the bladder obliquely, which forms a valve against reflux.",
+    "source": "Last's Anatomy, 12th ed. (Pelvis)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-internal-iliac",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery whose anterior division gives the obturator, internal pudendal and inferior gluteal arteries.",
+    "targetIds": [
+      "internal-iliac-artery"
+    ],
+    "highlightIds": [
+      "internal-iliac-artery",
+      "common-iliac-artery"
+    ],
+    "explanation": "The internal iliac artery arises at the common iliac bifurcation in front of the sacroiliac joint and supplies the pelvic viscera, perineum and gluteal region.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-external-iliac-vein",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the vein that lies medial to the external iliac artery and becomes the femoral vein behind the inguinal ligament.",
+    "targetIds": [
+      "external-iliac-vein"
+    ],
+    "highlightIds": [
+      "external-iliac-vein",
+      "external-iliac-artery",
+      "inguinal-ligament"
+    ],
+    "explanation": "The external iliac vein continues the femoral vein above the inguinal ligament and stays medial to its artery, as the femoral vein is medial to the femoral artery.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-sacrospinous",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the ligament that separates the greater sciatic foramen from the lesser sciatic foramen.",
+    "clinicalContext": "Hide the muscles if they cover it.",
+    "targetIds": [
+      "sacrospinous-ligament"
+    ],
+    "highlightIds": [
+      "sacrospinous-ligament",
+      "sacrotuberous-ligament",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The sacrospinous ligament runs from the ischial spine to the lateral sacrum and coccyx. Above it is the greater sciatic foramen, below it the lesser.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-sacrotuberous",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the ligament that runs from the ischial tuberosity to the sacrum and coccyx and forms part of the posterolateral boundary of the perineum.",
+    "clinicalContext": "Hide the muscles if they cover it.",
+    "targetIds": [
+      "sacrotuberous-ligament"
+    ],
+    "highlightIds": [
+      "sacrotuberous-ligament",
+      "sacrospinous-ligament"
+    ],
+    "explanation": "The sacrotuberous ligament lies superficial and posterior to the sacrospinous ligament and completes the lesser sciatic foramen. Part of gluteus maximus arises from it.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-inguinal-ligament",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the rolled-under lower edge of the external oblique aponeurosis, running from the anterior superior iliac spine to the pubic tubercle.",
+    "targetIds": [
+      "inguinal-ligament"
+    ],
+    "highlightIds": [
+      "inguinal-ligament",
+      "external-iliac-artery"
+    ],
+    "explanation": "The inguinal ligament forms the floor of the inguinal canal. The external iliac vessels pass deep to it to become the femoral vessels.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-prostate",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the gland that surrounds the first part of the male urethra, just below the bladder neck.",
+    "targetIds": [
+      "prostate"
+    ],
+    "highlightIds": [
+      "prostate",
+      "urinary-bladder",
+      "rectum"
+    ],
+    "explanation": "The prostate sits below the bladder and in front of the rectum, so it can be felt on digital rectal examination.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-obturator-membrane",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the fibrous sheet from which both obturator internus and obturator externus partly arise.",
+    "targetIds": [
+      "obturator-membrane"
+    ],
+    "highlightIds": [
+      "obturator-membrane",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The obturator membrane closes most of the obturator foramen. Obturator internus arises from its inner surface and obturator externus from its outer surface.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-pudendal-nerve",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve whose inferior rectal branch supplies the external anal sphincter.",
+    "clinicalContext": "Hide the muscles if they cover it.",
+    "targetIds": [
+      "pudendal-nerve"
+    ],
+    "highlightIds": [
+      "pudendal-nerve",
+      "levator-ani",
+      "anal-canal"
+    ],
+    "explanation": "The pudendal nerve (S2 to S4) gives the inferior rectal nerve in the ischioanal fossa, which supplies the external anal sphincter and perianal skin.",
+    "source": "Last's Anatomy, 12th ed. (Perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-rectum",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the part of the large bowel that follows the sacral curve and has no taeniae coli, appendices epiploicae or mesentery.",
+    "targetIds": [
+      "rectum"
+    ],
+    "highlightIds": [
+      "rectum",
+      "anal-canal",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The rectum begins at about S3, where the taeniae spread out into a continuous longitudinal muscle coat, and ends at the anorectal junction.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-f-pyramidalis",
+    "region": "pelvis-perineum",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the small triangular muscle that lies in front of the lower rectus abdominis, arises from the pubis and tenses the linea alba.",
+    "targetIds": [
+      "pyramidalis"
+    ],
+    "highlightIds": [
+      "pyramidalis",
+      "pubic-symphysis"
+    ],
+    "explanation": "Pyramidalis lies within the rectus sheath, in front of the lowest part of rectus abdominis. It is absent in some people.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-anal-canal",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The pectinate line inside it divides a part with visceral nerve supply from a part with somatic, painful sensation.",
+    "markedIds": [
+      "anal-canal"
+    ],
+    "targetIds": [
+      "anal-canal"
+    ],
+    "highlightIds": [
+      "anal-canal",
+      "rectum",
+      "levator-ani"
+    ],
+    "explanation": "Anal canal. It runs from the anorectal junction at puborectalis to the anus, about 4 cm long.",
+    "source": "Last's Anatomy, 12th ed. (Perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-levator-ani",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A broad muscular sheet torn or stretched in childbirth, predisposing to pelvic organ prolapse.",
+    "markedIds": [
+      "levator-ani"
+    ],
+    "targetIds": [
+      "levator-ani"
+    ],
+    "highlightIds": [
+      "levator-ani",
+      "levator-ani-arch"
+    ],
+    "explanation": "Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. The external anal sphincter is shown with it in this model.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-testis",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Torsion of this organ is a surgical emergency, with a window of about six hours to save it.",
+    "markedIds": [
+      "testis"
+    ],
+    "targetIds": [
+      "testis"
+    ],
+    "highlightIds": [
+      "testis"
+    ],
+    "explanation": "Testis, shown with the vas deferens. The vas runs in the spermatic cord through the inguinal canal to join the seminal vesicle duct behind the bladder.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-common-iliac-artery",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Arises at the aortic bifurcation at about L4 and divides in front of the sacroiliac joint.",
+    "markedIds": [
+      "common-iliac-artery"
+    ],
+    "targetIds": [
+      "common-iliac-artery"
+    ],
+    "highlightIds": [
+      "common-iliac-artery",
+      "internal-iliac-artery",
+      "external-iliac-artery"
+    ],
+    "explanation": "Common iliac artery. It ends at the pelvic brim by dividing into the external and internal iliac arteries, where the ureter crosses it.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-external-iliac-artery",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Runs along the pelvic brim on psoas and changes its name as it passes deep to the inguinal ligament.",
+    "markedIds": [
+      "external-iliac-artery"
+    ],
+    "targetIds": [
+      "external-iliac-artery"
+    ],
+    "highlightIds": [
+      "external-iliac-artery",
+      "inguinal-ligament",
+      "external-iliac-vein"
+    ],
+    "explanation": "External iliac artery. It becomes the femoral artery behind the inguinal ligament, at the mid-inguinal point.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-n-pubic-symphysis",
+    "region": "pelvis-perineum",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A secondary cartilaginous joint that widens slightly in late pregnancy and is a landmark for suprapubic catheterisation.",
+    "markedIds": [
+      "pubic-symphysis"
+    ],
+    "targetIds": [
+      "pubic-symphysis"
+    ],
+    "highlightIds": [
+      "pubic-symphysis",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "Pubic symphysis. The two pubic bones are joined by a fibrocartilaginous disc and reinforced by the superior and inferior pubic ligaments.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-pudendal-roots",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which spinal nerve roots form the highlighted nerve?",
+    "markedIds": [
+      "pudendal-nerve"
+    ],
+    "targetIds": [
+      "pudendal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "l2-l4",
+        "label": "L2 to L4",
+        "correct": false
+      },
+      {
+        "id": "l4-s3",
+        "label": "L4 to S3",
+        "correct": false
+      },
+      {
+        "id": "s2-s4",
+        "label": "S2 to S4",
+        "correct": true
+      },
+      {
+        "id": "s4-co1",
+        "label": "S4 to Co1",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "pudendal-nerve",
+      "levator-ani"
+    ],
+    "explanation": "The pudendal nerve comes from the ventral rami of S2 to S4. L2 to L4 forms the femoral and obturator nerves, and L4 to S3 the sciatic nerve.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-sacrospinous-coccygeus",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which muscle lies on the pelvic surface of the highlighted ligament and is fused with it?",
+    "markedIds": [
+      "sacrospinous-ligament"
+    ],
+    "targetIds": [
+      "sacrospinous-ligament"
+    ],
+    "choices": [
+      {
+        "id": "coccygeus",
+        "label": "Coccygeus",
+        "correct": true
+      },
+      {
+        "id": "obturator-internus",
+        "label": "Obturator internus",
+        "correct": false
+      },
+      {
+        "id": "piriformis",
+        "label": "Piriformis",
+        "correct": false
+      },
+      {
+        "id": "quadratus-femoris",
+        "label": "Quadratus femoris",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sacrospinous-ligament"
+    ],
+    "explanation": "Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part. Coccygeus is not shown in this model.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-lesser-sciatic-foramen",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The highlighted ligaments complete the lesser sciatic foramen. Which muscle's tendon leaves the pelvis through it?",
+    "markedIds": [
+      "sacrospinous-ligament",
+      "sacrotuberous-ligament"
+    ],
+    "targetIds": [
+      "sacrospinous-ligament",
+      "sacrotuberous-ligament"
+    ],
+    "choices": [
+      {
+        "id": "obturator-externus",
+        "label": "Obturator externus",
+        "correct": false
+      },
+      {
+        "id": "oi-tendon",
+        "label": "Obturator internus",
+        "correct": true
+      },
+      {
+        "id": "piriformis",
+        "label": "Piriformis",
+        "correct": false
+      },
+      {
+        "id": "quadratus-femoris",
+        "label": "Quadratus femoris",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "sacrospinous-ligament",
+      "sacrotuberous-ligament",
+      "obturator-membrane"
+    ],
+    "explanation": "Obturator internus turns sharply round the lesser sciatic notch to reach the greater trochanter. Piriformis leaves through the greater sciatic foramen.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-mid-inguinal-point",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted artery becomes the femoral artery deep to the inguinal ligament. Where is the femoral pulse felt?",
+    "markedIds": [
+      "external-iliac-artery",
+      "inguinal-ligament"
+    ],
+    "targetIds": [
+      "external-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "pubic-tubercle",
+        "label": "Directly over the pubic tubercle",
+        "correct": false
+      },
+      {
+        "id": "mid-inguinal",
+        "label": "Mid-inguinal point: halfway between the anterior superior iliac spine and the pubic symphysis",
+        "correct": true
+      },
+      {
+        "id": "mid-ligament",
+        "label": "Midpoint of the inguinal ligament: halfway between the anterior superior iliac spine and the pubic tubercle",
+        "correct": false
+      },
+      {
+        "id": "asis",
+        "label": "Two finger-breadths medial to the anterior superior iliac spine",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "external-iliac-artery",
+      "inguinal-ligament",
+      "pubic-symphysis"
+    ],
+    "explanation": "The femoral pulse is at the mid-inguinal point. The midpoint of the inguinal ligament is a different point, just below the deep inguinal ring.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-iliopectineal-arch",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which structure passes beneath the inguinal ligament lateral to the highlighted arch?",
+    "markedIds": [
+      "iliopectineal-arch"
+    ],
+    "targetIds": [
+      "iliopectineal-arch"
+    ],
+    "choices": [
+      {
+        "id": "femoral-artery",
+        "label": "Femoral artery",
+        "correct": false
+      },
+      {
+        "id": "fem-nerve",
+        "label": "Femoral nerve",
+        "correct": true
+      },
+      {
+        "id": "femoral-vein",
+        "label": "Femoral vein",
+        "correct": false
+      },
+      {
+        "id": "femoral-canal-lymph",
+        "label": "Lymph vessels of the femoral canal",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "iliopectineal-arch",
+      "inguinal-ligament",
+      "external-iliac-artery"
+    ],
+    "explanation": "The iliopectineal arch divides the space under the inguinal ligament. The muscular part (lateral) holds iliopsoas and the femoral nerve. The vascular part (medial) holds the femoral artery, vein and canal.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-vas-ureter",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Near the bladder, how does the highlighted vas deferens relate to the ureter?",
+    "markedIds": [
+      "testis",
+      "ureter"
+    ],
+    "targetIds": [
+      "testis"
+    ],
+    "choices": [
+      {
+        "id": "inferior",
+        "label": "It crosses inferior and posterior to the ureter",
+        "correct": false
+      },
+      {
+        "id": "superior",
+        "label": "It crosses superior and anterior to the ureter",
+        "correct": true
+      },
+      {
+        "id": "joins",
+        "label": "It joins the ureter at the bladder wall",
+        "correct": false
+      },
+      {
+        "id": "parallel",
+        "label": "It runs parallel and lateral to the ureter without crossing",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "testis",
+      "ureter",
+      "urinary-bladder"
+    ],
+    "explanation": "The vas deferens hooks over the ureter near the posterolateral bladder, so the ureter passes under it. In the female the uterine artery has the same relation.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-prostate-vertebral-veins",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Carcinoma of the highlighted gland often spreads to the lumbar spine. Which veins carry it there?",
+    "markedIds": [
+      "prostate"
+    ],
+    "targetIds": [
+      "prostate"
+    ],
+    "choices": [
+      {
+        "id": "portal",
+        "label": "Hepatic portal vein",
+        "correct": false
+      },
+      {
+        "id": "imv",
+        "label": "Inferior mesenteric vein",
+        "correct": false
+      },
+      {
+        "id": "testicular",
+        "label": "Testicular veins",
+        "correct": false
+      },
+      {
+        "id": "vertebral-venous-plexus",
+        "label": "Valveless vertebral venous plexus",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "prostate",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The prostatic venous plexus connects with the valveless internal vertebral venous plexus (Batson), so tumour cells can reach the lumbar vertebrae and pelvis without passing through the lungs.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-anal-lymph",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "Lymph from the highlighted canal below the pectinate line drains first to which nodes?",
+    "markedIds": [
+      "anal-canal"
+    ],
+    "targetIds": [
+      "anal-canal"
+    ],
+    "choices": [
+      {
+        "id": "inferior-mesenteric",
+        "label": "Inferior mesenteric nodes",
+        "correct": false
+      },
+      {
+        "id": "internal-iliac",
+        "label": "Internal iliac nodes",
+        "correct": false
+      },
+      {
+        "id": "para-aortic",
+        "label": "Para-aortic nodes",
+        "correct": false
+      },
+      {
+        "id": "superficial-inguinal",
+        "label": "Superficial inguinal nodes",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "anal-canal",
+      "inguinal-ligament",
+      "rectum"
+    ],
+    "explanation": "Below the pectinate line the anal canal drains with the perineal skin to the superficial inguinal nodes. Above it, lymph follows the rectal vessels to internal iliac and inferior mesenteric nodes.",
+    "source": "Last's Anatomy, 12th ed. (Perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-rectum-artery",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "What is the main arterial supply of the highlighted organ?",
+    "markedIds": [
+      "rectum"
+    ],
+    "targetIds": [
+      "rectum"
+    ],
+    "choices": [
+      {
+        "id": "inferior-rectal",
+        "label": "Inferior rectal artery",
+        "correct": false
+      },
+      {
+        "id": "median-sacral",
+        "label": "Median sacral artery",
+        "correct": false
+      },
+      {
+        "id": "middle-rectal",
+        "label": "Middle rectal artery",
+        "correct": false
+      },
+      {
+        "id": "superior-rectal",
+        "label": "Superior rectal artery (from the inferior mesenteric artery)",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "rectum",
+      "internal-iliac-artery",
+      "anal-canal"
+    ],
+    "explanation": "The superior rectal artery is the main supply of the rectum. The middle rectal arteries (internal iliac) are small and variable, and the inferior rectal arteries supply mainly the anal canal.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-superior-gluteal",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which branch of the highlighted artery leaves the pelvis through the greater sciatic foramen above piriformis?",
+    "markedIds": [
+      "internal-iliac-artery"
+    ],
+    "targetIds": [
+      "internal-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "inferior-gluteal",
+        "label": "Inferior gluteal artery",
+        "correct": false
+      },
+      {
+        "id": "internal-pudendal",
+        "label": "Internal pudendal artery",
+        "correct": false
+      },
+      {
+        "id": "obturator",
+        "label": "Obturator artery",
+        "correct": false
+      },
+      {
+        "id": "superior-gluteal",
+        "label": "Superior gluteal artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "internal-iliac-artery",
+      "sacrospinous-ligament"
+    ],
+    "explanation": "The superior gluteal artery is the largest branch of the posterior division and passes above piriformis. The inferior gluteal and internal pudendal arteries pass below it; the obturator artery leaves through the obturator canal.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-inferior-epigastric",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which branch of the highlighted artery arises just above the inguinal ligament and runs up medial to the deep inguinal ring?",
+    "markedIds": [
+      "external-iliac-artery"
+    ],
+    "targetIds": [
+      "external-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "inferior-epigastric",
+        "label": "Inferior epigastric artery",
+        "correct": true
+      },
+      {
+        "id": "obturator",
+        "label": "Obturator artery",
+        "correct": false
+      },
+      {
+        "id": "superficial-epigastric",
+        "label": "Superficial epigastric artery",
+        "correct": false
+      },
+      {
+        "id": "superior-vesical",
+        "label": "Superior vesical artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "external-iliac-artery",
+      "inguinal-ligament"
+    ],
+    "explanation": "The inferior epigastric artery marks the lateral edge of Hesselbach's triangle: indirect hernias start lateral to it, direct hernias medial. The superficial epigastric comes from the femoral artery.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-detrusor",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerves make the detrusor muscle of the highlighted organ contract during voiding?",
+    "markedIds": [
+      "urinary-bladder"
+    ],
+    "targetIds": [
+      "urinary-bladder"
+    ],
+    "choices": [
+      {
+        "id": "hypogastric",
+        "label": "Hypogastric nerves (T11 to L2)",
+        "correct": false
+      },
+      {
+        "id": "obturator",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "pelvic-splanchnic",
+        "label": "Pelvic splanchnic nerves (S2 to S4)",
+        "correct": true
+      },
+      {
+        "id": "pudendal",
+        "label": "Pudendal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "urinary-bladder",
+      "pudendal-nerve",
+      "prostate"
+    ],
+    "explanation": "Parasympathetic fibres in the pelvic splanchnic nerves contract the detrusor. Sympathetic fibres relax it and close the bladder neck, and the pudendal nerve supplies the external urethral sphincter.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-triradiate",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which three bones meet at the highlighted cartilage?",
+    "markedIds": [
+      "triradiate-cartilage"
+    ],
+    "targetIds": [
+      "triradiate-cartilage"
+    ],
+    "choices": [
+      {
+        "id": "iip",
+        "label": "Ilium, ischium and pubis",
+        "correct": true
+      },
+      {
+        "id": "iis",
+        "label": "Ilium, ischium and sacrum",
+        "correct": false
+      },
+      {
+        "id": "isp",
+        "label": "Ilium, sacrum and pubis",
+        "correct": false
+      },
+      {
+        "id": "ipf",
+        "label": "Ischium, pubis and femur",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "triradiate-cartilage",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The Y-shaped triradiate cartilage joins the ilium, ischium and pubis in the acetabulum. It fuses in mid-adolescence; injury before then can disturb acetabular growth.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-iliolumbar",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted ligament runs to the iliac crest from which bony point?",
+    "markedIds": [
+      "iliolumbar-ligament"
+    ],
+    "targetIds": [
+      "iliolumbar-ligament"
+    ],
+    "choices": [
+      {
+        "id": "s1-ala",
+        "label": "Ala of the sacrum",
+        "correct": false
+      },
+      {
+        "id": "l5-sp",
+        "label": "Spinous process of L5",
+        "correct": false
+      },
+      {
+        "id": "l3-tp",
+        "label": "Transverse process of L3",
+        "correct": false
+      },
+      {
+        "id": "l5-tp",
+        "label": "Transverse process of L5",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "iliolumbar-ligament",
+      "hip-bone-pelvis",
+      "sacroiliac-ligaments"
+    ],
+    "explanation": "The iliolumbar ligament ties the transverse process of L5 to the back of the iliac crest. It steadies L5 on the sacrum and resists forward slip.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-testicular-artery",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Where does the main artery of the highlighted organ arise?",
+    "markedIds": [
+      "testis"
+    ],
+    "targetIds": [
+      "testis"
+    ],
+    "choices": [
+      {
+        "id": "aorta-l2",
+        "label": "Abdominal aorta at about L2",
+        "correct": true
+      },
+      {
+        "id": "external-iliac",
+        "label": "External iliac artery",
+        "correct": false
+      },
+      {
+        "id": "inferior-epigastric",
+        "label": "Inferior epigastric artery",
+        "correct": false
+      },
+      {
+        "id": "internal-iliac",
+        "label": "Internal iliac artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "testis",
+      "external-iliac-artery"
+    ],
+    "explanation": "The testis develops on the posterior abdominal wall, so the testicular artery arises from the aorta near the renal arteries. The artery to the vas comes from the internal iliac and the cremasteric artery from the inferior epigastric.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-l-tendinous-arch",
+    "region": "pelvis-perineum",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which part of levator ani arises mainly from the posterior part of the highlighted fascial thickening and the ischial spine?",
+    "markedIds": [
+      "levator-ani-arch"
+    ],
+    "targetIds": [
+      "levator-ani-arch"
+    ],
+    "choices": [
+      {
+        "id": "coccygeus",
+        "label": "Coccygeus",
+        "correct": false
+      },
+      {
+        "id": "iliococcygeus",
+        "label": "Iliococcygeus",
+        "correct": true
+      },
+      {
+        "id": "pubococcygeus",
+        "label": "Pubococcygeus",
+        "correct": false
+      },
+      {
+        "id": "puborectalis-opt",
+        "label": "Puborectalis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "levator-ani-arch",
+      "levator-ani"
+    ],
+    "explanation": "The tendinous arch is a thickening of obturator internus fascia from the pubis to the ischial spine. Iliococcygeus arises from its posterior part and the ischial spine. Pubococcygeus arises from the back of the pubis and the anterior part of the arch; puborectalis from the pubis. Coccygeus lies behind levator ani, on the sacrospinous ligament.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-ureter-sigmoid",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Where is the left ureter most at risk during mobilisation of the sigmoid colon?",
+    "clinicalContext": "A surgeon is mobilising the sigmoid colon for a left-sided cancer and is about to divide the vessels in the sigmoid mesocolon.",
+    "markedIds": [
+      "ureter"
+    ],
+    "targetIds": [
+      "ureter"
+    ],
+    "choices": [
+      {
+        "id": "renal-hilum",
+        "label": "At the renal hilum",
+        "correct": false
+      },
+      {
+        "id": "vuj",
+        "label": "Inside the bladder wall",
+        "correct": false
+      },
+      {
+        "id": "brim",
+        "label": "Where it crosses the common iliac bifurcation at the pelvic brim",
+        "correct": true
+      },
+      {
+        "id": "inguinal",
+        "label": "Where it passes deep to the inguinal ligament",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ureter",
+      "common-iliac-artery",
+      "internal-iliac-artery",
+      "external-iliac-artery"
+    ],
+    "explanation": "The left ureter lies under the root of the sigmoid mesocolon as it crosses the common iliac bifurcation. It must be identified there before vessels are divided. The ureter never passes under the inguinal ligament.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-prostate-zone",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which zone of the prostate, where most carcinomas arise, is felt through the anterior rectal wall?",
+    "clinicalContext": "A 68-year-old man has a raised PSA. On digital rectal examination there is a hard, irregular nodule.",
+    "markedIds": [
+      "prostate",
+      "rectum"
+    ],
+    "targetIds": [
+      "prostate"
+    ],
+    "choices": [
+      {
+        "id": "fibromuscular",
+        "label": "Anterior fibromuscular stroma",
+        "correct": false
+      },
+      {
+        "id": "central",
+        "label": "Central zone",
+        "correct": false
+      },
+      {
+        "id": "peripheral",
+        "label": "Peripheral zone",
+        "correct": true
+      },
+      {
+        "id": "transition",
+        "label": "Transition zone",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "prostate",
+      "rectum"
+    ],
+    "explanation": "Most carcinomas arise in the peripheral zone, at the back of the gland next to the rectum. Benign hyperplasia arises in the transition zone around the urethra, so it causes outflow symptoms early.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-haemorrhoids",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Why is this bleeding painless?",
+    "clinicalContext": "A 45-year-old has bright red blood on the toilet paper with no pain. Proctoscopy shows internal haemorrhoids.",
+    "markedIds": [
+      "anal-canal"
+    ],
+    "targetIds": [
+      "anal-canal"
+    ],
+    "choices": [
+      {
+        "id": "sphincter",
+        "label": "The external anal sphincter is relaxed by the bleeding",
+        "correct": false
+      },
+      {
+        "id": "ilioinguinal",
+        "label": "The ilioinguinal nerve is compressed by the swelling",
+        "correct": false
+      },
+      {
+        "id": "above-autonomic",
+        "label": "The lesions are above the pectinate line, which has visceral (autonomic) sensory supply",
+        "correct": true
+      },
+      {
+        "id": "below-pudendal",
+        "label": "The lesions are below the pectinate line, supplied by the inferior rectal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "anal-canal",
+      "rectum",
+      "pudendal-nerve"
+    ],
+    "explanation": "Internal haemorrhoids arise above the pectinate line, where mucosa senses only stretch. Below the line the inferior rectal branch of the pudendal nerve gives sharp pain, as in fissures and thrombosed external piles.",
+    "source": "Last's Anatomy, 12th ed. (Perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-fistula-puborectalis",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Dividing which muscle carries the greatest risk of faecal incontinence?",
+    "clinicalContext": "A 40-year-old has a recurrent perianal discharge. Examination under anaesthesia shows a high fistula-in-ano whose track passes above the anorectal ring.",
+    "markedIds": [
+      "levator-ani",
+      "anal-canal"
+    ],
+    "targetIds": [
+      "levator-ani"
+    ],
+    "choices": [
+      {
+        "id": "iliococcygeus",
+        "label": "Iliococcygeus",
+        "correct": false
+      },
+      {
+        "id": "lower-ias",
+        "label": "Lower part of the internal anal sphincter",
+        "correct": false
+      },
+      {
+        "id": "puborectalis-ring",
+        "label": "Puborectalis",
+        "correct": true
+      },
+      {
+        "id": "subcut-eas",
+        "label": "Subcutaneous part of the external anal sphincter",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "levator-ani",
+      "anal-canal"
+    ],
+    "explanation": "Puborectalis forms the anorectal ring with the deep external and upper internal sphincters. A fistula above this ring cannot be laid open safely. The lower sphincter fibres can usually be divided with little loss of control. Puborectalis is part of levator ani, shown here with the external anal sphincter.",
+    "source": "Last's Anatomy, 12th ed. (Perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-pelvic-fracture-urethra",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which part of the urethra is most likely torn?",
+    "clinicalContext": "After a crush injury with a pelvic fracture, a man has blood at the urethral meatus and cannot pass urine. Digital rectal examination finds a high-riding prostate.",
+    "markedIds": [
+      "prostate",
+      "pubic-symphysis"
+    ],
+    "targetIds": [
+      "prostate"
+    ],
+    "choices": [
+      {
+        "id": "bulbar",
+        "label": "Bulbar (anterior) urethra, as in a straddle injury",
+        "correct": false
+      },
+      {
+        "id": "penile",
+        "label": "Penile urethra",
+        "correct": false
+      },
+      {
+        "id": "membranous",
+        "label": "Posterior (membranous) urethra",
+        "correct": true
+      },
+      {
+        "id": "prostatic",
+        "label": "Prostatic urethra at the bladder neck",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "prostate",
+      "pubic-symphysis",
+      "urinary-bladder"
+    ],
+    "explanation": "With pelvic ring disruption, the prostate and membranous urethra are pulled upwards with the bladder, so the prostate rides high. The urethra usually tears at the bulbomembranous junction. Isolated bulbar injuries follow straddle falls.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-bladder-rupture",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which part of the bladder has most likely ruptured?",
+    "clinicalContext": "After a night out, a man with a full bladder is punched in the lower abdomen. He develops peritonism, and a cystogram shows contrast outlining bowel loops.",
+    "markedIds": [
+      "urinary-bladder"
+    ],
+    "targetIds": [
+      "urinary-bladder"
+    ],
+    "choices": [
+      {
+        "id": "anterior",
+        "label": "Anterior surface below the peritoneal reflection",
+        "correct": false
+      },
+      {
+        "id": "neck",
+        "label": "Bladder neck",
+        "correct": false
+      },
+      {
+        "id": "dome",
+        "label": "Dome (superior surface)",
+        "correct": true
+      },
+      {
+        "id": "trigone",
+        "label": "Trigone",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "urinary-bladder",
+      "pubic-symphysis"
+    ],
+    "explanation": "The dome is covered by peritoneum and is the weakest part of a distended bladder. A blow to the full bladder bursts it into the peritoneal cavity. Pelvic fractures more often cause extraperitoneal rupture near the neck and anterior wall.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-varicocele",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Into which vein does the affected testicular vein drain?",
+    "clinicalContext": "A 19-year-old has a dragging ache in the left scrotum. On standing there is a 'bag of worms' above the testis that empties when he lies down.",
+    "markedIds": [
+      "testis"
+    ],
+    "targetIds": [
+      "testis"
+    ],
+    "choices": [
+      {
+        "id": "ivc",
+        "label": "Inferior vena cava",
+        "correct": false
+      },
+      {
+        "id": "left-common-iliac",
+        "label": "Left common iliac vein",
+        "correct": false
+      },
+      {
+        "id": "left-internal-iliac",
+        "label": "Left internal iliac vein",
+        "correct": false
+      },
+      {
+        "id": "left-renal",
+        "label": "Left renal vein",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "testis"
+    ],
+    "explanation": "The left testicular vein joins the left renal vein at a right angle, so it has a long column of blood and is prone to varicocele. The right vein drains obliquely into the inferior vena cava. A new left varicocele in an older man should prompt a check for renal tumour.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-may-thurner",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "What anatomical arrangement explains this?",
+    "clinicalContext": "A 30-year-old woman has a third left iliofemoral deep vein thrombosis. Venography shows a narrowing of the left common iliac vein.",
+    "markedIds": [
+      "common-iliac-artery"
+    ],
+    "targetIds": [
+      "common-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "inguinal-eiv",
+        "label": "External iliac vein compressed by the inguinal ligament",
+        "correct": false
+      },
+      {
+        "id": "rcia-lciv",
+        "label": "Left common iliac vein compressed between the right common iliac artery and L5",
+        "correct": true
+      },
+      {
+        "id": "sma-lrv",
+        "label": "Left renal vein compressed between the superior mesenteric artery and aorta",
+        "correct": false
+      },
+      {
+        "id": "lcia-rciv",
+        "label": "Right common iliac vein compressed by the left common iliac artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "common-iliac-artery",
+      "external-iliac-vein"
+    ],
+    "explanation": "The right common iliac artery crosses in front of the left common iliac vein and can press it against the fifth lumbar vertebra (May-Thurner). Left renal vein compression by the superior mesenteric artery is the nutcracker syndrome.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-pudendal-neuralgia",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Where is the nerve classically trapped?",
+    "clinicalContext": "A keen cyclist has burning perineal pain that is worse sitting, eased by standing, and absent when sitting on a toilet seat.",
+    "markedIds": [
+      "pudendal-nerve"
+    ],
+    "targetIds": [
+      "pudendal-nerve"
+    ],
+    "choices": [
+      {
+        "id": "inguinal",
+        "label": "Beneath the inguinal ligament",
+        "correct": false
+      },
+      {
+        "id": "interligamentous",
+        "label": "Between the sacrospinous and sacrotuberous ligaments",
+        "correct": true
+      },
+      {
+        "id": "femoral-triangle",
+        "label": "In the femoral triangle",
+        "correct": false
+      },
+      {
+        "id": "obturator-canal",
+        "label": "In the obturator canal",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "pudendal-nerve",
+      "sacrospinous-ligament",
+      "sacrotuberous-ligament"
+    ],
+    "explanation": "The pudendal nerve is classically compressed where it runs between the sacrospinous and sacrotuberous ligaments near the ischial spine, or further on in the pudendal canal. Sitting presses on these sites; standing relieves it.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-obturator-hernia",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Through which opening has the bowel herniated?",
+    "clinicalContext": "A thin 82-year-old woman has small bowel obstruction with no visible groin lump. She has pain down the inner thigh to the knee, worse when the hip is extended and medially rotated.",
+    "markedIds": [
+      "hip-bone-pelvis"
+    ],
+    "targetIds": [
+      "obturator-membrane"
+    ],
+    "choices": [
+      {
+        "id": "deep-ring",
+        "label": "Deep inguinal ring",
+        "correct": false
+      },
+      {
+        "id": "femoral-canal",
+        "label": "Femoral canal",
+        "correct": false
+      },
+      {
+        "id": "greater-sciatic",
+        "label": "Greater sciatic foramen",
+        "correct": false
+      },
+      {
+        "id": "obturator-canal",
+        "label": "Obturator canal",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "obturator-membrane",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "An obturator hernia passes through the obturator canal at the upper edge of the obturator membrane. It presses on the obturator nerve, giving pain down the medial thigh (Howship-Romberg sign).",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-prostatectomy-ed",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Damage to which nerves most likely explains this?",
+    "clinicalContext": "Six months after a radical prostatectomy, a man has erectile dysfunction although penile skin sensation is normal.",
+    "markedIds": [
+      "prostate"
+    ],
+    "targetIds": [
+      "prostate"
+    ],
+    "choices": [
+      {
+        "id": "cavernous",
+        "label": "Cavernous nerves running posterolateral to the prostate",
+        "correct": true
+      },
+      {
+        "id": "genitofemoral",
+        "label": "Genitofemoral nerve",
+        "correct": false
+      },
+      {
+        "id": "obturator",
+        "label": "Obturator nerve",
+        "correct": false
+      },
+      {
+        "id": "pudendal",
+        "label": "Pudendal nerve in the pudendal canal",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "prostate",
+      "urinary-bladder",
+      "rectum"
+    ],
+    "explanation": "The cavernous nerves carry parasympathetic fibres (from S2 to S4 via the pelvic plexus) for erection. They run in the neurovascular bundles at the back and sides of the prostate, which nerve-sparing surgery tries to keep.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Pelvis and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-pelvic-fracture-bleed",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "If arterial embolisation is needed, the bleeding vessel is most likely a branch of which artery?",
+    "clinicalContext": "A motorcyclist has an open-book pelvic fracture with sacroiliac disruption and stays hypotensive after a pelvic binder and blood transfusion.",
+    "markedIds": [
+      "internal-iliac-artery",
+      "hip-bone-pelvis"
+    ],
+    "targetIds": [
+      "internal-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "external-iliac",
+        "label": "External iliac artery",
+        "correct": false
+      },
+      {
+        "id": "inferior-epigastric",
+        "label": "Inferior epigastric artery",
+        "correct": false
+      },
+      {
+        "id": "internal-iliac",
+        "label": "Internal iliac artery",
+        "correct": true
+      },
+      {
+        "id": "median-sacral",
+        "label": "Median sacral artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "internal-iliac-artery",
+      "hip-bone-pelvis",
+      "sacroiliac-ligaments"
+    ],
+    "explanation": "Most pelvic fracture bleeding is venous, but arterial bleeds usually come from internal iliac branches such as the superior gluteal and internal pudendal arteries, which lie close to the sacroiliac joint and sciatic notch.",
+    "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-renal-transplant",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "The donor renal artery is usually joined to which recipient artery?",
+    "clinicalContext": "A man with end-stage renal failure receives a deceased-donor kidney, placed in the right iliac fossa.",
+    "markedIds": [
+      "external-iliac-artery",
+      "external-iliac-vein"
+    ],
+    "targetIds": [
+      "external-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "aorta",
+        "label": "Abdominal aorta",
+        "correct": false
+      },
+      {
+        "id": "external-iliac",
+        "label": "External iliac artery",
+        "correct": true
+      },
+      {
+        "id": "inferior-epigastric",
+        "label": "Inferior epigastric artery",
+        "correct": false
+      },
+      {
+        "id": "internal-pudendal",
+        "label": "Internal pudendal artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "external-iliac-artery",
+      "external-iliac-vein",
+      "urinary-bladder",
+      "ureter"
+    ],
+    "explanation": "The graft is placed extraperitoneally in the iliac fossa. Its artery and vein are usually joined end-to-side to the external iliac vessels, and its ureter is implanted into the bladder.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-meralgia",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely compressed?",
+    "clinicalContext": "A builder who wears a heavy tool belt has burning and numbness over the anterolateral thigh. Power and reflexes are normal.",
+    "markedIds": [
+      "inguinal-ligament"
+    ],
+    "targetIds": [
+      "inguinal-ligament"
+    ],
+    "choices": [
+      {
+        "id": "genitofemoral",
+        "label": "Femoral branch of the genitofemoral nerve",
+        "correct": false
+      },
+      {
+        "id": "femoral",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "ilioinguinal",
+        "label": "Ilioinguinal nerve",
+        "correct": false
+      },
+      {
+        "id": "lfcn",
+        "label": "Lateral femoral cutaneous nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "inguinal-ligament",
+      "hip-bone-pelvis"
+    ],
+    "explanation": "The lateral femoral cutaneous nerve (L2, L3) passes under or through the inguinal ligament just medial to the anterior superior iliac spine. Tight belts and weight gain can trap it. It is purely sensory, so there is no weakness.",
+    "source": "Gray's Anatomy, 42nd ed. (Pelvic girdle, gluteal region and thigh)",
+    "status": "draft"
+  },
+  {
+    "id": "pp-c-cremasteric",
+    "region": "pelvis-perineum",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve carries the motor (efferent) limb of the missing reflex?",
+    "clinicalContext": "A 14-year-old has sudden severe left testicular pain. The testis lies high and horizontal, and stroking the inner thigh does not raise it.",
+    "markedIds": [
+      "testis"
+    ],
+    "targetIds": [
+      "testis"
+    ],
+    "choices": [
+      {
+        "id": "genital-gfn",
+        "label": "Genital branch of the genitofemoral nerve",
+        "correct": true
+      },
+      {
+        "id": "iliohypogastric",
+        "label": "Iliohypogastric nerve",
+        "correct": false
+      },
+      {
+        "id": "ilioinguinal",
+        "label": "Ilioinguinal nerve",
+        "correct": false
+      },
+      {
+        "id": "pudendal",
+        "label": "Pudendal nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "testis",
+      "inguinal-ligament"
+    ],
+    "explanation": "Stroking the upper medial thigh normally raises the testis. The afferent limb is the femoral branch of the genitofemoral and the ilioinguinal nerve; the efferent limb is the genital branch of the genitofemoral (L1, L2) to cremaster. The reflex is usually absent in torsion.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  }
+]
