@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Free, open-source 3D surgical anatomy atlas built with Z-Anatomy",
-  "license": "GPL-3.0-or-later",
+  "license": "(GPL-3.0-or-later OR CC-BY-SA-4.0)",
   "scripts": {
     "dev": "node scripts/validate_data.mjs && vite",
     "build": "node scripts/validate_data.mjs && tsc -b && vite build",

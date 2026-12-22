@@ -2,7 +2,7 @@
 
 This application is for education and is **not** intended for clinical decision-making.
 
-The code and the 3D models have separate licences. The code may be used commercially under the GPL, and the models under their CC BY-SA 4.0 and CC BY 4.0 licences, with the credits below.
+The code and the 3D models have separate licences. The code may be used commercially under the GPL or CC BY-SA 4.0, and the models under their CC BY-SA 4.0 and CC BY 4.0 licences, with the credits below.
 
 ## 3D Anatomical Model
 - **Z-Anatomy** (https://github.com/Z-Anatomy/Models-of-human-anatomy)
@@ -36,4 +36,5 @@ The code and the 3D models have separate licences. The code may be used commerci
   - Adapted for this atlas: two reconstructions joined at 1.5 mm, the table removed, the inside of the skull smoothed, compressed to 8-bit images. The dataset's TotalSegmentator outlines were cleaned of stray specks, renamed and linked to atlas parts.
 
 ## Application Source Code
-- Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later**: version 3 of the GNU General Public License (full text in `LICENSE`) or, at your option, any later version.
+- Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.
+- The CC BY-SA 4.0 option is offered so that the code meets Z-Anatomy's request that apps using its models share their code under CC BY-SA.
