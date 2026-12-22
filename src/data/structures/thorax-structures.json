@@ -133,7 +133,7 @@
     "type": "artery",
     "name": "Aortic arch & thoracic aorta",
     "latinName": "Arcus aortae et aorta thoracica",
-    "synonyms": ["ascending aorta", "descending thoracic aorta"],
+    "synonyms": ["ascending aorta", "descending thoracic aorta", "aortic arch", "arch of aorta", "thoracic aorta"],
     "region": "thorax",
     "meshes": ["Ascending aorta", "Aortic arch", "Thoracic aorta", "Brachiocephalic trunk"],
     "facts": [],

@@ -516,7 +516,7 @@
     "type": "nerve",
     "name": "Olfactory nerve (CN I)",
     "latinName": "Nervus olfactorius (I)",
-    "synonyms": ["CN I", "CN 1"],
+    "synonyms": ["CN I", "CN 1", "olfactory bulb", "olfactory tract"],
     "region": "head-neck",
     "meshes": ["Olfactory nerve (I)"],
     "facts": [],
@@ -3674,7 +3674,8 @@
       "true vocal cords",
       "vocal folds",
       "vocal ligament",
-      "glottis"
+      "glottis",
+      "true vocal folds"
     ],
     "region": "head-neck",
     "meshes": [

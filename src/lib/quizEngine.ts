@@ -138,7 +138,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'upper-limb',
     'suprascapular-nerve',
     'Click a rotator cuff muscle supplied by the suprascapular nerve (C5, C6).',
-    'A paralabral cyst at the spinoglenoid notch or entrapment at the suprascapular notch weakens these posterior cuff muscles.',
+    'Entrapment at the suprascapular notch weakens both supraspinatus and infraspinatus. A paralabral cyst at the spinoglenoid notch affects infraspinatus alone.',
     'The suprascapular nerve passes beneath the superior transverse scapular ligament to supply supraspinatus and then winds around the spinoglenoid notch to supply infraspinatus.'
   );
 
@@ -148,7 +148,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'posterior-interosseous-nerve',
     'Click a posterior forearm muscle supplied by the posterior interosseous nerve (PIN).',
     'Monteggia fracture-dislocation or arcade of Frohse entrapment causes finger drop without true wrist drop (ECRL spared).',
-    'The posterior interosseous nerve supplies supinator, ECRB, EDC, EDM, ECU, APL, EPB, EPL, and extensor indicis with no cutaneous sensory loss.'
+    'The posterior interosseous nerve supplies supinator, ECRB, EDC, EDM, ECU, APL, EPB, EPL, and extensor indicis with no cutaneous sensory loss. ECRB and supinator are usually supplied by the deep branch at or before supinator, so they may be spared in arcade of Frohse compression.'
   );
 
   // Lower limb Find It
@@ -156,9 +156,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-femoral-muscle',
     'lower-limbs',
     'femoral-nerve',
-    'Click a thigh muscle supplied by the femoral nerve (L2–L4) on the 3D lower limb.',
+    'Click a muscle supplied by the femoral nerve (L2–L4) on the 3D lower limb.',
     'A retroperitoneal haematoma compressing the femoral nerve abolishes knee extension and the patellar reflex.',
-    'The femoral nerve supplies the anterior thigh compartment (quadriceps femoris, sartorius, iliacus, and pectineus).'
+    'The femoral nerve supplies the anterior thigh compartment (quadriceps femoris and sartorius), iliacus and pectineus. Iliacus gets the femoral nerve, but psoas major, shown with it as iliopsoas, is supplied directly by the anterior rami of L1 to L3.'
   );
 
   addFindItTarget(
@@ -185,7 +185,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-deep-fibular-muscle',
     'lower-limbs',
     'deep-fibular-nerve',
-    'Click a muscle supplied by the deep fibular nerve (L4–L5).',
+    'Click a muscle supplied by the deep fibular nerve.',
     'Acute anterior leg compartment syndrome after tibial shaft fracture paralyses ankle dorsiflexion and causes 1st web-space numbness.',
     'The deep fibular nerve supplies tibialis anterior, extensor hallucis longus, extensor digitorum longus, and fibularis tertius in the leg, and extensor digitorum brevis and extensor hallucis brevis on the foot.'
   );
@@ -204,8 +204,8 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-cn11-scm',
     'head-neck',
     'accessory-nerve',
-    'Click the neck muscle supplied by the spinal accessory nerve (CN XI).',
-    'CN XI pierces this muscle before crossing the posterior triangle superficially on levator scapulae.',
+    'Click the neck muscle that the spinal accessory nerve (CN XI) pierces before it crosses the posterior triangle.',
+    'After leaving this muscle, CN XI crosses the posterior triangle superficially on levator scapulae.',
     'The spinal accessory nerve (CN XI) supplies sternocleidomastoid and trapezius.'
   );
 
@@ -213,7 +213,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-thyroid-gland',
     'head-neck',
     'thyroid-gland',
-    'Click the endocrine gland overlying tracheal rings 2–4 whose excision risks the recurrent laryngeal nerve.',
+    'Click the endocrine gland whose isthmus overlies tracheal rings 2–4 and whose excision risks the recurrent laryngeal nerve.',
     'Invested in pretracheal fascia so it rises on swallowing.',
     ['thyroid-gland', 'recurrent-laryngeal-nerve', 'parathyroid-glands'],
     'The thyroid gland sits directly anterior to the trachea with the recurrent laryngeal nerve ascending in the tracheo-oesophageal groove behind it.'
@@ -255,18 +255,18 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'find-spleen',
     'abdomen-pelvis',
     'spleen',
-    'Click the solid organ deep to left ribs 9–11 most commonly injured in blunt abdominal trauma.',
+    'Click the solid organ deep to left ribs 9–11 that is one of the organs most often injured in blunt abdominal trauma.',
     'Its hilum abuts the tail of the pancreas inside the splenorenal ligament.',
     ['spleen', 'pancreas', 'coeliac-trunk'],
     'The spleen lies in the left hypochondrium deep to ribs 9–11 and is supplied by the tortuous splenic artery from the coeliac trunk.'
   );
 
-  // --- 2. NAME IT (anatomy lab spot test — structure marked on ghosted 3D model) ---
+  // --- 2. NAME IT (anatomy lab spot test: structure marked on ghosted 3D model) ---
   const spotTargets: Array<{ id: string; extraHint?: string; explain: string }> = [
     // Upper limb
     {
       id: 'biceps-brachii',
-      extraHint: 'Anterior arm — note the two proximal heads.',
+      extraHint: 'Anterior arm. Note the two proximal heads.',
       explain: 'Biceps brachii (long and short heads), supplied by the musculocutaneous nerve (C5, C6).',
     },
     {
@@ -292,115 +292,115 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'scaphoid',
       extraHint: 'Proximal row carpal bone forming the floor of the anatomical snuffbox.',
-      explain: 'Scaphoid — most commonly fractured carpal bone; retrograde blood supply puts waist and proximal pole fractures at high risk of AVN.',
+      explain: 'The scaphoid is the most commonly fractured carpal bone. Its retrograde blood supply puts waist and proximal pole fractures at high risk of AVN.',
     },
     {
       id: 'axillary-nodes-level-1',
       extraHint: 'Primary sentinel lymph node basin lateral to pectoralis minor.',
-      explain: 'Axillary lymph nodes — Level I (lateral, anterior/pectoral, and posterior/subscapular groups), draining into Level II central nodes.',
+      explain: 'Level I axillary lymph nodes (lateral, anterior or pectoral, and posterior or subscapular groups) lie lateral to pectoralis minor and drain into the level II central nodes.',
     },
     // Lower limb
     {
       id: 'great-saphenous-vein',
-      extraHint: 'Ascends 2 cm anterior to the medial malleolus beside the saphenous nerve.',
-      explain: 'Great saphenous vein — drains into the femoral vein at the saphenofemoral junction; standard conduit for bypass grafting.',
+      extraHint: 'Ascends just anterior to the medial malleolus beside the saphenous nerve.',
+      explain: 'Great saphenous vein: drains into the femoral vein at the saphenofemoral junction. It is the standard conduit for bypass grafting.',
     },
     {
       id: 'sciatic-nerve',
-      extraHint: 'Largest nerve in the body, emerging inferior to piriformis.',
-      explain: 'Sciatic nerve (L4–S3) — divides at the apex of the popliteal fossa into tibial and common fibular nerves.',
+      extraHint: 'Largest nerve in the body, usually emerging inferior to piriformis.',
+      explain: 'Sciatic nerve (L4–S3). It usually divides at the apex of the popliteal fossa into the tibial and common fibular nerves, but can divide anywhere from the pelvis down.',
     },
     {
       id: 'popliteal-artery',
       extraHint: 'Deepest neurovascular structure behind the knee joint; most common site of peripheral aneurysm.',
-      explain: 'Popliteal artery — continuation of the femoral artery distal to the adductor hiatus.',
+      explain: 'Popliteal artery: continuation of the femoral artery distal to the adductor hiatus.',
     },
     // Head & neck
     {
       id: 'internal-jugular-vein',
       extraHint: 'Descends inside the carotid sheath lateral to the common carotid artery.',
-      explain: 'Internal jugular vein — continuation of the sigmoid sinus; primary target for ultrasound-guided central venous cannulation.',
+      explain: 'Internal jugular vein: continuation of the sigmoid sinus. It is the main target for ultrasound-guided central venous cannulation.',
     },
     {
       id: 'parotid-gland',
       extraHint: 'Largest salivary gland, traversed superficially by the facial nerve (CN VII).',
-      explain: 'Parotid gland — pierced by CN VII, retromandibular vein, and external carotid artery (superficial to deep); secretomotor via CN IX.',
+      explain: 'Parotid gland: pierced by CN VII, the retromandibular vein and the external carotid artery (superficial to deep). Its secretomotor supply comes from CN IX.',
     },
     // Thorax
     {
       id: 'aortic-arch',
-      extraHint: 'Begins and ends at the T4/T5 sternal angle; left recurrent laryngeal nerve hooks underneath it.',
-      explain: 'Aortic arch — gives off brachiocephalic trunk, left common carotid artery, and left subclavian artery.',
+      extraHint: 'The arch begins and ends at the level of the sternal angle (T4/T5) and continues as the descending thoracic aorta. The left recurrent laryngeal nerve hooks under the arch.',
+      explain: 'Aortic arch and descending thoracic aorta. The aortic arch gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.',
     },
     {
       id: 'superior-vena-cava',
       extraHint: 'Receives the azygos vein posteriorly at T4 before entering the right atrium.',
-      explain: 'Superior vena cava (SVC) — formed by union of the right and left brachiocephalic veins.',
+      explain: 'The superior vena cava (SVC) is formed by the union of the right and left brachiocephalic veins.',
     },
     // Abdomen & pelvis
     {
       id: 'abdominal-aorta',
       extraHint: 'Gives coeliac (T12), SMA (L1), renal (L1/L2), and IMA (L3) branches before bifurcating at L4.',
-      explain: 'Abdominal aorta — >90% of abdominal aortic aneurysms are infrarenal.',
+      explain: 'Abdominal aorta: more than 90% of abdominal aortic aneurysms are infrarenal.',
     },
     {
       id: 'pancreas',
       extraHint: 'Retroperitoneal organ across L1/L2; portal vein forms directly behind its neck.',
-      explain: 'Pancreas — pancreatic head tumours compress the intrapancreatic common bile duct causing painless obstructive jaundice (Courvoisier law).',
+      explain: "Pancreas: a head tumour compresses the intrapancreatic bile duct, giving painless obstructive jaundice. A palpable gallbladder in a jaundiced patient is unlikely to be due to stones (Courvoisier's law).",
     },
     // Brain & cranial cavity
     {
       id: 'pituitary-gland',
-      extraHint: 'Sits inside the sella turcica immediately beneath the optic chiasm.',
-      explain: 'Pituitary gland — macroadenomas compress the optic chiasm causing bitemporal hemianopia; resected transsphenoidally.',
+      extraHint: 'Sits in the sella turcica, below the diaphragma sellae and the optic chiasm.',
+      explain: 'Pituitary gland: a macroadenoma with suprasellar extension compresses the optic chiasm, causing bitemporal hemianopia. These tumours are usually resected transsphenoidally.',
     },
     {
       id: 'circle-of-willis',
       extraHint: 'Arterial anastomosis around the interpeduncular cistern connecting ICA and vertebrobasilar systems.',
-      explain: 'Circle of Willis (ACA, PCA, anterior & posterior communicating arteries) — classic site of saccular berry aneurysms.',
+      explain: 'Circle of Willis (ACA, PCA, anterior and posterior communicating arteries). It is the classic site of saccular berry aneurysms.',
     },
     {
       id: 'brainstem',
-      extraHint: 'Midbrain, pons, and medulla — origin of cranial nerves III–XII.',
-      explain: 'Brainstem — Rule of 4s: CN III–IV midbrain, CN V–VIII pons, CN IX–XII medulla.',
+      extraHint: 'Midbrain, pons and medulla: attachment of cranial nerves III–XII (the spinal root of XI arises from the upper cervical cord).',
+      explain: 'Brainstem. Rule of 4s: CN I–IV above the pons (III–IV from the midbrain), CN V–VIII pons, CN IX–XII medulla.',
     },
     // Back & spine
     {
       id: 'spinal-cord-tracts',
-      extraHint: 'Ascending dorsal columns/spinothalamic and descending lateral corticospinal tracts.',
-      explain: 'Spinal cord white-matter tracts — hemisection causes Brown–Séquard syndrome; anterior spinal artery occlusion spares dorsal columns.',
+      extraHint: 'Peripheral region of the cord surrounding the grey matter.',
+      explain: 'Spinal cord white-matter tracts. Hemisection causes Brown–Séquard syndrome. Anterior spinal artery occlusion spares the dorsal columns.',
     },
     {
       id: 'erector-spinae',
-      extraHint: 'Deep paravertebral extensor column (iliocostalis, longissimus, spinalis) innervated by posterior rami.',
-      explain: 'Erector spinae — primary extensor of the vertebral column.',
+      extraHint: 'Deep paravertebral extensor column lying in the groove beside the spinous processes, supplied by posterior rami.',
+      explain: 'Erector spinae is the primary extensor of the vertebral column.',
     },
     // Left foot
     {
       id: 'talus',
       extraHint: 'No muscles attach to it; retrograde blood supply puts neck fractures at high risk of AVN.',
-      explain: 'Talus — articulates with tibia/fibula at the ankle mortise and calcaneus/navicular below.',
+      explain: 'Talus: articulates with the tibia and fibula at the ankle mortise, the calcaneus below and the navicular in front.',
     },
     {
       id: 'calcaneus',
       extraHint: 'Largest tarsal bone; bears the sustentaculum tali medially and receives the Achilles tendon.',
-      explain: 'Calcaneus — axial falls flatten Bohler angle and associate with lumbar burst fractures.',
+      explain: "Calcaneus: a fall from height onto the heel flattens Böhler's angle. These fractures are associated with thoracolumbar burst fractures.",
     },
-    // Pelvis & perineum
+    // Knee
     {
       id: 'patellar-ligament',
       extraHint: 'Its central third, with a bone block at each end, can be used as a graft for anterior cruciate ligament reconstruction.',
-      explain: 'Patellar ligament (patellar tendon) — runs from the apex of the patella to the tibial tuberosity.',
+      explain: 'Patellar ligament (patellar tendon): runs from the apex of the patella to the tibial tuberosity.',
     },
     {
       id: 'urinary-bladder',
-      extraHint: 'Full extraperitoneal dome rises above the pubic symphysis for safe suprapubic catheterisation.',
-      explain: 'Urinary bladder — detrusor contraction is parasympathetic via S2–S4 pelvic splanchnic nerves.',
+      extraHint: 'When full, its extraperitoneal anterior wall rises above the pubic symphysis, peeling peritoneum off the abdominal wall, which allows safe suprapubic catheterisation.',
+      explain: 'Urinary bladder: detrusor contraction is parasympathetic, via the S2–S4 pelvic splanchnic nerves.',
     },
     {
       id: 'kidney',
       extraHint: 'Retroperitoneal T12–L3 organ with VAP hilum relations (Vein, Artery, Pelvis anterior to posterior).',
-      explain: 'Kidney & renal pelvis — supplied by segmental end-arteries with an avascular lateral plane (Brodel line).',
+      explain: "Kidney: supplied by segmental end-arteries, with a relatively avascular plane (Brödel's line) just posterior to the lateral border.",
     },
   ];
 
@@ -486,7 +486,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'abductor-pollicis-brevis',
     'median-nerve',
     ['deep-ulnar-nerve', 'posterior-interosseous-nerve', 'anterior-interosseous-nerve'],
-    'Abductor pollicis brevis is supplied by the recurrent motor branch of the median nerve (thenar LOAF group) — tested by thumb palmar abduction.'
+    'Abductor pollicis brevis is supplied by the recurrent motor branch of the median nerve, which supplies the thenar muscles. It is tested by palmar abduction of the thumb.'
   );
 
   // Lower limb Link It
@@ -494,7 +494,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'quadriceps-femoris',
     'femoral-nerve',
     ['obturator-nerve', 'sciatic-nerve', 'superior-gluteal-nerve'],
-    'Quadriceps femoris is supplied by the femoral nerve (L2–L4) and is the sole extensor of the knee joint.'
+    'Quadriceps femoris is supplied by the femoral nerve (L2–L4) and is the principal extensor of the knee joint.'
   );
   addMuscleNerveLink(
     'fibularis-longus',
@@ -508,7 +508,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'lateral-rectus',
     'abducens-nerve',
     ['oculomotor-nerve', 'trochlear-nerve', 'facial-nerve'],
-    'Lateral rectus is supplied by the abducens nerve (CN VI — "LR6") which traverses the cavernous sinus beside the internal carotid artery.'
+    'Lateral rectus is supplied by the abducens nerve (CN VI, "LR6") which traverses the cavernous sinus beside the internal carotid artery.'
   );
   addMuscleNerveLink(
     'genioglossus',
@@ -592,16 +592,16 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       id: 'link-axillary-lymph',
       region: 'upper-limb',
       category: 'lymph',
-      prompt: 'Efferents from Axillary lymph nodes — Level I drain next into which nodal group?',
+      prompt: 'Efferents from the highlighted level I axillary nodes drain next into which nodal group?',
       markedIds: ['axillary-nodes-level-1'],
       targetIds: ['axillary-nodes-level-2'],
       choices: [
-        { id: 'axillary-nodes-level-2', label: 'Axillary lymph nodes — Level II (central)', correct: true },
+        { id: 'axillary-nodes-level-2', label: 'Level II (central) axillary nodes', correct: true },
         { id: 'cubital-supratrochlear-nodes', label: 'Cubital & supratrochlear nodes', correct: false },
         { id: 'axillary-nodes-level-3', label: 'Cervical deep nodes directly', correct: false },
         { id: 'subclavian-vein', label: 'Thoracic duct directly', correct: false },
       ],
-      highlightIds: ['axillary-nodes-level-1', 'axillary-nodes-level-2', 'pectoralis-minor'],
+      highlightIds: ['axillary-nodes-level-1', 'axillary-nodes-level-2'],
       explanation:
         'Level I axillary nodes (lateral to pectoralis minor) drain into Level II central nodes deep to pectoralis minor, then into Level III apical nodes.',
       source: "Last's Anatomy, 12th ed. (Upper limb: axilla)",
@@ -633,49 +633,49 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       targetIds: ['left-coronary-artery'],
       choices: [
         { id: 'left-coronary-artery', label: 'Anterior interventricular (LAD) branch of LCA', correct: true },
+        { id: 'circumflex', label: 'Circumflex branch of LCA', correct: false },
         { id: 'right-coronary-artery', label: 'Right coronary artery (RCA)', correct: false },
-        { id: 'internal-thoracic-artery', label: 'Internal thoracic artery', correct: false },
-        { id: 'pulmonary-arteries', label: 'Pulmonary trunk', correct: false },
+        { id: 'pda', label: 'Posterior interventricular (PDA) artery', correct: false },
       ],
       highlightIds: ['left-ventricle', 'left-coronary-artery'],
       explanation:
-        'The anterior interventricular (LAD) branch of the left coronary artery supplies the anterior left ventricle, apex, and anterior two-thirds of the interventricular septum.',
+        'The anterior interventricular (LAD) branch of the left coronary artery supplies the anterior left ventricle, apex, and anterior two-thirds of the interventricular septum. The circumflex artery supplies the lateral and posterior left ventricle. The posterior interventricular artery, usually from the RCA, supplies the posterior third of the septum.',
       source: "Last's Anatomy, 12th ed. (Thorax: heart)",
     },
     {
       id: 'link-hesselbach-artery',
       region: 'abdomen-pelvis',
       category: 'vessel',
-      prompt: 'Direct inguinal hernias protrude MEDIAL to which highlighted vessel forming the lateral border of Hesselbach triangle?',
+      prompt: 'Which vessel, highlighted, forms the lateral border of the inguinal (Hesselbach) triangle?',
       markedIds: ['inferior-epigastric-artery'],
       targetIds: ['inferior-epigastric-artery'],
       choices: [
         { id: 'inferior-epigastric-artery', label: 'Inferior epigastric artery', correct: true },
-        { id: 'internal-iliac-artery', label: 'Internal iliac artery', correct: false },
-        { id: 'inferior-mesenteric-artery', label: 'Inferior mesenteric artery', correct: false },
-        { id: 'coeliac-trunk', label: 'Coeliac trunk', correct: false },
+        { id: 'deep-circumflex-iliac', label: 'Deep circumflex iliac artery', correct: false },
+        { id: 'superficial-epigastric', label: 'Superficial epigastric artery', correct: false },
+        { id: 'obliterated-umbilical', label: 'Obliterated umbilical artery (medial umbilical ligament)', correct: false },
       ],
       highlightIds: ['inferior-epigastric-artery', 'rectus-abdominis', 'external-iliac-artery'],
       explanation:
-        'Hesselbach triangle is bounded by the inferior epigastric vessels laterally, lateral border of rectus abdominis medially, and inguinal ligament inferiorly. Direct hernias emerge medial to the vessels; indirect hernias lateral.',
+        'Hesselbach triangle is bounded by the inferior epigastric vessels laterally, lateral border of rectus abdominis medially, and inguinal ligament inferiorly. Direct hernias emerge medial to the vessels, and indirect hernias lateral to them through the deep ring. The obliterated umbilical artery lies further medial, the deep circumflex iliac artery runs laterally towards the iliac crest, and the superficial epigastric artery lies in the superficial fascia.',
       source: "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
     },
     {
       id: 'link-testis-lymph',
       region: 'abdomen-pelvis',
       category: 'organ',
-      prompt: 'Because the highlighted testis develops retroperitoneally at L2, where do its primary lymphatics drain?',
+      prompt: 'Because the highlighted testis develops on the posterior abdominal wall and descends, taking its vessels with it, where do its primary lymphatics drain?',
       markedIds: ['testis'],
-      targetIds: ['inguinal-nodes'],
+      targetIds: ['abdominal-aorta'],
       choices: [
         { id: 'para-aortic', label: 'Para-aortic lymph nodes (L1/L2)', correct: true },
         { id: 'superficial-inguinal', label: 'Superficial inguinal lymph nodes', correct: false },
         { id: 'internal-iliac', label: 'Internal iliac lymph nodes', correct: false },
         { id: 'popliteal', label: 'Deep popliteal lymph nodes', correct: false },
       ],
-      highlightIds: ['testis', 'abdominal-aorta', 'inguinal-nodes'],
+      highlightIds: ['testis', 'abdominal-aorta'],
       explanation:
-        'Testicular lymphatics ascend along the gonadal vessels to the para-aortic nodes at L1/L2 (whereas the scrotal skin drains to superficial inguinal nodes).',
+        'Testicular lymphatics ascend with the testicular vessels to the para-aortic (lateral aortic) nodes beside the aorta at about L1/L2, not the pre-aortic group. The scrotal skin, by contrast, drains to the superficial inguinal nodes.',
       source: "Last's Anatomy, 12th ed. (Abdomen & pelvis: testis)",
     },
   ];
@@ -695,7 +695,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     category: Exclude<QuizCategoryFilter, 'all'>;
     prompt: string;
     vignette: string;
-    choices: Array<{ id: string; label: string; sublabel: string; correct: boolean }>;
+    choices: Array<{ id: string; label: string; correct: boolean }>;
+    /** Overrides the reference structure's source */
+    source?: string;
     highlightIds: string[];
     explanation: string;
   }> = [
@@ -705,14 +707,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       region: 'upper-limb',
       refStructureId: 'musculocutaneous-nerve',
       category: 'nerve',
-      prompt: 'Which nerve is injured, and at what site?',
+      prompt: 'Which nerve is injured?',
       vignette:
         'After a Latarjet anterior shoulder stabilisation, a 26-year-old rugby player has weak elbow flexion, marked loss of supination when the elbow is flexed, and numbness along the lateral forearm.',
       choices: [
-        { id: 'axillary', label: 'Axillary nerve', sublabel: 'Quadrangular space', correct: false },
-        { id: 'mcn', label: 'Musculocutaneous nerve', sublabel: 'Inferior to coracoid / coracobrachialis', correct: true },
-        { id: 'radial', label: 'Radial nerve', sublabel: 'Spiral groove of humerus', correct: false },
-        { id: 'median', label: 'Median nerve', sublabel: 'Cubital fossa', correct: false },
+        { id: 'axillary', label: 'Axillary nerve', correct: false },
+        { id: 'mcn', label: 'Musculocutaneous nerve', correct: true },
+        { id: 'radial', label: 'Radial nerve', correct: false },
+        { id: 'median', label: 'Median nerve', correct: false },
       ],
       highlightIds: ['musculocutaneous-nerve', 'coracobrachialis', 'biceps-brachii', 'brachialis'],
       explanation:
@@ -727,14 +729,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A patient sustains a closed mid-shaft humeral fracture after a fall. On examination they have wrist drop, cannot extend their MCP joints, and have numbness in the 1st dorsal web space, but elbow extension remains strong.',
       choices: [
-        { id: 'pin', label: 'Posterior interosseous nerve', sublabel: 'Arcade of Frohse', correct: false },
-        { id: 'rad-axilla', label: 'Radial nerve', sublabel: 'Axilla (proximal to triceps)', correct: false },
-        { id: 'rad-spiral', label: 'Radial nerve', sublabel: 'Radial (spiral) groove of mid-humerus', correct: true },
-        { id: 'ulnar', label: 'Ulnar nerve', sublabel: 'Medial epicondyle', correct: false },
+        { id: 'pin', label: 'Posterior interosseous nerve at the arcade of Frohse', correct: false },
+        { id: 'rad-axilla', label: 'Radial nerve in the axilla', correct: false },
+        { id: 'rad-spiral', label: 'Radial nerve in the radial groove of the humerus', correct: true },
+        { id: 'ulnar', label: 'Ulnar nerve at the medial epicondyle', correct: false },
       ],
       highlightIds: ['radial-nerve', 'humerus', 'extensor-carpi-radialis-longus', 'extensor-digitorum'],
       explanation:
-        'In a mid-shaft humeral fracture (radial groove), branches to triceps have already been given off proximally (so elbow extension is spared), while wrist/finger extensors and the superficial radial sensory branch (1st dorsal web space) are lost.',
+        'In a mid-shaft humeral fracture (radial groove), branches to triceps have already been given off proximally (so elbow extension is spared), while wrist/finger extensors and the superficial radial sensory branch (1st dorsal web space) are lost. A lesion in the axilla would also weaken triceps. A posterior interosseous nerve lesion spares wrist extension and sensation.',
     },
     {
       id: 'clin-pin-monteggia',
@@ -745,10 +747,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Following a Monteggia fracture-dislocation of the proximal ulna and radial head, a patient cannot extend their fingers or thumb at the MCP joints. Wrist extension is still possible (deviating radially), and skin sensation across the entire hand is completely normal.',
       choices: [
-        { id: 'pin', label: 'Posterior interosseous nerve', sublabel: 'Radial neck / supinator (arcade of Frohse)', correct: true },
-        { id: 'rad', label: 'Main radial nerve', sublabel: 'Mid-humeral shaft', correct: false },
-        { id: 'ain', label: 'Anterior interosseous nerve', sublabel: 'Distal to pronator teres', correct: false },
-        { id: 'srad', label: 'Superficial radial nerve', sublabel: 'Distal forearm', correct: false },
+        { id: 'pin', label: 'Posterior interosseous nerve', correct: true },
+        { id: 'rad', label: 'Main radial nerve', correct: false },
+        { id: 'ain', label: 'Anterior interosseous nerve', correct: false },
+        { id: 'srad', label: 'Superficial radial nerve', correct: false },
       ],
       highlightIds: ['posterior-interosseous-nerve', 'supinator', 'extensor-digitorum', 'extensor-pollicis-longus'],
       explanation:
@@ -763,10 +765,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 7-year-old child presents with a displaced extension-type supracondylar humeral fracture. When asked to make an "OK" sign, the thumb IP and index DIP joints flatten instead of flexing, while fingertip sensation is intact.',
       choices: [
-        { id: 'ain', label: 'Anterior interosseous nerve', sublabel: 'Pure motor branch of median nerve', correct: true },
-        { id: 'ulnar', label: 'Ulnar nerve', sublabel: 'Cubital tunnel', correct: false },
-        { id: 'pin', label: 'Posterior interosseous nerve', sublabel: 'Radial neck', correct: false },
-        { id: 'mcn', label: 'Musculocutaneous nerve', sublabel: 'Anterior arm', correct: false },
+        { id: 'ain', label: 'Anterior interosseous nerve', correct: true },
+        { id: 'ulnar', label: 'Ulnar nerve', correct: false },
+        { id: 'pin', label: 'Posterior interosseous nerve', correct: false },
+        { id: 'mcn', label: 'Musculocutaneous nerve', correct: false },
       ],
       highlightIds: ['anterior-interosseous-nerve', 'flexor-pollicis-longus', 'flexor-digitorum-profundus', 'pronator-quadratus'],
       explanation:
@@ -781,12 +783,12 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Two weeks after a Level II axillary lymph node clearance for breast carcinoma, a patient notices her medial scapular border protrudes sharply when she pushes open a heavy door, and she struggles to raise her arm above shoulder height.',
       choices: [
-        { id: 'tdn', label: 'Thoracodorsal nerve', sublabel: 'Posterior axillary wall', correct: false },
-        { id: 'ltn', label: 'Long thoracic nerve', sublabel: 'Superficial surface of serratus anterior', correct: true },
-        { id: 'axil', label: 'Axillary nerve', sublabel: 'Quadrangular space', correct: false },
-        { id: 'dsn', label: 'Dorsal scapular nerve', sublabel: 'Medial scapular border', correct: false },
+        { id: 'tdn', label: 'Thoracodorsal nerve', correct: false },
+        { id: 'ltn', label: 'Long thoracic nerve', correct: true },
+        { id: 'axil', label: 'Axillary nerve', correct: false },
+        { id: 'dsn', label: 'Dorsal scapular nerve', correct: false },
       ],
-      highlightIds: ['long-thoracic-nerve', 'serratus-anterior', 'scapula'],
+      highlightIds: ['long-thoracic-nerve', 'scapula'],
       explanation:
         'The long thoracic nerve (C5–C7) descends superficially on serratus anterior along the medial wall of the axilla; injury paralyses serratus anterior, producing medial scapular winging and loss of overhead abduction above 90°.',
     },
@@ -795,18 +797,18 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       region: 'upper-limb',
       refStructureId: 'scaphoid',
       category: 'bone',
-      prompt: 'Which bone is fractured, and why is non-union/AVN common?',
+      prompt: 'Which bone is most likely fractured?',
       vignette:
         'A 24-year-old cyclist falls onto an outstretched hand and has focal tenderness in the anatomical snuffbox and on axial loading of the thumb.',
       choices: [
-        { id: 'lunate', label: 'Lunate', sublabel: 'Compresses median nerve anteriorly', correct: false },
-        { id: 'scaphoid', label: 'Scaphoid', sublabel: 'Retrograde blood supply from distal dorsal radial branches', correct: true },
-        { id: 'hamate', label: 'Hook of hamate', sublabel: 'Endangers deep ulnar nerve', correct: false },
-        { id: 'triquetrum', label: 'Triquetrum', sublabel: 'Dorsal cortical avulsion chip', correct: false },
+        { id: 'lunate', label: 'Lunate', correct: false },
+        { id: 'scaphoid', label: 'Scaphoid', correct: true },
+        { id: 'hamate', label: 'Hook of hamate', correct: false },
+        { id: 'triquetrum', label: 'Triquetrum', correct: false },
       ],
       highlightIds: ['scaphoid', 'radial-artery'],
       explanation:
-        'Scaphoid waist and proximal pole fractures disrupt the retrograde blood supply entering distally from dorsal carpal branches of the radial artery, leading to high rates of proximal pole avascular necrosis.',
+        'Snuffbox tenderness and pain on axial loading of the thumb after a fall on an outstretched hand point to a scaphoid fracture, the most commonly fractured carpal bone. The lunate, hook of hamate and triquetrum do not lie in the snuffbox. Scaphoid waist and proximal pole fractures disrupt the retrograde blood supply entering distally from dorsal carpal branches of the radial artery, leading to high rates of proximal pole avascular necrosis.',
     },
     // Lower limb clinical
     {
@@ -818,10 +820,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Six hours after intramedullary nailing of a closed tibial shaft fracture, a 31-year-old develops severe pain out of proportion on passive toe flexion and numbness strictly in the first dorsal web space, with intact foot eversion.',
       choices: [
-        { id: 'dfn', label: 'Deep fibular (peroneal) nerve', sublabel: 'Anterior compartment of the leg', correct: true },
-        { id: 'sfn', label: 'Superficial fibular nerve', sublabel: 'Lateral compartment of the leg', correct: false },
-        { id: 'tib', label: 'Tibial nerve', sublabel: 'Deep posterior compartment', correct: false },
-        { id: 'saph', label: 'Saphenous nerve', sublabel: 'Medial shin subcutaneous plane', correct: false },
+        { id: 'dfn', label: 'Deep fibular (peroneal) nerve', correct: true },
+        { id: 'sfn', label: 'Superficial fibular nerve', correct: false },
+        { id: 'tib', label: 'Tibial nerve', correct: false },
+        { id: 'saph', label: 'Saphenous nerve', correct: false },
       ],
       highlightIds: ['deep-fibular-nerve', 'tibialis-anterior', 'extensor-hallucis-longus', 'tibia'],
       explanation:
@@ -836,10 +838,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Following a lateral (Hardinge) approach for total hip arthroplasty with proximal splitting of gluteus medius >5 cm above the greater trochanter, the patient develops a contralateral pelvic drop when standing on the operated leg.',
       choices: [
-        { id: 'sgl', label: 'Superior gluteal nerve', sublabel: 'Exits above piriformis (L4–S1)', correct: true },
-        { id: 'sci', label: 'Sciatic nerve', sublabel: 'Exits below piriformis (L4–S3)', correct: false },
-        { id: 'fem', label: 'Femoral nerve', sublabel: 'Femoral triangle (L2–L4)', correct: false },
-        { id: 'obt', label: 'Obturator nerve', sublabel: 'Obturator canal (L2–L4)', correct: false },
+        { id: 'sgl', label: 'Superior gluteal nerve', correct: true },
+        { id: 'sci', label: 'Sciatic nerve', correct: false },
+        { id: 'fem', label: 'Femoral nerve', correct: false },
+        { id: 'obt', label: 'Obturator nerve', correct: false },
       ],
       highlightIds: ['superior-gluteal-nerve', 'gluteus-medius', 'gluteus-minimus'],
       explanation:
@@ -856,12 +858,12 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 60-year-old with osteoarthritis of the knee has a painless swelling at the inner side of the popliteal fossa. It is firm when the knee is straight and soft when it is bent.',
       choices: [
-        { id: 'paa', label: 'Popliteal artery aneurysm', sublabel: 'Feels the same in any knee position', correct: false },
-        { id: 'bc', label: "Baker's cyst", sublabel: 'Between gastrocnemius and semimembranosus', correct: true },
-        { id: 'ppb', label: 'Prepatellar bursitis', sublabel: 'In front of the patella', correct: false },
-        { id: 'tum', label: 'Soft tissue tumour', sublabel: 'Feels the same in any knee position', correct: false },
+        { id: 'paa', label: 'Popliteal artery aneurysm', correct: false },
+        { id: 'bc', label: "Baker's cyst", correct: true },
+        { id: 'ppb', label: 'Prepatellar bursitis', correct: false },
+        { id: 'tum', label: 'Soft tissue tumour', correct: false },
       ],
-      highlightIds: ['popliteal-fossa', 'semimembranosus', 'gastrocnemius'],
+      highlightIds: ['popliteal-fossa', 'semimembranosus', 'gastrocnemius-bursae'],
       explanation:
         'Straightening the knee squeezes the cyst between the medial head of gastrocnemius and semimembranosus, so it feels firm. Bending the knee softens it. This is Foucher’s sign. An aneurysm or a tumour does not change with knee position.',
     },
@@ -875,10 +877,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 45-year-old carpet layer has a tender, fluid-filled swelling directly in front of the patella. The knee joint itself is not swollen, and the knee can be straightened fully against gravity.',
       choices: [
-        { id: 'dib', label: 'Deep infrapatellar bursa', sublabel: 'Behind the patellar ligament', correct: false },
-        { id: 'mm', label: 'Medial meniscus', sublabel: 'Joint-line pain and locking', correct: false },
-        { id: 'pb', label: 'Prepatellar bursa', sublabel: 'Between the patella and the skin', correct: true },
-        { id: 'qt', label: 'Quadriceps tendon', sublabel: 'Gap above the patella if it tears', correct: false },
+        { id: 'dib', label: 'Deep infrapatellar bursa', correct: false },
+        { id: 'mm', label: 'Medial meniscus', correct: false },
+        { id: 'pb', label: 'Prepatellar bursa', correct: true },
+        { id: 'qt', label: 'Quadriceps tendon', correct: false },
       ],
       highlightIds: ['prepatellar-bursae', 'patella'],
       explanation:
@@ -894,10 +896,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 62-year-old with diabetes stumbles on the stairs and feels sudden pain at the front of the knee. They cannot straighten it against gravity. There is a gap just above the patella, which sits slightly lower than on the other side.',
       choices: [
-        { id: 'pl', label: 'Patellar ligament', sublabel: 'Gap below the patella, which rides high', correct: false },
-        { id: 'qt', label: 'Quadriceps tendon', sublabel: 'Gap above the patella, which may sit low', correct: true },
-        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Tibia slides forwards', correct: false },
-        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Tibia sags backwards', correct: false },
+        { id: 'pl', label: 'Patellar ligament', correct: false },
+        { id: 'qt', label: 'Quadriceps tendon', correct: true },
+        { id: 'acl', label: 'Anterior cruciate ligament', correct: false },
+        { id: 'pcl', label: 'Posterior cruciate ligament', correct: false },
       ],
       highlightIds: ['quadriceps-tendon', 'patella', 'patellar-ligament'],
       explanation:
@@ -913,10 +915,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 23-year-old footballer changes direction suddenly without being tackled, feels a pop, and the knee swells within an hour or two. With the knee slightly flexed, the tibia slides forwards on the femur with no firm end point.',
       choices: [
-        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Positive Lachman test', correct: true },
-        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Posterior sag', correct: false },
-        { id: 'mcl', label: 'Medial collateral ligament', sublabel: 'Valgus laxity', correct: false },
-        { id: 'mm', label: 'Medial meniscus', sublabel: 'Joint-line pain and locking', correct: false },
+        { id: 'acl', label: 'Anterior cruciate ligament', correct: true },
+        { id: 'pcl', label: 'Posterior cruciate ligament', correct: false },
+        { id: 'mcl', label: 'Medial collateral ligament', correct: false },
+        { id: 'mm', label: 'Medial meniscus', correct: false },
       ],
       highlightIds: ['anterior-cruciate-ligament', 'femur', 'tibia'],
       explanation:
@@ -931,10 +933,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'In a head-on car crash, a front-seat passenger’s flexed knee hits the dashboard. Lying with the hip and knee at 90°, the injured tibia sits further back than the other side.',
       choices: [
-        { id: 'acl', label: 'Anterior cruciate ligament', sublabel: 'Stops the tibia sliding forwards', correct: false },
-        { id: 'pcl', label: 'Posterior cruciate ligament', sublabel: 'Stops the tibia sliding backwards', correct: true },
-        { id: 'lcl', label: 'Lateral collateral ligament', sublabel: 'Resists varus stress', correct: false },
-        { id: 'pl', label: 'Patellar ligament', sublabel: 'Extends the knee', correct: false },
+        { id: 'acl', label: 'Anterior cruciate ligament', correct: false },
+        { id: 'pcl', label: 'Posterior cruciate ligament', correct: true },
+        { id: 'lcl', label: 'Lateral collateral ligament', correct: false },
+        { id: 'pl', label: 'Patellar ligament', correct: false },
       ],
       highlightIds: ['posterior-cruciate-ligament', 'femur', 'tibia'],
       explanation:
@@ -948,16 +950,16 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       category: 'bone',
       prompt: 'Which ligament is injured, and which structure is attached to its deep surface?',
       vignette:
-        'A rugby player is tackled from the outer side of the knee. There is tenderness along the medial joint line, and the joint opens on valgus stress at 30° of flexion but not in full extension.',
+        'A rugby player is tackled from the outer side of the knee. There is tenderness over the medial side of the knee, worst at the medial femoral epicondyle, and the joint opens on valgus stress at 30° of flexion but not in full extension.',
       choices: [
-        { id: 'lcl-lm', label: 'Lateral collateral ligament', sublabel: 'Attached to the lateral meniscus', correct: false },
-        { id: 'mcl-mm', label: 'Medial collateral ligament', sublabel: 'Attached to the medial meniscus', correct: true },
-        { id: 'mcl-lm', label: 'Medial collateral ligament', sublabel: 'Attached to the lateral meniscus', correct: false },
-        { id: 'acl-mm', label: 'Anterior cruciate ligament', sublabel: 'Attached to the patella', correct: false },
+        { id: 'lcl-lm', label: 'Lateral collateral ligament; lateral meniscus', correct: false },
+        { id: 'mcl-mm', label: 'Medial collateral ligament; medial meniscus', correct: true },
+        { id: 'mcl-lm', label: 'Medial collateral ligament; lateral meniscus', correct: false },
+        { id: 'mcl-acl', label: 'Medial collateral ligament; anterior cruciate ligament', correct: false },
       ],
       highlightIds: ['medial-collateral-ligament', 'medial-meniscus'],
       explanation:
-        'A blow to the outer side of the knee forces it into valgus and strains the medial collateral ligament. Its deep surface is attached to the medial meniscus, so the two can be injured together.',
+        'A blow to the outer side of the knee forces it into valgus and strains the medial collateral ligament. Its deep part is attached to the medial meniscus, so the two can be injured together. The lateral collateral ligament is separate from the lateral meniscus, with the popliteus tendon between them.',
     },
     {
       id: 'clin-meniscus-locked',
@@ -969,14 +971,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 30-year-old twists a loaded, bent knee. It is painful along the medial joint line and cannot be fully straightened, even passively. The Lachman and posterior drawer tests are normal.',
       choices: [
-        { id: 'bucket', label: 'Bucket-handle tear of the medial meniscus', sublabel: 'Fragment displaced into the joint', correct: true },
-        { id: 'acl', label: 'Anterior cruciate ligament tear', sublabel: 'Tibia slides forwards', correct: false },
-        { id: 'pl', label: 'Patellar ligament rupture', sublabel: 'Active extension lost', correct: false },
-        { id: 'lcl', label: 'Lateral collateral ligament tear', sublabel: 'Varus laxity', correct: false },
+        { id: 'bucket', label: 'Bucket-handle tear of the medial meniscus', correct: true },
+        { id: 'acl', label: 'Anterior cruciate ligament tear', correct: false },
+        { id: 'pl', label: 'Patellar ligament rupture', correct: false },
+        { id: 'ocd', label: 'Loose body from osteochondritis dissecans', correct: false },
       ],
       highlightIds: ['medial-meniscus', 'medial-collateral-ligament'],
       explanation:
-        'A long vertical tear lets the inner part of the meniscus flip into the middle of the joint and block extension. Only the outer 10–30% of the meniscus has a direct blood supply, so repair works best for tears near the edge.',
+        'A long vertical tear lets the inner part of the meniscus flip into the middle of the joint and block extension. A loose body can also lock the knee, but a twisting injury with medial joint-line pain points to the meniscus. A patellar ligament rupture stops active, not passive, extension. Only the outer 10–30% of the meniscus has a direct blood supply, so repair works best for tears near the edge.',
     },
     // Head & neck clinical
     {
@@ -988,10 +990,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 22-year-old is struck on the side of the head at the pterion by a cricket ball, briefly loses consciousness, recovers for 45 minutes ("lucid interval"), then rapidly deteriorates with an ipsilateral fixed dilated pupil and a biconvex lens-shaped bleed on CT.',
       choices: [
-        { id: 'mma', label: 'Middle meningeal artery', sublabel: 'Anterior division deep to pterion', correct: true },
-        { id: 'mca', label: 'Middle cerebral artery', sublabel: 'Sylvian fissure', correct: false },
-        { id: 'bridging', label: 'Cortical bridging veins', sublabel: 'Crescentic subdural space', correct: false },
-        { id: 'ica', label: 'Internal carotid artery', sublabel: 'Cavernous sinus', correct: false },
+        { id: 'mma', label: 'Middle meningeal artery', correct: true },
+        { id: 'mca', label: 'Middle cerebral artery', correct: false },
+        { id: 'bridging', label: 'Cortical bridging veins', correct: false },
+        { id: 'ica', label: 'Internal carotid artery', correct: false },
       ],
       highlightIds: ['middle-meningeal-artery', 'temporal-bone', 'sphenoid-bone'],
       explanation:
@@ -1006,14 +1008,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Following excision biopsy of an enlarged lymph node in the posterior triangle of the neck, a patient develops a drooping shoulder and difficulty abducting the arm above 90° with lateral winging of the scapula.',
       choices: [
-        { id: 'cn11', label: 'Spinal accessory nerve (CN XI)', sublabel: 'Superficial on levator scapulae', correct: true },
-        { id: 'cn10', label: 'Vagus nerve (CN X)', sublabel: 'Posterior carotid sheath', correct: false },
-        { id: 'cn12', label: 'Hypoglossal nerve (CN XII)', sublabel: 'Superior to hyoid', correct: false },
-        { id: 'cn7', label: 'Facial nerve (CN VII)', sublabel: 'Parotid gland', correct: false },
+        { id: 'cn11', label: 'Spinal accessory nerve (CN XI)', correct: true },
+        { id: 'cn10', label: 'Vagus nerve (CN X)', correct: false },
+        { id: 'cn12', label: 'Hypoglossal nerve (CN XII)', correct: false },
+        { id: 'cn7', label: 'Facial nerve (CN VII)', correct: false },
       ],
-      highlightIds: ['accessory-nerve', 'sternocleidomastoid'],
+      highlightIds: ['accessory-nerve'],
       explanation:
-        'The spinal accessory nerve runs superficially beneath the investing fascia across the floor of the posterior triangle; injury paralyses trapezius.',
+        'The answer is the spinal accessory nerve (CN XI), lit in this view. It runs superficially beneath the investing fascia across the posterior triangle. It has already supplied sternocleidomastoid, so injury here spares that muscle and paralyses trapezius, which causes the drooping shoulder and winging. Trapezius is not shown in this head and neck view.',
     },
     {
       id: 'clin-thyroid-rln',
@@ -1024,14 +1026,15 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Immediately following extubation after total thyroidectomy for a retrosternal goitre, a patient develops severe inspiratory stridor and both vocal folds are fixed in a paramedian adducted position on fibreoptic laryngoscopy.',
       choices: [
-        { id: 'rln', label: 'Bilateral recurrent laryngeal nerves (CN X)', sublabel: 'Paralysis of posterior cricoarytenoids', correct: true },
-        { id: 'eln', label: 'External laryngeal nerves', sublabel: 'Paralysis of cricothyroid', correct: false },
-        { id: 'cn12', label: 'Hypoglossal nerves (CN XII)', sublabel: 'Tongue protrusion weakness', correct: false },
-        { id: 'symp', label: 'Cervical sympathetic trunk', sublabel: 'Horner syndrome', correct: false },
+        { id: 'rln', label: 'Bilateral recurrent laryngeal nerves (CN X)', correct: true },
+        { id: 'eln', label: 'External laryngeal nerves', correct: false },
+        { id: 'cn12', label: 'Hypoglossal nerves (CN XII)', correct: false },
+        { id: 'symp', label: 'Cervical sympathetic trunk', correct: false },
       ],
       highlightIds: ['recurrent-laryngeal-nerve', 'posterior-cricoarytenoid', 'thyroid-gland'],
+      source: "Last's Anatomy, 12th ed. (Head and neck: larynx and thyroid gland)",
       explanation:
-        'Posterior cricoarytenoid (supplied by the recurrent laryngeal branch of CN X) is the SOLE abductor of the vocal folds; bilateral RLN injury leaves both cords adducted and threatens the airway.',
+        'Posterior cricoarytenoid (supplied by the recurrent laryngeal branch of CN X) is the only abductor of the vocal folds. Bilateral RLN injury leaves both cords adducted and threatens the airway.',
     },
     // Thorax clinical
     {
@@ -1039,36 +1042,36 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       region: 'thorax',
       refStructureId: 'intercostal-nerves',
       category: 'nerve',
-      prompt: 'Where should a chest drain be inserted in the 5th intercostal space to avoid the neurovascular bundle?',
+      prompt: 'Where in the 5th intercostal space should the drain be inserted to avoid the neurovascular bundle?',
       vignette:
         'You are inserting an intercostal chest drain in the "safe triangle" for a large traumatic haemopneumothorax.',
       choices: [
-        { id: 'above-rib', label: 'Immediately ABOVE the upper border of the lower rib', sublabel: 'Avoids subcostal VAN (Vein, Artery, Nerve)', correct: true },
-        { id: 'below-rib', label: 'Immediately BELOW the lower border of the upper rib', sublabel: 'Subcostal groove', correct: false },
-        { id: 'parasternal', label: '1 cm lateral to the sternal edge', sublabel: 'Endangers internal thoracic artery', correct: false },
-        { id: 'post-scap', label: 'Through the posterior subscapular triangle', sublabel: 'Endangers long thoracic nerve', correct: false },
+        { id: 'above-rib', label: 'Just above the upper border of the rib below', correct: true },
+        { id: 'below-rib', label: 'Just below the lower border of the rib above', correct: false },
+        { id: 'midway', label: 'Midway between the two ribs', correct: false },
+        { id: 'parasternal', label: '1 cm from the edge of the sternum', correct: false },
       ],
-      highlightIds: ['intercostal-nerves', 'intercostal-muscles', 'sternum'],
+      highlightIds: ['intercostal-nerves', 'intercostal-muscles', 'intercostal-membranes'],
       explanation:
-        'The intercostal Vein, Artery, and Nerve (VAN, top to bottom) sit in the subcostal groove along the inferior margin of each rib, so drains are always passed directly over the superior border of the lower rib.',
+        'The intercostal vein, artery and nerve (VAN, top to bottom) run in the subcostal groove along the lower border of each rib, so the drain is passed just over the upper border of the rib below. Only small collateral branches run there. Close to the sternum the internal thoracic artery would be at risk.',
     },
     {
       id: 'clin-aortic-rln',
       region: 'thorax',
       refStructureId: 'aortic-arch',
       category: 'vessel',
-      prompt: 'Compression of which nerve beneath the aortic arch causes hoarseness in a left apical/hilar lung tumour?',
+      prompt: 'Compression of which nerve explains the hoarseness?',
       vignette:
         'A 64-year-old smoker presents with a 6-week history of progressive hoarseness and a weak "bovine" cough; CT chest shows a mass in the aortopulmonary window.',
       choices: [
-        { id: 'left-rln', label: 'Left recurrent laryngeal nerve (from CN X)', sublabel: 'Hooks around the aortic arch at ligamentum arteriosum', correct: true },
-        { id: 'right-rln', label: 'Right recurrent laryngeal nerve', sublabel: 'Hooks around right subclavian artery in root of neck', correct: false },
-        { id: 'phrenic', label: 'Left phrenic nerve', sublabel: 'Causes elevated hemidiaphragm, not hoarseness', correct: false },
-        { id: 'symp', label: 'Thoracic sympathetic chain', sublabel: 'Causes Horner syndrome', correct: false },
+        { id: 'left-rln', label: 'Left recurrent laryngeal nerve', correct: true },
+        { id: 'right-rln', label: 'Right recurrent laryngeal nerve', correct: false },
+        { id: 'phrenic', label: 'Left phrenic nerve', correct: false },
+        { id: 'symp', label: 'Thoracic sympathetic trunk', correct: false },
       ],
-      highlightIds: ['aortic-arch', 'recurrent-laryngeal-nerve', 'left-lung'],
+      highlightIds: ['aortic-arch', 'vagus-nerve'],
       explanation:
-        'The left recurrent laryngeal nerve branches from the left vagus in the thorax and hooks under the aortic arch at the ligamentum arteriosum before ascending in the tracheo-oesophageal groove.',
+        'The answer is the left recurrent laryngeal nerve. It is not shown in this thorax view, so the vagus nerve it comes from and the aortic arch it hooks under are lit instead. The left recurrent laryngeal nerve branches from the left vagus in the thorax and hooks under the aortic arch at the ligamentum arteriosum, in the aortopulmonary window, before ascending in the tracheo-oesophageal groove. The right nerve hooks around the right subclavian artery in the root of the neck. Phrenic nerve palsy raises the hemidiaphragm, and sympathetic trunk involvement causes Horner syndrome.',
     },
     // Abdomen & pelvis clinical
     {
@@ -1080,14 +1083,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 58-year-old with chronic NSAID use presents with melaena and hypovolaemic shock; urgent OGD reveals a spurting arterial ulcer on the posterior wall of D1.',
       choices: [
-        { id: 'gda', label: 'Gastroduodenal artery (from coeliac / common hepatic)', sublabel: 'Descends directly behind D1', correct: true },
-        { id: 'sma', label: 'Superior mesenteric artery', sublabel: 'Crosses anterior to D3', correct: false },
-        { id: 'ima', label: 'Inferior mesenteric artery', sublabel: 'Arises at L3 for hindgut', correct: false },
-        { id: 'left-gastric', label: 'Left gastric artery', sublabel: 'Lesser curvature of stomach', correct: false },
+        { id: 'gda', label: 'Gastroduodenal artery', correct: true },
+        { id: 'sma', label: 'Superior mesenteric artery', correct: false },
+        { id: 'left-gastric', label: 'Left gastric artery', correct: false },
+        { id: 'splenic', label: 'Splenic artery', correct: false },
       ],
       highlightIds: ['coeliac-trunk', 'duodenum', 'pancreas'],
       explanation:
-        'The gastroduodenal artery (branch of the common hepatic artery) runs directly posterior to the 1st part of the duodenum; posterior D1 ulcers erode into it whereas anterior D1 ulcers perforate freely into the peritoneum.',
+        'The gastroduodenal artery (branch of the common hepatic artery) runs directly posterior to the 1st part of the duodenum. Posterior D1 ulcers erode into it, whereas anterior D1 ulcers perforate freely into the peritoneum. Lesser curve gastric ulcers can erode the left gastric artery, and posterior gastric ulcers the splenic artery.',
     },
     {
       id: 'clin-lichtenstein-nerve',
@@ -1098,14 +1101,14 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'Three months after an open Lichtenstein inguinal hernia repair, a 45-year-old man reports persistent burning pain and numbness radiating to the anterior scrotum and upper medial thigh.',
       choices: [
-        { id: 'ilioing', label: 'Ilioinguinal nerve (L1)', sublabel: 'Anterior surface of spermatic cord exiting superficial ring', correct: true },
-        { id: 'pudendal', label: 'Pudendal nerve (S2–S4)', sublabel: 'Alcock canal at ischial spine', correct: false },
-        { id: 'obturator', label: 'Obturator nerve (L2–L4)', sublabel: 'Obturator canal', correct: false },
-        { id: 'femoral', label: 'Femoral nerve (L2–L4)', sublabel: 'Lateral to femoral artery', correct: false },
+        { id: 'ilioing', label: 'Ilioinguinal nerve', correct: true },
+        { id: 'iliohypo', label: 'Iliohypogastric nerve', correct: false },
+        { id: 'genfem', label: 'Genital branch of genitofemoral nerve', correct: false },
+        { id: 'lcnt', label: 'Lateral cutaneous nerve of thigh', correct: false },
       ],
       highlightIds: ['ilioinguinal-nerve', 'external-oblique', 'internal-oblique'],
       explanation:
-        'The ilioinguinal nerve (L1) runs along the anterior aspect of the spermatic cord through the superficial inguinal ring and is the most frequently injured nerve in open inguinal hernia repair.',
+        'The ilioinguinal nerve (L1) runs on the spermatic cord through the superficial inguinal ring and supplies the anterior scrotum and upper medial thigh. It is the nerve most often injured in open inguinal hernia repair. The iliohypogastric nerve supplies suprapubic skin, the genital branch of the genitofemoral nerve supplies the cremaster and scrotal skin but not the thigh, and the lateral cutaneous nerve of thigh supplies the lateral thigh.',
     },
     {
       id: 'clin-cauda-equina',
@@ -1117,50 +1120,50 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A 49-year-old with severe low back pain develops acute bilateral sciatica, numbness around the perineum/buttocks when wiping, and painless urinary retention with a 900 mL post-void residual.',
       choices: [
-        { id: 'cauda', label: 'Cauda equina compression (L2–S5 nerve roots)', sublabel: 'Central L4/L5 or L5/S1 disc prolapse below conus (L1/L2)', correct: true },
-        { id: 'iliohypo', label: 'Iliohypogastric nerve entrapment', sublabel: 'TAP plane (L1)', correct: false },
-        { id: 'genfem', label: 'Genitofemoral neuropathy', sublabel: 'Psoas surface (L1–L2)', correct: false },
-        { id: 'lfcn', label: 'Meralgia paraesthetica', sublabel: 'Inguinal ligament (L2–L3)', correct: false },
+        { id: 'cauda', label: 'Cauda equina compression', correct: true },
+        { id: 'conus', label: 'Conus medullaris compression', correct: false },
+        { id: 'l5-foraminal', label: 'Bilateral L5 foraminal stenosis', correct: false },
+        { id: 'plexopathy', label: 'Lumbosacral plexopathy', correct: false },
       ],
-      highlightIds: ['cauda-equina', 'lumbar-vertebrae', 'urinary-bladder', 'pudendal-nerve'],
+      highlightIds: ['cauda-equina', 'lumbar-vertebrae'],
       explanation:
-        'Central lumbar disc prolapse below the conus medullaris (L1/L2) compresses the cauda equina roots, producing saddle anaesthesia (S2–S4), painless urinary retention, and reduced anal tone — a true neurosurgical emergency.',
+        'A central L4/L5 or L5/S1 disc prolapse lies below the conus medullaris (usually at L1/L2) and compresses the cauda equina roots (L2 to the coccygeal root). This causes bilateral sciatica, saddle anaesthesia (S2–S4), painless urinary retention and reduced anal tone. It is a neurosurgical emergency.',
     },
     {
       id: 'clin-brown-sequard',
       region: 'back-spine',
       refStructureId: 'spinal-cord-tracts',
       category: 'nerve',
-      prompt: 'Which spinal cord lesion explains ipsilateral motor/vibration loss and contralateral pain/temperature loss?',
+      prompt: 'Which spinal cord lesion best explains these findings?',
       vignette:
-        'A 28-year-old sustains a knife wound to the mid-thoracic back. Below T6 he has right-sided spastic leg weakness and loss of vibration/proprioception, with loss of pinprick and temperature sensation on the LEFT leg.',
+        'A 28-year-old sustains a knife wound to the mid-thoracic back. Below T6 he has right-sided leg weakness and loss of vibration/proprioception, with loss of pinprick and temperature sensation on the LEFT leg.',
       choices: [
-        { id: 'bs', label: 'Right hemisection of the spinal cord (Brown–Séquard)', sublabel: 'Ipsilateral CST & dorsal columns + contralateral spinothalamic', correct: true },
-        { id: 'asa', label: 'Anterior spinal artery occlusion', sublabel: 'Bilateral motor & pain/temp loss; dorsal columns spared', correct: false },
-        { id: 'central', label: 'Central cord syndrome', sublabel: 'Upper limb worse than lower limb', correct: false },
-        { id: 'cauda', label: 'Cauda equina syndrome', sublabel: 'LMN weakness & saddle anaesthesia', correct: false },
+        { id: 'bs', label: 'Right hemisection of the spinal cord', correct: true },
+        { id: 'asa', label: 'Anterior spinal artery occlusion', correct: false },
+        { id: 'central', label: 'Central cord syndrome', correct: false },
+        { id: 'cauda', label: 'Cauda equina syndrome', correct: false },
       ],
       highlightIds: ['spinal-cord-tracts', 'thoracic-vertebrae'],
       explanation:
-        'Lateral corticospinal and dorsal column fibres decussate in the medulla (so cord hemisection affects them IPSILATERALLY), whereas spinothalamic fibres decussate within 1–2 cord segments (affecting pain/temp CONTRALATERALLY).',
+        'This is Brown–Séquard syndrome. Lateral corticospinal and dorsal column fibres cross in the medulla, so cord hemisection affects them on the same side. Spinothalamic fibres cross within 1–2 cord segments, so pain and temperature are lost on the opposite side. Anterior spinal artery occlusion spares the dorsal columns, and cauda equina syndrome gives lower motor neuron signs with saddle anaesthesia. Weakness is often flaccid at first (spinal shock) and becomes spastic over days to weeks.',
     },
     {
       id: 'clin-pcom-cn3',
       region: 'brain',
       refStructureId: 'circle-of-willis',
       category: 'vessel',
-      prompt: 'Rupture or expansion of an aneurysm at which vessel classically causes a painful CN III palsy with a fixed dilated pupil?',
+      prompt: 'An aneurysm at which site best explains these signs?',
       vignette:
         'A 52-year-old develops sudden severe retro-orbital headache, complete right ptosis, a "down and out" right eye, and a fixed 7 mm pupil.',
       choices: [
-        { id: 'pcom', label: 'Posterior communicating artery (Circle of Willis)', sublabel: 'Compresses superficial parasympathetic fibres of CN III', correct: true },
-        { id: 'acom', label: 'Anterior communicating artery', sublabel: 'Compresses optic chiasm (visual field defect)', correct: false },
-        { id: 'mca', label: 'Middle cerebral artery bifurcation', sublabel: 'Contralateral face/arm weakness & aphasia', correct: false },
-        { id: 'pica', label: 'Posterior inferior cerebellar artery', sublabel: 'Lateral medullary (Wallenberg) syndrome', correct: false },
+        { id: 'pcom', label: 'Posterior communicating artery', correct: true },
+        { id: 'acom', label: 'Anterior communicating artery', correct: false },
+        { id: 'mca', label: 'Middle cerebral artery bifurcation', correct: false },
+        { id: 'pica', label: 'Posterior inferior cerebellar artery', correct: false },
       ],
       highlightIds: ['circle-of-willis', 'oculomotor-nerve'],
       explanation:
-        'A posterior communicating artery aneurysm sits directly adjacent to CN III, compressing the superficial parasympathetic pupillomotor fibres first to cause a surgical (pupil-involving) third nerve palsy.',
+        'A posterior communicating artery aneurysm sits beside CN III and compresses its superficial parasympathetic pupillomotor fibres first, giving a painful, pupil-involving third nerve palsy. An anterior communicating aneurysm usually presents with subarachnoid haemorrhage and rarely compresses the chiasm. MCA and PICA aneurysms usually present with subarachnoid haemorrhage. They do not cause an isolated third nerve palsy.',
     },
     {
       id: 'clin-pudendal-block',
@@ -1171,10 +1174,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       vignette:
         'A pudendal nerve block is performed for obstetric perineal analgesia prior to an instrumental delivery.',
       choices: [
-        { id: 'ischial-spine', label: 'Ischial spine (sacrospinous ligament)', sublabel: 'Pudendal nerve hooks around spine into Alcock canal', correct: true },
-        { id: 'pubic-tubercle', label: 'Pubic tubercle', sublabel: 'Medial attachment of inguinal ligament', correct: false },
-        { id: 'asis', label: 'Anterior superior iliac spine (ASIS)', sublabel: 'Landmark for LFCN', correct: false },
-        { id: 'greater-troch', label: 'Greater trochanter', sublabel: 'Gluteus medius insertion', correct: false },
+        { id: 'ischial-spine', label: 'Ischial spine', correct: true },
+        { id: 'pubic-tubercle', label: 'Pubic tubercle', correct: false },
+        { id: 'asis', label: 'Anterior superior iliac spine (ASIS)', correct: false },
+        { id: 'greater-troch', label: 'Greater trochanter', correct: false },
       ],
       highlightIds: ['pudendal-nerve', 'levator-ani', 'hip-bone-pelvis'],
       explanation:
@@ -1185,18 +1188,18 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       region: 'left-foot',
       refStructureId: 'metatarsals-foot-arch',
       category: 'bone',
-      prompt: 'Forced inversion of the ankle avulses the tuberosity at the base of the 5th metatarsal via which tendon?',
+      prompt: 'Forced inversion can avulse the tuberosity at the base of the 5th metatarsal. Which tendon inserts there?',
       vignette:
         'A footballer rolls his ankle sharply into inversion and has pinpoint tenderness over the proximal lateral border of the midfoot.',
       choices: [
-        { id: 'fib-brevis', label: 'Fibularis (peroneus) brevis', sublabel: 'Inserts directly into 5th metatarsal base tuberosity', correct: true },
-        { id: 'tib-post', label: 'Tibialis posterior', sublabel: 'Inserts into navicular tuberosity medially', correct: false },
-        { id: 'tib-ant', label: 'Tibialis anterior', sublabel: 'Inserts into medial cuneiform & 1st MT base', correct: false },
-        { id: 'fhl', label: 'Flexor hallucis longus', sublabel: 'Inserts into distal phalanx of great toe', correct: false },
+        { id: 'fib-brevis', label: 'Fibularis (peroneus) brevis', correct: true },
+        { id: 'tib-post', label: 'Tibialis posterior', correct: false },
+        { id: 'tib-ant', label: 'Tibialis anterior', correct: false },
+        { id: 'fhl', label: 'Flexor hallucis longus', correct: false },
       ],
-      highlightIds: ['metatarsals-foot-arch', 'fibularis-brevis'],
+      highlightIds: ['metatarsals-foot-arch', 'fibularis-sheaths'],
       explanation:
-        'Fibularis brevis inserts on the styloid process (tuberosity) of the 5th metatarsal base — sudden inversion causes a pseudo-Jones avulsion fracture (distinct from a true watershed Jones fracture 1.5 cm distal).',
+        'Fibularis brevis inserts on the tuberosity (styloid process) of the 5th metatarsal base. Sudden inversion can avulse the tuberosity, traditionally blamed on fibularis brevis, though the lateral cord of the plantar aponeurosis also contributes. This is distinct from a true Jones fracture at the metaphyseal-diaphyseal junction, a vascular watershed.',
     },
   ];
 
@@ -1213,10 +1216,11 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       prompt: c.prompt,
       clinicalContext: c.vignette,
       targetIds: [c.refStructureId],
+      // No hints under the choices: they show before answering and give the answer away
       choices: c.choices,
       highlightIds: c.highlightIds,
       explanation: c.explanation,
-      source: refFact?.source ?? "Last's Anatomy, 12th ed.",
+      source: c.source ?? refFact?.source ?? "Last's Anatomy, 12th ed.",
       status: 'draft',
     });
   }

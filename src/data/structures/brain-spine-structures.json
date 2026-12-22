@@ -30,7 +30,7 @@
     "type": "artery",
     "name": "Circle of Willis (ACA, PCA & communicating)",
     "latinName": "Circulus arteriosus cerebri",
-    "synonyms": ["ACA", "PCA", "ACom", "PCom", "anterior cerebral artery", "posterior cerebral artery"],
+    "synonyms": ["ACA", "PCA", "ACom", "PCom", "anterior cerebral artery", "posterior cerebral artery", "cerebral arterial circle"],
     "region": "brain",
     "meshes": [
       "Anterior cerebral artery",
@@ -155,7 +155,7 @@
     "type": "nerve",
     "name": "Spinal cord white-matter tracts",
     "latinName": "Medulla spinalis",
-    "synonyms": ["corticospinal tract", "spinothalamic tract", "dorsal columns", "gracile fasciculus", "cuneate fasciculus"],
+    "synonyms": ["corticospinal tract", "spinothalamic tract", "dorsal columns", "gracile fasciculus", "cuneate fasciculus", "spinal cord", "spinal cord white matter", "white matter of the spinal cord"],
     "region": "back-spine",
     "meshes": [
       "Lateral corticospinal tract",
@@ -243,6 +243,7 @@
     "type": "muscle",
     "name": "Erector spinae (iliocostalis, longissimus & spinalis)",
     "latinName": "Musculus erector spinae",
+    "synonyms": ["erector spinae", "sacrospinalis"],
     "region": "back-spine",
     "meshes": [
       "Iliocostalis thoracis muscle",

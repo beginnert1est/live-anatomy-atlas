@@ -525,7 +525,7 @@
     "type": "lymph",
     "name": "Axillary lymph nodes — Level I",
     "latinName": "Nodi lymphoidei axillares (lateral, pectoral, subscapular)",
-    "synonyms": ["Level 1 axillary nodes", "lateral axillary nodes", "anterior axillary nodes", "posterior axillary nodes", "pectoral nodes", "subscapular nodes", "humeral nodes"],
+    "synonyms": ["Level 1 axillary nodes", "lateral axillary nodes", "anterior axillary nodes", "posterior axillary nodes", "pectoral nodes", "subscapular nodes", "humeral nodes", "level I axillary nodes", "level I axillary lymph nodes", "level 1 axillary lymph nodes", "axillary nodes level I", "axillary nodes level 1", "low axillary nodes"],
     "region": "upper-limb",
     "meshes": [
       "Lateral axillary nodes",

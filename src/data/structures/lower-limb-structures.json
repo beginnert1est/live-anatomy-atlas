@@ -1875,7 +1875,7 @@
     "type": "nerve",
     "name": "Common fibular (peroneal) nerve",
     "latinName": "Nervus fibularis communis",
-    "synonyms": ["common peroneal nerve", "CPN"],
+    "synonyms": ["common peroneal nerve", "CPN", "common fibular nerve"],
     "region": "lower-limbs",
     "meshes": ["Common fibular nerve"],
     "facts": [
@@ -3583,6 +3583,7 @@
     "type": "ligament",
     "name": "Knee joint capsule",
     "latinName": "Capsula articularis genus",
+    "synonyms": ["knee capsule"],
     "region": "lower-limbs",
     "meshes": [
       "Articular capsule of knee joint"
