@@ -41,6 +41,7 @@ import diaphragm
 import finish_regions
 import hand_and_foot_muscles
 import hepatic_arteries
+import kidney
 import larynx_and_adenoid
 import measured_parts
 import missing_organs
@@ -59,7 +60,8 @@ OUT_LUL_DIR = os.path.join(REPO_ROOT, "public", "models", "upper-limb-left")
 OUT_BODY_DIR = os.path.join(REPO_ROOT, "public", "models", "body-rest")
 OUT_MANIFEST = os.path.join(REPO_ROOT, "src", "data", "generated", "body-manifest.json")
 
-# Inner ear (CC BY-NC-SA 4.0) & kidney (CC BY-NC 4.0) models are included for non-commercial educational use.
+# Inner ear models (CC BY-NC-SA 4.0) are included for non-commercial educational use. The kidneys come from
+# BodyParts3D (CC BY 4.0) and the renal pelves and intrarenal vessels are drawn fresh: see kidney.py.
 BLOCKLIST_EXACT_BASES: set[str] = set()
 BLOCKLIST_SUBSTRINGS: tuple[str, ...] = ()
 
@@ -509,6 +511,7 @@ def main():
     diaphragm.correct()
     hand_and_foot_muscles.add()
     abdomen.correct(body_by_layer)
+    kidney.correct(body_by_layer)
     thigh.correct(body_by_layer)
     limbs.correct(lul_by_layer, body_by_layer)
     thorax.correct(body_by_layer)
@@ -553,7 +556,7 @@ def main():
             "file": "Z-Anatomy.zip",
             "commit": "4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97",
             "sha256": "e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736",
-            "licence": "CC BY-SA 4.0 (inner ear: CC BY-NC-SA 4.0; kidney: CC BY-NC 4.0)",
+            "licence": "CC BY-SA 4.0 (inner ear: CC BY-NC-SA 4.0; kidneys: BodyParts3D, CC BY 4.0)",
             "blenderVersion": bpy.app.version_string,
         },
         "excludedNonCommercial": sorted(blocked_names),

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { strFromU8, unzipSync } from 'three/examples/jsm/libs/fflate.module.js';
 import { describe, expect, it } from 'vitest';
-import { buildPrintFile, buildStl, getCreditsText, getPrintSize, preparePart, type PrintPart } from './printExport';
+import { buildPrintFile, buildStl, getCreditsText, getPrintSize, isNonCommercial, preparePart, type PrintPart } from './printExport';
 
 const part = (geometry: THREE.BufferGeometry, name = 'Humerus.l', matrixWorld = new THREE.Matrix4()): PrintPart => ({
   name,
@@ -83,7 +83,7 @@ describe('preparing a part for printing', () => {
 describe('print files', () => {
   const meshes = [
     preparePart(part(new THREE.BoxGeometry(0.01, 0.01, 0.01), 'Bone "A" & B.l')),
-    preparePart(part(new THREE.BoxGeometry(0.01, 0.01, 0.01), 'Kidney.r', new THREE.Matrix4().makeTranslation(0.05, 0, 0))),
+    preparePart(part(new THREE.BoxGeometry(0.01, 0.01, 0.01), 'Cochlea', new THREE.Matrix4().makeTranslation(0.05, 0, 0))),
   ];
 
   it('keeps parts apart, named and in place in 3MF, with credits', () => {
@@ -93,7 +93,7 @@ describe('print files', () => {
     expect(xml).toContain('<model unit="millimeter"');
     expect([...xml.matchAll(/<object [^>]*name="([^"]*)"/g)].map((m) => m[1])).toEqual([
       'Bone &quot;A&quot; &amp; B.l',
-      'Kidney.r',
+      'Cochlea',
       'Two parts',
     ]);
     expect(xml.match(/<component /g)).toHaveLength(2);
@@ -109,7 +109,10 @@ describe('print files', () => {
     expect(name).toBe('two-parts-stl.zip');
     const files = unzipSync(bytes);
     expect(Object.keys(files)).toEqual(['two-parts.stl', 'CREDITS.txt']);
-    expect(strFromU8(files['CREDITS.txt'])).toMatch(/Non-commercial use only.*Kidney\.r/);
+    expect(strFromU8(files['CREDITS.txt'])).toMatch(/Non-commercial use only.*Cochlea/);
     expect(getCreditsText([meshes[0]])).not.toContain('Non-commercial');
+    expect(isNonCommercial('Kidney.r')).toBe(false);
+    expect(isNonCommercial('Renal pelvis.l')).toBe(false);
+    expect(isNonCommercial('Intrarenal arteries of left kidney')).toBe(false);
   });
 });

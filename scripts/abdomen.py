@@ -8,9 +8,11 @@ inside the stomach and the liver. Here each of them has a new place next to its 
 The right gastro-omental artery is split off from the anterior inferior pancreaticoduodenal artery, which contains it
 in Z-Anatomy.
 
+The tops of the ureters stop where the new renal pelves of kidney.py join them.
+
 They are reconstructions: see MODEL_CHANGES.md. The shapes are in abdomen.json, in centimetres. Vertices and triangles
-are stored as differences from the one before. The kidneys and the vessels inside them have a separate licence, so for
-those the file holds only how far to move each point, on a grid like those of chest.py.
+are stored as differences from the one before. The kidneys, renal pelves and the vessels inside the kidneys are
+replaced by kidney.py.
 """
 
 import base64
@@ -20,8 +22,6 @@ import zlib
 
 import bpy
 import numpy as np
-
-import chest
 
 SHAPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "abdomen.json")
 NEW = {"Right gastro-omental artery"}
@@ -53,27 +53,10 @@ def _make(name, shape, unit, materials):
     return obj
 
 
-def _move_kidney(grid):
-    bpy.context.view_layer.update()
-    depsgraph = bpy.context.evaluated_depsgraph_get()
-    objects = [bpy.data.objects[name] for name in grid["parts"]]
-    meshes = {obj: chest._moved_mesh(obj, grid, depsgraph) for obj in objects if obj.type == "MESH"}
-    for obj, mesh in meshes.items():
-        if not mesh:
-            raise RuntimeError(f"{obj.name} has moved away from its grid")
-        obj.modifiers.clear()
-        obj.data = mesh
-    for obj in objects:
-        if obj.type == "CURVE" and not chest._move_curve(obj, grid):
-            raise RuntimeError(f"{obj.name} has moved away from its grid")
-
-
 def correct(body):
-    """Swap parts for their new shapes, add the new artery, and move the kidneys. Runs after the other corrections."""
+    """Swap parts for their new shapes and add the new artery. Runs after the other corrections."""
     with open(SHAPES, encoding="utf-8") as f:
         stored = json.load(f)
-    for grid in stored["grids"].values():
-        _move_kidney(grid)
     for name, shape in stored["shapes"].items():
         layer = body[shape["layer"]]
         materials = []

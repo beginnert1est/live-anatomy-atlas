@@ -400,9 +400,9 @@ export function build3mf(meshes: PrintMesh[], title: string, credits: string): U
   });
 }
 
-/** Kidney and ear parts, whose licences do not allow commercial use. See LICENSES/CREDITS.md. */
+/** Inner ear parts, whose licence does not allow commercial use. See LICENSES/CREDITS.md. */
 const NON_COMMERCIAL =
-  /^(Kidney|Renal pelvis|Intrarenal (arteries|veins) of .*|Cochlea|Vestibule|Cochlear nerve|Vestibular nerve|Malleus|Incus|Stapes|Tympanic membrane)$/;
+  /^(Cochlea|Vestibule|Cochlear nerve|Vestibular nerve|Malleus|Incus|Stapes|Tympanic membrane)$/;
 
 export const isNonCommercial = (name: string) => NON_COMMERCIAL.test(name.replace(/\.[lr]$/, ''));
 
@@ -413,11 +413,11 @@ export function getCreditsText(meshes: PrintMesh[]): string {
     'From the Live Anatomy Atlas: https://github.com/musi27/live-anatomy-atlas',
     '',
     'Anatomy: Z-Anatomy (https://www.z-anatomy.com), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
-    'Based on BodyParts3D, (c) The Database Center for Life Science.',
+    'Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
     'Changed for this file: simplified for the web, openings closed, turned upright and converted to millimetres.',
     'If you share this file or a changed version, keep these credits and use the same licence.',
     ...(restricted.length > 0
-      ? ['', `Non-commercial use only (CC BY-NC-SA 4.0 or CC BY-NC 4.0): ${restricted.join(', ')}.`]
+      ? ['', `Non-commercial use only (CC BY-NC-SA 4.0): ${restricted.join(', ')}.`]
       : []),
     '',
     ...(walled.length > 0 ? [`Thin surfaces given a ${WALL_MM} mm wall for printing: ${walled.join(', ')}.`, ''] : []),
