@@ -29,6 +29,10 @@ Round 1 flagged 133 questions. Round 2 flagged 20; all were fixed, or closed aft
 
 Built-in question changes that apply to all of them: clinical choices no longer show the hint line before answering (several hints gave the answer away), and em dashes were removed from question text.
 
+## Reviewing the questions yourself
+
+Run `npm run dev` and open `/review.html` on the dev server (for example http://localhost:5173/review.html). Choose a region and press Approve or Flag on each question; a flag needs a note saying what is wrong. Decisions are saved to `src/data/quiz/reviews.json` as you go. Approved questions count as reviewed in the quiz. If a question is edited after you approve it, it goes back to "Edited since you reviewed it" until you look again. The page and its save endpoint exist only on the dev server, not on the live site.
+
 ## Open points
 
 - Done (22 December 2026): the axillary node records no longer have em dashes in their names.

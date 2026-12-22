@@ -17,6 +17,8 @@ import type {
   QuizRegionFilter,
 } from '../types/anatomy';
 import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
+import quizReviews from '../data/quiz/reviews.json';
+import { applyReviews, type QuizReviews } from './quizReview';
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
@@ -1244,6 +1246,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     found.delete(q.region);
     if (found.size > 0) q.subregions = [...found];
   }
+
+  // Questions the author has approved on the review page count as reviewed
+  applyReviews(questions, quizReviews as QuizReviews);
 
   return questions;
 }
