@@ -1,1 +1,1577 @@
-[]
+[
+  {
+    "id": "hand-f-scaphoid-commonest",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the carpal bone most often fractured.",
+    "targetIds": [
+      "scaphoid"
+    ],
+    "highlightIds": [
+      "scaphoid"
+    ],
+    "explanation": "The scaphoid is the most commonly fractured carpal bone, usually after a fall on the outstretched hand. Tenderness in the anatomical snuffbox is the classic sign.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-lunate-dislocates",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the carpal bone most often dislocated, which can be pushed forwards into the carpal tunnel.",
+    "targetIds": [
+      "lunate"
+    ],
+    "highlightIds": [
+      "lunate"
+    ],
+    "explanation": "The lunate is the carpal bone most often dislocated. It tips forwards into the carpal tunnel and can compress the median nerve.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-pisiform-sesamoid",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the carpal bone that develops as a sesamoid in the tendon of flexor carpi ulnaris.",
+    "targetIds": [
+      "pisiform"
+    ],
+    "highlightIds": [
+      "pisiform"
+    ],
+    "explanation": "The pisiform sits within the flexor carpi ulnaris tendon, which continues on as the pisohamate and pisometacarpal ligaments.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-hamate-hook",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the carpal bone whose hook forms the lateral wall of the ulnar (Guyon's) canal.",
+    "targetIds": [
+      "hamate"
+    ],
+    "highlightIds": [
+      "hamate",
+      "pisiform",
+      "pisohamate-ligament"
+    ],
+    "explanation": "Guyon's canal lies between the pisiform medially and the hook of the hamate laterally. The ulnar nerve and artery pass through it, and the nerve divides into superficial and deep branches in the canal.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-trapezium-saddle",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the carpal bone that forms the saddle joint at the base of the thumb.",
+    "targetIds": [
+      "trapezium"
+    ],
+    "highlightIds": [
+      "trapezium"
+    ],
+    "explanation": "The trapezium articulates with the first metacarpal at the saddle-shaped carpometacarpal joint of the thumb, which allows opposition. It is a common site of osteoarthritis.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-carpal-tunnel-roof",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the band that forms the roof of the carpal tunnel.",
+    "targetIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "explanation": "The flexor retinaculum bridges the carpal arch, from the scaphoid tubercle and trapezium to the pisiform and hook of hamate. It is divided in carpal tunnel release.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-dupuytren",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the sheet of fascia that thickens and contracts in Dupuytren's disease.",
+    "targetIds": [
+      "palmar-aponeurosis"
+    ],
+    "highlightIds": [
+      "palmar-aponeurosis"
+    ],
+    "explanation": "Dupuytren's disease forms nodules and cords in the palmar aponeurosis and its digital extensions, pulling the fingers into flexion.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-recurrent-median-muscles",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle usually supplied by the recurrent (motor) branch of the median nerve.",
+    "targetIds": [
+      "abductor-pollicis-brevis",
+      "opponens-pollicis",
+      "flexor-pollicis-brevis"
+    ],
+    "highlightIds": [
+      "abductor-pollicis-brevis",
+      "opponens-pollicis",
+      "flexor-pollicis-brevis",
+      "adductor-pollicis"
+    ],
+    "explanation": "The recurrent branch of the median nerve usually supplies the three thenar muscles: abductor pollicis brevis, opponens pollicis and flexor pollicis brevis. Adductor pollicis is ulnar supplied.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-deep-ulnar-entire",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle (or muscle group) supplied entirely by the deep branch of the ulnar nerve.",
+    "targetIds": [
+      "adductor-pollicis",
+      "hypothenar-muscles",
+      "dorsal-interossei",
+      "palmar-interossei"
+    ],
+    "highlightIds": [
+      "deep-ulnar-nerve",
+      "adductor-pollicis",
+      "hypothenar-muscles",
+      "dorsal-interossei",
+      "palmar-interossei"
+    ],
+    "explanation": "The deep branch of the ulnar nerve supplies the hypothenar muscles, all interossei and adductor pollicis. It also supplies the medial two lumbricals and often the deep head of flexor pollicis brevis, so those are only partly ulnar.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-dab",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the muscles that abduct the index, middle and ring fingers away from the axis of the middle finger.",
+    "targetIds": [
+      "dorsal-interossei"
+    ],
+    "highlightIds": [
+      "dorsal-interossei",
+      "palmar-interossei"
+    ],
+    "explanation": "Dorsal interossei abduct (DAB). They insert so that they move the fingers away from the middle finger, which can be abducted either way.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-ulnar-bursa",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the synovial sheath that wraps the tendons of flexor digitorum superficialis and profundus in the carpal tunnel.",
+    "clinicalContext": "Hide the flexor retinaculum if it covers the sheath.",
+    "targetIds": [
+      "ulnar-bursa"
+    ],
+    "highlightIds": [
+      "ulnar-bursa",
+      "flexor-sheaths-hand",
+      "flexor-retinaculum-wrist"
+    ],
+    "explanation": "The ulnar bursa (common flexor sheath) encloses the superficialis and profundus tendons. Flexor pollicis longus has its own sheath, the radial bursa.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-f-superficial-arch",
+    "region": "left-hand",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the arterial arch that lies just deep to the palmar aponeurosis.",
+    "clinicalContext": "Hide the palmar aponeurosis if it covers the arch.",
+    "targetIds": [
+      "superficial-palmar-arch"
+    ],
+    "highlightIds": [
+      "superficial-palmar-arch",
+      "palmar-aponeurosis",
+      "deep-palmar-arch"
+    ],
+    "explanation": "The superficial palmar arch lies under the palmar aponeurosis, superficial to the long flexor tendons. The deep arch lies on the metacarpal bases and interossei.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-lunate",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Avascular necrosis of this bone is called Kienböck's disease.",
+    "markedIds": [
+      "lunate"
+    ],
+    "targetIds": [
+      "lunate"
+    ],
+    "highlightIds": [
+      "lunate"
+    ],
+    "explanation": "This is the lunate, in the middle of the proximal carpal row between the scaphoid and triquetrum. It articulates with the radius.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-hamate",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Its hook can fracture in golfers and batsmen.",
+    "markedIds": [
+      "hamate"
+    ],
+    "targetIds": [
+      "hamate"
+    ],
+    "highlightIds": [
+      "hamate"
+    ],
+    "explanation": "This is the hamate, the medial bone of the distal row. Its hook forms part of the medial wall of the carpal tunnel and the lateral wall of Guyon's canal.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-trapezium",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Osteoarthritis at the base of the thumb affects the joint this bone forms.",
+    "markedIds": [
+      "trapezium"
+    ],
+    "targetIds": [
+      "trapezium"
+    ],
+    "highlightIds": [
+      "trapezium"
+    ],
+    "explanation": "This is the trapezium, the lateral bone of the distal row. It has a groove for the flexor carpi radialis tendon and a ridge for the flexor retinaculum.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-pisiform",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A pea-shaped bone palpable at the base of the hypothenar eminence.",
+    "markedIds": [
+      "pisiform"
+    ],
+    "targetIds": [
+      "pisiform"
+    ],
+    "highlightIds": [
+      "pisiform"
+    ],
+    "explanation": "This is the pisiform. It lies on the palmar surface of the triquetrum inside the flexor carpi ulnaris tendon.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-tfcc",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Tears here cause ulnar-sided wrist pain and clicking on rotation.",
+    "markedIds": [
+      "tfcc"
+    ],
+    "targetIds": [
+      "tfcc"
+    ],
+    "highlightIds": [
+      "tfcc"
+    ],
+    "explanation": "This is the triangular fibrocartilage complex. Its disc lies over the head of the ulna, cushioning the ulnar side of the wrist and stabilising the distal radioulnar joint.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-flexor-retinaculum",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "It is divided in a common day-case operation for night-time tingling in the hand.",
+    "markedIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "targetIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "explanation": "This is the flexor retinaculum (transverse carpal ligament), the roof of the carpal tunnel.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-adductor-pollicis",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Its weakness gives Froment's sign.",
+    "markedIds": [
+      "adductor-pollicis"
+    ],
+    "targetIds": [
+      "adductor-pollicis"
+    ],
+    "highlightIds": [
+      "adductor-pollicis"
+    ],
+    "explanation": "This is adductor pollicis, with oblique and transverse heads. It is supplied by the deep branch of the ulnar nerve.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-opponens-pollicis",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "It lies deep to the other two thenar muscles and inserts along the whole radial border of the first metacarpal.",
+    "markedIds": [
+      "opponens-pollicis"
+    ],
+    "targetIds": [
+      "opponens-pollicis"
+    ],
+    "highlightIds": [
+      "opponens-pollicis"
+    ],
+    "explanation": "This is opponens pollicis. It rotates the first metacarpal so the thumb pad can face the fingers.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-lumbricals",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Four slender muscles that arise from tendons rather than bone.",
+    "markedIds": [
+      "lumbricals"
+    ],
+    "targetIds": [
+      "lumbricals"
+    ],
+    "highlightIds": [
+      "lumbricals"
+    ],
+    "explanation": "These are the lumbricals. They arise from the flexor digitorum profundus tendons and insert into the radial side of the extensor expansions.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-deep-palmar-arch",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "It lies on the bases of the metacarpals, about a finger's breadth proximal to the other palmar arch.",
+    "markedIds": [
+      "deep-palmar-arch"
+    ],
+    "targetIds": [
+      "deep-palmar-arch"
+    ],
+    "highlightIds": [
+      "deep-palmar-arch"
+    ],
+    "explanation": "This is the deep palmar arch, formed mainly by the radial artery. It gives the palmar metacarpal arteries.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-deep-ulnar-nerve",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted nerve.",
+    "clinicalContext": "A purely motor nerve that curves round the hook of the hamate and across the palm.",
+    "markedIds": [
+      "deep-ulnar-nerve"
+    ],
+    "targetIds": [
+      "deep-ulnar-nerve"
+    ],
+    "highlightIds": [
+      "deep-ulnar-nerve"
+    ],
+    "explanation": "This is the deep branch of the ulnar nerve. It supplies the hypothenar muscles, interossei, medial two lumbricals and adductor pollicis.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-n-finger-pulleys",
+    "region": "left-hand",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "These fibrous bands hold the flexor tendons against the phalanges; the first one is released for trigger finger.",
+    "markedIds": [
+      "finger-pulleys"
+    ],
+    "targetIds": [
+      "finger-pulleys"
+    ],
+    "highlightIds": [
+      "finger-pulleys"
+    ],
+    "explanation": "These are the flexor pulleys of the fingers: five annular (A1 to A5) and three cruciate (C1 to C3) parts of the fibrous flexor sheath.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-adductor-pollicis-nerve",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "adductor-pollicis"
+    ],
+    "targetIds": [
+      "deep-ulnar-nerve"
+    ],
+    "choices": [
+      {
+        "id": "deep-ulnar-nerve",
+        "label": "Deep branch of ulnar nerve",
+        "correct": true
+      },
+      {
+        "id": "posterior-interosseous-nerve",
+        "label": "Posterior interosseous nerve"
+      },
+      {
+        "id": "recurrent-median",
+        "label": "Recurrent branch of median nerve"
+      },
+      {
+        "id": "superficial-ulnar",
+        "label": "Superficial branch of ulnar nerve"
+      }
+    ],
+    "highlightIds": [
+      "adductor-pollicis",
+      "deep-ulnar-nerve"
+    ],
+    "explanation": "Adductor pollicis is supplied by the deep branch of the ulnar nerve, which ends in it. It is a thenar-area muscle but not a median-supplied one.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-lumbrical-origin",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The highlighted muscles arise from which structures?",
+    "markedIds": [
+      "lumbricals"
+    ],
+    "targetIds": [
+      "lumbricals"
+    ],
+    "choices": [
+      {
+        "id": "flexor-retinaculum-wrist",
+        "label": "Flexor retinaculum"
+      },
+      {
+        "id": "mc-shafts",
+        "label": "Shafts of the metacarpals"
+      },
+      {
+        "id": "fdp-tendons",
+        "label": "Tendons of flexor digitorum profundus",
+        "correct": true
+      },
+      {
+        "id": "flexor-digitorum-superficialis",
+        "label": "Tendons of flexor digitorum superficialis"
+      }
+    ],
+    "highlightIds": [
+      "lumbricals"
+    ],
+    "explanation": "The lumbricals arise from the profundus tendons in the palm. The interossei, not the lumbricals, arise from the metacarpal shafts.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-pisiform-tendon",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted bone lies within the tendon of which muscle?",
+    "markedIds": [
+      "pisiform"
+    ],
+    "targetIds": [
+      "pisiform"
+    ],
+    "choices": [
+      {
+        "id": "extensor-carpi-ulnaris",
+        "label": "Extensor carpi ulnaris"
+      },
+      {
+        "id": "flexor-carpi-radialis",
+        "label": "Flexor carpi radialis"
+      },
+      {
+        "id": "fcu-tendon",
+        "label": "Flexor carpi ulnaris",
+        "correct": true
+      },
+      {
+        "id": "palmaris-longus",
+        "label": "Palmaris longus"
+      }
+    ],
+    "highlightIds": [
+      "pisiform",
+      "pisohamate-ligament"
+    ],
+    "explanation": "The pisiform is a sesamoid bone in the flexor carpi ulnaris tendon. The tendon's pull continues through the pisohamate and pisometacarpal ligaments.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-hypothenar-gap",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which structure passes between abductor digiti minimi and flexor digiti minimi in the highlighted group?",
+    "markedIds": [
+      "hypothenar-muscles"
+    ],
+    "targetIds": [
+      "deep-ulnar-nerve"
+    ],
+    "choices": [
+      {
+        "id": "deep-ulnar-nerve",
+        "label": "Deep branch of ulnar nerve",
+        "correct": true
+      },
+      {
+        "id": "palmar-cutaneous-median",
+        "label": "Palmar cutaneous branch of median nerve"
+      },
+      {
+        "id": "recurrent-median",
+        "label": "Recurrent branch of median nerve"
+      },
+      {
+        "id": "superficial-palmar-arch",
+        "label": "Superficial palmar arch"
+      }
+    ],
+    "highlightIds": [
+      "hypothenar-muscles",
+      "deep-ulnar-nerve",
+      "hamate"
+    ],
+    "explanation": "The deep branch of the ulnar nerve, with the deep branch of the ulnar artery, passes between abductor and flexor digiti minimi, then through opponens digiti minimi to reach the deep palm.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-flexor-retinaculum-medial",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted band attaches medially to which bony points?",
+    "markedIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "targetIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "choices": [
+      {
+        "id": "lunate-triquetrum",
+        "label": "Lunate and triquetrum"
+      },
+      {
+        "id": "pisiform-hamate",
+        "label": "Pisiform and hook of hamate",
+        "correct": true
+      },
+      {
+        "id": "scaphoid-trapezium",
+        "label": "Scaphoid tubercle and ridge of trapezium"
+      },
+      {
+        "id": "triquetrum-capitate",
+        "label": "Triquetrum and capitate"
+      }
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-wrist",
+      "pisiform",
+      "hamate",
+      "scaphoid",
+      "trapezium"
+    ],
+    "explanation": "Medially the flexor retinaculum attaches to the pisiform and hook of hamate; laterally to the scaphoid tubercle and the ridge of the trapezium.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-retinaculum-superficial",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which of these passes superficial to the highlighted band rather than through the carpal tunnel?",
+    "markedIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "targetIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "choices": [
+      {
+        "id": "flexor-digitorum-profundus",
+        "label": "Flexor digitorum profundus tendons"
+      },
+      {
+        "id": "flexor-pollicis-longus",
+        "label": "Flexor pollicis longus tendon"
+      },
+      {
+        "id": "median-nerve",
+        "label": "Median nerve"
+      },
+      {
+        "id": "ulnar-nerve-artery",
+        "label": "Ulnar nerve and artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-wrist",
+      "pisiform",
+      "hamate"
+    ],
+    "explanation": "The ulnar nerve and artery pass superficial to the flexor retinaculum in Guyon's canal, so ulnar function is spared in carpal tunnel syndrome. The median nerve and long flexor tendons pass through the tunnel.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-deep-arch-source",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted arch is formed mainly by which artery?",
+    "markedIds": [
+      "deep-palmar-arch"
+    ],
+    "targetIds": [
+      "deep-palmar-arch"
+    ],
+    "choices": [
+      {
+        "id": "anterior-interosseous-artery",
+        "label": "Anterior interosseous artery"
+      },
+      {
+        "id": "princeps-pollicis",
+        "label": "Princeps pollicis artery"
+      },
+      {
+        "id": "radial-terminal",
+        "label": "Radial artery",
+        "correct": true
+      },
+      {
+        "id": "ulnar-artery",
+        "label": "Ulnar artery"
+      }
+    ],
+    "highlightIds": [
+      "deep-palmar-arch",
+      "superficial-palmar-arch"
+    ],
+    "explanation": "The deep palmar arch is mainly the end of the radial artery, completed by the deep branch of the ulnar artery. The superficial arch is mainly ulnar.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-tfcc-joint",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted structure separates the radiocarpal joint from which joint?",
+    "markedIds": [
+      "tfcc"
+    ],
+    "targetIds": [
+      "tfcc"
+    ],
+    "choices": [
+      {
+        "id": "druj",
+        "label": "Distal radioulnar joint",
+        "correct": true
+      },
+      {
+        "id": "first-cmc",
+        "label": "First carpometacarpal joint"
+      },
+      {
+        "id": "midcarpal",
+        "label": "Midcarpal joint"
+      },
+      {
+        "id": "pisotriquetral",
+        "label": "Pisotriquetral joint"
+      }
+    ],
+    "highlightIds": [
+      "tfcc",
+      "wrist-ligaments"
+    ],
+    "explanation": "The articular disc of the TFCC lies between the ulnar head and the carpus. It shuts off the distal radioulnar joint from the radiocarpal joint, so the ulna does not articulate directly with the carpus.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-first-compartment-contents",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which tendons run in the highlighted compartment?",
+    "markedIds": [
+      "first-extensor-sheath"
+    ],
+    "targetIds": [
+      "first-extensor-sheath"
+    ],
+    "choices": [
+      {
+        "id": "apl-epb",
+        "label": "Abductor pollicis longus and extensor pollicis brevis",
+        "correct": true
+      },
+      {
+        "id": "ecrl-ecrb",
+        "label": "Extensor carpi radialis longus and brevis"
+      },
+      {
+        "id": "ed-ei",
+        "label": "Extensor digitorum and extensor indicis"
+      },
+      {
+        "id": "epl",
+        "label": "Extensor pollicis longus"
+      }
+    ],
+    "highlightIds": [
+      "first-extensor-sheath",
+      "extensor-retinaculum-wrist"
+    ],
+    "explanation": "The first extensor compartment holds APL and EPB over the radial styloid. Their sheath is the one inflamed in de Quervain's tenosynovitis.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-extensor-indicis-nerve",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "extensor-indicis"
+    ],
+    "targetIds": [
+      "extensor-indicis"
+    ],
+    "choices": [
+      {
+        "id": "anterior-interosseous-nerve",
+        "label": "Anterior interosseous nerve"
+      },
+      {
+        "id": "deep-ulnar-nerve",
+        "label": "Deep branch of ulnar nerve"
+      },
+      {
+        "id": "pin",
+        "label": "Posterior interosseous nerve",
+        "correct": true
+      },
+      {
+        "id": "superficial-radial-nerve",
+        "label": "Superficial branch of radial nerve"
+      }
+    ],
+    "highlightIds": [
+      "extensor-indicis",
+      "extensor-sheaths-wrist"
+    ],
+    "explanation": "Extensor indicis is a deep forearm extensor supplied by the posterior interosseous nerve. The superficial radial nerve is sensory only.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-pisohamate-canal",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The pisohamate part of the highlighted ligaments forms part of the floor of which passage?",
+    "markedIds": [
+      "pisohamate-ligament"
+    ],
+    "targetIds": [
+      "pisohamate-ligament"
+    ],
+    "choices": [
+      {
+        "id": "snuffbox",
+        "label": "Anatomical snuffbox"
+      },
+      {
+        "id": "carpal-tunnel",
+        "label": "Carpal tunnel"
+      },
+      {
+        "id": "first-compartment",
+        "label": "First extensor compartment"
+      },
+      {
+        "id": "guyon",
+        "label": "Ulnar canal (Guyon's canal)",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "pisohamate-ligament",
+      "pisiform",
+      "hamate"
+    ],
+    "explanation": "Guyon's canal lies between the pisiform and hook of hamate. Its floor is the flexor retinaculum and pisohamate ligament. The ulnar nerve and artery pass through it, and the nerve divides into superficial and deep branches in the canal.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-fcr-groove",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The tendon in the highlighted sheath runs in a groove on which bone?",
+    "markedIds": [
+      "fcr-sheath"
+    ],
+    "targetIds": [
+      "trapezium"
+    ],
+    "choices": [
+      {
+        "id": "capitate",
+        "label": "Capitate"
+      },
+      {
+        "id": "scaphoid",
+        "label": "Scaphoid"
+      },
+      {
+        "id": "trapezium",
+        "label": "Trapezium",
+        "correct": true
+      },
+      {
+        "id": "trapezoid",
+        "label": "Trapezoid"
+      }
+    ],
+    "highlightIds": [
+      "fcr-sheath",
+      "trapezium",
+      "flexor-retinaculum-wrist"
+    ],
+    "explanation": "Flexor carpi radialis runs in its own tunnel within the lateral flexor retinaculum, in the groove on the trapezium, outside the carpal tunnel proper.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-l-dtml-palmar",
+    "region": "left-hand",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which muscles pass on the palmar side of the highlighted ligament?",
+    "markedIds": [
+      "deep-transverse-metacarpal-ligament"
+    ],
+    "targetIds": [
+      "lumbricals"
+    ],
+    "choices": [
+      {
+        "id": "dorsal-interossei",
+        "label": "Dorsal interossei"
+      },
+      {
+        "id": "extensor-digitorum",
+        "label": "Extensor digitorum tendons"
+      },
+      {
+        "id": "lumbricals",
+        "label": "Lumbricals",
+        "correct": true
+      },
+      {
+        "id": "palmar-interossei",
+        "label": "Palmar interossei"
+      }
+    ],
+    "highlightIds": [
+      "deep-transverse-metacarpal-ligament",
+      "lumbricals",
+      "dorsal-interossei",
+      "palmar-interossei"
+    ],
+    "explanation": "The lumbricals (with the digital vessels and nerves) pass palmar to the deep transverse metacarpal ligaments. The interossei pass dorsal to them.",
+    "source": "Gray's Anatomy, 42nd ed. (Wrist and hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-apb-test",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which muscle is tested by asking her to lift the thumb vertically off the palm against resistance?",
+    "clinicalContext": "A 52-year-old woman has night-time tingling in the thumb, index and middle fingers, and wasting of the lateral thenar eminence.",
+    "targetIds": [
+      "abductor-pollicis-brevis"
+    ],
+    "choices": [
+      {
+        "id": "abductor-pollicis-brevis",
+        "label": "Abductor pollicis brevis",
+        "correct": true
+      },
+      {
+        "id": "adductor-pollicis",
+        "label": "Adductor pollicis"
+      },
+      {
+        "id": "dorsal-interossei",
+        "label": "First dorsal interosseous"
+      },
+      {
+        "id": "flexor-pollicis-longus",
+        "label": "Flexor pollicis longus"
+      }
+    ],
+    "highlightIds": [
+      "abductor-pollicis-brevis",
+      "flexor-retinaculum-wrist",
+      "opponens-pollicis"
+    ],
+    "explanation": "Abductor pollicis brevis is the most reliable test of median motor function at the wrist. Adductor pollicis and first dorsal interosseous are ulnar supplied, and flexor pollicis longus is supplied above the wrist.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-froment",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Weakness of which muscle causes this sign?",
+    "clinicalContext": "A man with an ulnar nerve injury is asked to grip a sheet of paper between thumb and index finger. His thumb interphalangeal joint flexes strongly as he pulls.",
+    "targetIds": [
+      "adductor-pollicis"
+    ],
+    "choices": [
+      {
+        "id": "abductor-pollicis-brevis",
+        "label": "Abductor pollicis brevis"
+      },
+      {
+        "id": "adductor-pollicis",
+        "label": "Adductor pollicis",
+        "correct": true
+      },
+      {
+        "id": "flexor-pollicis-longus",
+        "label": "Flexor pollicis longus"
+      },
+      {
+        "id": "opponens-pollicis",
+        "label": "Opponens pollicis"
+      }
+    ],
+    "highlightIds": [
+      "adductor-pollicis",
+      "deep-ulnar-nerve"
+    ],
+    "explanation": "Froment's sign: weak adductor pollicis (deep ulnar branch) is replaced by flexor pollicis longus (median, anterior interosseous), so the thumb IP joint flexes. FPL is the compensating muscle, not the weak one.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-handlebar",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely compressed?",
+    "clinicalContext": "A long-distance cyclist has weak finger spreading and a weak pinch. Sensation over the little finger and hypothenar skin is normal, and the hypothenar muscles are strong.",
+    "targetIds": [
+      "deep-ulnar-nerve"
+    ],
+    "choices": [
+      {
+        "id": "deep-ulnar-nerve",
+        "label": "Deep branch of ulnar nerve, distal to its hypothenar branches",
+        "correct": true
+      },
+      {
+        "id": "posterior-interosseous-nerve",
+        "label": "Posterior interosseous nerve"
+      },
+      {
+        "id": "recurrent-median",
+        "label": "Recurrent branch of median nerve"
+      },
+      {
+        "id": "superficial-ulnar",
+        "label": "Superficial branch of ulnar nerve"
+      }
+    ],
+    "highlightIds": [
+      "deep-ulnar-nerve",
+      "hamate",
+      "dorsal-interossei",
+      "adductor-pollicis"
+    ],
+    "explanation": "Pure motor loss with spared hypothenar muscles points to the deep branch of the ulnar nerve beyond its hypothenar branches, near the hook of the hamate. The superficial branch carries the sensation, which is normal.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-claw-sparing",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Why are the index and middle fingers spared?",
+    "clinicalContext": "A man has a deep ulnar nerve injury at the wrist. His ring and little fingers claw, but his index and middle fingers do not.",
+    "targetIds": [
+      "lumbricals"
+    ],
+    "choices": [
+      {
+        "id": "fdp-ulnar",
+        "label": "Their flexor digitorum profundus is supplied by the ulnar nerve"
+      },
+      {
+        "id": "interossei-median",
+        "label": "Their interossei are supplied by the median nerve"
+      },
+      {
+        "id": "lat-lumbricals-median",
+        "label": "Their lumbricals are supplied by the median nerve",
+        "correct": true
+      },
+      {
+        "id": "no-extensor-hood",
+        "label": "They have no extensor expansions"
+      }
+    ],
+    "highlightIds": [
+      "lumbricals",
+      "deep-ulnar-nerve",
+      "dorsal-interossei"
+    ],
+    "explanation": "The lateral two lumbricals are usually median supplied, so they still flex the MCP and extend the IP joints of the index and middle fingers. All interossei are ulnar supplied.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-card-test",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which muscles are weak?",
+    "clinicalContext": "A patient cannot hold a card between extended fingers when the examiner tries to pull it out.",
+    "targetIds": [
+      "palmar-interossei"
+    ],
+    "choices": [
+      {
+        "id": "dorsal-interossei",
+        "label": "Dorsal interossei"
+      },
+      {
+        "id": "hypothenar-muscles",
+        "label": "Hypothenar muscles"
+      },
+      {
+        "id": "lumbricals",
+        "label": "Lumbricals"
+      },
+      {
+        "id": "palmar-interossei",
+        "label": "Palmar interossei",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "palmar-interossei",
+      "deep-ulnar-nerve"
+    ],
+    "explanation": "Gripping a card between the fingers tests finger adduction by the palmar interossei (PAD). Weakness points to an ulnar nerve lesion.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-trigger-finger",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which pulley is divided to treat this?",
+    "clinicalContext": "A 58-year-old woman with diabetes has a ring finger that locks in flexion and clicks as it straightens. A tender nodule is felt over the head of the metacarpal.",
+    "targetIds": [
+      "finger-pulleys"
+    ],
+    "choices": [
+      {
+        "id": "a1",
+        "label": "A1 pulley",
+        "correct": true
+      },
+      {
+        "id": "a2",
+        "label": "A2 pulley"
+      },
+      {
+        "id": "a3",
+        "label": "A3 pulley"
+      },
+      {
+        "id": "a4",
+        "label": "A4 pulley"
+      }
+    ],
+    "highlightIds": [
+      "finger-pulleys",
+      "flexor-sheaths-hand",
+      "mcp-ligaments"
+    ],
+    "explanation": "Trigger finger is a mismatch between a thickened flexor tendon and the A1 pulley over the MCP joint. A1 release cures it; A2 and A4 must be kept to prevent bowstringing.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-climber",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which pulley is most commonly injured in this way?",
+    "clinicalContext": "A rock climber feels a pop while hanging from a small hold, then has pain and tenderness at the base of his ring finger over the proximal phalanx.",
+    "targetIds": [
+      "finger-pulleys"
+    ],
+    "choices": [
+      {
+        "id": "a1",
+        "label": "A1 pulley"
+      },
+      {
+        "id": "a2",
+        "label": "A2 pulley",
+        "correct": true
+      },
+      {
+        "id": "a5",
+        "label": "A5 pulley"
+      },
+      {
+        "id": "c1",
+        "label": "C1 cruciate pulley"
+      }
+    ],
+    "highlightIds": [
+      "finger-pulleys",
+      "flexor-sheaths-hand"
+    ],
+    "explanation": "The A2 pulley over the proximal phalanx is the one most often torn in climbers. A2 and A4 are the key pulleys that stop the flexor tendon bowstringing.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-little-finger-sheath",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Into which space does infection from this sheath usually spread first?",
+    "clinicalContext": "A man has an infected flexor sheath of the little finger after a cat bite. Two days later the swelling extends into the palm and wrist.",
+    "targetIds": [
+      "ulnar-bursa"
+    ],
+    "choices": [
+      {
+        "id": "midpalmar",
+        "label": "Midpalmar space"
+      },
+      {
+        "id": "radial-bursa",
+        "label": "Radial bursa"
+      },
+      {
+        "id": "thenar-space",
+        "label": "Thenar space"
+      },
+      {
+        "id": "ulnar-bursa",
+        "label": "Ulnar bursa",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "ulnar-bursa",
+      "flexor-sheaths-hand"
+    ],
+    "explanation": "The little finger sheath is usually continuous with the ulnar bursa. The thumb sheath continues as the radial bursa; the two may communicate, giving a horseshoe abscess.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-dupuytren-digit",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which digit is most often affected first?",
+    "clinicalContext": "A 65-year-old man has a painless cord in his palm that is slowly pulling a finger into flexion. He cannot lay his hand flat on a table.",
+    "targetIds": [
+      "palmar-aponeurosis"
+    ],
+    "choices": [
+      {
+        "id": "index",
+        "label": "Index finger"
+      },
+      {
+        "id": "middle",
+        "label": "Middle finger"
+      },
+      {
+        "id": "ring",
+        "label": "Ring finger",
+        "correct": true
+      },
+      {
+        "id": "thumb",
+        "label": "Thumb"
+      }
+    ],
+    "highlightIds": [
+      "palmar-aponeurosis",
+      "mcp-ligaments"
+    ],
+    "explanation": "Dupuytren's disease most often affects the ring finger first, then the little finger. The disease lies in the palmar aponeurosis and its digital bands.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-lunate-teacup",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which sign is seen on the lateral radiograph?",
+    "clinicalContext": "After a fall from a ladder, a man has a swollen wrist and tingling in the thumb, index and middle fingers. The lateral radiograph shows a carpal bone tipped forwards.",
+    "targetIds": [
+      "lunate"
+    ],
+    "choices": [
+      {
+        "id": "fat-pad",
+        "label": "Posterior fat pad sign"
+      },
+      {
+        "id": "sail",
+        "label": "Sail sign"
+      },
+      {
+        "id": "teacup",
+        "label": "Spilled teacup sign",
+        "correct": true
+      },
+      {
+        "id": "terry-thomas",
+        "label": "Terry Thomas sign"
+      }
+    ],
+    "highlightIds": [
+      "lunate",
+      "capitate",
+      "flexor-retinaculum-wrist"
+    ],
+    "explanation": "In lunate dislocation the lunate tips forwards on the lateral view like a spilled teacup, and can press on the median nerve in the carpal tunnel. The Terry Thomas sign is scapholunate widening.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-kienbock",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which bone is most likely affected?",
+    "clinicalContext": "A 25-year-old manual worker has months of dorsal central wrist pain. MRI shows avascular necrosis of a carpal bone. X-rays show a short ulna.",
+    "targetIds": [
+      "lunate"
+    ],
+    "choices": [
+      {
+        "id": "capitate",
+        "label": "Capitate"
+      },
+      {
+        "id": "hamate",
+        "label": "Hamate"
+      },
+      {
+        "id": "lunate",
+        "label": "Lunate",
+        "correct": true
+      },
+      {
+        "id": "scaphoid",
+        "label": "Scaphoid"
+      }
+    ],
+    "highlightIds": [
+      "lunate",
+      "tfcc"
+    ],
+    "explanation": "Kienböck's disease is avascular necrosis of the lunate. It is classically associated with negative ulnar variance, a risk factor, though the link is debated. Scaphoid avascular necrosis usually follows a fracture.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-tfcc-tear",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure is most likely injured?",
+    "clinicalContext": "A tennis player has ulnar-sided wrist pain and clicking on forearm rotation after a fall on the outstretched pronated hand. Pressing the soft spot between the ulnar styloid and FCU is painful.",
+    "targetIds": [
+      "tfcc"
+    ],
+    "choices": [
+      {
+        "id": "first-extensor-sheath",
+        "label": "First extensor compartment"
+      },
+      {
+        "id": "fcr-sheath",
+        "label": "Flexor carpi radialis sheath"
+      },
+      {
+        "id": "scapholunate-ligament",
+        "label": "Scapholunate ligament"
+      },
+      {
+        "id": "tfcc",
+        "label": "Triangular fibrocartilage complex",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "tfcc",
+      "pisiform",
+      "triquetrum"
+    ],
+    "explanation": "Ulnar-sided pain, clicking on rotation and fovea tenderness suggest a TFCC tear. The scapholunate ligament and first compartment cause radial-sided pain.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-scapholunate",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which ligament is torn?",
+    "clinicalContext": "After a fall on the outstretched hand, a PA radiograph shows a 4 mm gap on the radial side of the lunate, and the scaphoid looks foreshortened with a cortical ring sign.",
+    "targetIds": [
+      "scapholunate-ligament"
+    ],
+    "choices": [
+      {
+        "id": "lunotriquetral",
+        "label": "Lunotriquetral ligament"
+      },
+      {
+        "id": "radiate-carpal-ligament",
+        "label": "Radiate carpal ligament"
+      },
+      {
+        "id": "scapholunate-ligament",
+        "label": "Scapholunate ligament",
+        "correct": true
+      },
+      {
+        "id": "tfcc",
+        "label": "Triangular fibrocartilage complex"
+      }
+    ],
+    "highlightIds": [
+      "scapholunate-ligament",
+      "scaphoid",
+      "lunate"
+    ],
+    "explanation": "A widened scaphoid-lunate gap (more than about 3 mm, the Terry Thomas sign) means scapholunate ligament rupture. It is the commonest carpal instability and can progress to collapse and arthritis.",
+    "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-stener",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "In a Stener lesion, the torn ligament end is trapped outside the aponeurosis of which muscle?",
+    "clinicalContext": "A skier falls on a pole that forces his thumb outwards. The thumb MCP joint opens widely on stress testing, with no firm end point.",
+    "markedIds": [
+      "mcp-ligaments"
+    ],
+    "targetIds": [
+      "adductor-pollicis"
+    ],
+    "choices": [
+      {
+        "id": "abductor-pollicis-brevis",
+        "label": "Abductor pollicis brevis"
+      },
+      {
+        "id": "adductor-pollicis",
+        "label": "Adductor pollicis",
+        "correct": true
+      },
+      {
+        "id": "dorsal-interossei",
+        "label": "First dorsal interosseous"
+      },
+      {
+        "id": "flexor-pollicis-brevis",
+        "label": "Flexor pollicis brevis"
+      }
+    ],
+    "highlightIds": [
+      "adductor-pollicis",
+      "mcp-ligaments"
+    ],
+    "explanation": "The ulnar collateral ligament of the thumb MCP joint retracts and flips superficial to the adductor pollicis aponeurosis. It cannot heal there, so a Stener lesion needs surgical repair.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-eip-transfer",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which tendon is most commonly transferred to restore thumb extension?",
+    "clinicalContext": "Eight weeks after an undisplaced distal radius fracture, a woman suddenly cannot lift her thumb off the table. The extensor pollicis longus tendon has ruptured.",
+    "targetIds": [
+      "extensor-indicis"
+    ],
+    "choices": [
+      {
+        "id": "brachioradialis",
+        "label": "Brachioradialis"
+      },
+      {
+        "id": "extensor-carpi-radialis-longus",
+        "label": "Extensor carpi radialis longus"
+      },
+      {
+        "id": "extensor-indicis",
+        "label": "Extensor indicis",
+        "correct": true
+      },
+      {
+        "id": "flexor-carpi-ulnaris",
+        "label": "Flexor carpi ulnaris"
+      }
+    ],
+    "highlightIds": [
+      "extensor-indicis",
+      "extensor-sheaths-wrist"
+    ],
+    "explanation": "Extensor indicis transfer is the standard repair for EPL rupture. The index can still extend through its extensor digitorum slip, so the donor deficit is usually small.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  },
+  {
+    "id": "hand-c-ctr-arch",
+    "region": "left-hand",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which artery lies just beyond the distal edge of the retinaculum and is at risk if the cut goes too far?",
+    "clinicalContext": "During open carpal tunnel release, the surgeon divides the flexor retinaculum from proximal to distal.",
+    "markedIds": [
+      "flexor-retinaculum-wrist"
+    ],
+    "targetIds": [
+      "superficial-palmar-arch"
+    ],
+    "choices": [
+      {
+        "id": "deep-palmar-arch",
+        "label": "Deep palmar arch"
+      },
+      {
+        "id": "princeps-pollicis",
+        "label": "Princeps pollicis artery"
+      },
+      {
+        "id": "radial-artery",
+        "label": "Radial artery"
+      },
+      {
+        "id": "superficial-palmar-arch",
+        "label": "Superficial palmar arch",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "superficial-palmar-arch",
+      "flexor-retinaculum-wrist",
+      "palmar-aponeurosis"
+    ],
+    "explanation": "The superficial palmar arch lies a short distance distal to the flexor retinaculum, in the fat under the palmar aponeurosis. The deep arch is deeper, under the long flexor tendons.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
+    "status": "draft"
+  }
+]
