@@ -36,6 +36,7 @@ import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { SLICE_AXES } from '../lib/sliceAxes';
+import { withOwnColour } from '../lib/ownColour';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
 import { SceneProgress } from './SceneStatus';
@@ -833,7 +834,7 @@ const LayerMeshBatch: React.FC<{
         }
       }
 
-      mesh.material = material;
+      mesh.material = withOwnColour(material, entry.baseName);
       mesh.renderOrder = renderOrder;
     }
 

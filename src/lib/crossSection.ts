@@ -29,19 +29,58 @@ export function isAirway(baseName: string): boolean {
  * Cut-face colours for organs that share one colour on the body but must be told apart in a
  * section, set to read like the CT beside it: pale aerated lung, dark solid organs.
  */
+const LUNG = /^(Superior|Middle|Inferior) lobe of (left|right) lung$/;
+const HEART =
+  /^(Pericardium|(Left|Right) (ventricle|atrium)|.+ papillary muscle of (left|right) ventricle|.+ leaflet of .+ valve)$/;
+const LIVER = /^Liver$|segment of liver \(/;
+const SPLEEN = /^Spleen$/;
+const STOMACH = /^(Stomach|Duodenum)$/;
+const PANCREAS = /^Pancreas$/;
+const KIDNEY = /^Kidney$/;
+const SUPRARENAL = /^Suprarenal gland$/;
+
 const CUT_COLOURS: Array<[RegExp, string]> = [
-  [/^(Superior|Middle|Inferior) lobe of (left|right) lung$/, '#E9BDB6'],
-  [
-    /^(Pericardium|(Left|Right) (ventricle|atrium)|.+ papillary muscle of (left|right) ventricle|.+ leaflet of .+ valve)$/,
-    '#8E3B36',
-  ],
-  [/^Liver$|segment of liver \(/, '#6E3B2A'],
-  [/^Spleen$/, '#5B3550'],
-  [/^(Stomach|Duodenum)$/, '#C4876F'],
-  [/^Pancreas$/, '#D2A46E'],
-  [/^Kidney$/, '#9C5530'],
-  [/^Suprarenal gland$/, '#C9A24A'],
+  [LUNG, '#E9BDB6'],
+  [HEART, '#8E3B36'],
+  [LIVER, '#6E3B2A'],
+  [SPLEEN, '#5B3550'],
+  [STOMACH, '#C4876F'],
+  [PANCREAS, '#D2A46E'],
+  [KIDNEY, '#9C5530'],
+  [SUPRARENAL, '#C9A24A'],
 ];
+
+/**
+ * The same organs on the 3D body, in lighter versions of their cut colours, and the bowel and
+ * its fatty folds in the same family, so the body and its slice read as one.
+ */
+const BODY_COLOURS: Array<[RegExp, string]> = [
+  // The pleura wraps the lungs and is what shows of them on the body
+  [LUNG, '#E2ACA3'],
+  [/^Pleura$/, '#E2ACA3'],
+  [HEART, '#A94A43'],
+  [LIVER, '#8A4C38'],
+  [SPLEEN, '#7A4C6E'],
+  [STOMACH, '#D29E88'],
+  [PANCREAS, '#DDB784'],
+  [KIDNEY, '#B4683F'],
+  [SUPRARENAL, '#D6B464'],
+  [/^(Jejunum|Ileum)$/, '#D4958A'],
+  [
+    /^(Caecum|Ascending colon|Transverse colon|Descending colon|Sigmoid colon|Rectum|Anal canal|Vermiform appendix)$/,
+    '#C08470',
+  ],
+  // The colon's three bands, a shade darker so they still show on it
+  [/^(Free|Mesocolic|Omental) taenia$/, '#AC7260'],
+  // The omentum in front of the bowel, and the bowel's own mesenteries: fat
+  [/^(Greater|Lesser) omentum$/, '#E3C39A'],
+  [/^(Mesocolon|Meso-appendix)$/, '#DDB596'],
+];
+
+/** The colour a part is drawn in on the 3D body, when it has one of its own. */
+export function bodyColour(baseName: string): string | null {
+  return BODY_COLOURS.find(([name]) => name.test(baseName))?.[1] ?? null;
+}
 
 /** The colour a part's cut face is drawn in, when it has one of its own. */
 export function cutColour(baseName: string): string | null {
