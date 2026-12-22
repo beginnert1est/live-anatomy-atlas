@@ -1,1 +1,1583 @@
-[]
+[
+ {
+  "id": "back-f-ligamentum-flavum",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "bone",
+  "prompt": "Tap the yellow, elastic ligaments that join the laminae of adjacent vertebrae.",
+  "clinicalContext": "Hide the superficial muscles if they cover the vertebral arches.",
+  "targetIds": [
+   "ligamenta-flava"
+  ],
+  "highlightIds": [
+   "ligamenta-flava",
+   "interspinous-supraspinous-ligaments",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "The ligamenta flava run between adjacent laminae and form part of the posterior wall of the vertebral canal. Their elastic tissue helps restore the spine to upright after flexion.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-supraspinous",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "bone",
+  "prompt": "Tap the ligaments that join the spinous processes of the thoracic and lumbar vertebrae.",
+  "clinicalContext": "Hide the superficial muscles if they cover the spine.",
+  "targetIds": [
+   "interspinous-supraspinous-ligaments"
+  ],
+  "highlightIds": [
+   "interspinous-supraspinous-ligaments",
+   "nuchal-ligament",
+   "ligamenta-flava"
+  ],
+  "explanation": "The supraspinous ligament runs along the tips of the spinous processes, continuing above C7 as the ligamentum nuchae, and the interspinous ligaments fill the gaps between them. They are the first ligaments a midline lumbar puncture needle crosses.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-all",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "bone",
+  "prompt": "Tap the broad ligament running down the front of the vertebral bodies and discs, which limits extension of the spine.",
+  "targetIds": [
+   "anterior-longitudinal-ligament"
+  ],
+  "highlightIds": [
+   "anterior-longitudinal-ligament",
+   "posterior-longitudinal-ligament",
+   "intervertebral-discs"
+  ],
+  "explanation": "The anterior longitudinal ligament is strong and broad, attached to the front of the bodies and discs from the occiput to the sacrum. It is stretched in extension and can tear in hyperextension injuries.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-quadratus-lumborum",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap the muscle of the posterior abdominal wall that runs from the iliac crest and iliolumbar ligament to the 12th rib and the lumbar transverse processes.",
+  "targetIds": [
+   "quadratus-lumborum"
+  ],
+  "highlightIds": [
+   "quadratus-lumborum",
+   "lumbar-vertebrae",
+   "erector-spinae"
+  ],
+  "explanation": "Quadratus lumborum fixes the 12th rib in inspiration and laterally flexes the lumbar spine. It lies behind the kidney and lateral to psoas, and is the target of the quadratus lumborum block.",
+  "source": "Last's Anatomy, 12th ed. (Abdomen: posterior abdominal wall)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-suboccipital-triangle",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap a muscle that forms a boundary of the suboccipital triangle.",
+  "clinicalContext": "Hide trapezius, splenius and semispinalis if they cover the suboccipital region.",
+  "targetIds": [
+   "rectus-capitis-posterior-major",
+   "obliquus-capitis-superior",
+   "obliquus-capitis-inferior"
+  ],
+  "highlightIds": [
+   "rectus-capitis-posterior-major",
+   "obliquus-capitis-superior",
+   "obliquus-capitis-inferior",
+   "atlas-axis"
+  ],
+  "explanation": "The triangle is bounded by rectus capitis posterior major (superomedial), obliquus capitis superior (superolateral) and obliquus capitis inferior (inferior). Rectus capitis posterior minor lies medial to the triangle, not on its border.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-dorsal-scapular",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap a muscle supplied by the dorsal scapular nerve.",
+  "clinicalContext": "Hide trapezius if it covers the deeper muscles.",
+  "targetIds": [
+   "rhomboids",
+   "levator-scapulae"
+  ],
+  "highlightIds": [
+   "rhomboids",
+   "levator-scapulae",
+   "trapezius"
+  ],
+  "explanation": "The dorsal scapular nerve (C5) supplies the rhomboids and levator scapulae, which also receives branches from C3 and C4. Trapezius is supplied by the spinal accessory nerve.",
+  "source": "Last's Anatomy, 12th ed. (Upper limb)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-thoracodorsal",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap the muscle supplied by the thoracodorsal nerve, which is at risk in axillary clearance and is used as a pedicled flap in breast reconstruction.",
+  "targetIds": [
+   "latissimus-dorsi"
+  ],
+  "highlightIds": [
+   "latissimus-dorsi",
+   "trapezius"
+  ],
+  "explanation": "The thoracodorsal nerve (C6 to C8) supplies latissimus dorsi. Latissimus extends, adducts and medially rotates the humerus.",
+  "source": "Last's Anatomy, 12th ed. (Upper limb)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-transversospinalis",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap a muscle of the transversospinalis group, the deep layer running upward and medially from transverse processes.",
+  "clinicalContext": "Hide erector spinae if it covers the deep layer.",
+  "targetIds": [
+   "multifidus",
+   "rotatores",
+   "semispinalis-cervicis",
+   "semispinalis-thoracis"
+  ],
+  "highlightIds": [
+   "multifidus",
+   "rotatores",
+   "semispinalis-cervicis",
+   "semispinalis-thoracis"
+  ],
+  "explanation": "Transversospinalis is the deep layer of the intrinsic back muscles: semispinalis (capitis, cervicis and thoracis), multifidus and rotatores. Semispinalis capitis is not shown in this region's model. Erector spinae lies superficial to it.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-serratus-posterior",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap a muscle of the intermediate layer of the back.",
+  "clinicalContext": "Hide trapezius, latissimus dorsi and the rhomboids if they cover this layer.",
+  "targetIds": [
+   "serratus-posterior-superior",
+   "serratus-posterior-inferior"
+  ],
+  "highlightIds": [
+   "serratus-posterior-superior",
+   "serratus-posterior-inferior",
+   "erector-spinae"
+  ],
+  "explanation": "Serratus posterior superior and inferior are thin muscles that run from the spine to the ribs. They are supplied by intercostal nerves, not posterior rami, as they are not true intrinsic back muscles. They are traditionally described as respiratory, although this role is now doubted.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-splenius",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap a muscle of the spinotransversales, the most superficial layer of the intrinsic back muscles in the neck.",
+  "clinicalContext": "Hide trapezius if it covers the neck.",
+  "targetIds": [
+   "splenius-capitis",
+   "splenius-cervicis"
+  ],
+  "highlightIds": [
+   "splenius-capitis",
+   "splenius-cervicis",
+   "nuchal-ligament"
+  ],
+  "explanation": "Splenius capitis and splenius cervicis arise from the nuchal ligament and upper thoracic spines and wrap over the deeper muscles like a bandage. They are supplied by posterior rami of the cervical nerves.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-f-erector-spinae-parts",
+  "region": "back-spine",
+  "kind": "find_it",
+  "category": "muscle",
+  "prompt": "Tap any part of the erector spinae column.",
+  "clinicalContext": "Hide the superficial muscles if they cover the back.",
+  "targetIds": [
+   "erector-spinae",
+   "iliocostalis-cervicis",
+   "longissimus-capitis",
+   "longissimus-cervicis",
+   "spinalis-cervicis-capitis"
+  ],
+  "highlightIds": [
+   "erector-spinae",
+   "iliocostalis-cervicis",
+   "longissimus-capitis",
+   "longissimus-cervicis",
+   "spinalis-cervicis-capitis"
+  ],
+  "explanation": "Erector spinae has three columns: iliocostalis laterally, longissimus in the middle and spinalis medially. Iliocostalis has lumborum, thoracis and cervicis parts; longissimus and spinalis also have capitis parts. Semispinalis belongs to the deeper transversospinalis group.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-nuchal-ligament",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "bone",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "A midline fibrous sheet from the external occipital protuberance to the C7 spinous process that gives attachment to trapezius and splenius.",
+  "markedIds": [
+   "nuchal-ligament"
+  ],
+  "targetIds": [
+   "nuchal-ligament"
+  ],
+  "highlightIds": [
+   "nuchal-ligament",
+   "trapezius",
+   "splenius-capitis"
+  ],
+  "explanation": "The ligamentum nuchae is the upward continuation of the supraspinous ligament. It acts as a midline septum for muscle attachment because the cervical spinous processes are short.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-intervertebral-discs",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "bone",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Fibrocartilaginous joints between vertebral bodies, with a tough outer ring and a gel-like centre.",
+  "markedIds": [
+   "intervertebral-discs"
+  ],
+  "targetIds": [
+   "intervertebral-discs"
+  ],
+  "highlightIds": [
+   "intervertebral-discs",
+   "lumbar-vertebrae",
+   "posterior-longitudinal-ligament"
+  ],
+  "explanation": "The intervertebral discs (annulus fibrosus and nucleus pulposus) form secondary cartilaginous joints. They make up about a quarter of the length of the column.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-oci",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "muscle",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Runs from the spinous process of the axis to the transverse process of the atlas. The greater occipital nerve hooks around its lower border.",
+  "markedIds": [
+   "obliquus-capitis-inferior"
+  ],
+  "targetIds": [
+   "obliquus-capitis-inferior"
+  ],
+  "highlightIds": [
+   "obliquus-capitis-inferior",
+   "atlas-axis",
+   "rectus-capitis-posterior-major"
+  ],
+  "explanation": "Obliquus capitis inferior is the only capitis muscle that does not attach to the skull. It forms the inferior boundary of the suboccipital triangle and rotates the atlas on the axis.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-rcpmaj",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "muscle",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Arises from the spinous process of the axis and inserts on the lateral part of the inferior nuchal line. It forms the superomedial border of the suboccipital triangle.",
+  "markedIds": [
+   "rectus-capitis-posterior-major"
+  ],
+  "targetIds": [
+   "rectus-capitis-posterior-major"
+  ],
+  "highlightIds": [
+   "rectus-capitis-posterior-major",
+   "rectus-capitis-posterior-minor",
+   "atlas-axis"
+  ],
+  "explanation": "Rectus capitis posterior major extends the head and rotates it to the same side. Its smaller neighbour, rectus capitis posterior minor, arises from the posterior tubercle of the atlas.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-splenius-capitis",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "muscle",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Arises from the lower nuchal ligament and upper thoracic spines and inserts on the mastoid process and lateral superior nuchal line.",
+  "markedIds": [
+   "splenius-capitis"
+  ],
+  "targetIds": [
+   "splenius-capitis"
+  ],
+  "highlightIds": [
+   "splenius-capitis",
+   "splenius-cervicis",
+   "nuchal-ligament"
+  ],
+  "explanation": "Splenius capitis extends the head and turns the face to the same side. It forms part of the floor of the posterior triangle of the neck.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-cauda-equina",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "nerve",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Bundle of lumbar and sacral nerve roots floating in CSF below the end of the spinal cord.",
+  "markedIds": [
+   "cauda-equina"
+  ],
+  "targetIds": [
+   "cauda-equina"
+  ],
+  "highlightIds": [
+   "cauda-equina",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "The cauda equina is formed by the lumbar, sacral and coccygeal roots descending from the conus medullaris to their foramina. Because the roots move aside from a needle, lumbar puncture below the conus avoids the cord and rarely injures the roots.",
+  "source": "Last's Anatomy, 12th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-n-levator-scapulae",
+  "region": "back-spine",
+  "kind": "name_it",
+  "category": "muscle",
+  "prompt": "Name the highlighted structure.",
+  "clinicalContext": "Runs from the transverse processes of C1 to C4 to the superior angle of the scapula. Supplied by C3, C4 and the dorsal scapular nerve.",
+  "markedIds": [
+   "levator-scapulae"
+  ],
+  "targetIds": [
+   "levator-scapulae"
+  ],
+  "highlightIds": [
+   "levator-scapulae",
+   "rhomboids",
+   "trapezius"
+  ],
+  "explanation": "Levator scapulae elevates the scapula and rotates the glenoid downwards. It forms part of the floor of the posterior triangle, and its lower end passes deep to trapezius to reach the superior angle.",
+  "source": "Last's Anatomy, 12th ed. (Upper limb)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-erector-nerve",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "What is the nerve supply of the highlighted muscle?",
+  "markedIds": [
+   "erector-spinae"
+  ],
+  "targetIds": [
+   "erector-spinae"
+  ],
+  "choices": [
+   {
+    "id": "anterior-rami",
+    "label": "Anterior (ventral) rami of spinal nerves",
+    "correct": false
+   },
+   {
+    "id": "posterior-rami",
+    "label": "Posterior (dorsal) rami of spinal nerves",
+    "correct": true
+   },
+   {
+    "id": "accessory",
+    "label": "Spinal accessory nerve",
+    "correct": false
+   },
+   {
+    "id": "thoracodorsal",
+    "label": "Thoracodorsal nerve",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "erector-spinae",
+   "multifidus"
+  ],
+  "explanation": "All the intrinsic (true) back muscles, including erector spinae, are supplied segmentally by posterior rami. The superficial back muscles that move the upper limb are supplied by anterior rami or the accessory nerve.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-rcpmaj-nerve",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "Which nerve supplies the highlighted muscle?",
+  "markedIds": [
+   "rectus-capitis-posterior-major"
+  ],
+  "targetIds": [
+   "rectus-capitis-posterior-major"
+  ],
+  "choices": [
+   {
+    "id": "greater-occipital",
+    "label": "Greater occipital nerve (posterior ramus of C2)",
+    "correct": false
+   },
+   {
+    "id": "lesser-occipital",
+    "label": "Lesser occipital nerve (C2)",
+    "correct": false
+   },
+   {
+    "id": "suboccipital",
+    "label": "Suboccipital nerve (posterior ramus of C1)",
+    "correct": true
+   },
+   {
+    "id": "third-occipital",
+    "label": "Third occipital nerve (posterior ramus of C3)",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "rectus-capitis-posterior-major",
+   "rectus-capitis-posterior-minor",
+   "obliquus-capitis-superior",
+   "obliquus-capitis-inferior"
+  ],
+  "explanation": "The suboccipital nerve, the posterior ramus of C1, emerges between the occiput and atlas and supplies all four suboccipital muscles. The greater occipital nerve is mainly sensory to the scalp.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-oci-gon",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "Which nerve emerges below the lower border of the highlighted muscle and runs up to the scalp?",
+  "markedIds": [
+   "obliquus-capitis-inferior"
+  ],
+  "targetIds": [
+   "obliquus-capitis-inferior"
+  ],
+  "choices": [
+   {
+    "id": "great-auricular",
+    "label": "Great auricular nerve",
+    "correct": false
+   },
+   {
+    "id": "greater-occipital",
+    "label": "Greater occipital nerve",
+    "correct": true
+   },
+   {
+    "id": "lesser-occipital",
+    "label": "Lesser occipital nerve",
+    "correct": false
+   },
+   {
+    "id": "suboccipital",
+    "label": "Suboccipital nerve",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "obliquus-capitis-inferior",
+   "rectus-capitis-posterior-major",
+   "atlas-axis"
+  ],
+  "explanation": "The greater occipital nerve (medial branch of the posterior ramus of C2) curls around the lower border of obliquus capitis inferior, then pierces semispinalis capitis and trapezius. It is the target of occipital nerve blocks. The lesser occipital and great auricular nerves come from the cervical plexus.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-atlas-vertebral-artery",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "vessel",
+  "prompt": "Which artery lies in a groove on the upper surface of the posterior arch of the atlas, in the floor of the suboccipital triangle?",
+  "markedIds": [
+   "atlas-axis"
+  ],
+  "targetIds": [
+   "atlas-axis"
+  ],
+  "choices": [
+   {
+    "id": "ascending-cervical",
+    "label": "Ascending cervical artery",
+    "correct": false
+   },
+   {
+    "id": "deep-cervical",
+    "label": "Deep cervical artery",
+    "correct": false
+   },
+   {
+    "id": "occipital-artery",
+    "label": "Occipital artery",
+    "correct": false
+   },
+   {
+    "id": "vertebral-artery",
+    "label": "Vertebral artery",
+    "correct": true
+   }
+  ],
+  "highlightIds": [
+   "atlas-axis",
+   "obliquus-capitis-superior",
+   "rectus-capitis-posterior-major",
+   "obliquus-capitis-inferior"
+  ],
+  "explanation": "After leaving the foramen transversarium of the atlas, the vertebral artery turns medially along the posterior arch, then pierces the posterior atlanto-occipital membrane to enter the skull. It can be injured in posterior approaches to C1.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-ql-nerve",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "What is the nerve supply of the highlighted muscle?",
+  "markedIds": [
+   "quadratus-lumborum"
+  ],
+  "targetIds": [
+   "quadratus-lumborum"
+  ],
+  "choices": [
+   {
+    "id": "ant-rami-t12-l4",
+    "label": "Anterior rami of T12 and L1 to L4",
+    "correct": true
+   },
+   {
+    "id": "femoral",
+    "label": "Femoral nerve",
+    "correct": false
+   },
+   {
+    "id": "obturator",
+    "label": "Obturator nerve",
+    "correct": false
+   },
+   {
+    "id": "post-rami-l1-l3",
+    "label": "Posterior rami of L1 to L3",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "quadratus-lumborum",
+   "lumbar-vertebrae",
+   "erector-spinae"
+  ],
+  "explanation": "Quadratus lumborum is a posterior abdominal wall muscle, so it is supplied by anterior rami (T12 to L4), not posterior rami like the erector spinae behind it.",
+  "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-serratus-post-nerve",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "What is the nerve supply of the highlighted muscle?",
+  "markedIds": [
+   "serratus-posterior-superior"
+  ],
+  "targetIds": [
+   "serratus-posterior-superior"
+  ],
+  "choices": [
+   {
+    "id": "dorsal-scapular",
+    "label": "Dorsal scapular nerve",
+    "correct": false
+   },
+   {
+    "id": "intercostal",
+    "label": "Intercostal nerves (anterior rami of upper thoracic nerves)",
+    "correct": true
+   },
+   {
+    "id": "long-thoracic",
+    "label": "Long thoracic nerve",
+    "correct": false
+   },
+   {
+    "id": "post-rami",
+    "label": "Posterior rami of upper thoracic nerves",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "serratus-posterior-superior",
+   "serratus-posterior-inferior",
+   "rhomboids"
+  ],
+  "explanation": "Serratus posterior superior (T2 to T5) and inferior (T9 to T12) are supplied by intercostal nerves. They lie in the back but are not intrinsic back muscles, so posterior rami do not supply them.",
+  "source": "Gray's Anatomy, 42nd ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-multifidus-medial-branch",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "muscle",
+  "prompt": "Which branch supplies the highlighted muscle and also carries pain from the facet (zygapophyseal) joints?",
+  "markedIds": [
+   "multifidus"
+  ],
+  "targetIds": [
+   "multifidus"
+  ],
+  "choices": [
+   {
+    "id": "grey-ramus",
+    "label": "Grey ramus communicans",
+    "correct": false
+   },
+   {
+    "id": "lateral-branch",
+    "label": "Lateral branch of the posterior ramus",
+    "correct": false
+   },
+   {
+    "id": "medial-branch",
+    "label": "Medial branch of the posterior ramus",
+    "correct": true
+   },
+   {
+    "id": "sinuvertebral",
+    "label": "Sinuvertebral (recurrent meningeal) nerve",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "multifidus",
+   "lumbar-vertebrae",
+   "erector-spinae"
+  ],
+  "explanation": "The medial branch of each posterior ramus supplies multifidus and the facet joints, which is why medial branch blocks and radiofrequency denervation are used for facet joint pain. The intermediate and lateral branches supply longissimus and iliocostalis.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-disc-l45",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "bone",
+  "prompt": "A typical posterolateral prolapse of the L4/5 disc compresses which nerve root?",
+  "markedIds": [
+   "intervertebral-discs"
+  ],
+  "targetIds": [
+   "intervertebral-discs"
+  ],
+  "choices": [
+   {
+    "id": "l3",
+    "label": "L3",
+    "correct": false
+   },
+   {
+    "id": "l4",
+    "label": "L4",
+    "correct": false
+   },
+   {
+    "id": "l5",
+    "label": "L5",
+    "correct": true
+   },
+   {
+    "id": "s1",
+    "label": "S1",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "intervertebral-discs",
+   "lumbar-vertebrae",
+   "cauda-equina"
+  ],
+  "explanation": "In the lumbar spine each root exits below its own pedicle, high in its foramen. A posterolateral L4/5 disc misses the exiting L4 root and catches the traversing L5 root on its way down to the L5/S1 foramen.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-pll-posterolateral",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "bone",
+  "prompt": "Why do lumbar disc prolapses usually herniate posterolaterally rather than in the midline?",
+  "markedIds": [
+   "posterior-longitudinal-ligament"
+  ],
+  "targetIds": [
+   "posterior-longitudinal-ligament"
+  ],
+  "choices": [
+   {
+    "id": "all-weak",
+    "label": "The anterior longitudinal ligament is weakest at the back of the disc",
+    "correct": false
+   },
+   {
+    "id": "flavum",
+    "label": "The ligamenta flava push the nucleus laterally",
+    "correct": false
+   },
+   {
+    "id": "broad-lateral",
+    "label": "This ligament is broadest in the lumbar region and covers the whole back of the disc",
+    "correct": false
+   },
+   {
+    "id": "narrow-central",
+    "label": "This ligament is narrow in the lumbar region and reinforces the disc only centrally",
+    "correct": true
+   }
+  ],
+  "highlightIds": [
+   "posterior-longitudinal-ligament",
+   "intervertebral-discs",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "The posterior longitudinal ligament lies inside the vertebral canal on the backs of the bodies and discs. It narrows as it descends, so the posterolateral annulus is the weak point.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-cervical-foramen-transversarium",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "vessel",
+  "prompt": "Through which foramina of the highlighted vertebrae does the vertebral artery usually ascend?",
+  "markedIds": [
+   "cervical-vertebrae"
+  ],
+  "targetIds": [
+   "cervical-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "ft-c6-up",
+    "label": "Foramina transversaria from C6 upwards",
+    "correct": true
+   },
+   {
+    "id": "ft-c7-up",
+    "label": "Foramina transversaria from C7 upwards",
+    "correct": false
+   },
+   {
+    "id": "ivf",
+    "label": "Intervertebral foramina",
+    "correct": false
+   },
+   {
+    "id": "canal",
+    "label": "Vertebral canal",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cervical-vertebrae",
+   "atlas-axis"
+  ],
+  "explanation": "The vertebral artery usually enters the foramen transversarium of C6 and climbs through those above. The C7 foramen is small and usually carries only the vertebral veins.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-thoracic-rib-head",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "bone",
+  "prompt": "The head of a typical rib, such as the 6th, articulates with which vertebral bodies?",
+  "markedIds": [
+   "thoracic-vertebrae"
+  ],
+  "targetIds": [
+   "thoracic-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "own-above",
+    "label": "Its own vertebra and the one above",
+    "correct": true
+   },
+   {
+    "id": "own-below",
+    "label": "Its own vertebra and the one below",
+    "correct": false
+   },
+   {
+    "id": "own-only",
+    "label": "Its own vertebra only",
+    "correct": false
+   },
+   {
+    "id": "above-only",
+    "label": "The vertebra above only",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "thoracic-vertebrae",
+   "intervertebral-discs"
+  ],
+  "explanation": "A typical rib head has two facets: the lower one meets the body of its own vertebra and the upper one meets the vertebra above, with the crest attached to the disc. The tubercle articulates with the transverse process of its own vertebra.",
+  "source": "Gray's Anatomy, 42nd ed. (Chest wall)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-cauda-space",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "nerve",
+  "prompt": "In which space do the highlighted roots lie, the space sampled at lumbar puncture?",
+  "markedIds": [
+   "cauda-equina"
+  ],
+  "targetIds": [
+   "cauda-equina"
+  ],
+  "choices": [
+   {
+    "id": "central-canal",
+    "label": "Central canal",
+    "correct": false
+   },
+   {
+    "id": "epidural",
+    "label": "Epidural space",
+    "correct": false
+   },
+   {
+    "id": "subarachnoid",
+    "label": "Subarachnoid space (lumbar cistern)",
+    "correct": true
+   },
+   {
+    "id": "subdural",
+    "label": "Subdural space",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cauda-equina",
+   "lumbar-vertebrae",
+   "ligamenta-flava"
+  ],
+  "explanation": "Below the conus the subarachnoid space widens into the lumbar cistern, which holds CSF and the cauda equina down to about S2. The epidural space, outside the dura, holds fat and veins and is the target for epidural anaesthesia.",
+  "source": "Last's Anatomy, 12th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-l-spinothalamic-cross",
+  "region": "back-spine",
+  "kind": "link_it",
+  "category": "nerve",
+  "prompt": "Where do the fibres of the spinothalamic tract cross the midline?",
+  "markedIds": [
+   "spinal-cord-tracts"
+  ],
+  "targetIds": [
+   "spinal-cord-tracts"
+  ],
+  "choices": [
+   {
+    "id": "ant-commissure",
+    "label": "Anterior white commissure, within one or two segments of entry",
+    "correct": true
+   },
+   {
+    "id": "int-arcuate",
+    "label": "Internal arcuate fibres in the medulla",
+    "correct": false
+   },
+   {
+    "id": "pyramids",
+    "label": "Pyramidal decussation in the lower medulla",
+    "correct": false
+   },
+   {
+    "id": "no-cross",
+    "label": "They do not cross",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "spinal-cord-tracts"
+  ],
+  "explanation": "Pain and temperature fibres synapse in the dorsal horn and cross in the anterior white commissure close to their level of entry. Dorsal column fibres cross in the medulla as internal arcuate fibres, and corticospinal fibres at the pyramidal decussation.",
+  "source": "Gray's Anatomy, 42nd ed. (Spinal cord: internal organization)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-lp-layer",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "Which structure does the needle pass through immediately before entering the epidural space?",
+  "clinicalContext": "A lumbar puncture is performed in the midline at L3/4. After skin and fat the needle meets increasing resistance, then a sudden give.",
+  "targetIds": [
+   "ligamenta-flava"
+  ],
+  "choices": [
+   {
+    "id": "dura",
+    "label": "Dura mater",
+    "correct": false
+   },
+   {
+    "id": "interspinous-supraspinous-ligaments",
+    "label": "Interspinous ligament",
+    "correct": false
+   },
+   {
+    "id": "ligamenta-flava",
+    "label": "Ligamentum flavum",
+    "correct": true
+   },
+   {
+    "id": "posterior-longitudinal-ligament",
+    "label": "Posterior longitudinal ligament",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "ligamenta-flava",
+   "interspinous-supraspinous-ligaments",
+   "cauda-equina",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "Order in the midline: skin, fat, supraspinous ligament, interspinous ligament, ligamentum flavum, epidural space, dura, arachnoid, then CSF. The posterior longitudinal ligament lies in front of the dural sac and is not crossed.",
+  "source": "Last's Anatomy, 12th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-lp-landmark",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "Which surface landmark is used to find the L4 spinous process or the L4/5 interspace?",
+  "clinicalContext": "You are preparing to do a lumbar puncture on an adult lying in the left lateral position.",
+  "targetIds": [
+   "lumbar-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "iliac-crests",
+    "label": "Line joining the highest points of the iliac crests",
+    "correct": true
+   },
+   {
+    "id": "scapulae",
+    "label": "Line joining the inferior angles of the scapulae",
+    "correct": false
+   },
+   {
+    "id": "psis",
+    "label": "Line joining the posterior superior iliac spines",
+    "correct": false
+   },
+   {
+    "id": "12th-ribs",
+    "label": "Line joining the tips of the 12th ribs",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "lumbar-vertebrae",
+   "cauda-equina"
+  ],
+  "explanation": "The supracristal (Tuffier's) line usually crosses the L4 spine or L4/5 interspace. The posterior superior iliac spines lie at about S2, and the inferior angles of the scapulae at about T7.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-conus-level",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "At what level does the spinal cord usually end in adults?",
+  "clinicalContext": "A junior asks why lumbar puncture in adults is done at L3/4 or L4/5 and not higher.",
+  "targetIds": [
+   "cauda-equina"
+  ],
+  "choices": [
+   {
+    "id": "l1-l2",
+    "label": "L1 to L2",
+    "correct": true
+   },
+   {
+    "id": "l4",
+    "label": "L4",
+    "correct": false
+   },
+   {
+    "id": "s2",
+    "label": "S2",
+    "correct": false
+   },
+   {
+    "id": "t10",
+    "label": "T10",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cauda-equina",
+   "lumbar-vertebrae",
+   "thoracic-vertebrae"
+  ],
+  "explanation": "The conus medullaris usually ends at the lower border of L1 or the L1/2 disc, so a needle below L3 meets only the mobile roots of the cauda equina. The dural sac and subarachnoid space continue down to about S2.",
+  "source": "Last's Anatomy, 12th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-disc-l5s1",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which nerve root is compressed?",
+  "clinicalContext": "A 38-year-old has sciatica after lifting. The right ankle jerk is absent, plantarflexion is weak and there is numbness along the lateral border and sole of the foot. MRI shows a posterolateral disc prolapse.",
+  "targetIds": [
+   "cauda-equina"
+  ],
+  "choices": [
+   {
+    "id": "l4",
+    "label": "L4",
+    "correct": false
+   },
+   {
+    "id": "l5",
+    "label": "L5",
+    "correct": false
+   },
+   {
+    "id": "s1",
+    "label": "S1",
+    "correct": true
+   },
+   {
+    "id": "s2",
+    "label": "S2",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cauda-equina",
+   "intervertebral-discs",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "Loss of the ankle jerk, weak plantarflexion and lateral foot numbness point to S1, usually from a posterolateral L5/S1 disc. L5 causes weak great toe extension with numbness of the dorsum of the foot, and L4 a reduced knee jerk.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-disc-l45-foraminal",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which nerve root is compressed?",
+  "clinicalContext": "A 55-year-old has thigh and medial shin pain, a reduced knee jerk and weak knee extension. MRI shows a far lateral (foraminal) disc prolapse at L4/5.",
+  "targetIds": [
+   "cauda-equina"
+  ],
+  "choices": [
+   {
+    "id": "l3",
+    "label": "L3",
+    "correct": false
+   },
+   {
+    "id": "l4",
+    "label": "L4",
+    "correct": true
+   },
+   {
+    "id": "l5",
+    "label": "L5",
+    "correct": false
+   },
+   {
+    "id": "s1",
+    "label": "S1",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cauda-equina",
+   "intervertebral-discs",
+   "lumbar-vertebrae"
+  ],
+  "explanation": "A far lateral disc enters the foramen and catches the exiting root, which at L4/5 is L4. A typical posterolateral L4/5 prolapse would compress the traversing L5 root instead, a classic exam trap.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-disc-c56",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which nerve root is compressed?",
+  "clinicalContext": "A 45-year-old has neck pain radiating to the thumb and index finger, weak elbow flexion and a reduced biceps and brachioradialis (supinator) jerk. MRI shows a posterolateral C5/6 disc prolapse.",
+  "targetIds": [
+   "cervical-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "c5",
+    "label": "C5",
+    "correct": false
+   },
+   {
+    "id": "c6",
+    "label": "C6",
+    "correct": true
+   },
+   {
+    "id": "c7",
+    "label": "C7",
+    "correct": false
+   },
+   {
+    "id": "c8",
+    "label": "C8",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cervical-vertebrae",
+   "intervertebral-discs"
+  ],
+  "explanation": "Cervical roots exit above the vertebra of the same number, so the C5/6 foramen carries C6. C6 gives the thumb dermatome and the biceps and supinator jerks. C7 would reduce the triceps jerk.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-central-cord",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "What is the most likely cord syndrome?",
+  "clinicalContext": "A 74-year-old with cervical spondylosis falls forward and strikes the forehead, and has marked weakness of both hands and arms, with much milder leg weakness and preserved sacral sensation.",
+  "targetIds": [
+   "spinal-cord-tracts"
+  ],
+  "choices": [
+   {
+    "id": "anterior",
+    "label": "Anterior cord syndrome",
+    "correct": false
+   },
+   {
+    "id": "brown-sequard",
+    "label": "Brown-Sequard syndrome",
+    "correct": false
+   },
+   {
+    "id": "central",
+    "label": "Central cord syndrome",
+    "correct": true
+   },
+   {
+    "id": "posterior",
+    "label": "Posterior cord syndrome",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "spinal-cord-tracts",
+   "cervical-vertebrae",
+   "ligamenta-flava"
+  ],
+  "explanation": "Hyperextension of a narrowed, spondylotic canal pinches the cord between osteophytes in front and buckled ligamenta flava behind. Central cord syndrome affects the arms more than the legs, and is the commonest incomplete cord syndrome.",
+  "source": "Gray's Anatomy, 42nd ed. (Spinal cord: internal organization)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-anterior-cord",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which modality is most likely to be preserved below the lesion?",
+  "clinicalContext": "After open repair of a thoracoabdominal aortic aneurysm, a patient has paraplegia and loss of pain and temperature sensation below T10.",
+  "targetIds": [
+   "spinal-cord-tracts"
+  ],
+  "choices": [
+   {
+    "id": "dc",
+    "label": "Joint position sense and vibration",
+    "correct": true
+   },
+   {
+    "id": "pain",
+    "label": "Pinprick sensation",
+    "correct": false
+   },
+   {
+    "id": "temp",
+    "label": "Temperature sensation",
+    "correct": false
+   },
+   {
+    "id": "power",
+    "label": "Voluntary power",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "spinal-cord-tracts",
+   "thoracic-vertebrae"
+  ],
+  "explanation": "Anterior spinal artery ischaemia (often from loss of the great radicular artery of Adamkiewicz) damages the anterior two thirds of the cord, including the corticospinal and spinothalamic tracts. The dorsal columns are supplied by the posterior spinal arteries and are spared.",
+  "source": "Gray's Anatomy, 42nd ed. (Spinal cord: internal organization)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-sacd",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which tracts are mainly affected?",
+  "clinicalContext": "A 62-year-old with pernicious anaemia has unsteady gait, a positive Romberg test, loss of vibration sense in the feet, and extensor plantar responses.",
+  "targetIds": [
+   "spinal-cord-tracts"
+  ],
+  "choices": [
+   {
+    "id": "acst-stt",
+    "label": "Anterior corticospinal and spinothalamic tracts",
+    "correct": false
+   },
+   {
+    "id": "dc-lcst",
+    "label": "Dorsal columns and lateral corticospinal tracts",
+    "correct": true
+   },
+   {
+    "id": "scb",
+    "label": "Spinocerebellar tracts only",
+    "correct": false
+   },
+   {
+    "id": "stt",
+    "label": "Spinothalamic tracts only",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "spinal-cord-tracts"
+  ],
+  "explanation": "Subacute combined degeneration of the cord from vitamin B12 deficiency affects the dorsal columns (vibration, proprioception, sensory ataxia) and the lateral corticospinal tracts (upper motor neurone signs). Pain and temperature are relatively spared.",
+  "source": "Gray's Anatomy, 42nd ed. (Spinal cord: internal organization)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-jefferson",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "What is this injury?",
+  "clinicalContext": "A 19-year-old dives into a shallow pool and strikes the top of the head, and has upper neck pain but no neurological deficit. CT shows the ring of the first cervical vertebra broken in several places, with the lateral masses spread apart.",
+  "targetIds": [
+   "atlas-axis"
+  ],
+  "choices": [
+   {
+    "id": "clay",
+    "label": "Clay-shoveller's fracture",
+    "correct": false
+   },
+   {
+    "id": "hangman",
+    "label": "Hangman's fracture",
+    "correct": false
+   },
+   {
+    "id": "jefferson",
+    "label": "Jefferson fracture",
+    "correct": true
+   },
+   {
+    "id": "odontoid",
+    "label": "Type II odontoid fracture",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "atlas-axis",
+   "cervical-vertebrae"
+  ],
+  "explanation": "An axial load drives the occipital condyles into the atlas and bursts its ring. The canal at C1 is wide, so the cord is often spared. A hangman's fracture is through the pars of C2, and an odontoid fracture involves the dens.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back: vertebral column)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-chance",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "What is this fracture, and what associated injury should be sought?",
+  "clinicalContext": "A restrained rear-seat passenger wearing only a lap belt is in a head-on collision. There is a band of bruising across the lower abdomen and pain at the thoracolumbar junction. CT shows a horizontal fracture through the body, pedicles and spinous process of L1.",
+  "targetIds": [
+   "lumbar-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "burst",
+    "label": "Burst fracture, with aortic injury",
+    "correct": false
+   },
+   {
+    "id": "chance",
+    "label": "Chance fracture, with hollow viscus or mesenteric injury",
+    "correct": true
+   },
+   {
+    "id": "spondylolysis",
+    "label": "Pars fracture, with bladder injury",
+    "correct": false
+   },
+   {
+    "id": "wedge",
+    "label": "Wedge compression fracture, with renal injury",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "lumbar-vertebrae",
+   "thoracic-vertebrae",
+   "interspinous-supraspinous-ligaments"
+  ],
+  "explanation": "A lap belt acts as a fulcrum, causing flexion-distraction that splits the vertebra horizontally from back to front. The same mechanism crushes bowel and mesentery against the spine, so intra-abdominal injury is common.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-spondylolysis",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "Which part of the vertebra is defective?",
+  "clinicalContext": "A 16-year-old fast bowler has low back pain worse on extension. An oblique radiograph shows a 'collar' on the 'Scottie dog' at L5.",
+  "targetIds": [
+   "lumbar-vertebrae"
+  ],
+  "choices": [
+   {
+    "id": "lamina",
+    "label": "Lamina",
+    "correct": false
+   },
+   {
+    "id": "pars",
+    "label": "Pars interarticularis",
+    "correct": true
+   },
+   {
+    "id": "pedicle",
+    "label": "Pedicle",
+    "correct": false
+   },
+   {
+    "id": "body",
+    "label": "Vertebral body",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "lumbar-vertebrae",
+   "intervertebral-discs"
+  ],
+  "explanation": "Spondylolysis is a stress defect of the pars interarticularis, the bone between the superior and inferior articular processes, most often at L5. Bilateral defects can let the vertebral body slip forward (spondylolisthesis).",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-accessory-nerve",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "muscle",
+  "prompt": "Which muscle is most likely to be wasted?",
+  "clinicalContext": "Three months after a lymph node biopsy in the posterior triangle of the neck, a patient has a drooping shoulder, weak shrugging and difficulty raising the arm above the head.",
+  "targetIds": [
+   "trapezius"
+  ],
+  "choices": [
+   {
+    "id": "latissimus-dorsi",
+    "label": "Latissimus dorsi",
+    "correct": false
+   },
+   {
+    "id": "levator-scapulae",
+    "label": "Levator scapulae",
+    "correct": false
+   },
+   {
+    "id": "rhomboids",
+    "label": "Rhomboid major and minor",
+    "correct": false
+   },
+   {
+    "id": "trapezius",
+    "label": "Trapezius",
+    "correct": true
+   }
+  ],
+  "highlightIds": [
+   "trapezius",
+   "levator-scapulae",
+   "rhomboids"
+  ],
+  "explanation": "The spinal accessory nerve crosses the posterior triangle superficially on levator scapulae and is easily cut. Trapezius elevates and upwardly rotates the scapula, so loss gives a dropped shoulder and weak abduction above 90 degrees.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-horner-acdf",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "nerve",
+  "prompt": "Which structure was most likely injured during retraction?",
+  "clinicalContext": "After an anterior cervical discectomy at C5/6, a patient has a mild ptosis and a small pupil on the side of the approach. The voice is normal.",
+  "targetIds": [
+   "cervical-sympathetic-trunk"
+  ],
+  "choices": [
+   {
+    "id": "cervical-sympathetic-trunk",
+    "label": "Cervical sympathetic trunk",
+    "correct": true
+   },
+   {
+    "id": "phrenic",
+    "label": "Phrenic nerve",
+    "correct": false
+   },
+   {
+    "id": "rln",
+    "label": "Recurrent laryngeal nerve",
+    "correct": false
+   },
+   {
+    "id": "vagus",
+    "label": "Vagus nerve",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "cervical-sympathetic-trunk",
+   "cervical-vertebrae",
+   "intervertebral-discs"
+  ],
+  "explanation": "The sympathetic trunk lies on longus colli in front of the transverse processes, so lateral retraction of longus colli can stretch it and cause Horner syndrome. Recurrent laryngeal injury would cause hoarseness.",
+  "source": "Gray's Anatomy, 42nd ed. (Neck)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-dish",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "Which ligament is ossified?",
+  "clinicalContext": "A 70-year-old man with type 2 diabetes has a stiff back. Lateral radiographs show flowing ossification along the front of at least four adjacent thoracic vertebrae, with normal disc heights and normal sacroiliac joints.",
+  "targetIds": [
+   "anterior-longitudinal-ligament"
+  ],
+  "choices": [
+   {
+    "id": "anterior-longitudinal-ligament",
+    "label": "Anterior longitudinal ligament",
+    "correct": true
+   },
+   {
+    "id": "ligamenta-flava",
+    "label": "Ligamenta flava",
+    "correct": false
+   },
+   {
+    "id": "posterior-longitudinal-ligament",
+    "label": "Posterior longitudinal ligament",
+    "correct": false
+   },
+   {
+    "id": "interspinous-supraspinous-ligaments",
+    "label": "Supraspinous ligament",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "anterior-longitudinal-ligament",
+   "thoracic-vertebrae",
+   "intervertebral-discs"
+  ],
+  "explanation": "Diffuse idiopathic skeletal hyperostosis (DISH) ossifies the anterior longitudinal ligament. Normal sacroiliac joints and disc spaces help tell it from ankylosing spondylitis. Ossification of the posterior longitudinal ligament narrows the canal and causes cervical myelopathy.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ },
+ {
+  "id": "back-c-stenosis",
+  "region": "back-spine",
+  "kind": "clinical",
+  "category": "bone",
+  "prompt": "Hypertrophy of which ligament narrows the vertebral canal from behind in this condition?",
+  "clinicalContext": "A 68-year-old has buttock and leg pain after walking 200 m, relieved by sitting or leaning forward on a shopping trolley. Foot pulses are normal.",
+  "targetIds": [
+   "ligamenta-flava"
+  ],
+  "choices": [
+   {
+    "id": "anterior-longitudinal-ligament",
+    "label": "Anterior longitudinal ligament",
+    "correct": false
+   },
+   {
+    "id": "intertransverse-ligaments",
+    "label": "Intertransverse ligaments",
+    "correct": false
+   },
+   {
+    "id": "ligamenta-flava",
+    "label": "Ligamenta flava",
+    "correct": true
+   },
+   {
+    "id": "interspinous-supraspinous-ligaments",
+    "label": "Supraspinous ligament",
+    "correct": false
+   }
+  ],
+  "highlightIds": [
+   "ligamenta-flava",
+   "lumbar-vertebrae",
+   "intervertebral-discs",
+   "cauda-equina"
+  ],
+  "explanation": "Degenerative lumbar stenosis comes from disc bulging in front and thickened ligamenta flava and facet joints behind. Flexion stretches the ligamenta flava and widens the canal, which is why stooping eases neurogenic claudication.",
+  "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Back)",
+  "status": "draft"
+ }
+]
