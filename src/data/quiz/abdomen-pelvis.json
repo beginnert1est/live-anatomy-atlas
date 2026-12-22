@@ -1,1 +1,1483 @@
-[]
+[
+  {
+    "id": "abd-f-coeliac-trunk",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery of the foregut: the first unpaired anterior branch of the abdominal aorta, arising at T12.",
+    "clinicalContext": "Hide the stomach and pancreas if they cover it.",
+    "targetIds": [
+      "coeliac-trunk"
+    ],
+    "highlightIds": [
+      "coeliac-trunk",
+      "abdominal-aorta",
+      "stomach",
+      "spleen"
+    ],
+    "explanation": "The coeliac trunk leaves the front of the aorta just below the median arcuate ligament at T12. Its left gastric, splenic and common hepatic branches supply the foregut from the lower oesophagus to the second part of the duodenum, plus the liver, spleen and much of the pancreas.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-ivc-caval-opening",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the vessel that passes through the central tendon of the diaphragm at the level of T8.",
+    "clinicalContext": "Hide the liver if it covers the vessel.",
+    "targetIds": [
+      "inferior-vena-cava"
+    ],
+    "highlightIds": [
+      "inferior-vena-cava",
+      "diaphragm",
+      "liver"
+    ],
+    "explanation": "The inferior vena cava pierces the central tendon at T8, so diaphragmatic contraction stretches the opening open and helps venous return. The oesophagus passes at T10 and the aorta behind the median arcuate ligament at T12.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-cystic-artery",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery that is usually found within the cystohepatic (Calot) triangle and is clipped at cholecystectomy.",
+    "clinicalContext": "Hide the liver if it covers the area.",
+    "targetIds": [
+      "cystic-artery"
+    ],
+    "highlightIds": [
+      "cystic-artery",
+      "cystic-duct",
+      "hepatic-ducts",
+      "gallbladder"
+    ],
+    "explanation": "The cystohepatic triangle is bounded by the cystic duct, the common hepatic duct and the inferior surface of the liver. The cystic artery, usually a branch of the right hepatic artery, most often runs within it, so it is dissected and clipped here.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-bile-duct",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the duct that runs in the free edge of the lesser omentum, to the right of the hepatic artery and in front of the portal vein.",
+    "targetIds": [
+      "bile-duct"
+    ],
+    "highlightIds": [
+      "bile-duct",
+      "hepatic-artery",
+      "hepatic-portal-vein"
+    ],
+    "explanation": "The free edge of the lesser omentum (hepatoduodenal ligament) carries the portal triad: bile duct on the right, hepatic artery proper on the left and the portal vein behind both. This edge forms the anterior boundary of the omental (epiploic) foramen.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-terminal-ileum",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the part of the small intestine where vitamin B12 and bile salts are absorbed.",
+    "targetIds": [
+      "ileum"
+    ],
+    "highlightIds": [
+      "ileum",
+      "caecum",
+      "jejunum"
+    ],
+    "explanation": "Vitamin B12 bound to intrinsic factor and conjugated bile salts are absorbed in the terminal ileum. Resection or Crohn disease of this segment causes B12 deficiency and bile salt diarrhoea, and raises the risk of gallstones.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-genitofemoral",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "nerve",
+    "prompt": "Tap the nerve (L1, L2) that emerges on the anterior surface of psoas and whose genital branch supplies cremaster.",
+    "clinicalContext": "Hide the gut if it covers the posterior abdominal wall.",
+    "targetIds": [
+      "genitofemoral-nerve"
+    ],
+    "highlightIds": [
+      "genitofemoral-nerve",
+      "ilioinguinal-nerve",
+      "iliohypogastric-nerve"
+    ],
+    "explanation": "The genitofemoral nerve pierces psoas and runs down on its front. Its genital branch enters the deep inguinal ring and supplies cremaster (the efferent limb of the cremasteric reflex); its femoral branch supplies skin over the femoral triangle.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-quadratus-lumborum",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the posterior abdominal wall muscle that runs from the 12th rib and lumbar transverse processes down to the iliac crest.",
+    "clinicalContext": "Hide the kidney if it covers the muscle.",
+    "targetIds": [
+      "quadratus-lumborum"
+    ],
+    "highlightIds": [
+      "quadratus-lumborum",
+      "kidney",
+      "iliohypogastric-nerve"
+    ],
+    "explanation": "Quadratus lumborum fixes the 12th rib in inspiration and laterally flexes the trunk. The kidney lies on it, and the subcostal, iliohypogastric and ilioinguinal nerves cross its anterior surface, which matters in loin incisions and quadratus lumborum blocks.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-appendix-mcburney",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "organ",
+    "prompt": "Tap the organ whose base lies deep to the point one third of the way along a line from the right anterior superior iliac spine to the umbilicus.",
+    "targetIds": [
+      "appendix"
+    ],
+    "highlightIds": [
+      "appendix",
+      "caecum",
+      "ileum"
+    ],
+    "explanation": "McBurney's point marks the usual surface position of the base of the appendix, where the three taeniae coli converge on the caecum. The tip is far more variable, most often retrocaecal.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-portal-vein",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the vessel formed behind the neck of the pancreas by the union of the superior mesenteric and splenic veins.",
+    "clinicalContext": "Hide the pancreas if it covers the vessel.",
+    "targetIds": [
+      "hepatic-portal-vein"
+    ],
+    "highlightIds": [
+      "hepatic-portal-vein",
+      "pancreas",
+      "liver"
+    ],
+    "explanation": "The hepatic portal vein forms behind the neck of the pancreas, passes behind the first part of the duodenum and ascends in the free edge of the lesser omentum to the porta hepatis. It carries about three quarters of the liver's blood supply.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-f-transversus",
+    "region": "abdomen-pelvis",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap the deepest of the three flat muscles of the anterolateral abdominal wall.",
+    "clinicalContext": "Hide the external and internal oblique if they cover it.",
+    "targetIds": [
+      "transversus-abdominis"
+    ],
+    "highlightIds": [
+      "transversus-abdominis",
+      "internal-oblique",
+      "external-oblique"
+    ],
+    "explanation": "From superficial to deep the flat muscles are external oblique, internal oblique and transversus abdominis. The main nerves and vessels of the wall run in the neurovascular plane between internal oblique and transversus, which is the plane targeted by a TAP block.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-sma",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Arises from the aorta at about L1 and supplies the midgut, from the distal duodenum to the proximal two thirds of the transverse colon.",
+    "markedIds": [
+      "superior-mesenteric-artery"
+    ],
+    "targetIds": [
+      "superior-mesenteric-artery"
+    ],
+    "highlightIds": [
+      "superior-mesenteric-artery",
+      "abdominal-aorta",
+      "duodenum"
+    ],
+    "explanation": "The superior mesenteric artery is the artery of the midgut. It leaves the aorta at an acute angle, which is why emboli lodge in it more often than in the coeliac trunk or inferior mesenteric artery.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-ima",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The artery of the hindgut, often covered by the sac of an infrarenal aortic aneurysm.",
+    "markedIds": [
+      "inferior-mesenteric-artery"
+    ],
+    "targetIds": [
+      "inferior-mesenteric-artery"
+    ],
+    "highlightIds": [
+      "inferior-mesenteric-artery",
+      "abdominal-aorta",
+      "colon"
+    ],
+    "explanation": "The inferior mesenteric artery supplies the distal third of the transverse colon down to the upper rectum through the left colic, sigmoid and superior rectal arteries.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-duodenum",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "C-shaped and mostly retroperitoneal, it curves around the head of the pancreas. Its first part is the commonest site of peptic ulcer.",
+    "markedIds": [
+      "duodenum"
+    ],
+    "targetIds": [
+      "duodenum"
+    ],
+    "highlightIds": [
+      "duodenum",
+      "pancreas",
+      "stomach"
+    ],
+    "explanation": "The duodenum runs from the pylorus to the duodenojejunal flexure in four parts. Apart from its first 2 to 3 cm and its terminal part, it is secondarily retroperitoneal.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-cystic-duct",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Has a spiral mucosal fold. A stone impacted here causes biliary colic or acute cholecystitis, usually without jaundice.",
+    "markedIds": [
+      "cystic-duct"
+    ],
+    "targetIds": [
+      "cystic-duct"
+    ],
+    "highlightIds": [
+      "cystic-duct",
+      "gallbladder",
+      "hepatic-ducts",
+      "bile-duct"
+    ],
+    "explanation": "The cystic duct drains the gallbladder and joins the common hepatic duct to form the common bile duct. A stone here blocks only the gallbladder, so the liver still drains and jaundice is not expected.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-hepatic-ducts",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The right and left ducts unite at the porta hepatis to form a single duct, which is joined below by the duct from the gallbladder.",
+    "markedIds": [
+      "hepatic-ducts"
+    ],
+    "targetIds": [
+      "hepatic-ducts"
+    ],
+    "highlightIds": [
+      "hepatic-ducts",
+      "cystic-duct",
+      "bile-duct",
+      "liver"
+    ],
+    "explanation": "The right and left hepatic ducts unite at the porta hepatis to form the common hepatic duct. The cystic duct joins it to form the common bile duct.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-iliohypogastric",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "nerve",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Arises mainly from L1, emerges at the lateral border of psoas, crosses quadratus lumborum and supplies the suprapubic skin.",
+    "markedIds": [
+      "iliohypogastric-nerve"
+    ],
+    "targetIds": [
+      "iliohypogastric-nerve"
+    ],
+    "highlightIds": [
+      "iliohypogastric-nerve",
+      "ilioinguinal-nerve",
+      "quadratus-lumborum"
+    ],
+    "explanation": "The iliohypogastric nerve runs above and parallel to the ilioinguinal nerve. It pierces transversus abdominis and internal oblique, and its anterior cutaneous branch supplies skin above the pubis.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-caecum",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "organ",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A blind pouch in the right iliac fossa below the ileocaecal junction. With a competent ileocaecal valve, it is the usual site of perforation in large-bowel obstruction.",
+    "markedIds": [
+      "caecum"
+    ],
+    "targetIds": [
+      "caecum"
+    ],
+    "highlightIds": [
+      "caecum",
+      "appendix",
+      "ileum",
+      "colon"
+    ],
+    "explanation": "The caecum has the widest diameter of the large bowel, so for a given pressure its wall tension is highest (Laplace's law). In closed-loop large-bowel obstruction it distends and perforates first.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-hepatic-artery",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Runs in the free edge of the lesser omentum to the left of the bile duct. Its right branch usually gives the artery to the gallbladder.",
+    "markedIds": [
+      "hepatic-artery"
+    ],
+    "targetIds": [
+      "hepatic-artery"
+    ],
+    "highlightIds": [
+      "hepatic-artery",
+      "bile-duct",
+      "hepatic-portal-vein",
+      "cystic-artery"
+    ],
+    "explanation": "The common hepatic artery from the coeliac trunk gives the gastroduodenal artery and continues as the hepatic artery proper, which divides into right and left hepatic arteries at the porta hepatis.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-n-inferior-epigastric",
+    "region": "abdomen-pelvis",
+    "kind": "name_it",
+    "category": "vessel",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Ascends from just above the inguinal ligament to enter the rectus sheath. Lateral laparoscopic ports are placed lateral to rectus to avoid tearing it.",
+    "markedIds": [
+      "inferior-epigastric-artery"
+    ],
+    "targetIds": [
+      "inferior-epigastric-artery"
+    ],
+    "highlightIds": [
+      "inferior-epigastric-artery",
+      "rectus-abdominis",
+      "external-iliac-artery"
+    ],
+    "explanation": "The inferior epigastric artery arises from the external iliac artery, runs medial to the deep inguinal ring and enters the rectus sheath near the arcuate line, where it anastomoses with the superior epigastric artery.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-external-oblique-ligament",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The lower free border of the highlighted muscle's aponeurosis folds back on itself to form which structure?",
+    "markedIds": [
+      "external-oblique"
+    ],
+    "targetIds": [
+      "inguinal-ligament"
+    ],
+    "choices": [
+      {
+        "id": "conjoint-tendon",
+        "label": "Conjoint tendon",
+        "correct": false
+      },
+      {
+        "id": "iliopectineal-arch",
+        "label": "Iliopectineal arch",
+        "correct": false
+      },
+      {
+        "id": "inguinal-ligament",
+        "label": "Inguinal ligament",
+        "correct": true
+      },
+      {
+        "id": "transversalis-fascia",
+        "label": "Transversalis fascia",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "external-oblique",
+      "inguinal-ligament",
+      "internal-oblique"
+    ],
+    "explanation": "The inguinal ligament is the thickened, in-rolled lower border of the external oblique aponeurosis, running from the anterior superior iliac spine to the pubic tubercle. It forms the floor of the inguinal canal. The conjoint tendon comes from internal oblique and transversus, and the iliopectineal arch from iliac fascia.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-conjoint-tendon",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The lowest aponeurotic fibres of the highlighted muscle fuse with those of transversus abdominis to form which structure?",
+    "markedIds": [
+      "internal-oblique"
+    ],
+    "targetIds": [
+      "internal-oblique"
+    ],
+    "choices": [
+      {
+        "id": "conjoint-tendon",
+        "label": "Conjoint tendon",
+        "correct": true
+      },
+      {
+        "id": "deep-ring",
+        "label": "Deep inguinal ring",
+        "correct": false
+      },
+      {
+        "id": "lacunar-ligament",
+        "label": "Lacunar ligament",
+        "correct": false
+      },
+      {
+        "id": "superficial-ring",
+        "label": "Superficial inguinal ring",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "internal-oblique",
+      "transversus-abdominis",
+      "inguinal-ligament"
+    ],
+    "explanation": "The conjoint tendon (falx inguinalis) inserts into the pubic crest and pectineal line. It reinforces the medial part of the posterior wall of the inguinal canal, behind the superficial ring. A distinct fused tendon is present in only a minority of people; often the two muscles insert separately.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-rectus-nerves",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "What is the nerve supply of the highlighted muscle?",
+    "markedIds": [
+      "rectus-abdominis"
+    ],
+    "targetIds": [
+      "rectus-abdominis"
+    ],
+    "choices": [
+      {
+        "id": "femoral-n",
+        "label": "Femoral nerve",
+        "correct": false
+      },
+      {
+        "id": "genitofemoral-nerve",
+        "label": "Genitofemoral nerve",
+        "correct": false
+      },
+      {
+        "id": "phrenic-n",
+        "label": "Phrenic nerves",
+        "correct": false
+      },
+      {
+        "id": "t7-t12",
+        "label": "Ventral rami of T7 to T12",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "rectus-abdominis",
+      "internal-oblique",
+      "transversus-abdominis"
+    ],
+    "explanation": "Rectus abdominis is supplied segmentally by the ventral rami of T7 to T12 (thoracoabdominal and subcostal nerves). They run between internal oblique and transversus and enter the rectus sheath from its lateral side, so a vertical incision through the lateral rectus can denervate the muscle.",
+    "source": "Gray's Anatomy, 42nd ed. (Abdomen and pelvis)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-coeliac-spleen",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which of these organs is supplied by a branch of the highlighted artery?",
+    "markedIds": [
+      "coeliac-trunk"
+    ],
+    "targetIds": [
+      "spleen"
+    ],
+    "choices": [
+      {
+        "id": "appendix",
+        "label": "Appendix",
+        "correct": false
+      },
+      {
+        "id": "caecum",
+        "label": "Caecum",
+        "correct": false
+      },
+      {
+        "id": "jejunum",
+        "label": "Jejunum",
+        "correct": false
+      },
+      {
+        "id": "spleen",
+        "label": "Spleen",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "coeliac-trunk",
+      "spleen",
+      "stomach",
+      "jejunum"
+    ],
+    "explanation": "The splenic artery is a branch of the coeliac trunk and runs a tortuous course along the upper border of the pancreas to the spleen. The jejunum, caecum and appendix are midgut and take their supply from the superior mesenteric artery.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-ima-level",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "At about which vertebral level does the highlighted artery arise from the aorta?",
+    "markedIds": [
+      "inferior-mesenteric-artery"
+    ],
+    "targetIds": [
+      "inferior-mesenteric-artery"
+    ],
+    "choices": [
+      {
+        "id": "l1",
+        "label": "L1",
+        "correct": false
+      },
+      {
+        "id": "l3",
+        "label": "L3",
+        "correct": true
+      },
+      {
+        "id": "l4",
+        "label": "L4",
+        "correct": false
+      },
+      {
+        "id": "t12",
+        "label": "T12",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inferior-mesenteric-artery",
+      "abdominal-aorta",
+      "lumbar-vertebrae"
+    ],
+    "explanation": "The inferior mesenteric artery arises at about L3, a few centimetres above the aortic bifurcation at L4. The coeliac trunk arises at T12 and the superior mesenteric artery at L1.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-sma-duodenum",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which part of the gut passes horizontally between the highlighted artery and the abdominal aorta?",
+    "markedIds": [
+      "superior-mesenteric-artery"
+    ],
+    "targetIds": [
+      "duodenum"
+    ],
+    "choices": [
+      {
+        "id": "duodenum",
+        "label": "Duodenum (third part)",
+        "correct": true
+      },
+      {
+        "id": "jejunum",
+        "label": "Jejunum",
+        "correct": false
+      },
+      {
+        "id": "stomach",
+        "label": "Stomach (pylorus)",
+        "correct": false
+      },
+      {
+        "id": "colon",
+        "label": "Transverse colon",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "superior-mesenteric-artery",
+      "duodenum",
+      "abdominal-aorta"
+    ],
+    "explanation": "The third (horizontal) part of the duodenum crosses in the angle between the superior mesenteric artery and the aorta, together with the left renal vein. If the angle narrows, for example after rapid weight loss, the duodenum can be compressed (SMA syndrome).",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-portal-pancreas",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted vessel is formed by the union of the superior mesenteric and splenic veins behind which organ?",
+    "markedIds": [
+      "hepatic-portal-vein"
+    ],
+    "targetIds": [
+      "pancreas"
+    ],
+    "choices": [
+      {
+        "id": "duodenum",
+        "label": "Duodenum",
+        "correct": false
+      },
+      {
+        "id": "liver",
+        "label": "Liver",
+        "correct": false
+      },
+      {
+        "id": "pancreas",
+        "label": "Pancreas",
+        "correct": true
+      },
+      {
+        "id": "stomach",
+        "label": "Stomach",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hepatic-portal-vein",
+      "pancreas",
+      "duodenum",
+      "liver"
+    ],
+    "explanation": "The portal vein forms behind the neck of the pancreas, then passes behind the first part of the duodenum into the free edge of the lesser omentum. Tumours of the pancreatic neck and head can invade it, which matters when judging resectability.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-thoracic-duct-hiatus",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "The highlighted vessel begins in the abdomen at the cisterna chyli. Through which opening does it pass into the thorax?",
+    "markedIds": [
+      "thoracic-duct"
+    ],
+    "targetIds": [
+      "thoracic-duct"
+    ],
+    "choices": [
+      {
+        "id": "aortic-hiatus",
+        "label": "Aortic hiatus (T12)",
+        "correct": true
+      },
+      {
+        "id": "caval-opening",
+        "label": "Caval opening (T8)",
+        "correct": false
+      },
+      {
+        "id": "oesophageal-hiatus",
+        "label": "Oesophageal hiatus (T10)",
+        "correct": false
+      },
+      {
+        "id": "sternocostal",
+        "label": "Sternocostal triangle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "thoracic-duct",
+      "diaphragm",
+      "abdominal-aorta"
+    ],
+    "explanation": "The thoracic duct leaves the abdomen through the aortic hiatus at T12, behind the median arcuate ligament with the aorta and often the azygos vein. The oesophageal hiatus (T10) carries the vagal trunks, and the caval opening (T8) the inferior vena cava and right phrenic nerve branches.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-inguinal-nodes-anal",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "lymph",
+    "prompt": "The superficial inguinal group of the highlighted nodes receives lymph from which of these?",
+    "markedIds": [
+      "inguinal-nodes"
+    ],
+    "targetIds": [
+      "anal-canal"
+    ],
+    "choices": [
+      {
+        "id": "anal-canal",
+        "label": "Anal canal below the pectinate line",
+        "correct": true
+      },
+      {
+        "id": "prostate",
+        "label": "Prostate",
+        "correct": false
+      },
+      {
+        "id": "rectum",
+        "label": "Rectum",
+        "correct": false
+      },
+      {
+        "id": "testis",
+        "label": "Testis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inguinal-nodes",
+      "anal-canal",
+      "testis",
+      "rectum"
+    ],
+    "explanation": "Superficial inguinal nodes drain the lower limb, the skin of the lower abdominal wall, the perineum and the anal canal below the pectinate line. The testis drains to para-aortic nodes at about L1 to L2, the rectum mainly along the superior rectal vessels to inferior mesenteric nodes, and the prostate to internal iliac nodes.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-liver-portal-supply",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "Which vessel delivers most (about three quarters) of the blood reaching the highlighted organ?",
+    "markedIds": [
+      "liver"
+    ],
+    "targetIds": [
+      "hepatic-portal-vein"
+    ],
+    "choices": [
+      {
+        "id": "coeliac-trunk",
+        "label": "Coeliac trunk",
+        "correct": false
+      },
+      {
+        "id": "hepatic-artery",
+        "label": "Hepatic artery",
+        "correct": false
+      },
+      {
+        "id": "hepatic-portal-vein",
+        "label": "Hepatic portal vein",
+        "correct": true
+      },
+      {
+        "id": "inferior-vena-cava",
+        "label": "Inferior vena cava",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "liver",
+      "hepatic-portal-vein",
+      "hepatic-artery"
+    ],
+    "explanation": "The liver receives about 75% of its blood from the portal vein and about 25% from the hepatic artery, though the arterial blood carries a larger share of its oxygen. Blood leaves through the hepatic veins into the inferior vena cava.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-duodenum-bile-duct",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "organ",
+    "prompt": "Which duct opens, together with the main pancreatic duct, into the second part of the highlighted organ?",
+    "markedIds": [
+      "duodenum"
+    ],
+    "targetIds": [
+      "bile-duct"
+    ],
+    "choices": [
+      {
+        "id": "bile-duct",
+        "label": "Common bile duct",
+        "correct": true
+      },
+      {
+        "id": "hepatic-ducts",
+        "label": "Common hepatic duct",
+        "correct": false
+      },
+      {
+        "id": "cystic-duct",
+        "label": "Cystic duct",
+        "correct": false
+      },
+      {
+        "id": "thoracic-duct",
+        "label": "Thoracic duct",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "duodenum",
+      "bile-duct",
+      "pancreas"
+    ],
+    "explanation": "The common bile duct and the main pancreatic duct usually unite in the hepatopancreatic ampulla and open at the major duodenal papilla on the posteromedial wall of the second part of the duodenum. A gallstone impacted here can cause both jaundice and pancreatitis.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-l-iea-origin",
+    "region": "abdomen-pelvis",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted artery is a branch of which vessel?",
+    "markedIds": [
+      "inferior-epigastric-artery"
+    ],
+    "targetIds": [
+      "external-iliac-artery"
+    ],
+    "choices": [
+      {
+        "id": "abdominal-aorta",
+        "label": "Abdominal aorta",
+        "correct": false
+      },
+      {
+        "id": "external-iliac-artery",
+        "label": "External iliac artery",
+        "correct": true
+      },
+      {
+        "id": "femoral-a",
+        "label": "Femoral artery",
+        "correct": false
+      },
+      {
+        "id": "internal-iliac-artery",
+        "label": "Internal iliac artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inferior-epigastric-artery",
+      "external-iliac-artery",
+      "rectus-abdominis"
+    ],
+    "explanation": "The inferior epigastric artery arises from the external iliac artery just above the inguinal ligament. It ascends medial to the deep inguinal ring, which is why indirect hernias lie lateral to it and direct hernias medial to it.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-splenectomy-pancreas",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which structure was most likely injured while the hilar vessels were ligated?",
+    "clinicalContext": "Two days after an elective splenectomy, a 30-year-old woman has a high drain output. The fluid has a very high amylase level.",
+    "markedIds": [
+      "spleen"
+    ],
+    "targetIds": [
+      "pancreas"
+    ],
+    "choices": [
+      {
+        "id": "colon",
+        "label": "Colon (splenic flexure)",
+        "correct": false
+      },
+      {
+        "id": "kidney",
+        "label": "Left kidney",
+        "correct": false
+      },
+      {
+        "id": "pancreas",
+        "label": "Pancreas (tail)",
+        "correct": true
+      },
+      {
+        "id": "stomach",
+        "label": "Stomach (greater curvature)",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "pancreas",
+      "spleen",
+      "stomach",
+      "colon"
+    ],
+    "explanation": "The tail of the pancreas reaches the splenic hilum in the splenorenal ligament, so it can be clamped or tied with the hilar vessels. A pancreatic leak gives a drain fluid rich in amylase. Stomach or colon injury would give gastric or faecal contents.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-aaa-ima",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Loss of which artery best explains this?",
+    "clinicalContext": "A 72-year-old man has an open repair of an infrarenal abdominal aortic aneurysm. On day 2 he passes bloody diarrhoea, and flexible sigmoidoscopy shows ischaemic mucosa in the sigmoid colon.",
+    "markedIds": [
+      "abdominal-aorta"
+    ],
+    "targetIds": [
+      "inferior-mesenteric-artery"
+    ],
+    "choices": [
+      {
+        "id": "coeliac-trunk",
+        "label": "Coeliac trunk",
+        "correct": false
+      },
+      {
+        "id": "inferior-mesenteric-artery",
+        "label": "Inferior mesenteric artery",
+        "correct": true
+      },
+      {
+        "id": "renal-arteries",
+        "label": "Renal artery",
+        "correct": false
+      },
+      {
+        "id": "superior-mesenteric-artery",
+        "label": "Superior mesenteric artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "inferior-mesenteric-artery",
+      "abdominal-aorta",
+      "colon"
+    ],
+    "explanation": "The inferior mesenteric artery arises from the front of the infrarenal aorta and is often ligated or covered by the graft during aneurysm repair. If collateral flow through the marginal artery and from the internal iliac arteries is poor, the sigmoid colon becomes ischaemic.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-sma-embolus",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "An embolus in which artery is most likely?",
+    "clinicalContext": "A 70-year-old woman with atrial fibrillation develops sudden, severe central abdominal pain. Her abdomen is soft with little tenderness, but her lactate is raised.",
+    "targetIds": [
+      "superior-mesenteric-artery"
+    ],
+    "choices": [
+      {
+        "id": "coeliac-trunk",
+        "label": "Coeliac trunk",
+        "correct": false
+      },
+      {
+        "id": "inferior-mesenteric-artery",
+        "label": "Inferior mesenteric artery",
+        "correct": false
+      },
+      {
+        "id": "renal-arteries",
+        "label": "Renal artery",
+        "correct": false
+      },
+      {
+        "id": "superior-mesenteric-artery",
+        "label": "Superior mesenteric artery",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "superior-mesenteric-artery",
+      "jejunum",
+      "ileum",
+      "abdominal-aorta"
+    ],
+    "explanation": "The superior mesenteric artery leaves the aorta at an acute angle and is the commonest site for a mesenteric embolus, often just beyond the middle colic origin. Pain out of proportion to the signs is the classic early picture of acute mesenteric ischaemia.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-oesophageal-varices",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which portal tributary forms the portal side of the anastomosis that bled?",
+    "clinicalContext": "A 54-year-old man with alcoholic cirrhosis vomits large amounts of fresh blood. Endoscopy shows bleeding varices in the lower oesophagus.",
+    "markedIds": [
+      "hepatic-portal-vein",
+      "stomach"
+    ],
+    "targetIds": [
+      "hepatic-portal-vein"
+    ],
+    "choices": [
+      {
+        "id": "imv",
+        "label": "Inferior mesenteric vein",
+        "correct": false
+      },
+      {
+        "id": "left-gastric-v",
+        "label": "Left gastric vein",
+        "correct": true
+      },
+      {
+        "id": "paraumbilical-v",
+        "label": "Paraumbilical veins",
+        "correct": false
+      },
+      {
+        "id": "superior-rectal-v",
+        "label": "Superior rectal vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hepatic-portal-vein",
+      "stomach",
+      "liver"
+    ],
+    "explanation": "At the lower oesophagus, oesophageal tributaries of the left gastric vein (portal) meet oesophageal veins draining to the azygos system (systemic). In portal hypertension these dilate into varices. Paraumbilical veins cause caput medusae, and superior rectal veins form the anorectal anastomosis.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-caput-medusae",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "Which portal tributaries feed these dilated veins?",
+    "clinicalContext": "A 60-year-old woman with cirrhosis and ascites has dilated, tortuous veins radiating from her umbilicus.",
+    "markedIds": [
+      "liver",
+      "hepatic-portal-vein"
+    ],
+    "targetIds": [
+      "hepatic-portal-vein"
+    ],
+    "choices": [
+      {
+        "id": "imv",
+        "label": "Inferior mesenteric vein",
+        "correct": false
+      },
+      {
+        "id": "left-gastric-v",
+        "label": "Left gastric vein",
+        "correct": false
+      },
+      {
+        "id": "paraumbilical-v",
+        "label": "Paraumbilical veins",
+        "correct": true
+      },
+      {
+        "id": "superior-rectal-v",
+        "label": "Superior rectal vein",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "hepatic-portal-vein",
+      "liver",
+      "rectus-abdominis"
+    ],
+    "explanation": "Paraumbilical veins run with the ligamentum teres in the falciform ligament from the left branch of the portal vein to the umbilicus. In portal hypertension they reopen and fill the superficial epigastric veins of the abdominal wall, giving caput medusae.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-courvoisier",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Where is the obstructing lesion most likely to be?",
+    "clinicalContext": "A 68-year-old man has painless, progressive jaundice, weight loss, dark urine and pale stools. A smooth, non-tender gallbladder is palpable.",
+    "targetIds": [
+      "pancreas"
+    ],
+    "choices": [
+      {
+        "id": "liver",
+        "label": "Diffuse liver disease (cirrhosis)",
+        "correct": false
+      },
+      {
+        "id": "gallbladder",
+        "label": "Gallstones within the gallbladder",
+        "correct": false
+      },
+      {
+        "id": "cystic-duct",
+        "label": "Stone impacted in the cystic duct",
+        "correct": false
+      },
+      {
+        "id": "pancreas",
+        "label": "Tumour of the head of the pancreas",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "pancreas",
+      "bile-duct",
+      "gallbladder",
+      "duodenum"
+    ],
+    "explanation": "The distal bile duct runs through or behind the head of the pancreas, so a tumour there obstructs it and the healthy gallbladder distends (Courvoisier's law). Gallstone disease scars the gallbladder so it rarely distends, and a cystic duct stone does not cause jaundice.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-lap-chole-cbd",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which structure is most often mistaken for the cystic duct, with the most serious consequences?",
+    "clinicalContext": "During a laparoscopic cholecystectomy, the surgeon clears the cystohepatic triangle to reach the critical view of safety before clipping.",
+    "markedIds": [
+      "gallbladder"
+    ],
+    "targetIds": [
+      "bile-duct"
+    ],
+    "choices": [
+      {
+        "id": "bile-duct",
+        "label": "Common bile duct",
+        "correct": true
+      },
+      {
+        "id": "duodenum",
+        "label": "Duodenum",
+        "correct": false
+      },
+      {
+        "id": "hepatic-portal-vein",
+        "label": "Hepatic portal vein",
+        "correct": false
+      },
+      {
+        "id": "hepatic-artery",
+        "label": "Right hepatic artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "bile-duct",
+      "cystic-duct",
+      "hepatic-ducts",
+      "cystic-artery"
+    ],
+    "explanation": "Classic major bile duct injury happens when the common bile duct is taken for the cystic duct and clipped or divided. The critical view of safety, with only two structures entering the gallbladder, guards against this.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-pringle",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "vessel",
+    "prompt": "What is the most likely source of the continuing bleeding?",
+    "clinicalContext": "At laparotomy after a car crash, a patient has a deep liver laceration. The surgeon compresses the free edge of the lesser omentum between finger and thumb, but dark blood keeps welling up from behind the liver.",
+    "markedIds": [
+      "liver"
+    ],
+    "targetIds": [
+      "inferior-vena-cava"
+    ],
+    "choices": [
+      {
+        "id": "cystic-artery",
+        "label": "Cystic artery",
+        "correct": false
+      },
+      {
+        "id": "hepatic-artery",
+        "label": "Hepatic artery",
+        "correct": false
+      },
+      {
+        "id": "hepatic-portal-vein",
+        "label": "Hepatic portal vein",
+        "correct": false
+      },
+      {
+        "id": "inferior-vena-cava",
+        "label": "Retrohepatic inferior vena cava or hepatic veins",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "inferior-vena-cava",
+      "liver",
+      "hepatic-portal-vein",
+      "hepatic-artery"
+    ],
+    "explanation": "The Pringle manoeuvre compresses the hepatoduodenal ligament, which controls inflow from the hepatic artery and portal vein. Bleeding that continues points to the outflow: the hepatic veins or the retrohepatic inferior vena cava.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-kehr-sign",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "The shoulder pain is referred through which spinal segments?",
+    "clinicalContext": "A 22-year-old cyclist hits his handlebars. He has left upper quadrant pain and pain at the tip of his left shoulder. CT shows a splenic laceration with blood around the spleen.",
+    "markedIds": [
+      "spleen",
+      "diaphragm"
+    ],
+    "targetIds": [
+      "spleen"
+    ],
+    "choices": [
+      {
+        "id": "c3-c5",
+        "label": "C3 to C5",
+        "correct": true
+      },
+      {
+        "id": "l1",
+        "label": "L1",
+        "correct": false
+      },
+      {
+        "id": "t10",
+        "label": "T10",
+        "correct": false
+      },
+      {
+        "id": "t6-t9",
+        "label": "T6 to T9",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "spleen",
+      "diaphragm"
+    ],
+    "explanation": "Blood under the left dome of the diaphragm irritates its central part, which is supplied by the phrenic nerve (C3 to C5). Pain is referred to the shoulder tip, which shares the C4 dermatome (Kehr's sign).",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-midline-layers",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which layer lies immediately deep to the linea alba?",
+    "clinicalContext": "A surgeon performs a midline laparotomy. After skin, subcutaneous fat and the membranous layer of superficial fascia, the linea alba is divided.",
+    "markedIds": [
+      "rectus-abdominis"
+    ],
+    "targetIds": [
+      "rectus-abdominis"
+    ],
+    "choices": [
+      {
+        "id": "posterior-sheath",
+        "label": "Posterior rectus sheath",
+        "correct": false
+      },
+      {
+        "id": "rectus-abdominis",
+        "label": "Rectus abdominis muscle",
+        "correct": false
+      },
+      {
+        "id": "transversalis-fascia",
+        "label": "Transversalis fascia",
+        "correct": true
+      },
+      {
+        "id": "transversus-abdominis",
+        "label": "Transversus abdominis muscle",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "rectus-abdominis",
+      "transversus-abdominis"
+    ],
+    "explanation": "In the midline there is no muscle: the linea alba lies directly on transversalis fascia, then extraperitoneal fat and peritoneum. The posterior rectus sheath lies behind the rectus muscles on either side, not in the midline, and is absent below the arcuate line.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-gridiron",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which layer is met first and split along its fibres, which run downwards and medially?",
+    "clinicalContext": "An open appendicectomy is done through a gridiron (muscle-splitting) incision over McBurney's point.",
+    "targetIds": [
+      "external-oblique"
+    ],
+    "choices": [
+      {
+        "id": "external-oblique",
+        "label": "External oblique",
+        "correct": true
+      },
+      {
+        "id": "internal-oblique",
+        "label": "Internal oblique",
+        "correct": false
+      },
+      {
+        "id": "rectus-abdominis",
+        "label": "Rectus abdominis",
+        "correct": false
+      },
+      {
+        "id": "transversus-abdominis",
+        "label": "Transversus abdominis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "external-oblique",
+      "internal-oblique",
+      "transversus-abdominis",
+      "appendix"
+    ],
+    "explanation": "In a gridiron incision the external oblique aponeurosis is split along its fibres, which run inferomedially. Internal oblique and transversus are then split in their own fibre directions and retracted, so no muscle is cut and the nerves are spared.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-left-varicocele",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "organ",
+    "prompt": "Which anatomical fact explains the link between the two findings?",
+    "clinicalContext": "A 55-year-old man has a new left varicocele that does not empty when he lies down. Imaging shows a left renal tumour extending into the renal vein.",
+    "markedIds": [
+      "kidney",
+      "testis"
+    ],
+    "targetIds": [
+      "kidney"
+    ],
+    "choices": [
+      {
+        "id": "lt-ivc",
+        "label": "The left testicular vein drains directly into the inferior vena cava",
+        "correct": false
+      },
+      {
+        "id": "lt-imv",
+        "label": "The left testicular vein drains into the inferior mesenteric vein",
+        "correct": false
+      },
+      {
+        "id": "lt-civ",
+        "label": "The left testicular vein drains into the left common iliac vein",
+        "correct": false
+      },
+      {
+        "id": "lt-lrv",
+        "label": "The left testicular vein drains into the left renal vein",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "kidney",
+      "testis",
+      "inferior-vena-cava"
+    ],
+    "explanation": "The left testicular vein drains into the left renal vein, so tumour thrombus in the renal vein raises its pressure and dilates the pampiniform plexus. The right testicular vein drains straight into the inferior vena cava, so a right renal tumour rarely does this.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Abdomen)",
+    "status": "draft"
+  },
+  {
+    "id": "abd-c-pcnl-pleura",
+    "region": "abdomen-pelvis",
+    "kind": "clinical",
+    "category": "muscle",
+    "prompt": "Which posterior relation of the upper pole of the kidney was crossed, putting the pleura at risk?",
+    "clinicalContext": "A patient has percutaneous nephrolithotomy through a track placed above the 12th rib to reach an upper pole calyx. That evening he is breathless, and a chest X-ray shows a hydropneumothorax.",
+    "markedIds": [
+      "kidney"
+    ],
+    "targetIds": [
+      "diaphragm"
+    ],
+    "choices": [
+      {
+        "id": "diaphragm",
+        "label": "Diaphragm",
+        "correct": true
+      },
+      {
+        "id": "psoas",
+        "label": "Psoas major",
+        "correct": false
+      },
+      {
+        "id": "quadratus-lumborum",
+        "label": "Quadratus lumborum",
+        "correct": false
+      },
+      {
+        "id": "transversus-abdominis",
+        "label": "Transversus abdominis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "diaphragm",
+      "kidney",
+      "quadratus-lumborum"
+    ],
+    "explanation": "The upper pole of each kidney lies on the diaphragm, and behind the diaphragm lies the costodiaphragmatic recess of the pleura. A track placed above the 12th rib can pass through both. Psoas and quadratus lumborum lie behind the lower and middle parts of the kidney.",
+    "source": "Last's Anatomy, 12th ed. (Abdomen)",
+    "status": "draft"
+  }
+]
