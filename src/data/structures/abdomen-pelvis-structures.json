@@ -1036,10 +1036,12 @@
   {
     "id": "puborectalis",
     "type": "muscle",
-    "name": "Pubo-analis (puborectalis)",
-    "latinName": "Musculus puboanalis",
+    "name": "Puborectalis",
+    "latinName": "Musculus puborectalis",
     "synonyms": [
-      "puboanalis"
+      "puborectal sling",
+      "puborectalis sling",
+      "anorectal sling"
     ],
     "region": "abdomen-pelvis",
     "meshes": [

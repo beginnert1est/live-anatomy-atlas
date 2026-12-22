@@ -523,7 +523,7 @@
   {
     "id": "axillary-nodes-level-1",
     "type": "lymph",
-    "name": "Axillary lymph nodes — Level I",
+    "name": "Axillary lymph nodes, level I",
     "latinName": "Nodi lymphoidei axillares (lateral, pectoral, subscapular)",
     "synonyms": ["Level 1 axillary nodes", "lateral axillary nodes", "anterior axillary nodes", "posterior axillary nodes", "pectoral nodes", "subscapular nodes", "humeral nodes", "level I axillary nodes", "level I axillary lymph nodes", "level 1 axillary lymph nodes", "axillary nodes level I", "axillary nodes level 1", "low axillary nodes"],
     "region": "upper-limb",
@@ -563,7 +563,7 @@
   {
     "id": "axillary-nodes-level-2",
     "type": "lymph",
-    "name": "Axillary lymph nodes — Level II",
+    "name": "Axillary lymph nodes, level II",
     "latinName": "Nodi lymphoidei axillares centrales et interpectorales",
     "synonyms": ["Level 2 axillary nodes", "central axillary nodes", "Rotter's nodes", "interpectoral nodes"],
     "region": "upper-limb",
@@ -591,7 +591,7 @@
   {
     "id": "axillary-nodes-level-3",
     "type": "lymph",
-    "name": "Axillary lymph nodes — Level III (Apical)",
+    "name": "Axillary lymph nodes, level III (apical)",
     "latinName": "Nodi lymphoidei axillares apicales",
     "synonyms": ["Level 3 axillary nodes", "apical axillary nodes", "infraclavicular nodes"],
     "region": "upper-limb",
