@@ -8,6 +8,11 @@ const MAX_LID_DIAMETER = 0.03;
 const SHEET_EDGE_SHARE = 0.02;
 /** Linings and folds: drawn as a line, because filling them would hide what they enclose. */
 const MEMBRANE_NAME = /^(Pleura|Pericardium|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
+/**
+ * Heart chambers are modelled as casts with their valve and vessel openings left open, wider than a
+ * tube end. They are solid in a cut, so every opening gets a lid, however wide.
+ */
+const SOLID_CHAMBER_NAME = /^(Left|Right) (ventricle|atrium)$/;
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
 
 export function isAirway(baseName: string): boolean {
@@ -134,7 +139,8 @@ export function prepareForSlicing(
       rims.push(rim);
     }
     const size = new THREE.Vector3();
-    if (rims.some((r) => Math.max(...r.box.getSize(size).toArray()) > MAX_LID_DIAMETER)) {
+    const lidsAnyOpening = SOLID_CHAMBER_NAME.test(baseName);
+    if (!lidsAnyOpening && rims.some((r) => Math.max(...r.box.getSize(size).toArray()) > MAX_LID_DIAMETER)) {
       isSheet = true;
     } else {
       lidCount = rims.length;

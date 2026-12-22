@@ -35,3 +35,33 @@ describe('tendon in a cut surface', () => {
     expect(cut(true, 'organs', -0.06).fillIsTendon.some(Boolean)).toBe(false);
   });
 });
+
+describe('wide openings', () => {
+  /** A cup 8 cm across, open at the top: wider than a tube end. */
+  const cup = () => new THREE.CylinderGeometry(0.04, 0.04, 0.1, 24, 4, true);
+  const cupCut = (name: string) => {
+    const part = prepareForSlicing(cup(), new THREE.Matrix4(), 'organs', name);
+    return { part, cut: cutPart(part, 'axial', 0)! };
+  };
+
+  it('make an ordinary part a sheet, outlined but not filled', () => {
+    const { part, cut } = cupCut('Bar');
+    expect(part.isSheet).toBe(true);
+    expect(cut.fill.length).toBe(0);
+  });
+
+  it('are closed with lids on a heart chamber, so its cut is filled', () => {
+    for (const name of ['Left ventricle', 'Right ventricle', 'Left atrium', 'Right atrium']) {
+      const { part, cut } = cupCut(name);
+      expect(part.isSheet).toBe(false);
+      expect(part.lidCount).toBe(2);
+      expect(cut.fill.length).toBeGreaterThan(0);
+      expect(cut.closedLoops).toBe(1);
+    }
+  });
+
+  it('still leave papillary muscles and the pericardium alone', () => {
+    expect(cupCut('Anterior papillary muscle of right ventricle').part.isSheet).toBe(true);
+    expect(cupCut('Pericardium').part.isSheet).toBe(true);
+  });
+});
