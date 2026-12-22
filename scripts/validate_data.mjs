@@ -187,6 +187,34 @@ for (const rec of records) {
   }
 }
 
+
+// Quiz questions kept as data: one file per region, every part they name must be a record
+const quizDir = path.join(root, 'src', 'data', 'quiz');
+let quizCount = 0;
+const quizIds = new Set();
+for (const region of RECORD_REGIONS) {
+  const file = path.join(quizDir, `${region}.json`);
+  if (!fs.existsSync(file)) {
+    errors.push(`Quiz file missing: src/data/quiz/${region}.json`);
+    continue;
+  }
+  for (const q of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+    quizCount++;
+    if (quizIds.has(q.id)) errors.push(`Duplicate quiz question id "${q.id}"`);
+    quizIds.add(q.id);
+    if (q.region !== region) errors.push(`Quiz question "${q.id}" has region "${q.region}" but sits in ${region}.json`);
+    if (!q.source || !q.source.trim()) errors.push(`Quiz question "${q.id}" is missing a source`);
+    if (q.status !== 'draft' && q.status !== 'reviewed') errors.push(`Quiz question "${q.id}" has invalid status "${q.status}"`);
+    for (const id of [...(q.targetIds ?? []), ...(q.markedIds ?? []), ...(q.highlightIds ?? [])]) {
+      if (!recordIds.has(id)) errors.push(`Quiz question "${q.id}" points to unknown structure "${id}"`);
+    }
+    if (!q.targetIds?.length) errors.push(`Quiz question "${q.id}" has no target`);
+    if (q.choices && q.choices.filter((c) => c.correct).length !== 1) {
+      errors.push(`Quiz question "${q.id}" needs exactly one correct choice`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('Anatomy data validation FAILED:');
   for (const err of errors) console.error('  -', err);
@@ -194,5 +222,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Anatomy data validated OK: ${records.length} MRCS records (${totalFacts} facts: ${reviewedFacts} reviewed, ${totalFacts - reviewedFacts} draft) matched against ${manifest.structures.length} exported whole-body meshes + ${manifest.attachments.count} muscle attachments.`
+  `Anatomy data validated OK: ${records.length} MRCS records (${totalFacts} facts: ${reviewedFacts} reviewed, ${totalFacts - reviewedFacts} draft) matched against ${manifest.structures.length} exported whole-body meshes + ${manifest.attachments.count} muscle attachments. ${quizCount} quiz questions in data files.`
 );

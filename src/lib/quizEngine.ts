@@ -16,6 +16,7 @@ import type {
   QuizQuestion,
   QuizRegionFilter,
 } from '../types/anatomy';
+import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
   if (type === 'artery' || type === 'vein') return 'vessel';
@@ -32,7 +33,7 @@ const PARENT_REGION: Partial<Record<CuratedRegionId, CuratedRegionId>> = {
   brain: 'head-neck',
 };
 
-function isShownIn(id: string, region: CuratedRegionId): boolean {
+export function isShownIn(id: string, region: CuratedRegionId): boolean {
   const rec = getStructureById(id);
   const meshes = rec ? getPlaceMeshes(rec) : [];
   return meshes.every((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, region)));
@@ -1219,6 +1220,9 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       status: 'draft',
     });
   }
+
+  // Questions kept as data, one file per region
+  for (const q of DATA_QUIZ_QUESTIONS) questions.push({ ...q });
 
   // List each question under every smaller region that contains what it asks about, and under the larger region around it
   for (const q of questions) {

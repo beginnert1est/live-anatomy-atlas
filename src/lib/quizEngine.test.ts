@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CURATED_REGIONS, type QuizRegionFilter } from '../types/anatomy';
 import { getStructureById } from './anatomyGraph';
-import { buildAllQuizQuestions, filterQuizQuestions } from './quizEngine';
+import { buildAllQuizQuestions, filterQuizQuestions, isShownIn } from './quizEngine';
+import { QUIZ_DATA_FILES } from '../data/quiz';
 
 const all = buildAllQuizQuestions();
 const ids = (region: QuizRegionFilter) => filterQuizQuestions(all, region, 'all', 'all').map((q) => q.id);
@@ -59,6 +60,46 @@ describe('quiz questions', () => {
   it('have exactly one correct choice', () => {
     for (const q of all.filter((x) => x.choices)) {
       expect(q.choices!.filter((c) => c.correct), q.id).toHaveLength(1);
+    }
+  });
+});
+
+describe('quiz questions kept as data', () => {
+  const kinds = ['find_it', 'name_it', 'link_it', 'clinical'];
+  const texts = (q: (typeof all)[number]) => [
+    q.prompt,
+    q.clinicalContext ?? '',
+    q.explanation,
+    q.source,
+    ...(q.choices ?? []).flatMap((c) => [c.label, c.sublabel ?? '']),
+  ];
+
+  it.each(Object.entries(QUIZ_DATA_FILES))('%s questions belong to their file and are well formed', (region, file) => {
+    for (const raw of file) {
+      const q = raw as (typeof all)[number];
+      expect(q.region, q.id).toBe(region);
+      expect(kinds, q.id).toContain(q.kind);
+      expect(q.status, q.id).toBe('draft');
+      expect(q.source.trim(), q.id).not.toBe('');
+      expect(q.explanation.trim(), q.id).not.toBe('');
+      for (const t of texts(q)) expect(t, q.id).not.toMatch(/\u2014/);
+      if (q.kind === 'name_it') expect(q.markedIds, q.id).toEqual(q.targetIds);
+      if (q.kind === 'find_it') expect(q.choices, q.id).toBeUndefined();
+      if (q.kind === 'link_it' || q.kind === 'clinical') {
+        expect(q.choices!.length, q.id).toBeGreaterThanOrEqual(3);
+        expect(new Set(q.choices!.map((c) => c.id)).size, q.id).toBe(q.choices!.length);
+        const right = q.choices!.find((c) => c.correct)!;
+        if (getStructureById(right.id)) expect(q.targetIds, q.id).toContain(right.id);
+      }
+    }
+  });
+
+  it('only point at parts shown in their region', () => {
+    for (const raw of Object.values(QUIZ_DATA_FILES).flat()) {
+      const q = raw as (typeof all)[number];
+      for (const id of [...q.targetIds, ...(q.markedIds ?? []), ...q.highlightIds]) {
+        expect(isShownIn(id, q.region), `${q.id}: ${id} not shown in ${q.region}`).toBe(true);
+      }
     }
   });
 });
