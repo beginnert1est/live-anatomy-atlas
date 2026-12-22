@@ -204,6 +204,7 @@ function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMate
       depthWrite: opacity > 0.75,
     });
     if (tint === 'muscles') paintTendons(faded, BASE_COLORS.tendons);
+    faded.userData.plainColour = true;
     return faded;
   }, [tint, opacity]);
 
@@ -338,6 +339,8 @@ function createAtlasMaterials() {
       depthWrite: false,
     });
   }
+  // A part in its own colour, not highlighted: its cut face may take the slice's own colour
+  for (const l of ALL_TINTS) base[l].userData.plainColour = hoverDimmed[l].userData.plainColour = true;
   paintTendons(base.muscles, BASE_COLORS.tendons);
   paintTendons(primary.muscles, HIGHLIGHT_COLORS.tendons);
   paintTendons(related.muscles, HIGHLIGHT_COLORS.tendons);

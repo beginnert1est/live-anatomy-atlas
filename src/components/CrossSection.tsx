@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import {
+  cutColour,
   cutPart,
   isAirway,
   prepareForSlicing,
@@ -213,7 +214,10 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     for (const { entry, cut } of parts) {
       const material = entry.mesh.material as THREE.MeshStandardMaterial;
       const strength = material.transparent ? material.opacity : 1;
-      color.copy(isAirway(entry.baseName) ? AIR : material.color);
+      const own = material.userData.plainColour ? cutColour(entry.baseName) : null;
+      if (isAirway(entry.baseName)) color.copy(AIR);
+      else if (own) color.set(own);
+      else color.copy(material.color);
       color.lerp(PAPER, 1 - strength);
       tendonColor.copy(material.userData.tendonColor ?? material.color).lerp(PAPER, 1 - strength);
       for (let i = 0; i < cut.fill.length; i += 2, f++) {

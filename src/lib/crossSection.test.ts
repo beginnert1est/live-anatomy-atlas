@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { cutPart, prepareForSlicing } from './crossSection';
+import { cutColour, cutPart, prepareForSlicing } from './crossSection';
 
 /** An upright bar, 20 cm tall and open at both ends, marked as tendon below its middle. */
 function bar(marked: boolean) {
@@ -92,5 +92,22 @@ describe('the pericardium', () => {
   it('would be a ring under any other name', () => {
     const cut = cutPart(prepareForSlicing(sac(), new THREE.Matrix4(), 'organs', 'Bar'), 'axial', 0)!;
     expect(cut.area).toBeCloseTo(Math.PI * (0.04 * 0.04 - 0.035 * 0.035), 3);
+  });
+});
+
+describe('cut-face colours', () => {
+  it('tell the lungs, heart and liver apart', () => {
+    expect(cutColour('Inferior lobe of right lung')).toBe('#E9BDB6');
+    expect(cutColour('Left ventricle')).toBe('#8E3B36');
+    expect(cutColour('Pericardium')).toBe('#8E3B36');
+    expect(cutColour('Septal leaflet of right atrioventricular valve')).toBe('#8E3B36');
+    expect(cutColour('Liver')).toBe('#6E3B2A');
+    expect(cutColour('Posterior segment of liver (I)')).toBe('#6E3B2A');
+  });
+
+  it('leave other parts in the body colour', () => {
+    for (const name of ['Inferior lobar bronchus', 'Thoracic aorta', 'Pleura', 'Mucosa of stomach', 'Gallbladder']) {
+      expect(cutColour(name)).toBeNull();
+    }
   });
 });

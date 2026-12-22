@@ -25,6 +25,29 @@ export function isAirway(baseName: string): boolean {
   return AIRWAY_NAME.test(baseName);
 }
 
+/**
+ * Cut-face colours for organs that share one colour on the body but must be told apart in a
+ * section, set to read like the CT beside it: pale aerated lung, dark solid organs.
+ */
+const CUT_COLOURS: Array<[RegExp, string]> = [
+  [/^(Superior|Middle|Inferior) lobe of (left|right) lung$/, '#E9BDB6'],
+  [
+    /^(Pericardium|(Left|Right) (ventricle|atrium)|.+ papillary muscle of (left|right) ventricle|.+ leaflet of .+ valve)$/,
+    '#8E3B36',
+  ],
+  [/^Liver$|segment of liver \(/, '#6E3B2A'],
+  [/^Spleen$/, '#5B3550'],
+  [/^(Stomach|Duodenum)$/, '#C4876F'],
+  [/^Pancreas$/, '#D2A46E'],
+  [/^Kidney$/, '#9C5530'],
+  [/^Suprarenal gland$/, '#C9A24A'],
+];
+
+/** The colour a part's cut face is drawn in, when it has one of its own. */
+export function cutColour(baseName: string): string | null {
+  return CUT_COLOURS.find(([name]) => name.test(baseName))?.[1] ?? null;
+}
+
 /** A part ready for cutting: duplicate vertices merged, and tube ends closed with flat lids. */
 export interface SliceablePart {
   positions: Float32Array;
