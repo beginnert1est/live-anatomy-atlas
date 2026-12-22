@@ -1,1 +1,1612 @@
-[]
+[
+  {
+    "id": "foot-f-atfl",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the ankle ligament torn first, and most often, when the plantarflexed foot rolls into inversion.",
+    "targetIds": [
+      "atfl"
+    ],
+    "highlightIds": [
+      "atfl",
+      "calcaneofibular-ligament",
+      "posterior-talofibular-ligament"
+    ],
+    "explanation": "The anterior talofibular ligament is the weakest lateral ligament and is taut in plantarflexion, so it fails first. The calcaneofibular ligament follows in more severe sprains; the posterior talofibular ligament is rarely torn.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-cfl",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the lateral ankle ligament that crosses both the ankle and subtalar joints and is usually torn second in a severe inversion sprain.",
+    "targetIds": [
+      "calcaneofibular-ligament"
+    ],
+    "highlightIds": [
+      "calcaneofibular-ligament",
+      "atfl",
+      "calcaneus"
+    ],
+    "explanation": "The calcaneofibular ligament runs from the tip of the lateral malleolus down and back to the calcaneus, spanning two joints. It is taut in dorsiflexion and tears after the anterior talofibular ligament.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-spring",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the ligament that slings under the head of the talus, running from the calcaneus to the navicular.",
+    "clinicalContext": "Hide the muscles if they cover it.",
+    "targetIds": [
+      "spring-ligament"
+    ],
+    "highlightIds": [
+      "spring-ligament",
+      "talus",
+      "navicular-bone",
+      "calcaneus"
+    ],
+    "explanation": "The spring (plantar calcaneonavicular) ligament passes from the sustentaculum tali to the navicular and cradles the talar head. It is a key passive support of the medial longitudinal arch.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-tarsal-tunnel-roof",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the fibrous band that roofs the tarsal tunnel behind the medial malleolus.",
+    "targetIds": [
+      "flexor-retinaculum-ankle"
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-ankle",
+      "medial-ankle-sheaths",
+      "calcaneus"
+    ],
+    "explanation": "The flexor retinaculum runs from the medial malleolus to the medial calcaneus. Beneath it pass tibialis posterior, flexor digitorum longus, the posterior tibial vessels, the tibial nerve and flexor hallucis longus.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-plantar-aponeurosis",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the structure whose degenerate calcaneal origin causes sharp heel pain on the first steps of the morning.",
+    "targetIds": [
+      "plantar-aponeurosis"
+    ],
+    "highlightIds": [
+      "plantar-aponeurosis",
+      "calcaneus",
+      "flexor-digitorum-brevis"
+    ],
+    "explanation": "This is plantar fasciitis, mainly a degenerative (not inflammatory) disorder of the plantar aponeurosis at its origin on the medial process of the calcaneal tuberosity. Flexor digitorum brevis arises from the deep surface of the same region.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-dorsalis-pedis",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "vessel",
+    "prompt": "Tap the artery whose pulse is felt on the dorsum of the foot, just lateral to the extensor hallucis longus tendon.",
+    "targetIds": [
+      "dorsalis-pedis-artery"
+    ],
+    "highlightIds": [
+      "dorsalis-pedis-artery",
+      "extensor-hallucis-brevis",
+      "dorsal-interossei-foot"
+    ],
+    "explanation": "The dorsalis pedis artery is felt over the navicular and intermediate cuneiform between the extensor hallucis longus and extensor digitorum longus tendons. It is congenitally impalpable in a minority of healthy people.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-first-layer",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap any muscle of the first (most superficial) layer of the sole.",
+    "targetIds": [
+      "abductor-hallucis",
+      "flexor-digitorum-brevis",
+      "abductor-digiti-minimi-foot"
+    ],
+    "highlightIds": [
+      "abductor-hallucis",
+      "flexor-digitorum-brevis",
+      "abductor-digiti-minimi-foot",
+      "plantar-aponeurosis"
+    ],
+    "explanation": "The first layer, just deep to the plantar aponeurosis, is abductor hallucis, flexor digitorum brevis and abductor digiti minimi. Quadratus plantae and the lumbricals form the second layer.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-second-layer",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap any muscle of the second layer of the sole.",
+    "clinicalContext": "Hide the first-layer muscles if they cover it.",
+    "targetIds": [
+      "quadratus-plantae",
+      "lumbricals-foot"
+    ],
+    "highlightIds": [
+      "quadratus-plantae",
+      "lumbricals-foot"
+    ],
+    "explanation": "The second layer holds quadratus plantae and the four lumbricals, together with the long flexor tendons (flexor digitorum longus and flexor hallucis longus) to which they attach.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-third-layer",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap any muscle of the third layer of the sole.",
+    "clinicalContext": "Hide the superficial muscles of the sole if they cover it.",
+    "targetIds": [
+      "flexor-hallucis-brevis",
+      "adductor-hallucis",
+      "flexor-digiti-minimi-foot",
+      "opponens-digiti-minimi-foot"
+    ],
+    "highlightIds": [
+      "flexor-hallucis-brevis",
+      "adductor-hallucis",
+      "flexor-digiti-minimi-foot",
+      "opponens-digiti-minimi-foot"
+    ],
+    "explanation": "The third layer lies in the forefoot: flexor hallucis brevis, adductor hallucis and flexor digiti minimi brevis (an opponens digiti minimi slip, when present, belongs with it).",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-fourth-layer",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap any muscle of the fourth (deepest) layer of the sole.",
+    "targetIds": [
+      "dorsal-interossei-foot",
+      "plantar-interossei"
+    ],
+    "highlightIds": [
+      "dorsal-interossei-foot",
+      "plantar-interossei",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "The interossei form the fourth layer, between the metatarsals, along with the tendons of tibialis posterior and fibularis longus. Dorsal interossei abduct and plantar interossei adduct the toes.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-medial-plantar",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap a muscle of the sole supplied entirely by the medial plantar nerve.",
+    "targetIds": [
+      "abductor-hallucis",
+      "flexor-digitorum-brevis",
+      "flexor-hallucis-brevis"
+    ],
+    "highlightIds": [
+      "abductor-hallucis",
+      "flexor-digitorum-brevis",
+      "flexor-hallucis-brevis"
+    ],
+    "explanation": "The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical. The other lumbricals and all remaining sole muscles are supplied by the lateral plantar nerve.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-dorsum-intrinsic",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "muscle",
+    "prompt": "Tap an intrinsic muscle on the dorsum of the foot supplied by the deep fibular nerve.",
+    "targetIds": [
+      "extensor-digitorum-brevis",
+      "extensor-hallucis-brevis"
+    ],
+    "highlightIds": [
+      "extensor-digitorum-brevis",
+      "extensor-hallucis-brevis"
+    ],
+    "explanation": "Extensor digitorum brevis and its medial slip, extensor hallucis brevis, are the only intrinsic dorsal muscles. Both arise from the calcaneus and are supplied by the lateral terminal branch of the deep fibular nerve.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-syndesmosis",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the fibrous joint injured when forced external rotation of the foot widens the ankle mortise.",
+    "targetIds": [
+      "ankle-syndesmosis"
+    ],
+    "highlightIds": [
+      "ankle-syndesmosis",
+      "talus",
+      "deltoid-ligament"
+    ],
+    "explanation": "The distal tibiofibular syndesmosis holds the fibula against the tibia to keep the mortise snug around the talus. Its injury is the so-called high ankle sprain, which heals more slowly than a lateral sprain.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-f-retrocalcaneal-bursa",
+    "region": "left-foot",
+    "kind": "find_it",
+    "category": "bone",
+    "prompt": "Tap the bursa that lies between the tendo calcaneus and the upper part of the back of the calcaneus.",
+    "targetIds": [
+      "calcaneal-bursa"
+    ],
+    "highlightIds": [
+      "calcaneal-bursa",
+      "subcutaneous-calcaneal-bursa",
+      "calcaneus"
+    ],
+    "explanation": "The retrocalcaneal bursa sits deep to the tendon, just above its insertion. Do not confuse it with the subcutaneous calcaneal bursa, which lies between the tendon and the skin.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-ptfl",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "The strongest of the three lateral ankle ligaments, running almost horizontally from the malleolar fossa; rarely torn in a simple sprain.",
+    "markedIds": [
+      "posterior-talofibular-ligament"
+    ],
+    "targetIds": [
+      "posterior-talofibular-ligament"
+    ],
+    "highlightIds": [
+      "posterior-talofibular-ligament",
+      "atfl",
+      "calcaneofibular-ligament"
+    ],
+    "explanation": "The posterior talofibular ligament passes from the malleolar fossa of the fibula to the lateral tubercle of the talus. It tears only in severe injuries such as dislocation.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-quadratus-plantae",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Arises by two heads from the calcaneus and corrects the oblique pull of a long flexor tendon.",
+    "markedIds": [
+      "quadratus-plantae"
+    ],
+    "targetIds": [
+      "quadratus-plantae"
+    ],
+    "highlightIds": [
+      "quadratus-plantae"
+    ],
+    "explanation": "Quadratus plantae (flexor accessorius) inserts into the tendon of flexor digitorum longus and pulls it in line with the long axis of the foot. It is supplied by the lateral plantar nerve.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-abductor-hallucis",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "Forms the medial bulge of the sole; the plantar vessels and nerves enter the sole deep to it.",
+    "markedIds": [
+      "abductor-hallucis"
+    ],
+    "targetIds": [
+      "abductor-hallucis"
+    ],
+    "highlightIds": [
+      "abductor-hallucis",
+      "flexor-retinaculum-ankle"
+    ],
+    "explanation": "Abductor hallucis runs along the medial border from the calcaneal tuberosity to the great toe. The medial and lateral plantar nerves pass deep to it after leaving the tarsal tunnel.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-edb",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "muscle",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A fleshy bulge on the lateral dorsum, sometimes mistaken for a swelling; supplied by the deep fibular nerve.",
+    "markedIds": [
+      "extensor-digitorum-brevis"
+    ],
+    "targetIds": [
+      "extensor-digitorum-brevis"
+    ],
+    "highlightIds": [
+      "extensor-digitorum-brevis",
+      "extensor-hallucis-brevis",
+      "calcaneus"
+    ],
+    "explanation": "Extensor digitorum brevis arises from the upper calcaneus and sends tendons to the second to fourth toes. Its medial slip to the great toe is named extensor hallucis brevis.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-navicular",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A boat-shaped tarsal bone; its tuberosity receives the main insertion of tibialis posterior, and stress fractures here are a classic high-risk injury in sprinters.",
+    "markedIds": [
+      "navicular-bone"
+    ],
+    "targetIds": [
+      "navicular-bone"
+    ],
+    "highlightIds": [
+      "navicular-bone",
+      "talus",
+      "spring-ligament"
+    ],
+    "explanation": "The navicular lies between the head of the talus and the three cuneiforms on the medial side of the foot. Its tuberosity is palpable in front of and below the medial malleolus.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-deltoid",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "A strong triangular band fanning down from the medial malleolus to three tarsal bones; it resists eversion.",
+    "markedIds": [
+      "deltoid-ligament"
+    ],
+    "targetIds": [
+      "deltoid-ligament"
+    ],
+    "highlightIds": [
+      "deltoid-ligament",
+      "talus",
+      "calcaneus",
+      "navicular-bone"
+    ],
+    "explanation": "The deltoid (medial collateral) ligament attaches to the navicular, the spring ligament, the sustentaculum tali and the talus. It is so strong that eversion often avulses the medial malleolus instead of tearing it.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-n-lisfranc",
+    "region": "left-foot",
+    "kind": "name_it",
+    "category": "bone",
+    "prompt": "Name the highlighted structure.",
+    "clinicalContext": "These ligaments bind the midfoot to the forefoot; the key one runs obliquely from the medial cuneiform to the base of the second metatarsal.",
+    "markedIds": [
+      "lisfranc-ligaments"
+    ],
+    "targetIds": [
+      "lisfranc-ligaments"
+    ],
+    "highlightIds": [
+      "lisfranc-ligaments",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "The tarsometatarsal (Lisfranc) ligaments stabilise the tarsometatarsal joints. The base of the second metatarsal is keyed into a recess between the cuneiforms, which makes this joint line stable unless the ligaments fail.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-abductor-hallucis-nerve",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "abductor-hallucis"
+    ],
+    "targetIds": [
+      "abductor-hallucis"
+    ],
+    "choices": [
+      {
+        "id": "n-deep-fibular",
+        "label": "Deep fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "n-lateral-plantar",
+        "label": "Lateral plantar nerve",
+        "correct": false
+      },
+      {
+        "id": "n-medial-plantar",
+        "label": "Medial plantar nerve",
+        "correct": true
+      },
+      {
+        "id": "n-sural",
+        "label": "Sural nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "abductor-hallucis",
+      "flexor-digitorum-brevis",
+      "flexor-hallucis-brevis"
+    ],
+    "explanation": "Abductor hallucis is supplied by the medial plantar nerve, the larger terminal branch of the tibial nerve. The lateral plantar nerve supplies most other sole muscles; the sural nerve is sensory only.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-adductor-hallucis-nerve",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "nerve",
+    "prompt": "Which nerve supplies the highlighted muscle?",
+    "markedIds": [
+      "adductor-hallucis"
+    ],
+    "targetIds": [
+      "adductor-hallucis"
+    ],
+    "choices": [
+      {
+        "id": "n-deep-fibular",
+        "label": "Deep fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "n-lateral-plantar",
+        "label": "Lateral plantar nerve (deep branch)",
+        "correct": true
+      },
+      {
+        "id": "n-medial-plantar",
+        "label": "Medial plantar nerve",
+        "correct": false
+      },
+      {
+        "id": "n-saphenous",
+        "label": "Saphenous nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "adductor-hallucis",
+      "plantar-interossei",
+      "dorsal-interossei-foot"
+    ],
+    "explanation": "Adductor hallucis is supplied by the deep branch of the lateral plantar nerve, as are most of the interossei (those of the fourth space come from the superficial branch). It is the foot's counterpart of the ulnar nerve's supply to adductor pollicis in the hand.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-quadratus-plantae-insertion",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The highlighted muscle inserts into the tendon of which muscle?",
+    "markedIds": [
+      "quadratus-plantae"
+    ],
+    "targetIds": [
+      "quadratus-plantae"
+    ],
+    "choices": [
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": false
+      },
+      {
+        "id": "t-fdl",
+        "label": "Flexor digitorum longus",
+        "correct": true
+      },
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus",
+        "correct": false
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "quadratus-plantae",
+      "lumbricals-foot",
+      "calcaneus"
+    ],
+    "explanation": "Quadratus plantae inserts into the lateral border of the flexor digitorum longus tendon, straightening its oblique pull so the toes flex in line. The lumbricals arise from the same tendon's divisions.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-tarsal-tunnel-order",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which structure lies most anteriorly (nearest the medial malleolus) beneath the highlighted band?",
+    "markedIds": [
+      "flexor-retinaculum-ankle"
+    ],
+    "targetIds": [
+      "flexor-retinaculum-ankle"
+    ],
+    "choices": [
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus tendon",
+        "correct": false
+      },
+      {
+        "id": "v-pta",
+        "label": "Posterior tibial artery",
+        "correct": false
+      },
+      {
+        "id": "n-tibial",
+        "label": "Tibial nerve",
+        "correct": false
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior tendon",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-ankle",
+      "medial-ankle-sheaths"
+    ],
+    "explanation": "From front to back under the flexor retinaculum: tibialis posterior, flexor digitorum longus, posterior tibial artery with its veins, tibial nerve, then flexor hallucis longus (\"Tom, Dick and a very nervous Harry\").",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-fibular-groove",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Which tendon lies directly against the bone in the groove behind the lateral malleolus, held there by the highlighted structure?",
+    "markedIds": [
+      "fibular-retinacula"
+    ],
+    "targetIds": [
+      "fibular-retinacula"
+    ],
+    "choices": [
+      {
+        "id": "t-edl",
+        "label": "Extensor digitorum longus",
+        "correct": false
+      },
+      {
+        "id": "t-fb",
+        "label": "Fibularis brevis",
+        "correct": true
+      },
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": false
+      },
+      {
+        "id": "t-ft",
+        "label": "Fibularis tertius",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "fibular-retinacula",
+      "fibularis-sheaths"
+    ],
+    "explanation": "Fibularis brevis lies in the malleolar groove with fibularis longus superficial and behind it, both in a common sheath held by the superior fibular retinaculum. Fibularis tertius and extensor digitorum longus pass in front of the ankle.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-dorsalis-pedis-origin",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted artery is usually the continuation of which vessel?",
+    "markedIds": [
+      "dorsalis-pedis-artery"
+    ],
+    "targetIds": [
+      "dorsalis-pedis-artery"
+    ],
+    "choices": [
+      {
+        "id": "v-ata",
+        "label": "Anterior tibial artery",
+        "correct": true
+      },
+      {
+        "id": "v-fibular",
+        "label": "Fibular artery",
+        "correct": false
+      },
+      {
+        "id": "v-popliteal",
+        "label": "Popliteal artery",
+        "correct": false
+      },
+      {
+        "id": "v-pta",
+        "label": "Posterior tibial artery",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "dorsalis-pedis-artery"
+    ],
+    "explanation": "The anterior tibial artery becomes the dorsalis pedis midway between the malleoli. Occasionally a large perforating branch of the fibular artery replaces it.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-deep-plantar",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "vessel",
+    "prompt": "The highlighted artery dives into the sole to complete the deep plantar arch. Between the two heads of which muscle does it pass?",
+    "markedIds": [
+      "dorsalis-pedis-artery"
+    ],
+    "targetIds": [
+      "dorsal-interossei-foot"
+    ],
+    "choices": [
+      {
+        "id": "adductor-hallucis",
+        "label": "Adductor hallucis",
+        "correct": false
+      },
+      {
+        "id": "dorsal-interossei-foot",
+        "label": "First dorsal interosseous",
+        "correct": true
+      },
+      {
+        "id": "plantar-interossei",
+        "label": "First plantar interosseous",
+        "correct": false
+      },
+      {
+        "id": "flexor-hallucis-brevis",
+        "label": "Flexor hallucis brevis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "dorsalis-pedis-artery",
+      "dorsal-interossei-foot",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "Its deep plantar branch passes between the two heads of the first dorsal interosseous in the first intermetatarsal space and joins the lateral plantar artery to form the deep plantar arch. Plantar interossei have a single head.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-sustentaculum",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which tendon runs in the groove on the underside of the shelf that projects from the medial side of the highlighted bone?",
+    "markedIds": [
+      "calcaneus"
+    ],
+    "targetIds": [
+      "calcaneus"
+    ],
+    "choices": [
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": false
+      },
+      {
+        "id": "t-fdl",
+        "label": "Flexor digitorum longus",
+        "correct": false
+      },
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus",
+        "correct": true
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "calcaneus",
+      "talus",
+      "spring-ligament"
+    ],
+    "explanation": "Flexor hallucis longus grooves the back of the talus and then the underside of the sustentaculum tali, which acts as its pulley.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-navicular-tp",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which tendon makes its main insertion into the tuberosity of the highlighted bone?",
+    "markedIds": [
+      "navicular-bone"
+    ],
+    "targetIds": [
+      "navicular-bone"
+    ],
+    "choices": [
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": false
+      },
+      {
+        "id": "t-fdl",
+        "label": "Flexor digitorum longus",
+        "correct": false
+      },
+      {
+        "id": "t-ta",
+        "label": "Tibialis anterior",
+        "correct": false
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "navicular-bone",
+      "spring-ligament",
+      "medial-ankle-sheaths"
+    ],
+    "explanation": "Tibialis posterior inserts mainly into the navicular tuberosity, with slips to most other tarsal bones and metatarsal bases. Tibialis anterior inserts into the medial cuneiform and first metatarsal base.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-spring-talus",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The highlighted ligament directly supports the head of which bone?",
+    "markedIds": [
+      "spring-ligament"
+    ],
+    "targetIds": [
+      "talus"
+    ],
+    "choices": [
+      {
+        "id": "calcaneus",
+        "label": "Calcaneus",
+        "correct": false
+      },
+      {
+        "id": "c-cuboid",
+        "label": "Cuboid",
+        "correct": false
+      },
+      {
+        "id": "c-medial-cuneiform",
+        "label": "Medial cuneiform",
+        "correct": false
+      },
+      {
+        "id": "talus",
+        "label": "Talus",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "spring-ligament",
+      "talus",
+      "navicular-bone",
+      "calcaneus"
+    ],
+    "explanation": "The spring ligament forms part of the socket for the head of the talus, the keystone of the medial longitudinal arch. When it stretches, the talar head sags and the arch flattens.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-bifurcate",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The two limbs of the highlighted ligament pass from the calcaneus to which bones?",
+    "markedIds": [
+      "bifurcate-ligament"
+    ],
+    "targetIds": [
+      "bifurcate-ligament"
+    ],
+    "choices": [
+      {
+        "id": "c-cuboid-5mt",
+        "label": "Cuboid and fifth metatarsal",
+        "correct": false
+      },
+      {
+        "id": "c-cuboid-navicular",
+        "label": "Cuboid and navicular",
+        "correct": true
+      },
+      {
+        "id": "c-navicular-cuneiform",
+        "label": "Navicular and medial cuneiform",
+        "correct": false
+      },
+      {
+        "id": "c-talus-navicular",
+        "label": "Talus and navicular",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "bifurcate-ligament",
+      "calcaneus",
+      "navicular-bone",
+      "dorsal-calcaneocuboid-ligament"
+    ],
+    "explanation": "The Y-shaped bifurcate ligament arises from the anterior process of the calcaneus and splits into calcaneonavicular and calcaneocuboid parts. It can be avulsed with its bone fragment in inversion injuries.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-long-plantar",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "The longer, more superficial of the highlighted ligaments converts the groove on the cuboid into a tunnel for which tendon?",
+    "markedIds": [
+      "long-plantar-ligament"
+    ],
+    "targetIds": [
+      "long-plantar-ligament"
+    ],
+    "choices": [
+      {
+        "id": "t-fb",
+        "label": "Fibularis brevis",
+        "correct": false
+      },
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": true
+      },
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus",
+        "correct": false
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "long-plantar-ligament",
+      "calcaneus",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "The long plantar ligament runs from the plantar calcaneus to the cuboid ridge and lateral metatarsal bases, roofing the fibularis longus tendon as it crosses the sole. Together with the short plantar (plantar calcaneocuboid) ligament, it supports the lateral longitudinal arch.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-intersesamoid",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The two sesamoids joined by the highlighted ligament lie within the tendons of which muscle?",
+    "markedIds": [
+      "intersesamoid-ligament"
+    ],
+    "targetIds": [
+      "flexor-hallucis-brevis"
+    ],
+    "choices": [
+      {
+        "id": "abductor-hallucis",
+        "label": "Abductor hallucis",
+        "correct": false
+      },
+      {
+        "id": "flexor-digitorum-brevis",
+        "label": "Flexor digitorum brevis",
+        "correct": false
+      },
+      {
+        "id": "flexor-hallucis-brevis",
+        "label": "Flexor hallucis brevis",
+        "correct": true
+      },
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "intersesamoid-ligament",
+      "flexor-hallucis-brevis",
+      "mtp-ligaments"
+    ],
+    "explanation": "The medial and lateral sesamoids sit in the two tendons of flexor hallucis brevis under the first metatarsal head. Flexor hallucis longus runs in the groove between them, protected by the intersesamoid ligament.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-dorsal-interossei-axis",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "The highlighted muscles abduct the toes away from an axis through which toe?",
+    "markedIds": [
+      "dorsal-interossei-foot"
+    ],
+    "targetIds": [
+      "dorsal-interossei-foot"
+    ],
+    "choices": [
+      {
+        "id": "c-toe-4",
+        "label": "Fourth toe",
+        "correct": false
+      },
+      {
+        "id": "c-toe-1",
+        "label": "Great toe",
+        "correct": false
+      },
+      {
+        "id": "c-toe-2",
+        "label": "Second toe",
+        "correct": true
+      },
+      {
+        "id": "c-toe-3",
+        "label": "Third toe",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "dorsal-interossei-foot",
+      "plantar-interossei"
+    ],
+    "explanation": "In the foot the axis of abduction passes through the second toe, unlike the hand, where it runs through the middle finger. The second toe therefore receives two dorsal interossei.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-fibularis-tertius",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "muscle",
+    "prompt": "Apart from dorsiflexion, which movement does the highlighted muscle produce?",
+    "markedIds": [
+      "fibularis-tertius"
+    ],
+    "targetIds": [
+      "fibularis-tertius"
+    ],
+    "choices": [
+      {
+        "id": "c-eversion",
+        "label": "Eversion",
+        "correct": true
+      },
+      {
+        "id": "c-flexion-toes",
+        "label": "Flexion of the lateral toes",
+        "correct": false
+      },
+      {
+        "id": "c-inversion",
+        "label": "Inversion",
+        "correct": false
+      },
+      {
+        "id": "c-plantarflexion",
+        "label": "Plantarflexion",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "fibularis-tertius",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "Fibularis tertius lies in the anterior compartment, is supplied by the deep fibular nerve and inserts into the dorsum of the fifth metatarsal base. It dorsiflexes and everts the foot.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-l-subtalar",
+    "region": "left-foot",
+    "kind": "link_it",
+    "category": "bone",
+    "prompt": "Which movement takes place mainly at the joint stabilised by the highlighted ligaments?",
+    "markedIds": [
+      "subtalar-ligaments"
+    ],
+    "targetIds": [
+      "subtalar-ligaments"
+    ],
+    "choices": [
+      {
+        "id": "c-dorsiflexion",
+        "label": "Dorsiflexion and plantarflexion",
+        "correct": false
+      },
+      {
+        "id": "c-toe",
+        "label": "Flexion and extension of the toes",
+        "correct": false
+      },
+      {
+        "id": "c-inv-ev",
+        "label": "Inversion and eversion",
+        "correct": true
+      },
+      {
+        "id": "c-rotation",
+        "label": "Medial and lateral rotation of the leg on the foot",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "subtalar-ligaments",
+      "talus",
+      "calcaneus"
+    ],
+    "explanation": "Inversion and eversion occur at the subtalar (talocalcaneal) joint together with the transverse tarsal joint. Dorsiflexion and plantarflexion happen at the ankle (talocrural) joint.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-anterior-drawer",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which ligament does a positive anterior drawer test of the ankle mainly indicate is torn?",
+    "clinicalContext": "A 20-year-old netball player lands on an opponent's foot and rolls her ankle. A week later, pulling the heel forwards with the tibia held steady shows more forward glide of the talus than on the other side.",
+    "targetIds": [
+      "atfl"
+    ],
+    "choices": [
+      {
+        "id": "atfl",
+        "label": "Anterior talofibular ligament",
+        "correct": true
+      },
+      {
+        "id": "calcaneofibular-ligament",
+        "label": "Calcaneofibular ligament",
+        "correct": false
+      },
+      {
+        "id": "deltoid-ligament",
+        "label": "Deltoid ligament",
+        "correct": false
+      },
+      {
+        "id": "posterior-talofibular-ligament",
+        "label": "Posterior talofibular ligament",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "atfl",
+      "talus",
+      "calcaneofibular-ligament"
+    ],
+    "explanation": "The anterior talofibular ligament stops the talus sliding forwards in the mortise, so its tear gives a positive anterior drawer. The calcaneofibular ligament is tested by talar tilt in inversion.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-tarsal-tunnel",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely compressed?",
+    "clinicalContext": "A 45-year-old runner has burning pain and pins and needles over the sole, worse at night and after standing. Tapping just behind and below the medial malleolus reproduces the tingling into the sole.",
+    "targetIds": [
+      "flexor-retinaculum-ankle"
+    ],
+    "choices": [
+      {
+        "id": "n-deep-fibular",
+        "label": "Deep fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "n-superficial-fibular",
+        "label": "Superficial fibular nerve",
+        "correct": false
+      },
+      {
+        "id": "n-sural",
+        "label": "Sural nerve",
+        "correct": false
+      },
+      {
+        "id": "n-tibial",
+        "label": "Tibial nerve",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "flexor-retinaculum-ankle",
+      "medial-ankle-sheaths",
+      "abductor-hallucis"
+    ],
+    "explanation": "This is tarsal tunnel syndrome: the tibial nerve or its plantar branches compressed under the flexor retinaculum. The sole is supplied by the medial and lateral plantar nerves, so sole symptoms point here, not to the fibular or sural nerves.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-anterior-tarsal",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "nerve",
+    "prompt": "Which nerve is most likely affected?",
+    "clinicalContext": "A woman who wears tight, high-laced boots notices numbness confined to the skin between the great and second toes on the top of the foot. The small muscle bulge on the lateral dorsum looks wasted.",
+    "markedIds": [
+      "extensor-digitorum-brevis"
+    ],
+    "targetIds": [
+      "extensor-digitorum-brevis"
+    ],
+    "choices": [
+      {
+        "id": "n-deep-fibular",
+        "label": "Deep fibular nerve",
+        "correct": true
+      },
+      {
+        "id": "n-medial-plantar",
+        "label": "Medial plantar nerve",
+        "correct": false
+      },
+      {
+        "id": "n-saphenous",
+        "label": "Saphenous nerve",
+        "correct": false
+      },
+      {
+        "id": "n-superficial-fibular",
+        "label": "Superficial fibular nerve",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "extensor-digitorum-brevis",
+      "extensor-hallucis-brevis",
+      "anterior-ankle-sheaths"
+    ],
+    "explanation": "The deep fibular nerve supplies the skin of the first web space and extensor digitorum brevis; it can be compressed under the inferior extensor retinaculum (anterior tarsal tunnel syndrome). The superficial fibular nerve supplies most of the rest of the dorsum.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-fibular-subluxation",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure has most likely been torn?",
+    "clinicalContext": "A skier catches an edge and the foot is forced into dorsiflexion while the fibular muscles contract hard. Afterwards he feels a painful snap behind the lateral malleolus, and a tendon can be seen flicking forwards over it when he everts against resistance.",
+    "markedIds": [
+      "fibular-retinacula"
+    ],
+    "targetIds": [
+      "fibular-retinacula"
+    ],
+    "choices": [
+      {
+        "id": "atfl",
+        "label": "Anterior talofibular ligament",
+        "correct": false
+      },
+      {
+        "id": "calcaneofibular-ligament",
+        "label": "Calcaneofibular ligament",
+        "correct": false
+      },
+      {
+        "id": "fibular-retinacula",
+        "label": "Superior fibular retinaculum",
+        "correct": true
+      },
+      {
+        "id": "ankle-syndesmosis",
+        "label": "Tibiofibular syndesmosis",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "fibular-retinacula",
+      "fibularis-sheaths"
+    ],
+    "explanation": "Tearing of the superior fibular retinaculum lets the fibularis tendons sublux or dislocate out of the retromalleolar groove. It is often misdiagnosed as a simple lateral ankle sprain.",
+    "source": "Last's Anatomy, 12th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-plantar-fasciitis",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Where is tenderness classically most marked?",
+    "clinicalContext": "A 50-year-old teacher has heel pain that is worst on the first few steps out of bed and eases as she walks about. Passive dorsiflexion of the toes makes it worse.",
+    "targetIds": [
+      "plantar-aponeurosis"
+    ],
+    "choices": [
+      {
+        "id": "c-5mt-base",
+        "label": "Base of the fifth metatarsal",
+        "correct": false
+      },
+      {
+        "id": "c-achilles-insertion",
+        "label": "Insertion of the tendo calcaneus",
+        "correct": false
+      },
+      {
+        "id": "c-medial-tubercle",
+        "label": "Medial process of the calcaneal tuberosity",
+        "correct": true
+      },
+      {
+        "id": "c-sinus-tarsi",
+        "label": "Sinus tarsi",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "plantar-aponeurosis",
+      "calcaneus",
+      "flexor-digitorum-brevis"
+    ],
+    "explanation": "Plantar fasciitis affects the origin of the plantar aponeurosis on the medial process of the calcaneal tuberosity. Dorsiflexing the toes tightens the aponeurosis (the windlass mechanism), which is why it hurts.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-talar-neck",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which part of the highlighted bone is most at risk of avascular necrosis?",
+    "clinicalContext": "A driver brakes hard in a head-on collision and the foot is forced into extreme dorsiflexion. X-ray shows a displaced fracture of the neck of the talus.",
+    "markedIds": [
+      "talus"
+    ],
+    "targetIds": [
+      "talus"
+    ],
+    "choices": [
+      {
+        "id": "c-body",
+        "label": "Body",
+        "correct": true
+      },
+      {
+        "id": "c-head",
+        "label": "Head",
+        "correct": false
+      },
+      {
+        "id": "c-lateral-process",
+        "label": "Lateral process",
+        "correct": false
+      },
+      {
+        "id": "c-posterior-process",
+        "label": "Posterior process",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "talus",
+      "calcaneus",
+      "navicular-bone"
+    ],
+    "explanation": "Most of the talus is covered by cartilage, and the body's blood supply enters mainly through the neck and the tarsal canal and runs backwards. A displaced neck fracture can cut it off, so the body may undergo avascular necrosis.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-maisonneuve",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which associated injury must be looked for?",
+    "clinicalContext": "A man twists his ankle with the foot forced into external rotation. The ankle X-ray shows widening of the gap between tibia and fibula, but no fracture around the ankle. He is also tender just below the knee on the lateral side.",
+    "targetIds": [
+      "ankle-syndesmosis"
+    ],
+    "choices": [
+      {
+        "id": "c-5mt",
+        "label": "Fracture of the base of the fifth metatarsal",
+        "correct": false
+      },
+      {
+        "id": "c-calcaneus",
+        "label": "Fracture of the calcaneus",
+        "correct": false
+      },
+      {
+        "id": "c-proximal-fibula",
+        "label": "Fracture of the proximal fibula",
+        "correct": true
+      },
+      {
+        "id": "c-talar-dome",
+        "label": "Osteochondral fracture of the talar dome",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "ankle-syndesmosis",
+      "deltoid-ligament",
+      "talus"
+    ],
+    "explanation": "This is a Maisonneuve injury: the force tears the syndesmosis and interosseous membrane and exits as a spiral fracture of the proximal fibula. Always examine the whole fibula when the syndesmosis is widened.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-ottawa",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Tenderness over which site is an Ottawa foot rule indication for a foot X-ray?",
+    "clinicalContext": "A woman twists her foot stepping off a kerb. She walked on it straight after the injury and can walk four steps in the department with a limp. You are deciding whether she needs a foot X-ray.",
+    "targetIds": [
+      "navicular-bone"
+    ],
+    "choices": [
+      {
+        "id": "calcaneus",
+        "label": "Calcaneal tuberosity",
+        "correct": false
+      },
+      {
+        "id": "c-1mt-head",
+        "label": "Head of the first metatarsal",
+        "correct": false
+      },
+      {
+        "id": "talus",
+        "label": "Head of the talus",
+        "correct": false
+      },
+      {
+        "id": "navicular-bone",
+        "label": "Navicular",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "navicular-bone",
+      "metatarsals-foot-arch"
+    ],
+    "explanation": "The Ottawa foot rules call for an X-ray if there is bone tenderness at the navicular or the base of the fifth metatarsal, or if the patient cannot bear weight (four steps) both immediately after the injury and in the emergency department. The other sites are not part of the rules.",
+    "source": "Stiell IG et al. Decision rules for the use of radiography in acute ankle injuries. JAMA 1993 (Ottawa ankle and foot rules)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-lisfranc",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which ligament complex is most likely disrupted?",
+    "clinicalContext": "A horse rider falls with the foot caught in the stirrup, forcing the forefoot into plantarflexion. She cannot bear weight, there is bruising on the sole of the midfoot, and X-ray shows a small bony fleck between the bases of the first and second metatarsals.",
+    "markedIds": [
+      "lisfranc-ligaments"
+    ],
+    "targetIds": [
+      "lisfranc-ligaments"
+    ],
+    "choices": [
+      {
+        "id": "bifurcate-ligament",
+        "label": "Bifurcate ligament",
+        "correct": false
+      },
+      {
+        "id": "spring-ligament",
+        "label": "Spring ligament",
+        "correct": false
+      },
+      {
+        "id": "subtalar-ligaments",
+        "label": "Subtalar ligaments",
+        "correct": false
+      },
+      {
+        "id": "lisfranc-ligaments",
+        "label": "Tarsometatarsal (Lisfranc) ligaments",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "lisfranc-ligaments",
+      "metatarsals-foot-arch",
+      "intercuneiform-ligaments"
+    ],
+    "explanation": "Plantar midfoot bruising and a fleck sign (avulsion of the Lisfranc ligament from the medial cuneiform or second metatarsal base) point to a tarsometatarsal injury. It is easily missed and can lead to collapse of the midfoot.",
+    "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-mortons",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Against which structure is the affected nerve compressed?",
+    "clinicalContext": "A 45-year-old woman who wears narrow high-heeled shoes has burning pain in the forefoot radiating into the adjacent sides of the third and fourth toes. Squeezing the metatarsal heads together produces a painful click.",
+    "targetIds": [
+      "deep-transverse-metatarsal-ligament"
+    ],
+    "choices": [
+      {
+        "id": "deep-transverse-metatarsal-ligament",
+        "label": "Deep transverse metatarsal ligament",
+        "correct": true
+      },
+      {
+        "id": "intersesamoid-ligament",
+        "label": "Intersesamoid ligament",
+        "correct": false
+      },
+      {
+        "id": "plantar-aponeurosis",
+        "label": "Plantar aponeurosis at its calcaneal origin",
+        "correct": false
+      },
+      {
+        "id": "lisfranc-ligaments",
+        "label": "Tarsometatarsal ligaments",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "deep-transverse-metatarsal-ligament",
+      "metatarsals-foot-arch",
+      "lumbricals-foot"
+    ],
+    "explanation": "Morton's neuroma is a thickening of a common plantar digital nerve, most often in the third web space, where it runs beneath the deep transverse metatarsal ligament. Narrow shoes squeeze the metatarsal heads and press the nerve against the ligament.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-flatfoot",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Dysfunction of which tendon is the commonest cause of this deformity in adults?",
+    "clinicalContext": "A 60-year-old woman has a painful, slowly flattening medial arch on one side. From behind, more lateral toes than usual are visible on that side, and she cannot rise onto the toes of that foot alone.",
+    "markedIds": [
+      "spring-ligament"
+    ],
+    "targetIds": [
+      "spring-ligament"
+    ],
+    "choices": [
+      {
+        "id": "t-fl",
+        "label": "Fibularis longus",
+        "correct": false
+      },
+      {
+        "id": "t-fhl",
+        "label": "Flexor hallucis longus",
+        "correct": false
+      },
+      {
+        "id": "t-ta",
+        "label": "Tibialis anterior",
+        "correct": false
+      },
+      {
+        "id": "t-tp",
+        "label": "Tibialis posterior",
+        "correct": true
+      }
+    ],
+    "highlightIds": [
+      "spring-ligament",
+      "navicular-bone",
+      "medial-ankle-sheaths",
+      "talus"
+    ],
+    "explanation": "Tibialis posterior tendon dysfunction is the commonest cause of adult acquired flatfoot. As the tendon fails, the spring ligament stretches, the talar head sags and the forefoot drifts outwards (the too-many-toes sign).",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: foot, clinical boxes)",
+    "status": "draft"
+  },
+  {
+    "id": "foot-c-weber-deltoid",
+    "region": "left-foot",
+    "kind": "clinical",
+    "category": "bone",
+    "prompt": "Which structure is most likely ruptured, making this injury unstable?",
+    "clinicalContext": "After an ankle twisting injury, X-ray shows an oblique fracture of the lateral malleolus at the level of the joint line. The medial malleolus is intact, but the space between it and the talus is widened.",
+    "markedIds": [
+      "deltoid-ligament"
+    ],
+    "targetIds": [
+      "deltoid-ligament"
+    ],
+    "choices": [
+      {
+        "id": "atfl",
+        "label": "Anterior talofibular ligament",
+        "correct": false
+      },
+      {
+        "id": "calcaneofibular-ligament",
+        "label": "Calcaneofibular ligament",
+        "correct": false
+      },
+      {
+        "id": "deltoid-ligament",
+        "label": "Deltoid ligament",
+        "correct": true
+      },
+      {
+        "id": "spring-ligament",
+        "label": "Spring ligament",
+        "correct": false
+      }
+    ],
+    "highlightIds": [
+      "deltoid-ligament",
+      "talus",
+      "ankle-syndesmosis"
+    ],
+    "explanation": "A widened medial clear space means the deltoid ligament has failed and the talus has shifted laterally. With the fibular fracture this behaves like a bimalleolar fracture and usually needs fixation.",
+    "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Lower limb: ankle joint)",
+    "status": "draft"
+  }
+]
