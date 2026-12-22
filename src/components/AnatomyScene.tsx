@@ -1975,13 +1975,16 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const handB = computeBounds(handBones, 1.42);
     if (handB) out['left-hand'] = handB;
 
-    if (restBones.length > 0) {
+    // The outer bones give the body its outline. If the deep ones arrive first, framing on them
+    // alone would zoom in on small inner bones such as those of the feet.
+    const hasOuterBones = Boolean(entriesByBatch[getBatchKey('body-rest', 'bones')]);
+    if (hasOuterBones) {
       const full = computeBounds(allBones, 1.16);
       if (full) out['whole-body'] = full;
     }
 
-    // Regions are framed on all their bones, so wait for the deep ones
-    if (entriesByBatch[getBatchKey('body-rest', 'bones', true)]) {
+    // Regions are framed on all their bones, so wait for both the outer and the deep ones
+    if (hasOuterBones && entriesByBatch[getBatchKey('body-rest', 'bones', true)]) {
       const scopes: ViewScope[] = [
         'right-upper-limb',
         'both-upper-limbs',
