@@ -33,6 +33,7 @@ import {
 } from '../types/anatomy';
 import { MRCS_STARTERS } from '../data/mrcsStarters';
 import { RichText } from './RichText';
+import { rootsParts } from '../lib/rootsWording';
 import { SelectionBar } from './SelectionBar';
 
 interface FactsPanelProps {
@@ -820,18 +821,30 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             {innervatedBy.map(({ targetRecord, fact }) => (
               <span
                 key={`${targetRecord.id}-${fact.extent ?? 'full'}`}
-                className="inline-flex items-center gap-1.5"
+                className="inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5"
               >
                 <button
                   type="button"
                   onClick={() => onSelectStructure(targetRecord.id)}
-                  className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/70 underline-offset-2 hover:text-atlas-ink"
+                  className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/70 underline-offset-2 hover:text-atlas-ink whitespace-nowrap"
                 >
                   {targetRecord.name}
                 </button>
-                {fact.roots && fact.roots.length > 0 && (
-                  <span className="font-mono text-atlas-muted">{fact.roots.join(', ')}</span>
-                )}
+                {(() => {
+                  const roots = rootsParts(targetRecord, fact.roots);
+                  return (
+                    <>
+                      {roots.nerve && (
+                        <span className="font-mono text-atlas-muted whitespace-nowrap">
+                          ({roots.nerve}){roots.muscle ? ',' : ''}
+                        </span>
+                      )}
+                      {roots.muscle && (
+                        <span className="font-mono text-atlas-muted whitespace-nowrap">{roots.muscle} to this muscle</span>
+                      )}
+                    </>
+                  );
+                })()}
                 {innervatedBy.length > 1 && (
                   <span className="rounded bg-atlas-panelSoft border border-atlas-border px-1.5 py-0.5 text-xs text-atlas-muted">
                     {formatExtentLabel(fact.extent)}

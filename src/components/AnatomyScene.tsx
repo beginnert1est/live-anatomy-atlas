@@ -37,6 +37,7 @@ import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import { withOwnColour } from '../lib/ownColour';
+import { rootsParts } from '../lib/rootsWording';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
 import { SceneProgress } from './SceneStatus';
@@ -2113,8 +2114,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       if (rec.type === 'muscle') {
         const nerves = getForwardRelations(rec.id, 'innervated_by');
         if (nerves.length > 0) {
-          const roots = nerves[0].fact.roots?.join('–');
-          sublabel = roots ? `${nerves[0].targetRecord.name} (${roots})` : nerves[0].targetRecord.name;
+          const roots = rootsParts(nerves[0].targetRecord, nerves[0].fact.roots);
+          sublabel = nerves[0].targetRecord.name + (roots.nerve ? ` (${roots.nerve})` : '');
+          if (roots.muscle) sublabel += `\n${roots.muscle} to this muscle`;
         }
       } else {
         sublabel = rec.type.charAt(0).toUpperCase() + rec.type.slice(1);
@@ -2613,11 +2615,12 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                 <span className="h-1.5 w-1.5 rounded-full bg-atlas-ochre shrink-0" />
                 <span className="truncate">{selectedAnchor.label}</span>
               </div>
-              {selectedAnchor.sublabel && (
-                <div className="text-[11px] leading-tight text-atlas-muted truncate pl-3">
-                  {selectedAnchor.sublabel}
-                </div>
-              )}
+              {selectedAnchor.sublabel &&
+                selectedAnchor.sublabel.split('\n').map((line) => (
+                  <div key={line} className="text-[11px] leading-tight text-atlas-muted truncate pl-3">
+                    {line}
+                  </div>
+                ))}
             </div>
           )}
         </div>
