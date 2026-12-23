@@ -4,6 +4,9 @@ import { getStructureById } from '../lib/anatomyGraph';
 import { questionFingerprint, reviewState, type QuizReview, type QuizReviews, type ReviewState } from '../lib/quizReview';
 import { CURATED_REGIONS, type CuratedRegionId, type QuizQuestion } from '../types/anatomy';
 import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
+import aiNotes from '../data/quiz/ai-notes.json';
+
+const AI_NOTES = aiNotes as Record<string, string>;
 
 type Filter = 'todo' | 'flagged' | 'approved' | 'all';
 
@@ -88,6 +91,7 @@ export default function ReviewApp() {
     return c;
   };
   const total = counts(questions);
+  const aiApproved = questions.filter((q) => stateOf(q) === 'approved' && reviews[q.id]?.by === 'ai').length;
   const inRegion = questions.filter((q) => q.region === region);
   const shown = inRegion.filter((q) => matches(stateOf(q), filter));
   const regionLabel = CURATED_REGIONS.find((r) => r.id === region)?.label;
@@ -98,7 +102,11 @@ export default function ReviewApp() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-6 gap-y-1 px-6 py-3">
           <h1 className="font-serif text-xl">Quiz review</h1>
           <p className="text-sm text-atlas-muted">
-            {questions.length} questions: <span className="text-atlas-teal">{total.approved} approved</span>,{' '}
+            {questions.length} questions: <span className="text-atlas-teal">
+              {total.approved} approved
+              {aiApproved > 0 ? ` (${aiApproved} by AI)` : ''}
+            </span>
+            ,{' '}
             <span className="text-red-800">{total.flagged} flagged</span>, {total.todo} to review
           </p>
           <p className="text-xs text-atlas-muted">
@@ -185,7 +193,10 @@ function QuestionCard({
     <li className="rounded-lg border border-atlas-border bg-atlas-panel p-5 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded bg-atlas-ink px-2 py-0.5 font-medium text-atlas-paper">{KIND_LABEL[q.kind]}</span>
-        <span className={`rounded px-2 py-0.5 ${STATE_STYLE[state]}`}>{STATE_LABEL[state]}</span>
+        <span className={`rounded px-2 py-0.5 ${STATE_STYLE[state]}`}>
+          {STATE_LABEL[state]}
+          {state === 'approved' && review?.by === 'ai' ? ' by AI' : ''}
+        </span>
         <span className="font-mono text-atlas-muted">{q.id}</span>
         <span className="text-atlas-muted">{DATA_IDS.has(q.id) ? 'data file' : 'built in'}</span>
       </div>
@@ -228,6 +239,12 @@ function QuestionCard({
         <dt className="text-atlas-muted">Source</dt>
         <dd className="text-atlas-muted">{q.source}</dd>
       </dl>
+
+      {AI_NOTES[q.id] && state !== 'approved' && (
+        <p className="mt-3 rounded bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <span className="font-medium">AI reviewer held this:</span> {AI_NOTES[q.id]}
+        </p>
+      )}
 
       {review?.note && !flagging && (
         <p className="mt-3 rounded bg-red-50 px-3 py-2 text-sm text-red-900">

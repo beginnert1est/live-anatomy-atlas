@@ -10,6 +10,8 @@ export interface QuizReview {
   at: string;
   /** Fingerprint of the question as it was reviewed. If the question changes, the review no longer applies. */
   fingerprint: string;
+  /** Set when an AI pre-review made the decision rather than the author */
+  by?: 'ai';
 }
 
 export type QuizReviews = Record<string, QuizReview>;

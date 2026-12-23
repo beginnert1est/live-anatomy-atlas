@@ -1390,3 +1390,11 @@ Total flagged: 6 of 86
 
 pp-f-puborectalis, pp-l-tendinous-arch and pp-c-fistula-puborectalis: OK.
 pp-n-levator-ani: flagged that typed "levator ani" must be accepted. It already is, as part of the record name, so this was closed (same as round 2). The reviewer's optional wording change was made: the context now says the sheet "can be stretched or torn in childbirth".
+
+## AI pre-review (23 December 2026)
+
+At the author's request, one fresh AI reviewer per region read every question and approved only those it was confident in. Approvals are saved in `src/data/quiz/reviews.json` with `"by": "ai"` and show as "Approved by AI" on the review page; the reasons for holding a question are in `src/data/quiz/ai-notes.json` and show on its card. The author's own decisions were never overwritten.
+
+Result: 480 approved by AI, 21 held for the author, plus 15 the author had already approved. Back and spine (51) has no AI decisions: the reviewer would have approved all 51, but auto mode blocked it from saving its result, so those stay "To review".
+
+Held questions are mostly fairness problems (the keyed choice longer or more specific than the rest, or the answer lit before answering), not wrong anatomy. One real error: find-femoral-muscle accepts a tap on "Iliopsoas", but psoas major is not supplied by the femoral nerve. One contradiction: pp-n-levator-ani says the levator ani part includes coccygeus, while pp-l-sacrospinous-coccygeus says coccygeus is not shown.
