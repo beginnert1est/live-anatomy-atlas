@@ -7,7 +7,8 @@
   "license": "(GPL-3.0-or-later OR CC-BY-SA-4.0)",
   "scripts": {
     "dev": "node scripts/validate_data.mjs && vite",
-    "build": "node scripts/validate_data.mjs && tsc -b && vite build",
+    "build": "node scripts/validate_data.mjs && tsc -b && vite build && node scripts/make_asset_manifest.mjs dist",
+    "asset-manifest": "node scripts/make_asset_manifest.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "validate:data": "node scripts/validate_data.mjs",
