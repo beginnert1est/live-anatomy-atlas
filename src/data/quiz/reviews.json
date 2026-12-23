@@ -811,6 +811,12 @@
     "fingerprint": "778ba1a3",
     "by": "ai"
   },
+  "brain-l-circle-not-part": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "a9bd89d9"
+  },
   "brain-l-cn12-exception": {
     "decision": "approved",
     "note": "",
@@ -1281,6 +1287,12 @@
     "at": "2026-12-23",
     "fingerprint": "64b1f540",
     "by": "ai"
+  },
+  "foot-c-lisfranc": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "9075b124"
   },
   "foot-c-maisonneuve": {
     "decision": "approved",
@@ -3645,6 +3657,12 @@
     "at": "2026-12-23",
     "fingerprint": "12fdb053",
     "by": "ai"
+  },
+  "thx-l-oesophageal-hiatus": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "632ec412"
   },
   "thx-l-oesophageal-narrowing": {
     "decision": "approved",
