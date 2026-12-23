@@ -36,6 +36,8 @@ import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { SLICE_AXES } from '../lib/sliceAxes';
+import { withOwnColour } from '../lib/ownColour';
+import { rootsParts } from '../lib/rootsWording';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
 import { SceneProgress } from './SceneStatus';
@@ -204,6 +206,7 @@ function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMate
       depthWrite: opacity > 0.75,
     });
     if (tint === 'muscles') paintTendons(faded, BASE_COLORS.tendons);
+    faded.userData.plainColour = true;
     return faded;
   }, [tint, opacity]);
 
@@ -338,6 +341,8 @@ function createAtlasMaterials() {
       depthWrite: false,
     });
   }
+  // A part in its own colour, not highlighted: its cut face may take the slice's own colour
+  for (const l of ALL_TINTS) base[l].userData.plainColour = hoverDimmed[l].userData.plainColour = true;
   paintTendons(base.muscles, BASE_COLORS.tendons);
   paintTendons(primary.muscles, HIGHLIGHT_COLORS.tendons);
   paintTendons(related.muscles, HIGHLIGHT_COLORS.tendons);
@@ -505,6 +510,16 @@ function findNearestSurfacePoint(entries: MeshEntry[]): THREE.Vector3 {
 /** Regions holding only part of the spine. Beside a CT scan they show all of it, so levels can be compared. */
 const TORSO_SCOPES = new Set<ViewScope>(['thorax', 'abdomen-pelvis', 'pelvis-perineum']);
 const SPINE_PART = /^(Vertebra |Intervertebral disc |Sacrum$|Coccyx$)/;
+/**
+ * The trunk's regions. A slice through any of them shows the parts of all of them, as a sectional
+ * atlas does: a cut at T9 crosses the liver, which belongs to the abdomen, as well as the heart.
+ */
+const TRUNK_SCOPES: readonly ViewScope[] = ['thorax', 'abdomen-pelvis', 'pelvis-perineum', 'back-spine'];
+/**
+ * Hidden around the heart unless selected, but still cut: its face stands for the heart wall in a
+ * slice, as atlases draw the heart filling its sac.
+ */
+const CUT_WHEN_HIDDEN = new Set(['Pericardium']);
 
 /**
  * High-performance imperative layer batch renderer:
@@ -518,6 +533,8 @@ const LayerMeshBatch: React.FC<{
   url: string;
   scope: ViewScope;
   showsWholeSpine: boolean;
+  /** A slice is shown in a trunk region, so every trunk region's parts are shown. */
+  slicesWholeTrunk: boolean;
   visible: boolean;
   opacity: number;
   cartilageVisible: boolean;
@@ -539,6 +556,7 @@ const LayerMeshBatch: React.FC<{
   url,
   scope,
   showsWholeSpine,
+  slicesWholeTrunk,
   visible,
   opacity,
   cartilageVisible,
@@ -609,7 +627,10 @@ const LayerMeshBatch: React.FC<{
   // A layer that is switched off is unmounted: its parts must not linger in the cross-section
   useEffect(
     () => () => {
-      for (const entry of entries) entry.mesh.visible = false;
+      for (const entry of entries) {
+        entry.mesh.visible = false;
+        entry.mesh.userData.cutWhenHidden = false;
+      }
     },
     [entries]
   );
@@ -628,6 +649,7 @@ const LayerMeshBatch: React.FC<{
 
     for (const entry of entries) {
       const mesh = entry.mesh;
+      mesh.userData.cutWhenHidden = false;
       const layer = entry.layer;
       const isCartilage = layer === 'cartilage';
       const tint = tintOf(layer, entry.baseName);
@@ -644,7 +666,8 @@ const LayerMeshBatch: React.FC<{
       if (
         scope !== 'whole-body' &&
         !isMeshInScope(entry.originalName, scope) &&
-        !(showsWholeSpine && SPINE_PART.test(entry.originalName))
+        !(showsWholeSpine && SPINE_PART.test(entry.originalName)) &&
+        !(slicesWholeTrunk && TRUNK_SCOPES.some((trunk) => isMeshInScope(entry.originalName, trunk)))
       ) {
         mesh.visible = false;
         continue;
@@ -655,6 +678,10 @@ const LayerMeshBatch: React.FC<{
 
       if (SHOWN_WHEN_SELECTED.has(entry.baseName) && !isPrimary && !isRelated) {
         mesh.visible = false;
+        if (CUT_WHEN_HIDDEN.has(entry.baseName) && !(isolated && highlight.hasFocus && !quizVisual.active)) {
+          mesh.userData.cutWhenHidden = true;
+          mesh.material = customOpacityMat ?? materials.base[tint];
+        }
         continue;
       }
 
@@ -808,7 +835,7 @@ const LayerMeshBatch: React.FC<{
         }
       }
 
-      mesh.material = material;
+      mesh.material = withOwnColour(material, entry.baseName);
       mesh.renderOrder = renderOrder;
     }
 
@@ -818,6 +845,7 @@ const LayerMeshBatch: React.FC<{
     entries,
     scope,
     showsWholeSpine,
+    slicesWholeTrunk,
     visible,
     cartilageVisible,
     customOpacityMat,
@@ -1975,13 +2003,16 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const handB = computeBounds(handBones, 1.42);
     if (handB) out['left-hand'] = handB;
 
-    if (restBones.length > 0) {
+    // The outer bones give the body its outline. If the deep ones arrive first, framing on them
+    // alone would zoom in on small inner bones such as those of the feet.
+    const hasOuterBones = Boolean(entriesByBatch[getBatchKey('body-rest', 'bones')]);
+    if (hasOuterBones) {
       const full = computeBounds(allBones, 1.16);
       if (full) out['whole-body'] = full;
     }
 
-    // Regions are framed on all their bones, so wait for the deep ones
-    if (entriesByBatch[getBatchKey('body-rest', 'bones', true)]) {
+    // Regions are framed on all their bones, so wait for both the outer and the deep ones
+    if (hasOuterBones && entriesByBatch[getBatchKey('body-rest', 'bones', true)]) {
       const scopes: ViewScope[] = [
         'right-upper-limb',
         'both-upper-limbs',
@@ -2083,8 +2114,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       if (rec.type === 'muscle') {
         const nerves = getForwardRelations(rec.id, 'innervated_by');
         if (nerves.length > 0) {
-          const roots = nerves[0].fact.roots?.join('–');
-          sublabel = roots ? `${nerves[0].targetRecord.name} (${roots})` : nerves[0].targetRecord.name;
+          const roots = rootsParts(nerves[0].targetRecord, nerves[0].fact.roots);
+          sublabel = nerves[0].targetRecord.name + (roots.nerve ? ` (${roots.nerve})` : '');
+          if (roots.muscle) sublabel += `\n${roots.muscle} to this muscle`;
         }
       } else {
         sublabel = rec.type.charAt(0).toUpperCase() + rec.type.slice(1);
@@ -2236,6 +2268,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               url={resolveAssetUrl(MANIFEST.tiers['upper-limb-left'].layers[layer]!.file)}
               scope={scope}
               showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
+              slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
               visible={visibleLayers[layer]}
               opacity={layerOpacity[layer]}
               cartilageVisible={visibleLayers.cartilage}
@@ -2277,6 +2310,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   url={toNeededFile('body-rest', layer, isDeep).url}
                   scope={scope}
                   showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
+                  slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
                   visible={visibleLayers[layer]}
                   opacity={layerOpacity[layer]}
                   cartilageVisible={visibleLayers.cartilage}
@@ -2581,11 +2615,12 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                 <span className="h-1.5 w-1.5 rounded-full bg-atlas-ochre shrink-0" />
                 <span className="truncate">{selectedAnchor.label}</span>
               </div>
-              {selectedAnchor.sublabel && (
-                <div className="text-[11px] leading-tight text-atlas-muted truncate pl-3">
-                  {selectedAnchor.sublabel}
-                </div>
-              )}
+              {selectedAnchor.sublabel &&
+                selectedAnchor.sublabel.split('\n').map((line) => (
+                  <div key={line} className="text-[11px] leading-tight text-atlas-muted truncate pl-3">
+                    {line}
+                  </div>
+                ))}
             </div>
           )}
         </div>

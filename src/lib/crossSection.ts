@@ -7,11 +7,84 @@ const MAX_LID_DIAMETER = 0.03;
 /** A ligament with more open edge than this is a joint capsule or similar thin sheet. */
 const SHEET_EDGE_SHARE = 0.02;
 /** Linings and folds: drawn as a line, because filling them would hide what they enclose. */
-const MEMBRANE_NAME = /^(Pleura|Pericardium|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
+const MEMBRANE_NAME = /^(Pleura|Mucosa of|Greater omentum|Lesser omentum|Mesocolon|Meso-appendix)/;
+/**
+ * Heart chambers are modelled as casts with their valve and vessel openings left open, wider than a
+ * tube end. They are solid in a cut, so every opening gets a lid, however wide.
+ */
+const SOLID_CHAMBER_NAME = /^(Left|Right) (ventricle|atrium)$/;
+/**
+ * The pericardium is a sac around the heart. In life the heart fills it, with only a film of fluid
+ * between them, but the model's sac is larger than its chambers and has no heart wall. So everything
+ * inside it is filled, as the heart wall that atlases draw, and the chambers are painted on top.
+ */
+const FILLED_SAC_NAME = /^Pericardium$/;
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
 
 export function isAirway(baseName: string): boolean {
   return AIRWAY_NAME.test(baseName);
+}
+
+/**
+ * Cut-face colours for organs that share one colour on the body but must be told apart in a
+ * section, set to read like the CT beside it: pale aerated lung, dark solid organs.
+ */
+const LUNG = /^(Superior|Middle|Inferior) lobe of (left|right) lung$/;
+const HEART =
+  /^(Pericardium|(Left|Right) (ventricle|atrium)|.+ papillary muscle of (left|right) ventricle|.+ leaflet of .+ valve)$/;
+const LIVER = /^Liver$|segment of liver \(/;
+const SPLEEN = /^Spleen$/;
+const STOMACH = /^(Stomach|Duodenum)$/;
+const PANCREAS = /^Pancreas$/;
+const KIDNEY = /^Kidney$/;
+const SUPRARENAL = /^Suprarenal gland$/;
+
+const CUT_COLOURS: Array<[RegExp, string]> = [
+  [LUNG, '#E9BDB6'],
+  [HEART, '#8E3B36'],
+  [LIVER, '#6E3B2A'],
+  [SPLEEN, '#5B3550'],
+  [STOMACH, '#C4876F'],
+  [PANCREAS, '#D2A46E'],
+  [KIDNEY, '#9C5530'],
+  [SUPRARENAL, '#C9A24A'],
+];
+
+/**
+ * The same organs on the 3D body, in lighter versions of their cut colours, and the bowel and
+ * its fatty folds in the same family, so the body and its slice read as one.
+ */
+const BODY_COLOURS: Array<[RegExp, string]> = [
+  // The pleura wraps the lungs and is what shows of them on the body
+  [LUNG, '#E2ACA3'],
+  [/^Pleura$/, '#E2ACA3'],
+  [HEART, '#A94A43'],
+  [LIVER, '#8A4C38'],
+  [SPLEEN, '#7A4C6E'],
+  [STOMACH, '#D29E88'],
+  [PANCREAS, '#DDB784'],
+  [KIDNEY, '#B4683F'],
+  [SUPRARENAL, '#D6B464'],
+  [/^(Jejunum|Ileum)$/, '#D4958A'],
+  [
+    /^(Caecum|Ascending colon|Transverse colon|Descending colon|Sigmoid colon|Rectum|Anal canal|Vermiform appendix)$/,
+    '#C08470',
+  ],
+  // The colon's three bands, a shade darker so they still show on it
+  [/^(Free|Mesocolic|Omental) taenia$/, '#AC7260'],
+  // The omentum in front of the bowel, and the bowel's own mesenteries: fat
+  [/^(Greater|Lesser) omentum$/, '#E3C39A'],
+  [/^(Mesocolon|Meso-appendix)$/, '#DDB596'],
+];
+
+/** The colour a part is drawn in on the 3D body, when it has one of its own. */
+export function bodyColour(baseName: string): string | null {
+  return BODY_COLOURS.find(([name]) => name.test(baseName))?.[1] ?? null;
+}
+
+/** The colour a part's cut face is drawn in, when it has one of its own. */
+export function cutColour(baseName: string): string | null {
+  return CUT_COLOURS.find(([name]) => name.test(baseName))?.[1] ?? null;
 }
 
 /** A part ready for cutting: duplicate vertices merged, and tube ends closed with flat lids. */
@@ -22,6 +95,8 @@ export interface SliceablePart {
   tendon: Uint8Array;
   /** Thin sheets are outlined, never filled. */
   isSheet: boolean;
+  /** Filled right across, inner outlines included: a sac standing for what it holds. */
+  fillsWhole: boolean;
   lidCount: number;
   box: THREE.Box3;
 }
@@ -134,7 +209,8 @@ export function prepareForSlicing(
       rims.push(rim);
     }
     const size = new THREE.Vector3();
-    if (rims.some((r) => Math.max(...r.box.getSize(size).toArray()) > MAX_LID_DIAMETER)) {
+    const lidsAnyOpening = SOLID_CHAMBER_NAME.test(baseName) || FILLED_SAC_NAME.test(baseName);
+    if (!lidsAnyOpening && rims.some((r) => Math.max(...r.box.getSize(size).toArray()) > MAX_LID_DIAMETER)) {
       isSheet = true;
     } else {
       lidCount = rims.length;
@@ -157,6 +233,7 @@ export function prepareForSlicing(
     triangles: new Uint32Array(tris),
     tendon: new Uint8Array(tendon),
     isSheet,
+    fillsWhole: FILLED_SAC_NAME.test(baseName),
     lidCount,
     box: new THREE.Box3().setFromArray(positions),
   };
@@ -320,6 +397,7 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
           break;
         }
       }
+      if (parent && part.fillsWhole) continue;
       if (parent && holes.has(parent) && parent.facing !== solid[i].facing) {
         holes.get(parent)!.push(solid[i]);
       } else {

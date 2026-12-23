@@ -133,7 +133,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'Click the arm flexor that has dual innervation (musculocutaneous main + radial lateral).',
     'An anterior humeral shaft surgical approach splits this muscle longitudinally along its internervous plane.',
     ['brachialis', 'musculocutaneous-nerve', 'radial-nerve'],
-    'Brachialis is supplied mainly by the musculocutaneous nerve (C5–C6), with its small lateral part usually supplied by the radial nerve (C7).'
+    'Brachialis is supplied mainly by the musculocutaneous nerve (C5–C7), from its C5 and C6 fibres. Its small lateral part is usually supplied by the radial nerve (C5–T1), from its C7 fibres.'
   );
 
   addFindItNerve(
@@ -271,7 +271,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'biceps-brachii',
       extraHint: 'Anterior arm. Note the two proximal heads.',
-      explain: 'Biceps brachii (long and short heads), supplied by the musculocutaneous nerve (C5, C6).',
+      explain: 'Biceps brachii (long and short heads), supplied by the musculocutaneous nerve (C5–C7), from its C5 and C6 fibres.',
     },
     {
       id: 'coracobrachialis',
@@ -472,7 +472,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'biceps-brachii',
     'musculocutaneous-nerve',
     ['median-nerve', 'radial-nerve', 'axillary-nerve'],
-    'Biceps brachii is innervated by the musculocutaneous nerve (C5, C6), which also supplies coracobrachialis and most of brachialis.'
+    'Biceps brachii is supplied by the musculocutaneous nerve (C5–C7), from its C5 and C6 fibres. The nerve also supplies coracobrachialis and most of brachialis.'
   );
   addMuscleNerveLink(
     'deltoid',
