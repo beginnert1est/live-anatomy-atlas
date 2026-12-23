@@ -189,7 +189,7 @@
     "kind": "name_it",
     "category": "bone",
     "prompt": "Name the highlighted ligament.",
-    "clinicalContext": "With the acromion and coracoid it forms the arch under which the supraspinatus tendon can impinge.",
+    "clinicalContext": "Forms the roof of the subacromial space and may be released in subacromial decompression.",
     "markedIds": [
       "coracoacromial-ligament"
     ],

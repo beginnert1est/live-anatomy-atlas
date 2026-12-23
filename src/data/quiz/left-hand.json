@@ -1059,16 +1059,19 @@
         "correct": true
       },
       {
-        "id": "posterior-interosseous-nerve",
-        "label": "Posterior interosseous nerve"
+        "id": "ulnar-guyon",
+        "label": "Ulnar nerve in Guyon's canal, proximal to its division",
+        "correct": false
       },
       {
         "id": "recurrent-median",
-        "label": "Recurrent branch of median nerve"
+        "label": "Recurrent branch of median nerve, distal to the carpal tunnel",
+        "correct": false
       },
       {
         "id": "superficial-ulnar",
-        "label": "Superficial branch of ulnar nerve"
+        "label": "Superficial branch of ulnar nerve, distal to palmaris brevis",
+        "correct": false
       }
     ],
     "highlightIds": [
@@ -1077,7 +1080,7 @@
       "dorsal-interossei",
       "adductor-pollicis"
     ],
-    "explanation": "Pure motor loss with spared hypothenar muscles points to the deep branch of the ulnar nerve beyond its hypothenar branches, near the hook of the hamate. The superficial branch carries the sensation, which is normal.",
+    "explanation": "Pure motor loss with spared hypothenar muscles points to the deep branch of the ulnar nerve beyond its hypothenar branches, near the hook of the hamate. Compression in Guyon's canal before the division would also affect sensation and the hypothenar muscles, and the recurrent median branch supplies the thenar muscles, not the interossei.",
     "source": "Moore's Clinically Oriented Anatomy, 8th ed. (Upper limb: hand)",
     "status": "draft"
   },

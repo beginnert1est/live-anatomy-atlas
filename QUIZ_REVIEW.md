@@ -1398,3 +1398,12 @@ At the author's request, one fresh AI reviewer per region read every question an
 Result: 480 approved by AI, 21 held for the author, plus 15 the author had already approved. Back and spine (51) has no AI decisions: the reviewer would have approved all 51, but auto mode blocked it from saving its result, so those stay "To review".
 
 Held questions are mostly fairness problems (the keyed choice longer or more specific than the rest, or the answer lit before answering), not wrong anatomy. One real error: find-femoral-muscle accepts a tap on "Iliopsoas", but psoas major is not supplied by the femoral nerve. One contradiction: pp-n-levator-ani says the levator ani part includes coccygeus, while pp-l-sacrospinous-coccygeus says coccygeus is not shown.
+
+### Fixes to held questions and back and spine rerun (23 December 2026)
+
+- Back and spine was run again and saved: 50 approved by AI, 1 held (name-spinal-cord-tracts: the explanation did not say what the structure is).
+- 21 held questions were rewritten. Choices were evened out so the key no longer stands out by length or detail; parts lit before answering no longer show the answer (foot Lisfranc, Weber/deltoid, fibular retinaculum; varices); hints no longer name the structure (aortic arch, coracoacromial ligament); the testis prompt no longer gives the reasoning; find-femoral-muscle no longer accepts iliopsoas; pp-l-sacrospinous-coccygeus now says coccygeus is part of the levator ani model part; the spinal cord tracts explanation now names the funiculi.
+- A fresh AI check approved 19 of the 21. foot-c-lisfranc and thx-l-oesophageal-hiatus were held again for a long keyed choice, then shortened; they were not rechecked and wait for the author.
+- brain-l-circle-not-part was not changed: it was held because the lit part's label names some choices, but part names are hidden until after answering. It waits for the author.
+
+Now: 564 of 567 approved (549 by AI, 15 by the author), 3 to review.

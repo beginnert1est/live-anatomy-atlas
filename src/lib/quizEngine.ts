@@ -60,9 +60,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     nerveId: string,
     prompt: string,
     clinicalContext: string,
-    explanation: string
+    explanation: string,
+    exclude: string[] = []
   ) => {
-    const supplied = getReverseRelations(nerveId, 'innervated_by');
+    const supplied = getReverseRelations(nerveId, 'innervated_by').filter(({ sourceRecord }) => !exclude.includes(sourceRecord.id));
     if (supplied.length === 0) return;
     questions.push({
       id,
@@ -160,7 +161,8 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     'femoral-nerve',
     'Click a muscle supplied by the femoral nerve (L2–L4) on the 3D lower limb.',
     'A retroperitoneal haematoma compressing the femoral nerve abolishes knee extension and the patellar reflex.',
-    'The femoral nerve supplies the anterior thigh compartment (quadriceps femoris and sartorius), iliacus and pectineus. Iliacus gets the femoral nerve, but psoas major, shown with it as iliopsoas, is supplied directly by the anterior rami of L1 to L3.'
+    'The femoral nerve supplies the anterior thigh compartment (quadriceps femoris and sartorius), iliacus and pectineus. Iliopsoas is not accepted here: iliacus gets the femoral nerve, but psoas major, shown with it as one part, is supplied directly by the anterior rami of L1 to L3.',
+    ['iliopsoas']
   );
 
   addFindItTarget(
@@ -331,7 +333,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     // Thorax
     {
       id: 'aortic-arch',
-      extraHint: 'The arch begins and ends at the level of the sternal angle (T4/T5) and continues as the descending thoracic aorta. The left recurrent laryngeal nerve hooks under the arch.',
+      extraHint: 'Begins and ends at the level of the sternal angle (T4/T5) and continues as the descending thoracic aorta. The left recurrent laryngeal nerve hooks under it.',
       explain: 'Aortic arch and descending thoracic aorta. The aortic arch gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.',
     },
     {
@@ -370,7 +372,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'spinal-cord-tracts',
       extraHint: 'Peripheral region of the cord surrounding the grey matter.',
-      explain: 'Spinal cord white-matter tracts. Hemisection causes Brown–Séquard syndrome. Anterior spinal artery occlusion spares the dorsal columns.',
+      explain: 'Spinal cord white matter, arranged in dorsal, lateral and anterior funiculi. The dorsal columns carry fine touch, vibration and proprioception; the lateral funiculus holds the lateral corticospinal and spinothalamic tracts. Hemisection causes Brown–Séquard syndrome, and anterior spinal artery occlusion spares the dorsal columns.',
     },
     {
       id: 'erector-spinae',
@@ -666,18 +668,18 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       id: 'link-testis-lymph',
       region: 'abdomen-pelvis',
       category: 'organ',
-      prompt: 'Because the highlighted testis develops on the posterior abdominal wall and descends, taking its vessels with it, where do its primary lymphatics drain?',
+      prompt: 'Where do the primary lymphatics of the highlighted testis drain?',
       markedIds: ['testis'],
       targetIds: ['abdominal-aorta'],
       choices: [
-        { id: 'para-aortic', label: 'Para-aortic lymph nodes (L1/L2)', correct: true },
+        { id: 'para-aortic', label: 'Para-aortic lymph nodes', correct: true },
         { id: 'superficial-inguinal', label: 'Superficial inguinal lymph nodes', correct: false },
         { id: 'internal-iliac', label: 'Internal iliac lymph nodes', correct: false },
-        { id: 'popliteal', label: 'Deep popliteal lymph nodes', correct: false },
+        { id: 'external-iliac', label: 'External iliac lymph nodes', correct: false },
       ],
       highlightIds: ['testis', 'abdominal-aorta'],
       explanation:
-        'Testicular lymphatics ascend with the testicular vessels to the para-aortic (lateral aortic) nodes beside the aorta at about L1/L2, not the pre-aortic group. The scrotal skin, by contrast, drains to the superficial inguinal nodes.',
+        'The testis develops on the posterior abdominal wall and descends, taking its vessels with it, so its lymphatics ascend with the testicular vessels to the para-aortic (lateral aortic) nodes at about L1/L2. The scrotal skin, by contrast, drains to the superficial inguinal nodes.',
       source: "Last's Anatomy, 12th ed. (Abdomen & pelvis: testis)",
     },
   ];

@@ -562,7 +562,7 @@
     "region": "thorax",
     "kind": "link_it",
     "category": "organ",
-    "prompt": "Which structures pass with the highlighted organ through the diaphragm at T10?",
+    "prompt": "Which of these passes with the highlighted organ through the diaphragm at T10?",
     "markedIds": [
       "oesophagus"
     ],
@@ -572,7 +572,7 @@
     "choices": [
       {
         "id": "vagus-nerve",
-        "label": "Anterior and posterior vagal trunks",
+        "label": "Vagal trunks",
         "correct": true
       },
       {

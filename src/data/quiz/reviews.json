@@ -55,6 +55,13 @@
     "fingerprint": "7629d068",
     "by": "ai"
   },
+  "abd-c-oesophageal-varices": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "71236692",
+    "by": "ai"
+  },
   "abd-c-pcnl-pleura": {
     "decision": "approved",
     "note": "",
@@ -298,6 +305,335 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "c86be8b7",
+    "by": "ai"
+  },
+  "back-c-accessory-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "bc213b84",
+    "by": "ai"
+  },
+  "back-c-anterior-cord": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "9ca3bb07",
+    "by": "ai"
+  },
+  "back-c-central-cord": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "c044b340",
+    "by": "ai"
+  },
+  "back-c-chance": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "a1f7f27b",
+    "by": "ai"
+  },
+  "back-c-conus-level": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "18b6ade6",
+    "by": "ai"
+  },
+  "back-c-disc-c56": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "ee734721",
+    "by": "ai"
+  },
+  "back-c-disc-l45-foraminal": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "63f12570",
+    "by": "ai"
+  },
+  "back-c-disc-l5s1": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "f858503c",
+    "by": "ai"
+  },
+  "back-c-dish": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "d852c402",
+    "by": "ai"
+  },
+  "back-c-horner-acdf": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "31b50f0b",
+    "by": "ai"
+  },
+  "back-c-jefferson": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "b90f9476",
+    "by": "ai"
+  },
+  "back-c-lp-landmark": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "212b86c4",
+    "by": "ai"
+  },
+  "back-c-lp-layer": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "12bf75df",
+    "by": "ai"
+  },
+  "back-c-sacd": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "422c742a",
+    "by": "ai"
+  },
+  "back-c-spondylolysis": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "db4abf59",
+    "by": "ai"
+  },
+  "back-c-stenosis": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "7623e3bc",
+    "by": "ai"
+  },
+  "back-f-all": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "63c55018",
+    "by": "ai"
+  },
+  "back-f-dorsal-scapular": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "743eb06e",
+    "by": "ai"
+  },
+  "back-f-erector-spinae-parts": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "c80fc375",
+    "by": "ai"
+  },
+  "back-f-ligamentum-flavum": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "367e8b52",
+    "by": "ai"
+  },
+  "back-f-quadratus-lumborum": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "8c17b110",
+    "by": "ai"
+  },
+  "back-f-serratus-posterior": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "bb30fb5b",
+    "by": "ai"
+  },
+  "back-f-splenius": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "b928913e",
+    "by": "ai"
+  },
+  "back-f-suboccipital-triangle": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "391ebb31",
+    "by": "ai"
+  },
+  "back-f-supraspinous": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "612fe199",
+    "by": "ai"
+  },
+  "back-f-thoracodorsal": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "1b749654",
+    "by": "ai"
+  },
+  "back-f-transversospinalis": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "d45b6264",
+    "by": "ai"
+  },
+  "back-l-atlas-vertebral-artery": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "81573c79",
+    "by": "ai"
+  },
+  "back-l-cauda-space": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "24bab096",
+    "by": "ai"
+  },
+  "back-l-cervical-foramen-transversarium": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "cffd61f2",
+    "by": "ai"
+  },
+  "back-l-disc-l45": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "0af670e2",
+    "by": "ai"
+  },
+  "back-l-erector-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "d00b8cb9",
+    "by": "ai"
+  },
+  "back-l-multifidus-medial-branch": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "9580e553",
+    "by": "ai"
+  },
+  "back-l-oci-gon": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "0f683870",
+    "by": "ai"
+  },
+  "back-l-pll-posterolateral": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "d5df4ef5",
+    "by": "ai"
+  },
+  "back-l-ql-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "4db52d3d",
+    "by": "ai"
+  },
+  "back-l-rcpmaj-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "0100df0f",
+    "by": "ai"
+  },
+  "back-l-serratus-post-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "eccb2aba",
+    "by": "ai"
+  },
+  "back-l-spinothalamic-cross": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "c36df70c",
+    "by": "ai"
+  },
+  "back-l-thoracic-rib-head": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "59a9b30a",
+    "by": "ai"
+  },
+  "back-n-cauda-equina": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "15a3fe9e",
+    "by": "ai"
+  },
+  "back-n-intervertebral-discs": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "27fb2b4e",
+    "by": "ai"
+  },
+  "back-n-levator-scapulae": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "e65250a7",
+    "by": "ai"
+  },
+  "back-n-nuchal-ligament": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "1a9044c6",
+    "by": "ai"
+  },
+  "back-n-oci": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "985d3b53",
+    "by": "ai"
+  },
+  "back-n-rcpmaj": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "4cde89fa",
+    "by": "ai"
+  },
+  "back-n-splenius-capitis": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "557ed0b0",
     "by": "ai"
   },
   "brain-c-aca-stroke": {
@@ -657,6 +993,20 @@
     "fingerprint": "f52cd412",
     "by": "ai"
   },
+  "clin-brown-sequard": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "6a24c229",
+    "by": "ai"
+  },
+  "clin-cauda-equina": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "4199e0e8",
+    "by": "ai"
+  },
   "clin-chest-drain-van": {
     "decision": "approved",
     "note": "",
@@ -830,6 +1180,13 @@
     "fingerprint": "3a899db3",
     "by": "ai"
   },
+  "find-femoral-muscle": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "40c21131",
+    "by": "ai"
+  },
   "find-gallbladder": {
     "decision": "approved",
     "note": "",
@@ -911,6 +1268,13 @@
     "fingerprint": "c024c635",
     "by": "ai"
   },
+  "foot-c-fibular-subluxation": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "6b6ce852",
+    "by": "ai"
+  },
   "foot-c-flatfoot": {
     "decision": "approved",
     "note": "",
@@ -958,6 +1322,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "1e6d76a2",
+    "by": "ai"
+  },
+  "foot-c-weber-deltoid": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "8157d4e7",
     "by": "ai"
   },
   "foot-f-atfl": {
@@ -1063,6 +1434,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "33da3df0",
+    "by": "ai"
+  },
+  "foot-l-adductor-hallucis-nerve": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "e71ce481",
     "by": "ai"
   },
   "foot-l-bifurcate": {
@@ -1266,6 +1644,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "7557e30c",
+    "by": "ai"
+  },
+  "hand-c-handlebar": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "1792ff6c",
     "by": "ai"
   },
   "hand-c-kienbock": {
@@ -1632,6 +2017,13 @@
     "fingerprint": "20e376f9",
     "by": "ai"
   },
+  "hn-c-pharyngeal-pouch": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "a1cba279",
+    "by": "ai"
+  },
   "hn-c-third-molar": {
     "decision": "approved",
     "note": "",
@@ -1742,6 +2134,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "707cfac6",
+    "by": "ai"
+  },
+  "hn-l-right-lymphatic-duct-ending": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "db6cf8eb",
     "by": "ai"
   },
   "hn-l-stylopharyngeus-nerve": {
@@ -1905,6 +2304,13 @@
     "fingerprint": "e5596be3",
     "by": "ai"
   },
+  "knee-c-patellar-dislocation": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "4ae496a8",
+    "by": "ai"
+  },
   "knee-c-patellar-ligament-rupture": {
     "decision": "approved",
     "note": "",
@@ -2031,6 +2437,13 @@
     "fingerprint": "997b5650",
     "by": "ai"
   },
+  "knee-l-itb-insertion": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "7199e5eb",
+    "by": "ai"
+  },
   "knee-l-medial-meniscus-horn": {
     "decision": "approved",
     "note": "",
@@ -2071,6 +2484,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "9834cea5",
+    "by": "ai"
+  },
+  "knee-l-vmo": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "72137d40",
     "by": "ai"
   },
   "knee-n-acl": {
@@ -2230,6 +2650,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "0e5cb4b9",
+    "by": "ai"
+  },
+  "link-testis-lymph": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "4e027d79",
     "by": "ai"
   },
   "ll-c-deep-posterior-compartment": {
@@ -2505,6 +2932,13 @@
     "fingerprint": "acf2879c",
     "by": "ai"
   },
+  "name-aortic-arch": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "361e2242",
+    "by": "ai"
+  },
   "name-axillary-nodes-level-1": {
     "decision": "approved",
     "note": "",
@@ -2555,6 +2989,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "cfea8415"
+  },
+  "name-erector-spinae": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "a4ca9310",
+    "by": "ai"
   },
   "name-great-saphenous-vein": {
     "decision": "approved",
@@ -2629,6 +3070,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "3d273756",
+    "by": "ai"
+  },
+  "name-spinal-cord-tracts": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "8659ec59",
     "by": "ai"
   },
   "name-superior-vena-cava": {
@@ -2890,11 +3338,32 @@
     "fingerprint": "8ea28649",
     "by": "ai"
   },
+  "pp-l-prostate-vertebral-veins": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "618fc8c6",
+    "by": "ai"
+  },
   "pp-l-pudendal-roots": {
     "decision": "approved",
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "3ba38df5",
+    "by": "ai"
+  },
+  "pp-l-rectum-artery": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "3ef07be0",
+    "by": "ai"
+  },
+  "pp-l-sacrospinous-coccygeus": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "642954fe",
     "by": "ai"
   },
   "pp-l-superior-gluteal": {
@@ -2951,6 +3420,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "9edc4d87",
+    "by": "ai"
+  },
+  "pp-n-levator-ani": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "51b82df8",
     "by": "ai"
   },
   "pp-n-pubic-symphysis": {
@@ -3412,6 +3888,13 @@
     "note": "",
     "at": "2026-12-23",
     "fingerprint": "f585e4c3",
+    "by": "ai"
+  },
+  "ul-n-coracoacromial-ligament": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-23",
+    "fingerprint": "6c597d64",
     "by": "ai"
   },
   "ul-n-median-cubital-vein": {

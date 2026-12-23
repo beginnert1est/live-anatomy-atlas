@@ -755,7 +755,7 @@
       },
       {
         "id": "gerdy",
-        "label": "Lateral tibial condyle (Gerdy's tubercle)",
+        "label": "Gerdy's tubercle of the tibia",
         "correct": true
       },
       {
@@ -787,7 +787,7 @@
     "choices": [
       {
         "id": "vmo",
-        "label": "Lower oblique fibres of vastus medialis",
+        "label": "Vastus medialis",
         "correct": true
       },
       {
@@ -811,7 +811,7 @@
       "patella",
       "quadriceps-tendon"
     ],
-    "explanation": "The low, nearly horizontal fibres of vastus medialis pull the patella medially and help keep it in the trochlear groove. Vastus lateralis pulls it the other way.",
+    "explanation": "The low, nearly horizontal fibres of vastus medialis (vastus medialis obliquus) pull the patella medially and help keep it in the trochlear groove. Vastus lateralis pulls it the other way.",
     "source": "Last's Anatomy, 12th ed. (Lower limb: knee joint)",
     "status": "draft"
   },
@@ -1041,13 +1041,13 @@
         "correct": false
       },
       {
-        "id": "med-condyle",
-        "label": "Medial femoral condyle",
+        "id": "med-lip",
+        "label": "Medial lip of the femoral trochlea",
         "correct": false
       },
       {
         "id": "lat-lip",
-        "label": "Raised lateral lip of the femoral trochlea",
+        "label": "Lateral lip of the femoral trochlea",
         "correct": true
       },
       {

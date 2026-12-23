@@ -802,22 +802,22 @@
     "choices": [
       {
         "id": "azygos",
-        "label": "Azygos vein",
+        "label": "Azygos vein at its arch",
         "correct": false
       },
       {
         "id": "cisterna",
-        "label": "Cisterna chyli",
+        "label": "Cisterna chyli at the level of L1",
         "correct": false
       },
       {
         "id": "venous-angle",
-        "label": "Junction of the right internal jugular and right subclavian veins",
+        "label": "Right internal jugular-subclavian junction",
         "correct": true
       },
       {
         "id": "svc-atrium",
-        "label": "Right atrium",
+        "label": "Superior vena cava at the right atrium",
         "correct": false
       }
     ],
@@ -1342,12 +1342,12 @@
       },
       {
         "id": "killian",
-        "label": "Between the thyropharyngeal and cricopharyngeal parts of the inferior constrictor",
+        "label": "Between the two parts of the inferior constrictor",
         "correct": true
       },
       {
         "id": "thyrohyoid",
-        "label": "Through the thyrohyoid membrane",
+        "label": "Through the thyrohyoid membrane at the internal laryngeal nerve",
         "correct": false
       }
     ],

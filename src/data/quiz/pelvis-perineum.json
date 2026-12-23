@@ -419,9 +419,10 @@
       }
     ],
     "highlightIds": [
-      "sacrospinous-ligament"
+      "sacrospinous-ligament",
+      "levator-ani"
     ],
-    "explanation": "Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part. Coccygeus is not shown in this model.",
+    "explanation": "Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part. In this model coccygeus is included in the part labelled levator ani.",
     "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
     "status": "draft"
   },
@@ -631,7 +632,7 @@
       },
       {
         "id": "vertebral-venous-plexus",
-        "label": "Valveless vertebral venous plexus",
+        "label": "Vertebral venous plexus",
         "correct": true
       }
     ],
@@ -716,7 +717,7 @@
       },
       {
         "id": "superior-rectal",
-        "label": "Superior rectal artery (from the inferior mesenteric artery)",
+        "label": "Superior rectal artery",
         "correct": true
       }
     ],
@@ -725,7 +726,7 @@
       "internal-iliac-artery",
       "anal-canal"
     ],
-    "explanation": "The superior rectal artery is the main supply of the rectum. The middle rectal arteries (internal iliac) are small and variable, and the inferior rectal arteries supply mainly the anal canal.",
+    "explanation": "The superior rectal artery, the continuation of the inferior mesenteric artery, is the main supply of the rectum. The middle rectal arteries (internal iliac) are small and variable, and the inferior rectal arteries supply mainly the anal canal.",
     "source": "Last's Anatomy, 12th ed. (Abdomen)",
     "status": "draft"
   },

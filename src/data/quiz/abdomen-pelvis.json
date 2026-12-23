@@ -1048,8 +1048,7 @@
     "prompt": "Which portal tributary forms the portal side of the anastomosis that bled?",
     "clinicalContext": "A 54-year-old man with alcoholic cirrhosis vomits large amounts of fresh blood. Endoscopy shows bleeding varices in the lower oesophagus.",
     "markedIds": [
-      "hepatic-portal-vein",
-      "stomach"
+      "hepatic-portal-vein"
     ],
     "targetIds": [
       "hepatic-portal-vein"

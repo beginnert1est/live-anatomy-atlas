@@ -479,7 +479,7 @@
       },
       {
         "id": "n-lateral-plantar",
-        "label": "Lateral plantar nerve (deep branch)",
+        "label": "Lateral plantar nerve",
         "correct": true
       },
       {
@@ -1234,7 +1234,7 @@
     "prompt": "Which structure has most likely been torn?",
     "clinicalContext": "A skier catches an edge and the foot is forced into dorsiflexion while the fibular muscles contract hard. Afterwards he feels a painful snap behind the lateral malleolus, and a tendon can be seen flicking forwards over it when he everts against resistance.",
     "markedIds": [
-      "fibular-retinacula"
+      "fibularis-sheaths"
     ],
     "targetIds": [
       "fibular-retinacula"
@@ -1443,7 +1443,7 @@
     "prompt": "Which ligament complex is most likely disrupted?",
     "clinicalContext": "A horse rider falls with the foot caught in the stirrup, forcing the forefoot into plantarflexion. She cannot bear weight, there is bruising on the sole of the midfoot, and X-ray shows a small bony fleck between the bases of the first and second metatarsals.",
     "markedIds": [
-      "lisfranc-ligaments"
+      "metatarsals-foot-arch"
     ],
     "targetIds": [
       "lisfranc-ligaments"
@@ -1466,7 +1466,7 @@
       },
       {
         "id": "lisfranc-ligaments",
-        "label": "Tarsometatarsal (Lisfranc) ligaments",
+        "label": "Tarsometatarsal ligaments",
         "correct": true
       }
     ],
@@ -1475,7 +1475,7 @@
       "metatarsals-foot-arch",
       "intercuneiform-ligaments"
     ],
-    "explanation": "Plantar midfoot bruising and a fleck sign (avulsion of the Lisfranc ligament from the medial cuneiform or second metatarsal base) point to a tarsometatarsal injury. It is easily missed and can lead to collapse of the midfoot.",
+    "explanation": "Plantar midfoot bruising and a fleck sign (avulsion of the Lisfranc ligament from the medial cuneiform or second metatarsal base) point to a tarsometatarsal (Lisfranc) injury. It is easily missed and can lead to collapse of the midfoot.",
     "source": "Gray's Anatomy, 42nd ed. (Ankle and foot)",
     "status": "draft"
   },
@@ -1573,7 +1573,7 @@
     "prompt": "Which structure is most likely ruptured, making this injury unstable?",
     "clinicalContext": "After an ankle twisting injury, X-ray shows an oblique fracture of the lateral malleolus at the level of the joint line. The medial malleolus is intact, but the space between it and the talus is widened.",
     "markedIds": [
-      "deltoid-ligament"
+      "talus"
     ],
     "targetIds": [
       "deltoid-ligament"
