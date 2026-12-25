@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes asset-manifest.json into a build: every downloadable data file (the 3D models and the CT scan)
+// Writes asset-manifest.json into a build: every downloadable data file (both 3D bodies and the CT scan)
 // with its size and SHA-256, plus a version that changes whenever any of them does.
 // The app reads it to download the files once, check them, and fetch only what changed later.
 //
@@ -10,8 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const MANIFEST_FILE = 'asset-manifest.json';
-/** Folders of the build that the app downloads. The Draco decoder ships inside the app instead. */
-export const ASSET_DIRS = ['models', 'ct'];
+/** Folders of the build that the app downloads: the male body, the CT and the female body. The Draco decoder ships inside the app instead. */
+export const ASSET_DIRS = ['models', 'ct', 'models-female'];
 /** Version of this file's layout, for the app to refuse one it does not understand. */
 export const FORMAT = 1;
 

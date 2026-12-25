@@ -26,12 +26,16 @@ beforeEach(() => {
   put('models/upper-limb-left/nerves.glb', 'nerves!');
   put('ct/depict-044/meta.json', '{}');
   put('ct/depict-044/.DS_Store', 'junk');
+  put('models-female/body-rest/bones.glb', 'her bones');
+  put('models-female/SOURCES.md', 'sources');
 });
 afterEach(() => fs.rmSync(dist, { recursive: true, force: true }));
 
-it('lists only the models and the CT, sorted, without hidden files', () => {
+it('lists only both bodies and the CT, sorted, without hidden files', () => {
   expect(listAssetFiles(dist)).toEqual([
     'ct/depict-044/meta.json',
+    'models-female/SOURCES.md',
+    'models-female/body-rest/bones.glb',
     'models/body-rest/bones.glb',
     'models/upper-limb-left/nerves.glb',
   ]);
@@ -42,7 +46,7 @@ it('gives each file its size and SHA-256', () => {
   expect(m.format).toBe(1);
   expect(m.files).toContainEqual({ path: 'models/body-rest/bones.glb', size: 5, sha256: sha('bones') });
   expect(m.files).toContainEqual({ path: 'models/upper-limb-left/nerves.glb', size: 7, sha256: sha('nerves!') });
-  expect(m.totalSize).toBe(2 + 5 + 7);
+  expect(m.totalSize).toBe(2 + 5 + 7 + 9 + 7);
 });
 
 it('keeps the version while nothing changes and changes it when any file does', () => {
@@ -65,9 +69,16 @@ it('is not changed by files outside the asset folders', () => {
 it('writes asset-manifest.json from the command line', () => {
   const run = spawnSync(process.execPath, [script, dist], { encoding: 'utf8' });
   expect(run.status).toBe(0);
-  expect(run.stdout).toContain('3 files');
+  expect(run.stdout).toContain('5 files');
   const written = JSON.parse(fs.readFileSync(path.join(dist, MANIFEST_FILE), 'utf8'));
   expect(written).toEqual(buildAssetManifest(dist));
+});
+
+it('fails when the female body is missing', () => {
+  fs.rmSync(path.join(dist, 'models-female'), { recursive: true });
+  const run = spawnSync(process.execPath, [script, dist], { encoding: 'utf8' });
+  expect(run.status).toBe(1);
+  expect(run.stderr).toContain('models-female/ is missing');
 });
 
 it('fails when an asset folder is missing', () => {
