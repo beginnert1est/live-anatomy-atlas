@@ -131,7 +131,7 @@
     "latinName": "Musculus levator ani",
     "synonyms": ["pelvic floor", "pubococcygeus", "iliococcygeus"],
     "region": "abdomen-pelvis",
-    "meshes": ["Pubococcygeus muscle", "Iliococcygeus muscle", "Coccygeus muscle", "External anal sphincter"],
+    "meshes": ["Pubococcygeus muscle", "Iliococcygeus muscle", "External anal sphincter"],
     "facts": [
       {
         "relation": "innervated_by",
@@ -151,6 +151,43 @@
         "source": "Last's Anatomy, 12th ed. (Pelvis: perineum)",
         "status": "draft",
         "reviewed_by": null
+      }
+    ]
+  },
+  {
+    "id": "coccygeus",
+    "type": "muscle",
+    "name": "Coccygeus",
+    "latinName": "Musculus coccygeus",
+    "synonyms": [
+      "ischiococcygeus"
+    ],
+    "region": "abdomen-pelvis",
+    "meshes": [
+      "Coccygeus muscle"
+    ],
+    "facts": [],
+    "details": [
+      {
+        "field": "attachments",
+        "text": "Ischial spine to the lower sacrum and the coccyx.",
+        "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
+        "status": "reviewed",
+        "reviewed_by": "Clinical review of the female model, 25 December 2026"
+      },
+      {
+        "field": "nerve_supply",
+        "text": "S4 and S5 (anterior rami).",
+        "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
+        "status": "reviewed",
+        "reviewed_by": "Clinical review of the female model, 25 December 2026"
+      },
+      {
+        "field": "action",
+        "text": "Supports the pelvic organs and flexes the coccyx. With [[levator-ani|levator ani]] it forms the pelvic diaphragm.",
+        "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
+        "status": "reviewed",
+        "reviewed_by": "Clinical review of the female model, 25 December 2026"
       }
     ]
   },

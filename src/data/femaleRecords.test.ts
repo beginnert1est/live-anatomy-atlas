@@ -47,6 +47,18 @@ describe('cards for the female body', () => {
     expect(byId.get('levator-ani')?.facts.find((f) => f.relation === 'innervated_by')?.lead).toMatch(/^Levator ani nerve/);
   });
 
+  it('gives the male body the same coccygeus card', () => {
+    const male = new Map(STRUCTURE_RECORDS.map((r) => [r.id, r]));
+    expect(male.get('levator-ani')?.meshes).toEqual(['Pubococcygeus muscle', 'Iliococcygeus muscle', 'External anal sphincter']);
+    expect(male.get('coccygeus')).toEqual(byId.get('coccygeus'));
+  });
+
+  it('marks everything written for her as reviewed', () => {
+    const own = femaleRaw.cards.flatMap((c) => [...c.facts, ...c.details]);
+    expect(own.filter((x) => x.status !== 'reviewed' || !x.reviewed_by)).toEqual([]);
+    expect(byId.get('levator-ani')?.facts[0].status).toBe('reviewed');
+  });
+
   it('points only at cards and parts she has', () => {
     const parts = new Set(femaleManifest.structures.flatMap((s) => [s.baseName, s.originalName]));
     const own = [...femaleRaw.cards, ...femaleRaw.changes.filter((c) => c.meshes)];

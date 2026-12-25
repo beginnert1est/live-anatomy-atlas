@@ -253,7 +253,7 @@
       "puborectalis",
       "levator-ani-arch"
     ],
-    "explanation": "Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. In this model the part labelled levator ani also includes coccygeus and the external anal sphincter, and puborectalis is a separate part.",
+    "explanation": "Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. In this model the part labelled levator ani also includes the external anal sphincter, and puborectalis is a separate part.",
     "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
     "status": "draft"
   },
@@ -394,7 +394,7 @@
       "sacrospinous-ligament"
     ],
     "targetIds": [
-      "sacrospinous-ligament"
+      "coccygeus"
     ],
     "choices": [
       {
@@ -420,9 +420,9 @@
     ],
     "highlightIds": [
       "sacrospinous-ligament",
-      "levator-ani"
+      "coccygeus"
     ],
-    "explanation": "Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part. In this model coccygeus is included in the part labelled levator ani.",
+    "explanation": "Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part.",
     "source": "Gray's Anatomy, 42nd ed. (True pelvis, pelvic floor and perineum)",
     "status": "draft"
   },

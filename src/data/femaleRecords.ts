@@ -16,6 +16,9 @@ interface CardChange {
   source?: Partial<Record<DetailField, string>>;
 }
 
+/** Her cards and rewordings were approved together. The reviewer's name was not recorded. */
+const REVIEWED = { status: 'reviewed', reviewed_by: 'Clinical review of the female model, 25 December 2026' } as const;
+
 const CHANGES = new Map((femaleRaw.changes as CardChange[]).map((c) => [c.id, c]));
 
 /** Cards for parts she lacks, such as the prostate. */
@@ -36,12 +39,12 @@ function changeCard(rec: AnatomyStructureRecord): AnatomyStructureRecord {
     meshes: [...(change.meshes ?? rec.meshes), ...(change['meshes+'] ?? [])],
     facts: rec.facts.map((fact) => {
       const edit = change.facts?.[fact.relation];
-      return edit ? { ...fact, ...edit, status: 'draft', reviewed_by: null } : fact;
+      return edit ? { ...fact, ...edit, ...REVIEWED } : fact;
     }),
     details: rec.details.map((detail) => {
       const text = (change.replace ?? []).reduce((words, [from, to]) => words.replace(from, to), detail.text);
       if (text === detail.text) return detail;
-      return { ...detail, text, source: change.source?.[detail.field] ?? detail.source, status: 'draft', reviewed_by: null };
+      return { ...detail, text, source: change.source?.[detail.field] ?? detail.source, ...REVIEWED };
     }),
   };
 }

@@ -38,6 +38,7 @@ export const FEMALE_EDITS: Record<string, Edit> = {
       'Levator ani. With coccygeus it forms the pelvic diaphragm, which supports the pelvic viscera. In this model the part labelled levator ani shows the pubovisceral muscle and iliococcygeus. Puborectalis, its third part, is labelled separately.',
   },
   'pp-l-sacrospinous-coccygeus': {
+    targetIds: ['sacrospinous-ligament'],
     highlightIds: ['sacrospinous-ligament', 'coccygeus'],
     explanation:
       'Coccygeus runs from the ischial spine to the sacrum and coccyx on the pelvic face of the sacrospinous ligament, which is thought to be its degenerate part.',

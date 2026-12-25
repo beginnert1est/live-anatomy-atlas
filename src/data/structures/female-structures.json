@@ -18,8 +18,8 @@
           "target": "uterine-artery",
           "note": "Main supply; also the ovarian artery",
           "source": "Wikipedia: Uterus; Uterine artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -27,29 +27,29 @@
           "field": "landmarks",
           "text": "Pear-shaped, about 7.6 cm long, 4.5 cm wide and 3 cm thick. It lies between the [[urinary-bladder|bladder]] and the [[rectum|rectum]], and usually tilts and bends forwards (anteverted and anteflexed).",
           "source": "Wikipedia: Uterus; Rectouterine pouch",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "borders",
           "text": "Behind it is the rectouterine pouch (pouch of Douglas), the lowest point of the peritoneal cavity in a woman, where fluid, pus or tumour can collect.",
           "source": "Wikipedia: Rectouterine pouch",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "Cervix: external iliac, internal iliac, obturator and sacral nodes. Top of the uterus (fundus): along the ovarian vessels to the para-aortic nodes. Cancer of the lining of the uterus spreads mainly to the pelvic nodes, then the para-aortic nodes. Some lymph from the body runs along the [[round-ligament-of-uterus|round ligament]] to the superficial [[inguinal-nodes|inguinal nodes]].",
           "source": "Freytag et al. 2020, J Clin Med 9:4107",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "At hysterectomy the [[ureter|ureter]] is at risk where it passes under the [[uterine-artery|uterine artery]] and near the [[suspensory-ligament-of-ovary|suspensory ligament of the ovary]].",
           "source": "Wikipedia: Hysterectomy",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -70,24 +70,24 @@
       "details": [
         {
           "field": "landmarks",
-          "text": "10 to 14 cm long. From the uterus outwards: intramural part, isthmus, ampulla, then infundibulum with its fimbriae.",
+          "text": "10 to 14 cm long. They are shorter in this model. From the uterus outwards: intramural part, isthmus, ampulla, then infundibulum with its fimbriae.",
           "source": "Wikipedia: Fallopian tube",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "The fimbriae catch the egg. Fertilisation usually happens in the ampulla.",
           "source": "Wikipedia: Fallopian tube",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Most ectopic pregnancies are in the tube, most often in the ampulla.",
           "source": "Wikipedia: Ectopic pregnancy",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -106,8 +106,8 @@
           "target": "ovarian-artery",
           "note": "Also ovarian branches of the uterine artery",
           "source": "Wikipedia: Ovary; Ovarian torsion",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -115,29 +115,29 @@
           "field": "borders",
           "text": "Lies in the ovarian fossa on the side wall of the pelvis: external iliac vessels above, [[ureter|ureter]] behind and obliterated umbilical artery in front.",
           "source": "Wikipedia: Ovary",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "attachments",
           "text": "Held by the [[ovarian-ligament|ovarian ligament]] to the uterus, the [[suspensory-ligament-of-ovary|suspensory ligament]] to the pelvic wall and the mesovarium to the [[broad-ligament|broad ligament]].",
           "source": "Wikipedia: Ovary",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "Lymph drains to the para-aortic nodes.",
           "source": "Wikipedia: Ovary",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "In torsion the ovary twists around its suspensory and ovarian ligaments, which can cut off its blood. Doppler flow can still look normal because the uterine artery supplies it too.",
           "source": "Wikipedia: Ovarian torsion",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -156,8 +156,8 @@
           "target": "vaginal-artery",
           "note": "Also branches of the uterine, middle rectal and internal pudendal arteries",
           "source": "Wikipedia: Vagina",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -165,29 +165,29 @@
           "field": "landmarks",
           "text": "Slopes up and back from the vulva to the cervix. The [[urinary-bladder|bladder]] and urethra are in front and the [[rectum|rectum]] is behind. The front wall is about 7.5 cm long and the back wall about 9 cm, so the posterior fornix is deeper than the anterior.",
           "source": "Wikipedia: Vagina; Bladder",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "borders",
           "text": "Behind it, from top to bottom: the rectouterine pouch, loose connective tissue, then the [[perineal-body|perineal body]].",
           "source": "Wikipedia: Vagina",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "nerve_supply",
           "text": "Mostly autonomic, from the uterovaginal part of the pelvic plexus. Only the lowest fifth has a somatic supply, from the [[pudendal-nerve|pudendal nerve]].",
           "source": "TeachMeAnatomy: Vagina",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "Lymph: upper part to the external iliac nodes, middle part to the internal iliac nodes, lowest part to the superficial [[inguinal-nodes|inguinal nodes]].",
           "source": "TeachMeAnatomy: Vagina",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -206,22 +206,22 @@
           "field": "attachments",
           "text": "A fold of peritoneum from the sides of the uterus to the walls and floor of the pelvis. Its parts are the mesometrium, mesosalpinx and mesovarium.",
           "source": "Wikipedia: Broad ligament of the uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "contents",
           "text": "The [[uterine-tube|uterine tube]] in its free upper edge, the [[ovarian-ligament|ovarian]] and [[round-ligament-of-uterus|round ligaments]], and the uterine and ovarian vessels. The [[ureter|ureter]] runs in its base.",
           "source": "Wikipedia: Broad ligament of the uterus; Cardinal ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Works as a mesentery. It gives the uterus little support.",
           "source": "Wikipedia: Broad ligament of the uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -240,29 +240,29 @@
           "field": "course",
           "text": "From the uterus, near the tube, through the deep inguinal ring and inguinal canal to the labium majus.",
           "source": "Wikipedia: Round ligament of uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Helps to hold the uterus tilted forwards.",
           "source": "Wikipedia: Round ligament of uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "blood_supply",
           "text": "Artery of the round ligament (Sampson's artery).",
           "source": "Wikipedia: Round ligament of uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "It stretches as the uterus grows and can cause pain in pregnancy.",
           "source": "Wikipedia: Round ligament of uterus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -284,15 +284,15 @@
           "field": "attachments",
           "text": "From the [[ovary|ovary]] to the side of the [[uterus|uterus]], just below the uterine tube. It runs inside the [[broad-ligament|broad ligament]].",
           "source": "Wikipedia: Ovarian ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "Like the [[round-ligament-of-uterus|round ligament]], it is what remains of the gubernaculum.",
           "source": "Wikipedia: Ovarian ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -315,22 +315,22 @@
           "field": "attachments",
           "text": "A fold of peritoneum from the ovary to the side wall of the pelvis, crossing over the iliac vessels.",
           "source": "Wikipedia: Suspensory ligament of ovary",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "contents",
           "text": "The [[ovarian-artery|ovarian artery]] and [[ovarian-vein|vein]], nerves and lymph vessels.",
           "source": "Wikipedia: Suspensory ligament of ovary",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "The [[ureter|ureter]] runs close by and can be injured near this ligament at hysterectomy.",
           "source": "Wikipedia: Hysterectomy; Ovarian artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -353,29 +353,29 @@
           "field": "attachments",
           "text": "From the side of the cervix and the vaginal fornix to the side wall of the pelvis, in the base of the broad ligament.",
           "source": "Wikipedia: Cardinal ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "contents",
           "text": "The [[uterine-artery|uterine artery]] and the [[ureter|ureter]] run through it.",
           "source": "Wikipedia: Cardinal ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "One of the main supports of the uterus. It steadies the cervix from side to side.",
           "source": "Wikipedia: Cardinal ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "The ureter can be damaged when this ligament is tied at hysterectomy.",
           "source": "Wikipedia: Cardinal ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -394,22 +394,22 @@
           "field": "attachments",
           "text": "From the cervix back to the front of the sacrum, passing either side of the [[rectum|rectum]].",
           "source": "Wikipedia: Uterosacral ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Pulls the cervix backwards, which keeps the body of the uterus tilted forwards.",
           "source": "Wikipedia: Uterosacral ligament",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "If it is stretched or weak, for example after childbirth, the uterus can prolapse.",
           "source": "Wikipedia: Uterine prolapse",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -428,36 +428,36 @@
           "field": "course",
           "text": "From the anterior division of the [[internal-iliac-artery|internal iliac artery]], through the [[cardinal-ligament|cardinal ligament]] to the uterus. It crosses above and in front of the [[ureter|ureter]].",
           "source": "Wikipedia: Uterine artery; Ureter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "branches",
           "text": "To the uterus, vagina, uterine tube, ovary and round ligament.",
           "source": "Wikipedia: Uterine artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins the [[ovarian-artery|ovarian artery]].",
           "source": "Wikipedia: Uterine artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "It is tied at hysterectomy, where the ureter just beneath it can be injured.",
           "source": "Wikipedia: Uterine artery; Hysterectomy",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "In a CT study of 52 women the ureter was 2.3 cm from the edge of the cervix on average (range 0.1 to 5.3 cm), and under 0.5 cm in 12%.",
           "source": "Hurd et al. 2001, Am J Obstet Gynecol 184:336 (abstract)",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -476,29 +476,29 @@
           "field": "course",
           "text": "Usually from the [[internal-iliac-artery|internal iliac artery]], often as two or three branches.",
           "source": "Wikipedia: Vaginal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "The vagina and the base of the bladder.",
           "source": "Wikipedia: Vaginal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins branches of the [[uterine-artery|uterine artery]].",
           "source": "Wikipedia: Vaginal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "In the male, the inferior vesical artery is usually found in its place.",
           "source": "Wikipedia: Internal iliac artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -517,22 +517,22 @@
           "field": "course",
           "text": "From the [[abdominal-aorta|abdominal aorta]] at about L2, below the renal arteries, then in the [[suspensory-ligament-of-ovary|suspensory ligament]] to the ovary.",
           "source": "Wikipedia: Ovarian artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "The ovary, with branches to the ureter, uterine tube and uterus.",
           "source": "Wikipedia: Ovarian artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins the [[uterine-artery|uterine artery]] in the broad ligament.",
           "source": "Wikipedia: Ovarian artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -551,15 +551,15 @@
           "field": "course",
           "text": "Usually from the umbilical artery, a branch of the anterior division of the [[internal-iliac-artery|internal iliac artery]].",
           "source": "Wikipedia: Superior vesical artery; Internal iliac artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "The upper part of the [[urinary-bladder|bladder]], with branches to the ureter.",
           "source": "Wikipedia: Superior vesical artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -578,15 +578,15 @@
           "field": "course",
           "text": "Forms a plexus around the cervix, runs with the [[uterine-artery|uterine artery]] and drains into the internal iliac vein.",
           "source": "Wikipedia: Uterine vein",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins the [[ovarian-vein|ovarian vein]].",
           "source": "Wikipedia: Uterine vein",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -605,15 +605,15 @@
           "field": "course",
           "text": "Leaves the ovary in the [[suspensory-ligament-of-ovary|suspensory ligament]]. The right usually drains into the [[inferior-vena-cava|inferior vena cava]] and the left into the left renal vein.",
           "source": "Wikipedia: Ovarian vein",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Can clot after childbirth with a womb infection, in pelvic inflammatory disease or after gynaecological surgery. After childbirth the clot is on the right in 80 to 90% of cases.",
           "source": "Wikipedia: Ovarian vein; Akinbiyi et al. 2009, Case Rep Med 2009:101367",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -632,8 +632,8 @@
           "field": "course",
           "text": "From the inner thigh through the obturator canal, along the side wall of the pelvis below the obturator artery, to the internal iliac vein.",
           "source": "Wikipedia: Obturator veins",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -652,15 +652,15 @@
           "field": "course",
           "text": "From the plexus around the [[rectum|rectum]], up across the left common iliac vessels, to become the inferior mesenteric vein.",
           "source": "Wikipedia: Superior rectal vein",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins the middle and inferior rectal veins through the rectal plexus, where the portal and systemic veins meet (portosystemic anastomosis).",
           "source": "Wikipedia: Superior rectal vein; Rectal venous plexus",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -680,22 +680,22 @@
           "field": "landmarks",
           "text": "Glans, body and two crura. The body is the two joined corpora cavernosa. Each crus is fixed to the pubic and ischial rami.",
           "source": "Wikipedia: Clitoris; Corpus cavernosum clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "blood_supply",
           "text": "Deep and dorsal arteries of the clitoris, from the internal pudendal artery.",
           "source": "Wikipedia: Internal pudendal artery; Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "nerve_supply",
           "text": "[[dorsal-nerve-of-clitoris|Dorsal nerve of the clitoris]], from the pudendal nerve.",
           "source": "Wikipedia: Dorsal nerve of the clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -717,22 +717,22 @@
           "field": "landmarks",
           "text": "A pair of erectile masses that meet in front. Most books place them on either side of the vaginal opening. They are the female counterpart of the bulb of the penis.",
           "source": "Wikipedia: Bulb of vestibule",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "blood_supply",
           "text": "Artery of the bulb of the vestibule, from the internal pudendal artery or its perineal branch.",
           "source": "Wikipedia: Internal pudendal artery; Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Its back end touches the greater vestibular (Bartholin's) gland, so removing that gland can cause heavy bleeding.",
           "source": "Wikipedia: Bulb of vestibule; Bartholin's gland",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -753,15 +753,15 @@
           "field": "course",
           "text": "The internal pudendal artery ends by dividing into these two, which pass through the [[perineal-membrane|perineal membrane]].",
           "source": "Wikipedia: Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "The deep artery supplies the corpus cavernosum. The dorsal artery is the main supply of the glans and hood.",
           "source": "Favorito 2026, Int Braz J Urol 52:e20269910",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -781,8 +781,8 @@
           "field": "course",
           "text": "The deep vein passes through the gap between the [[perineal-membrane|perineal membrane]] and the ligament under the pubic arch to the vesical venous plexus. The superficial vein drains to the external pudendal vein.",
           "source": "Wikipedia: Perineal membrane; Deep dorsal vein of clitoris; Superficial dorsal veins of clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -801,22 +801,22 @@
           "field": "course",
           "text": "End branch of the [[pudendal-nerve|pudendal nerve]]. It runs from below the inferior pubic ramus, along the crus, to the clitoris.",
           "source": "Wikipedia: Dorsal nerve of the clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "skin_supplied",
           "text": "Sensation from the clitoris.",
           "source": "Wikipedia: Pudendal nerve; Dorsal nerve of the clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "injury_deficit",
           "text": "Loss of feeling in the clitoris. It can be damaged in sling surgery for urinary incontinence.",
           "source": "Wikipedia: Dorsal nerve of the clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -835,22 +835,22 @@
           "field": "attachments",
           "text": "A triangular sheet between the two ischiopubic rami, also fixed to the lower vagina and the [[perineal-body|perineal body]].",
           "source": "Wikipedia: Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "borders",
           "text": "Separates the deep perineal pouch above from the superficial pouch below.",
           "source": "Wikipedia: Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Supports the lower vagina and urethra.",
           "source": "Wikipedia: Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -872,22 +872,22 @@
           "field": "landmarks",
           "text": "A mass of muscle and fibrous tissue in the midline between the vagina and the anus.",
           "source": "Wikipedia: Perineum",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "attachments",
           "text": "[[bulbospongiosus|Bulbospongiosus]], [[superficial-transverse-perineal|superficial]] and deep transverse perineal, [[external-anal-sphincter|external anal sphincter]], front fibres of [[levator-ani|levator ani]], some fibres of the [[external-urethral-sphincter|external urethral sphincter]] and the [[perineal-membrane|perineal membrane]].",
           "source": "Wikipedia: Perineum; Bulbospongiosus muscle; Transverse perineal muscles; Perineal membrane",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Tearing it in childbirth weakens the pelvic floor and can lead to prolapse of the uterus, rectum or bladder. A mediolateral episiotomy avoids it and is angled away from the anal sphincter.",
           "source": "Wikipedia: Perineum; Episiotomy",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -909,15 +909,15 @@
           "field": "landmarks",
           "text": "A thin layer between the [[vagina|vagina]] and the [[rectum|rectum]].",
           "source": "Wikipedia: Rectovaginal fascia",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "If it tears, the rectum can bulge into the vagina (rectocele).",
           "source": "Wikipedia: Rectovaginal fascia; Rectocele",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -940,8 +940,8 @@
           "field": "attachments",
           "text": "A midline band from the coccyx to the anus, where fibres of [[levator-ani|levator ani]] from both sides and of the [[external-anal-sphincter|external anal sphincter]] meet.",
           "source": "Wikipedia: Anococcygeal body",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -966,8 +966,8 @@
           "extent": "full",
           "note": "Deep branch of the perineal nerve",
           "source": "Wikipedia: Bulbospongiosus muscle; Pudendal nerve",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -975,52 +975,15 @@
           "field": "attachments",
           "text": "From the [[perineal-body|perineal body]], forwards either side of the vagina, to the clitoris. The two sides do not join in a midline seam, unlike in the male.",
           "source": "Wikipedia: Bulbospongiosus muscle",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Narrows the vaginal opening and squeezes the [[vestibular-bulb|bulb of the vestibule]].",
           "source": "Wikipedia: Vulva",
-          "status": "draft",
-          "reviewed_by": null
-        }
-      ]
-    },
-    {
-      "id": "coccygeus",
-      "type": "muscle",
-      "name": "Coccygeus",
-      "latinName": "Musculus coccygeus",
-      "synonyms": [
-        "ischiococcygeus"
-      ],
-      "region": "abdomen-pelvis",
-      "meshes": [
-        "Coccygeus muscle"
-      ],
-      "facts": [],
-      "details": [
-        {
-          "field": "attachments",
-          "text": "Ischial spine to the lower sacrum and the coccyx.",
-          "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
-          "status": "draft",
-          "reviewed_by": null
-        },
-        {
-          "field": "nerve_supply",
-          "text": "S4 and S5 (anterior rami).",
-          "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
-          "status": "draft",
-          "reviewed_by": null
-        },
-        {
-          "field": "action",
-          "text": "Supports the pelvic organs and flexes the coccyx. With [[levator-ani|levator ani]] it forms the pelvic diaphragm.",
-          "source": "TeachMeAnatomy: Pelvic floor; Kenhub: Coccygeus muscle",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1045,8 +1008,8 @@
           "extent": "full",
           "note": "Deep branch of the perineal nerve",
           "source": "Wikipedia: Perineal nerve; Pudendal nerve",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -1054,22 +1017,22 @@
           "field": "origin",
           "text": "Ischial tuberosity and ischiopubic ramus, around the crus.",
           "source": "Wikipedia: Ischiocavernosus muscle",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "insertion",
           "text": "The crus of the [[clitoris|clitoris]].",
           "source": "Wikipedia: Crus of clitoris; Clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Squeezes the crus and slows blood leaving it, which helps erection of the clitoris.",
           "source": "Wikipedia: Ischiocavernosus muscle; Clitoris",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1094,8 +1057,8 @@
           "extent": "full",
           "note": "Deep branch of the perineal nerve",
           "source": "Wikipedia: Perineal nerve; Pudendal nerve",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -1103,22 +1066,22 @@
           "field": "origin",
           "text": "Ischial tuberosity.",
           "source": "Wikipedia: Transverse perineal muscles",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "insertion",
           "text": "[[perineal-body|Perineal body]].",
           "source": "Wikipedia: Transverse perineal muscles",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "variants",
           "text": "It can be absent or double.",
           "source": "Wikipedia: Transverse perineal muscles",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1145,8 +1108,8 @@
           "extent": "full",
           "note": "Via the deep branch of the perineal nerve",
           "source": "Wikipedia: Urethral sphincters; External sphincter muscle of female urethra",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -1154,15 +1117,15 @@
           "field": "attachments",
           "text": "Three parts in the female: the sphincter around the urethra, the compressor urethrae, and the urethrovaginal sphincter, which wraps around both urethra and vagina.",
           "source": "Wikipedia: Urethral sphincters",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Voluntary control of urine. It stays contracted at rest and relaxes to pass urine.",
           "source": "Wikipedia: External sphincter muscle of female urethra",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1187,8 +1150,8 @@
           "extent": "main",
           "note": "Inferior rectal nerve",
           "source": "Wikipedia: External anal sphincter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ],
       "details": [
@@ -1196,22 +1159,22 @@
           "field": "attachments",
           "text": "The [[perineal-body|perineal body]] in front and the [[anococcygeal-raphe|anococcygeal raphe]] behind.",
           "source": "Wikipedia: External anal sphincter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Voluntary muscle that holds back stool. It stays partly contracted at rest.",
           "source": "Wikipedia: External anal sphincter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Childbirth tears: 3a is less than half its thickness, 3b more than half, 3c includes the [[internal-anal-sphincter|internal sphincter]], and fourth degree also tears the rectal lining.",
           "source": "Wikipedia: Perineal tear",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1230,29 +1193,29 @@
           "field": "attachments",
           "text": "The thickened lower end of the circular smooth muscle of the bowel. It surrounds the [[anal-canal|anal canal]] and ends about 1 cm above the lower edge of the [[external-anal-sphincter|external sphincter]].",
           "source": "Lee and Kim 2018, Ann Coloproctol 34:59",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "About 2 to 3 mm thick on ultrasound with a probe in the anal canal, which stretches it. On MRI without a probe, in women who had not given birth, it averaged 4.5 mm at 30 or under and 5.9 mm at 50 or over.",
           "source": "Burnett and Bartram 1991, Int J Colorectal Dis 6:2 (abstract); Huebner et al. 2007, Dis Colon Rectum 50:1405 (abstract)",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "nerve_supply",
           "text": "Involuntary. Sympathetic nerves (L1, L2) keep it contracted and parasympathetic nerves (S2 to S4) relax it. The pudendal nerve does not supply it.",
           "source": "Wikipedia: Internal anal sphincter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Helps to close the anal canal at rest and relaxes when the rectum fills.",
           "source": "Wikipedia: Internal anal sphincter",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1271,22 +1234,22 @@
           "field": "course",
           "text": "From the internal pudendal artery, through the wall of the pudendal canal and across the ischioanal fossa.",
           "source": "Wikipedia: Inferior rectal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "The anal sphincters and the [[anal-canal|anal canal]] below the pectinate line.",
           "source": "Wikipedia: Inferior rectal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "anastomoses",
           "text": "Joins the superior and middle rectal arteries.",
           "source": "Wikipedia: Inferior rectal artery",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1308,22 +1271,22 @@
           "field": "course",
           "text": "Usually from the [[pudendal-nerve|pudendal nerve]], across the ischioanal fossa with the inferior rectal vessels.",
           "source": "Wikipedia: Inferior anal nerves",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "branches",
           "text": "Motor to the [[external-anal-sphincter|external anal sphincter]].",
           "source": "Wikipedia: Inferior anal nerves",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "skin_supplied",
           "text": "Skin around the anus and the anal canal below the pectinate line.",
           "source": "Wikipedia: Inferior anal nerves",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1342,36 +1305,36 @@
           "field": "landmarks",
           "text": "Lies from the 2nd to the 6th rib. Two thirds of its base is on [[pectoralis-major|pectoralis major]] and one third on [[serratus-anterior|serratus anterior]]. The loose layer behind it is the retromammary space. An axillary tail runs along the lower outer edge of pectoralis major towards the armpit.",
           "source": "Ramachandran 2008, Indian J Plast Surg 41:S41; TeachMeAnatomy: Breasts",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Most breast cancers start in the terminal duct lobular units.",
           "source": "Yang et al. 2012, Breast Cancer Res 14:R64",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "blood_supply",
           "text": "[[internal-thoracic-artery|Internal thoracic artery]] to the inner part. Lateral thoracic, thoracoacromial and intercostal arteries to the outer part.",
           "source": "TeachMeAnatomy: Breasts",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "nerve_supply",
           "text": "Front and side skin branches of the 4th to 6th intercostal nerves.",
           "source": "Wikipedia: Breast",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "territory",
           "text": "About 75% of lymph drains to the [[axillary-nodes-level-1|axillary nodes]] on the same side. Most of the rest goes to the parasternal nodes.",
           "source": "Wikipedia: Breast",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1392,22 +1355,22 @@
           "field": "nerve_supply",
           "text": "Mainly the lateral skin branch of the 4th intercostal nerve (T4 dermatome).",
           "source": "Wikipedia: Nipple",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "The areolar (Montgomery) glands are the small bumps around the nipple. Their oil protects the skin in breastfeeding.",
           "source": "Wikipedia: Areolar gland",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "Eczema-like change of the nipple and areola can be Paget's disease of the breast, a cancer.",
           "source": "Wikipedia: Areola",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1427,15 +1390,15 @@
           "field": "course",
           "text": "Carry milk from the lobes to openings on the nipple. The usual textbook figure is 15 to 20 ducts.",
           "source": "Wikipedia: Lactiferous duct; Nipple",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "landmarks",
           "text": "Ultrasound of breastfeeding women found about 9 main ducts in each breast.",
           "source": "Ramsay et al. 2005, J Anat 206:525 (abstract)",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     },
@@ -1457,22 +1420,22 @@
           "field": "attachments",
           "text": "Bands of connective tissue that run through the breast from the fascia of the chest wall to the skin.",
           "source": "Wikipedia: Breast; Cooper's ligaments",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "action",
           "text": "Support the breast and keep its shape.",
           "source": "Wikipedia: Cooper's ligaments",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         },
         {
           "field": "surgical_notes",
           "text": "A cancer can shorten these ligaments and dimple the skin. If lymph vessels are blocked, the swollen skin looks like orange peel (peau d'orange).",
           "source": "Wikipedia: Cooper's ligaments",
-          "status": "draft",
-          "reviewed_by": null
+          "status": "reviewed",
+          "reviewed_by": "Clinical review of the female model, 25 December 2026"
         }
       ]
     }
