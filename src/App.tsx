@@ -1447,6 +1447,7 @@ export default function App() {
                 />
               ) : activeTab === 'facts' ? (
                 <FactsPanel
+                  scope={scope}
                   selectedStructureId={selectedStructureId}
                   selectedRawMeshName={selectedRawMeshName}
                   selection={selection}
@@ -1548,6 +1549,7 @@ export default function App() {
           <div className="flex-1 overflow-y-auto p-4 atlas-scroll">
             {activeTab === 'facts' ? (
               <FactsPanel
+                scope={scope}
                 selectedStructureId={selectedStructureId}
                 selectedRawMeshName={selectedRawMeshName}
                 selection={selection}

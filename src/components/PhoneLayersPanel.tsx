@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
-import { MRCS_STARTERS } from '../data/mrcsStarters';
+import { getMrcsStarters } from '../data/mrcsStarters';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
 import { BodySwitch } from './BodySwitch';
@@ -187,8 +187,8 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
 
       <div role="group" aria-label="MRCS starting points" className="flex items-center gap-2">
         <span className="shrink-0 text-xs font-semibold text-atlas-ochreLink">MRCS</span>
-        <div className="phone-chip-row -mr-3.5 flex min-w-0 gap-1.5 overflow-x-auto pr-3.5">
-          {MRCS_STARTERS.map(([id, label]) => (
+        <div key={scope} className="phone-chip-row -mr-3.5 flex min-w-0 gap-1.5 overflow-x-auto pr-3.5">
+          {getMrcsStarters(scope).map(([id, label]) => (
             <button key={id} type="button" onClick={() => onSelectStructure(id)} className={`${control} ${plain} shrink-0 px-2.5`}>
               {label}
             </button>

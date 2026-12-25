@@ -11,7 +11,7 @@ import maleManifest from '../data/generated/body-manifest.json';
 import femaleManifest from '../data/generated/female-manifest.json';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
-import { getLimbView, keepSide } from './limbViews';
+import { keepSide } from './limbViews';
 import type {
   AnatomyStructureRecord,
   BodyManifest,
@@ -165,10 +165,7 @@ export function isMeshInScope(originalName: string, scope: ViewScope): boolean {
 /** Where to show a record: stay put if the current view already contains it. */
 export function getScopeForRecord(rec: AnatomyStructureRecord, current: ViewScope): ViewScope {
   if (current === 'whole-body') return current;
-  if (
-    getLimbView(current) &&
-    getPlaceMeshes(rec).some((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, current)))
-  ) {
+  if (getPlaceMeshes(rec).some((base) => getMeshesForBase(base).some((name) => isMeshInScope(name, current)))) {
     return current;
   }
   return keepSide(rec.region, current);

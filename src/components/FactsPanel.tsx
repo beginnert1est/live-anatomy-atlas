@@ -30,8 +30,9 @@ import {
   type CuratedRegionId,
   type DetailField,
   type SelectedItem,
+  type ViewScope,
 } from '../types/anatomy';
-import { MRCS_STARTERS } from '../data/mrcsStarters';
+import { getMrcsStarters } from '../data/mrcsStarters';
 import { IS_FEMALE } from '../data/body';
 import { NERVE_NOTE_SHOWN } from '../data/femaleRecords';
 import femaleSources from '../data/generated/female-sources.json';
@@ -40,6 +41,7 @@ import { rootsParts } from '../lib/rootsWording';
 import { SelectionBar } from './SelectionBar';
 
 interface FactsPanelProps {
+  scope: ViewScope;
   selectedStructureId: string | null;
   selectedRawMeshName: string | null;
   selection: SelectedItem[];
@@ -391,6 +393,7 @@ function originNote(meshes: string[]): string {
 const REGION_LABELS = new Map(CURATED_REGIONS.map((r) => [r.id, r.label]));
 
 export const FactsPanel: React.FC<FactsPanelProps> = ({
+  scope,
   selectedStructureId,
   selectedRawMeshName,
   selection,
@@ -505,7 +508,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             High-yield MRCS starting points
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {MRCS_STARTERS.map(([id, label]) => (
+            {getMrcsStarters(scope).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
