@@ -4,6 +4,7 @@ import {
   getPlaceMeshes,
   getReverseRelations,
   getStructureById,
+  isInThisBody,
   isMeshInScope,
   STRUCTURE_RECORDS,
 } from './anatomyGraph';
@@ -16,8 +17,11 @@ import type {
   QuizQuestion,
   QuizRegionFilter,
 } from '../types/anatomy';
+import { IS_FEMALE } from '../data/body';
 import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
+import { forFemaleBody } from '../data/quiz/female';
 import quizReviews from '../data/quiz/reviews.json';
+import femaleReviews from '../data/quiz/female-reviews.json';
 import { applyReviews, type QuizReviews } from './quizReview';
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
@@ -51,7 +55,7 @@ function isWithin(ids: string[], region: CuratedRegionId): boolean {
 }
 
 export function buildAllQuizQuestions(): QuizQuestion[] {
-  const questions: QuizQuestion[] = [];
+  let questions: QuizQuestion[] = [];
 
   // --- 1. FIND IT (click directly on 3D body) ---
   const addFindItNerve = (
@@ -1232,6 +1236,8 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
   // Questions kept as data, one file per region
   for (const q of DATA_QUIZ_QUESTIONS) questions.push({ ...q });
 
+  if (IS_FEMALE) questions = forFemaleBody(questions, isInThisBody);
+
   // List each question under every smaller region that contains what it asks about, and under the larger region around it
   for (const q of questions) {
     const found = new Set<CuratedRegionId>([q.region, ...(q.subregions ?? [])]);
@@ -1250,7 +1256,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
   }
 
   // Questions the author has approved on the review page count as reviewed
-  applyReviews(questions, quizReviews as QuizReviews);
+  applyReviews(questions, (IS_FEMALE ? { ...quizReviews, ...femaleReviews } : quizReviews) as QuizReviews);
 
   return questions;
 }
@@ -1299,7 +1305,9 @@ export function matchSpotTestAnswer(input: string, targetIds: string[]): boolean
 export function getNameSuggestions(query: string): AnatomyStructureRecord[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  return STRUCTURE_RECORDS.filter((r) =>
-    [r.name, r.latinName ?? '', ...(r.synonyms ?? [])].join(' ').toLowerCase().includes(q)
+  return STRUCTURE_RECORDS.filter(
+    (r) =>
+      isInThisBody(r.id) &&
+      [r.name, r.latinName ?? '', ...(r.synonyms ?? [])].join(' ').toLowerCase().includes(q)
   ).slice(0, 6);
 }

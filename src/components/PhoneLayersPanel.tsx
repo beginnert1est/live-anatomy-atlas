@@ -5,6 +5,7 @@ import { LAYER_COLORS } from '../data/layerColors';
 import { MRCS_STARTERS } from '../data/mrcsStarters';
 import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
+import { BodySwitch } from './BodySwitch';
 import { LAYER_META, type LayersPanelProps } from './LayersPanel';
 
 interface PhoneLayersPanelProps extends LayersPanelProps {
@@ -38,6 +39,7 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
   onToggleSlice,
   onUndo,
   onResetAll,
+  onSwitchBody,
   onSelectStructure,
   onBrowseAll,
 }) => {
@@ -56,12 +58,13 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex gap-1.5">
+        <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} icons className="shrink-0" />
         <div className="relative flex-1 min-w-0">
           <select
             aria-label="Region view"
             value={limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope}
             onChange={(e) => onChangeScope(keepSide(e.target.value as ViewScope, scope))}
-            className="w-full h-9 truncate rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-7 text-xs font-medium text-atlas-ink"
+            className="w-full h-9 truncate rounded-md border border-atlas-border bg-atlas-panel pl-2 pr-6 text-xs font-medium text-atlas-ink"
           >
             {REGION_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -69,12 +72,12 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
               </option>
             ))}
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-atlas-muted pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
+          <ChevronDown className="w-3.5 h-3.5 text-atlas-muted pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2" />
         </div>
         {sliceAvailable && (
           <button type="button" onClick={onToggleSlice} aria-pressed={sliceOn} aria-label="Cross-section" className={toggle(sliceOn)}>
-            <Scissors className="w-3.5 h-3.5 text-atlas-ochre" />
-            Slice
+            <Scissors className="hidden max-[374px]:block w-3.5 h-3.5 text-atlas-ochre" />
+            <span className="max-[374px]:hidden">Slice</span>
           </button>
         )}
         <button
@@ -84,8 +87,8 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
           aria-label="Bone attachments"
           className={toggle(showAttachments)}
         >
-          <MapPin className="w-3.5 h-3.5 text-atlas-ochre" />
-          Attachments
+          <MapPin className="hidden max-[424px]:block w-3.5 h-3.5 text-atlas-ochre" />
+          <span className="max-[424px]:hidden">Attachments</span>
         </button>
       </div>
 

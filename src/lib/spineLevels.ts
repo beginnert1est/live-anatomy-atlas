@@ -1,7 +1,9 @@
-import levels from './spineLevels.json';
+import maleLevels from './spineLevels.json';
+import femaleLevels from './spineLevels-female.json';
+import { IS_FEMALE } from '../data/body';
 
 /** Name, lower and upper edge in metres of each vertebral body on the model, feet first. */
-const LEVELS = levels as Array<[string, number, number]>;
+const LEVELS = (IS_FEMALE ? femaleLevels : maleLevels) as Array<[string, number, number]>;
 
 /** Vertebra, or disc between two, that an axial slice of the model passes through. */
 export function getSpineLevel(position: number): string {

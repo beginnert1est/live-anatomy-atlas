@@ -1,3 +1,4 @@
+import { IS_FEMALE } from './body';
 import {
   BRACHIAL_PLEXUS_NODES,
   type PlexusLesionNode,
@@ -544,6 +545,20 @@ const THORAX_NODES: RegionalLesionNode[] = [
   },
 ];
 
+/** Wording for the female body, where the male text names male anatomy. */
+const FEMALE_NODE_TEXT: Record<string, Partial<RegionalLesionNode>> = {
+  'ilioinguinal-nerve': {
+    eponymOrMechanism: 'Open Lichtenstein inguinal hernia repair (mesh entrapment beside the round ligament)',
+    sensoryDeficit: 'Upper medial thigh, mons pubis and front of the labium majus.',
+    clinicalPicture: 'A common cause of chronic post-herniorrhaphy groin neuralgia (burning pain radiating to the labium majus).',
+  },
+  'genitofemoral-nerve': {
+    motorSummary: 'No weakness to test. The cremasteric reflex is tested only in males.',
+    sensoryDeficit: 'Skin over the femoral triangle (femoral branch), and the mons pubis and labium majus (genital branch).',
+    clinicalPicture: 'Paraesthesia of the groin, labium majus and anterior thigh after laparoscopic hernia repair.',
+  },
+};
+
 const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
   {
     id: 'ilioinguinal-nerve',
@@ -715,7 +730,7 @@ export const ALL_LESION_NODES: RegionalLesionNode[] = [
   ...LOWER_LIMB_NODES,
   ...HEAD_NECK_NODES,
   ...THORAX_NODES,
-  ...ABDOMEN_PELVIS_NODES,
+  ...ABDOMEN_PELVIS_NODES.map((n) => (IS_FEMALE ? { ...n, ...FEMALE_NODE_TEXT[n.id] } : n)),
   ...BACK_SPINE_NODES,
 ];
 

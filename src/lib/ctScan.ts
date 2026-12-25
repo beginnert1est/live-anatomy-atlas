@@ -1,5 +1,7 @@
+import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getLimbView } from './limbViews';
+import femaleCt from './ctScan-female.json';
 
 /** One outline on the scan, linked to the atlas parts it stands for. */
 export interface CtLabel {
@@ -57,6 +59,33 @@ export const CT_WINDOWS: Record<CtWindow, { label: string; range: [number, numbe
   bone: { label: 'Bone', range: [-450, 1050] },
 };
 
+/** Her landmarks and part positions, as the scan's own file holds the male ones. */
+interface FemaleCt {
+  map: CtMeta['map'];
+  views: Record<string, CtMeta['map']>;
+  /** Lowest and highest corner of each part. */
+  parts: Record<string, [[number, number, number], [number, number, number]]>;
+}
+
+/** The scan's file matched to the female body. Parts she lacks, such as the prostate, keep their outline but select nothing. */
+export function matchCtToFemale(meta: CtMeta): CtMeta {
+  const her = femaleCt as unknown as FemaleCt;
+  return {
+    ...meta,
+    map: her.map,
+    views: Object.fromEntries(
+      Object.entries(meta.views).map(([name, view]) => [name, her.views[name] ? { ...view, map: her.views[name] } : view])
+    ),
+    labels: meta.labels.map(
+      (l) =>
+        l && {
+          ...l,
+          parts: l.parts.filter((p) => her.parts[p.mesh]).map((p) => ({ ...p, lo: her.parts[p.mesh][0], hi: her.parts[p.mesh][1] })),
+        }
+    ),
+  };
+}
+
 let loading: Promise<CtScan> | null = null;
 
 /** Fetches the scan the first time it is wanted. A failed download can be tried again. */
@@ -107,7 +136,7 @@ async function fetchScan(): Promise<CtScan> {
   );
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
-  return { ...meta, grey, label };
+  return { ...(IS_FEMALE ? matchCtToFemale(meta) : meta), grey, label };
 }
 
 /** The scan framed and matched to the model for one region. */
@@ -120,7 +149,7 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   }
   const view = scan.views[name];
   // Beside an arm the spine says nothing about the level of the arm
-  return view ? { ...scan, ...view, level: view.map ? [] : scan.level } : scan;
+  return view ? { ...scan, ...view, level: /^(arm|hand)/.test(name) ? [] : scan.level } : scan;
 }
 
 function interpolate(pairs: Array<[number, number]>, value: number): number {

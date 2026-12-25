@@ -1,3 +1,5 @@
+import { IS_FEMALE } from '../data/body';
+import femaleSources from '../data/generated/female-sources.json';
 import * as THREE from 'three';
 import { strToU8, zipSync } from 'three/examples/jsm/libs/fflate.module.js';
 
@@ -475,13 +477,29 @@ const FROM_BRAINDER = new Set([
 
 export const isFromBrainder = (name: string) => FROM_BRAINDER.has(name.replace(/\.[lr]$/, ''));
 
-export function getCreditsText(meshes: PrintMesh[]): string {
+/** Credits for the parts of the female body that come from other sources. See public/models-female/SOURCES.md. */
+function getFemaleCredits(meshes: PrintMesh[]): string[] {
+  const from = (names: string[]) => meshes.some((m) => names.includes(m.name));
+  return [
+    'Female body: reshaped from Z-Anatomy, with parts drawn for this atlas.',
+    ...(from(femaleSources.boneHub)
+      ? ['Bones: BoneHub, female subject, Alavi & Asseln 2026 (https://doi.org/10.57967/hf/10464) and Andreassen et al. 2023 (https://doi.org/10.1038/s41597-022-01905-2), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.']
+      : []),
+    ...(from(femaleSources.hra)
+      ? ['Organs and other parts: Human Reference Atlas, 3D reference organs, female (https://lod.humanatlas.io/ref-organ/united-female/latest), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed.']
+      : []),
+    ...(from(femaleSources.pilsen) ? ['Pelvic floor and perineum: Pilsen pelvic model, MIT licence, changed. Its notice is at the end.'] : []),
+  ];
+}
+
+export function getCreditsText(meshes: PrintMesh[], female = IS_FEMALE): string {
   const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
   return [
     'From the Live Anatomy Atlas: https://github.com/musi27/live-anatomy-atlas',
     '',
     'Anatomy: Z-Anatomy (https://www.z-anatomy.com), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
     'Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
+    ...(female ? getFemaleCredits(meshes) : []),
     ...(meshes.some((m) => isFromOpenEar(m.name))
       ? ['Inner ear, ossicles and eardrum: OpenEar, Sieber et al. 2019, Scientific Data 6:180297 (https://doi.org/10.1038/sdata.2018.297), CC BY 4.0.']
       : []),
@@ -495,6 +513,7 @@ export function getCreditsText(meshes: PrintMesh[]): string {
     `Parts: ${meshes.map((m) => m.name).join(', ')}.`,
     '',
     'For education only. Not for clinical decisions, surgical planning or medical devices.',
+    ...(female && meshes.some((m) => femaleSources.pilsen.includes(m.name)) ? ['', 'Pilsen pelvic model:', femaleSources.pilsenNotice] : []),
   ].join('\n');
 }
 

@@ -1,0 +1,44 @@
+{
+  "abd-f-genitofemoral-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-24",
+    "fingerprint": "7fa666bb"
+  },
+  "abd-l-inguinal-nodes-anal-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-24",
+    "fingerprint": "4ee11488"
+  },
+  "clin-lichtenstein-nerve-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-24",
+    "fingerprint": "d6c93e5b"
+  },
+  "pp-l-detrusor-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-24",
+    "fingerprint": "d4327566"
+  },
+  "pp-l-sacrospinous-coccygeus-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-25",
+    "fingerprint": "4d942389"
+  },
+  "pp-l-vas-ureter-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-24",
+    "fingerprint": "e63634a3"
+  },
+  "pp-n-levator-ani-female": {
+    "decision": "approved",
+    "note": "",
+    "at": "2026-12-25",
+    "fingerprint": "3a0bcdc8"
+  }
+}

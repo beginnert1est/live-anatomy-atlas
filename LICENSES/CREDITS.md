@@ -29,6 +29,18 @@ The code and the 3D models have separate licences. The code may be used commerci
   - Adapted for this atlas: mirrored for the left ear, scaled by 6%, placed on the facial and vestibulocochlear nerves and temporal bones of Z-Anatomy, and simplified for the web. They replace the "Anatomy of the Inner Ear" models of the University of Dundee School of Medicine (CC BY-NC-SA 4.0) that came with Z-Anatomy.
   - The cochlear and vestibular nerves are drawn for this atlas and shared under **CC BY-SA 4.0**. The temporal bones of Z-Anatomy are raised over the superior semicircular canals (the arcuate eminences).
 
+## Female Model
+Files in `public/models-female/`. Shared as a whole under **CC BY-SA 4.0**. The donor had six lumbar vertebrae and the top one is left out. The model stands 164 cm, against 157 cm in the record; the difference is unexplained.
+- **Z-Anatomy**, CC BY-SA 4.0, https://github.com/Z-Anatomy/Models-of-human-anatomy, as adapted in Live Anatomy Atlas (see the atlas `LICENSES/CREDITS.md` for its own sources).
+- **BoneHub**, female subject, CC BY 4.0: Alavi & Asseln 2026, https://doi.org/10.57967/hf/10464; Andreassen et al. 2023, Scientific Data, https://doi.org/10.1038/s41597-022-01905-2. Changed: size-corrected, stood up, smoothed on to atlas bones, one arm mirrored.
+- **Human Reference Atlas (HRA)**, 3D reference organs, female (Visible Human), CC BY 4.0, https://lod.humanatlas.io/ref-organ/united-female/latest. Changed: reshaped and moved.
+- **Pilsen pelvic model**, MIT, (c) 2025 University of West Bohemia in Pilsen. The notice is in `PILSEN-LICENCE.txt` and must travel with the files. Changed: reshaped.
+- **BodyParts3D**, (c) The Database Center for Life Science, CC BY 4.0 (kidneys).
+- **OpenEar**, Sieber et al. 2019, https://doi.org/10.1038/sdata.2018.297, CC BY 4.0 (ear parts).
+- **Brain for Blender**, Anderson M. Winkler, CC BY-SA 3.0 (cortex and white matter), used under CC BY-SA 4.0.
+
+The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the source of each part in `SOURCES.md` beside it.
+
 ## CT Scan
 - **DEPICT-RH Multimodal-HC** (https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC), Hinge et al., Scientific Data 2026 (https://doi.org/10.1038/s41597-026-08157-4)
   - Scan: participant `sub-044`, a healthy volunteer, low dose without contrast, face pixelated by the authors, in `public/ct/depict-044/`

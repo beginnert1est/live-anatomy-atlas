@@ -1,5 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { IS_FEMALE } from '../data/body';
 import { getReviewStats, MANIFEST } from '../lib/anatomyGraph';
 
 interface CreditsModalProps {
@@ -55,6 +56,38 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               by Anderson M. Winkler (Brainder), CC BY-SA 3.0.
             </p>
           </div>
+
+          {IS_FEMALE && (
+            <div>
+              <div className="font-semibold">Female Model</div>
+              <p className="text-atlas-muted mt-0.5">
+                Most parts are the male Z-Anatomy parts reshaped to her
+                skeleton. Bones from <strong>BoneHub</strong> (
+                <a href="https://doi.org/10.57967/hf/10464" target="_blank" rel="noreferrer" className="underline">Alavi &amp; Asseln 2026</a>;{' '}
+                <a href="https://doi.org/10.1038/s41597-022-01905-2" target="_blank" rel="noreferrer" className="underline">
+                  Andreassen et al., Scientific Data 2023
+                </a>
+                ), CC BY 4.0, changed. Lumbar vertebrae and some pelvic parts from the{' '}
+                <a href="https://lod.humanatlas.io/ref-organ/united-female/latest" target="_blank" rel="noreferrer" className="underline">
+                  Human Reference Atlas
+                </a>
+                , 3D reference organs, female (Visible Human), CC BY 4.0, changed. Pelvic parts from the <strong>Pilsen pelvic model</strong>, © 2025
+                University of West Bohemia in Pilsen, MIT licence, changed (
+                <a href={`${import.meta.env.BASE_URL}models-female/PILSEN-LICENCE.txt`} target="_blank" rel="noreferrer" className="underline">
+                  full notice
+                </a>
+                ). Shared as a whole under CC BY-SA 4.0. The source of every part is in{' '}
+                <a href={`${import.meta.env.BASE_URL}models-female/SOURCES.md`} target="_blank" rel="noreferrer" className="underline">
+                  SOURCES.md
+                </a>
+                .
+              </p>
+              <p className="text-atlas-muted mt-1">
+                The donor had six lumbar vertebrae; the top one is left out. The model stands 164 cm, against 157 cm in the donor&apos;s
+                record, and the difference is unexplained. The CT scan is of a man. Her facts and quiz are the male ones changed to suit her, with 40 cards of her own.
+              </p>
+            </div>
+          )}
 
           <div>
             <div className="font-semibold">CT Scan</div>

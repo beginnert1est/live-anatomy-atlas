@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, ChevronRight, RotateCcw, Send, XCircle } from 'lucide-react';
-import { getStructureById, stripSide } from '../lib/anatomyGraph';
+import { getStructureById, isInThisBody, stripSide } from '../lib/anatomyGraph';
 import { getNameSuggestions, matchSpotTestAnswer } from '../lib/quizEngine';
 import {
   CURATED_REGIONS,
@@ -305,7 +305,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-atlas-muted">Inspect in Facts:</span>
-                {question.highlightIds.map((id) => {
+                {question.highlightIds.filter(isInThisBody).map((id) => {
                   const rec = getStructureById(id);
                   if (!rec) return null;
                   return (

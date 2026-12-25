@@ -1,4 +1,5 @@
-import { ALL_LAYERS, getMeshInfo, getStructureById, isSameSelection } from './anatomyGraph';
+import { IS_FEMALE } from '../data/body';
+import { ALL_LAYERS, getMeshInfo, isInThisBody, getStructureById, isSameSelection } from './anatomyGraph';
 import { LIMB_REGIONS, REGION_OPTIONS, type CameraSnapshot, type LayerId, type SelectedItem, type SliceAxis, type SliceState, type ViewScope } from '../types/anatomy';
 
 const VALID_SCOPES = new Set<string>([
@@ -15,6 +16,10 @@ export interface ParsedUrlState {
   isolated?: boolean;
   slice?: SliceState;
   camera?: CameraSnapshot;
+}
+
+function isItemInThisBody(item: SelectedItem): boolean {
+  return item.kind === 'mesh' ? Boolean(getMeshInfo(item.name)) : isInThisBody(item.id);
 }
 
 export function parseViewFromUrl(search: string): ParsedUrlState {
@@ -42,7 +47,9 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
           : null;
       if (item && ![...selection, active].some((x) => isSameSelection(x, item))) selection.push(item);
     }
-    out.selection = [...selection, active];
+    // The other body lacks some parts, such as the prostate or the uterus
+    const shown = [...selection, active].filter(isItemInThisBody);
+    if (shown.length > 0) out.selection = shown;
   }
 
   const scope = params.get('scope');
@@ -68,7 +75,7 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
   else if (att === '0') out.showAttachments = false;
 
   const iso = params.get('iso');
-  if (iso === '1') out.isolated = true;
+  if (iso === '1' && (!active || out.selection)) out.isolated = true;
 
   const cut = params.get('cut');
   if (cut) {
@@ -109,6 +116,8 @@ export function buildShareableUrl(opts: {
   showAttachments: boolean;
   isolated: boolean;
   slice: SliceState | null;
+  /** The body to link to, if not the one shown. */
+  female?: boolean;
   camera: CameraSnapshot | null;
 }): string {
   const params = new URLSearchParams();
@@ -122,6 +131,7 @@ export function buildShareableUrl(opts: {
     params.append('also', item.kind === 'structure' ? `s:${item.id}` : `m:${item.name}`);
   }
 
+  if (opts.female ?? IS_FEMALE) params.set('body', 'female');
   params.set('scope', opts.scope);
 
   const activeLayers = ALL_LAYERS.filter((l) => l !== 'cartilage' && opts.visibleLayers[l]);

@@ -1,4 +1,5 @@
 import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { IS_FEMALE } from '../data/body';
 import { getLimbView } from './limbViews';
 
 interface CtRegion {
@@ -11,9 +12,9 @@ interface CtRegion {
 }
 
 /** Its muscles and nerves reach down the back, which puts the middle of the region in the chest. */
-const HEAD: CtRegion = { start: 1.49 };
+const HEAD: CtRegion = { start: IS_FEMALE ? 1.432 : 1.49 };
 const LIMBS: Record<string, CtRegion> = {
-  'Lower limb': { start: 0.865, missing: 'This scan stops at mid-thigh.', goTo: 'Go to the hip' },
+  'Lower limb': { start: IS_FEMALE ? 0.837 : 0.865, missing: 'This scan stops at mid-thigh.', goTo: 'Go to the hip' },
   Knee: { missing: 'The knee is not on this scan.' },
   Foot: { missing: 'The foot is not on this scan.' },
 };

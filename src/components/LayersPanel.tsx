@@ -1,3 +1,4 @@
+import { BodySwitch } from './BodySwitch';
 import React, { useMemo } from 'react';
 import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
@@ -23,6 +24,7 @@ export interface LayersPanelProps {
   onToggleSlice: () => void;
   onUndo: () => void;
   onResetAll: () => void;
+  onSwitchBody: () => void;
 }
 
 export const LAYER_META: Array<{ id: LayerId; label: string }> = [
@@ -54,6 +56,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   onToggleSlice,
   onUndo,
   onResetAll,
+  onSwitchBody,
 }) => {
   const layerCounts = useMemo(() => getLayerCountsForScope(scope), [scope]);
   const limbView = getLimbView(scope);
@@ -67,6 +70,11 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
 
   return (
     <div className="space-y-3.5">
+      <div className="space-y-1.5">
+        <div className="text-xs uppercase tracking-wider font-medium text-atlas-muted">Body</div>
+        <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} />
+      </div>
+
       {/* Region View Dropdown */}
       <div className="space-y-1.5">
         <label

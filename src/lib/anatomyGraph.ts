@@ -7,7 +7,10 @@ import headNeckRaw from '../data/structures/head-neck-structures.json';
 import thoraxRaw from '../data/structures/thorax-structures.json';
 import abdomenPelvisRaw from '../data/structures/abdomen-pelvis-structures.json';
 import brainSpineRaw from '../data/structures/brain-spine-structures.json';
-import rawManifest from '../data/generated/body-manifest.json';
+import maleManifest from '../data/generated/body-manifest.json';
+import femaleManifest from '../data/generated/female-manifest.json';
+import { IS_FEMALE } from '../data/body';
+import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
 import { getLimbView, keepSide } from './limbViews';
 import type {
   AnatomyStructureRecord,
@@ -23,7 +26,7 @@ import type {
   ViewScope,
 } from '../types/anatomy';
 
-export const MANIFEST = rawManifest as unknown as BodyManifest;
+export const MANIFEST = (IS_FEMALE ? femaleManifest : maleManifest) as unknown as BodyManifest;
 
 export const ALL_LAYERS: LayerId[] = [
   'bones',
@@ -51,7 +54,7 @@ export function resolveLayer(baseName: string, fileLayer: LayerId): LayerId {
     : fileLayer;
 }
 
-export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
+const SHARED_RECORDS: AnatomyStructureRecord[] = [
   ...(bonesRaw as AnatomyStructureRecord[]),
   ...(musclesRaw as AnatomyStructureRecord[]),
   ...(nervesRaw as AnatomyStructureRecord[]),
@@ -62,6 +65,8 @@ export const STRUCTURE_RECORDS: AnatomyStructureRecord[] = [
   ...(abdomenPelvisRaw as AnatomyStructureRecord[]),
   ...(brainSpineRaw as AnatomyStructureRecord[]),
 ];
+
+export const STRUCTURE_RECORDS = IS_FEMALE ? forFemaleBody(SHARED_RECORDS) : SHARED_RECORDS;
 
 /** Every part a record lights up. For a space these belong to other records. */
 export function getShownMeshes(rec: AnatomyStructureRecord): string[] {
@@ -239,6 +244,18 @@ export function getSelectionMeshes(item: SelectedItem): string[] {
 
 export function getMeshInfo(originalName: string): ExportedStructureEntry | null {
   return meshInfoByOriginalName.get(originalName) ?? null;
+}
+
+/** Whether the body shown now has any part of a structure. An id with no record is left to the data validator. */
+export function isInThisBody(id: string): boolean {
+  if (IS_FEMALE && HIDDEN_ON_HER.has(id)) return false;
+  const rec = getStructureById(id);
+  return !rec || getShownMeshes(rec).some((name) => meshInfoByOriginalName.has(name) || getMeshesForBase(name).length > 0);
+}
+
+/** The same part in the body shown now. One body can have a left and a right where the other has a single part. */
+export function matchInThisBody(names: string[]): string[] {
+  return [...new Set(names.flatMap((name) => (meshInfoByOriginalName.has(name) ? [name] : getMeshesForBase(stripSide(name)))))];
 }
 
 export interface ReverseRelationEntry {

@@ -33,6 +33,7 @@ import {
 import {
   getMeshesForBase,
   getMeshInfo,
+  matchInThisBody,
   getSelectionLabel,
   getSelectionMeshes,
   getShownMeshes,
@@ -54,6 +55,7 @@ import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getCtRegion, isOnCt } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
+import { CARRIED, IS_FEMALE, carryAcross } from './data/body';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
 import {
   type CameraSnapshot,
@@ -99,7 +101,8 @@ const DEFAULT_OPACITY: Record<LayerId, number> = {
   organs: 1,
 };
 
-const STORAGE_KEY = 'anatomy_atlas_progress_v3';
+/** One each: the two quizzes differ in length, so a saved place in one is another question in the other. */
+const STORAGE_KEY = IS_FEMALE ? 'anatomy_atlas_progress_v3_female' : 'anatomy_atlas_progress_v3';
 
 interface QuizAttemptState {
   correct: boolean;
@@ -155,13 +158,15 @@ export default function App() {
     initialScope,
     initialUrlState.visibleLayers
   );
-  const [layerOpacity, setLayerOpacity] = useState<Record<LayerId, number>>(DEFAULT_OPACITY);
+  const [layerOpacity, setLayerOpacity] = useState<Record<LayerId, number>>({ ...DEFAULT_OPACITY, ...CARRIED.opacity });
   const [showAttachments, setShowAttachments] = useState<boolean>(
     initialUrlState.showAttachments ?? false
   );
   const [isolated, setIsolated] = useState<boolean>(initialUrlState.isolated ?? false);
-  const [hiddenMeshes, setHiddenMeshes] = useState<Set<string>>(() => new Set());
-  const [hiddenHistory, setHiddenHistory] = useState<string[][]>([]);
+  const [hiddenMeshes, setHiddenMeshes] = useState<Set<string>>(() => new Set(matchInThisBody(CARRIED.hidden ?? [])));
+  const [hiddenHistory, setHiddenHistory] = useState<string[][]>(() =>
+    (CARRIED.history ?? []).map(matchInThisBody).filter((step) => step.length > 0)
+  );
 
   // Selected structures in click order. The last one is active: it drives the facts, label and camera.
   const [selection, setSelection] = useState<SelectedItem[]>(initialUrlState.selection ?? []);
@@ -710,6 +715,23 @@ export default function App() {
     window.setTimeout(() => setShareCopied(false), 2000);
   }, [selection, scope, visibleLayers, showAttachments, isolated, slice]);
 
+  /** Reloads with the other body, in the same view. */
+  const handleSwitchBody = () => {
+    const view = {
+      selection,
+      scope,
+      visibleLayers,
+      showAttachments,
+      isolated,
+      slice,
+      camera: cameraSnapshotRef.current ?? initialUrlState.camera ?? null,
+    };
+    carryAcross({ opacity: layerOpacity, hidden: [...hiddenMeshes], history: hiddenHistory });
+    // So the Back button returns to this view
+    window.history.replaceState(null, '', buildShareableUrl(view));
+    window.location.assign(buildShareableUrl({ ...view, female: !IS_FEMALE }));
+  };
+
   /** Tapping the scan selects the same structure in the atlas. */
   const handlePickCt = (label: CtLabel, additive: boolean) => {
     let { parts } = label;
@@ -960,6 +982,7 @@ export default function App() {
     onToggleSlice: handleToggleSlice,
     onUndo: handleUndo,
     onResetAll: handleResetAll,
+    onSwitchBody: handleSwitchBody,
   };
 
   const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;

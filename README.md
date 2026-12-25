@@ -5,6 +5,7 @@ A free, open-source 3D surgical anatomy web application designed for postgraduat
 ## Highlights
 
 - **Whole-body 3D viewer (`2,934` structures, `11.89 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `1.09 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
+- **Female and male models:** Switch between the two in the same view. The female model has her own skeleton, pelvic organs, pelvic floor and breasts, with facts and quiz questions to match (`2,996` parts, a separate 13.4 MB download).
 - **12 region views:** Whole body, Upper limb, Hand, Head & neck, Brain & cranial cavity, Thorax, Abdomen & pelvis, Pelvis & perineum, Back & spine, Lower limb, Knee, and Foot. Limbs, hands, knees and feet can be shown on the left, the right or both sides.
 - **Cross-section view:** Move an axial, coronal or sagittal cut through the model with a slider or a small body map, and click any cut surface to name it. Switch to the Slice view to see only the cut, flat or 5 mm thick, in standard scan orientation, and scroll through the body. It shows the model's own anatomy, not simulated CT or MRI.
 - **Real CT beside the model:** Compare the slice with a real, anonymised CT of a healthy volunteer lying with his arms down, from the top of the head to mid-thigh. Both move together, matched by vertebral level and, for the arms, at their joints, and tapping an outline on the scan selects that structure in the atlas. The scan is a different person from the model, so organs can sit at other levels. The outlines come from a research dataset and can be wrong at the edges.
@@ -36,6 +37,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 
 - Application code: **GPL-3.0-or-later** (see `LICENSE`) **or CC BY-SA 4.0** (see `LICENSES/CC-BY-SA-4.0.txt`), at your choice.
 - 3D models: **Z-Anatomy** (**CC BY-SA 4.0**), **BodyParts3D** (DBCLS; the kidneys **CC BY 4.0**) **OpenEar** (Sieber et al. 2019; the inner ears, ossicles and eardrums **CC BY 4.0**) and **Brain for Blender** (Anderson M. Winkler; the cerebral cortex and white matter **CC BY-SA 3.0**) — see `LICENSES/CREDITS.md`.
+- Female model: the male model reshaped, with parts from **BoneHub** (**CC BY 4.0**), the **Human Reference Atlas** (**CC BY 4.0**) and the **Pilsen pelvic model** (**MIT**) — see `LICENSES/CREDITS.md`.
 - CT scan and its outlines: **DEPICT-RH Multimodal-HC**, participant sub-044, Hinge et al., Scientific Data 2026 (**CC BY 4.0**).
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).

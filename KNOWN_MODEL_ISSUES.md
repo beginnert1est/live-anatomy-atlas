@@ -34,8 +34,20 @@ We checked every pair of parts against each other. Many neighbours overlap by a 
 
 ## Missing
 
-- **Female reproductive organs:** the model is male.
 - **Small parts of the ankle and toes:** the fibres of the inferior fibular retinaculum between the two fibularis tendons, the fascia that the upper band of the superior one ends in, and the pulleys of the toes.
+
+## The female model
+
+The female model is the male model reshaped to a female skeleton, with her own bones and pelvic organs. The points above apply to her too. In addition:
+
+- **Muscles, vessels and nerves outside the pelvis** are the male ones, reshaped. The skull and jaw are male, scaled to her.
+- **Pelvis:** about half of the parts are drawn from published descriptions, not scanned. [The source of each part](public/models-female/SOURCES.md) says which.
+- **Height:** she stands 164 cm, against 157 cm in the donor's record. We cannot explain the difference.
+- **Uterine tubes:** 76 to 80 mm long, against a usual 100 to 120 mm.
+- **Breasts:** glands, ducts and ligaments only. They lie almost wholly on pectoralis major, which keeps its large male outline.
+- **Iliac arteries:** they divide lower than they should.
+- **Missing:** skin and labia, the peritoneum and its pouches, the hypogastric plexus and full sacral plexus, and the middle rectal, lateral sacral and umbilical arteries.
+- **CT:** the scan beside the model is of a man.
 
 ## Tendons shown as muscle
 

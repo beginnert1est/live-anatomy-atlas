@@ -159,6 +159,8 @@ export interface RelationFact {
   target: string;
   roots?: string[];
   extent?: InnervationExtent;
+  /** Words shown before the nerve's name, on her cards only */
+  lead?: string;
   note?: string;
   source: string;
   status: ReviewStatus;

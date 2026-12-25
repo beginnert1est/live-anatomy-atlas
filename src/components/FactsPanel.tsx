@@ -32,6 +32,8 @@ import {
   type SelectedItem,
 } from '../types/anatomy';
 import { MRCS_STARTERS } from '../data/mrcsStarters';
+import { IS_FEMALE } from '../data/body';
+import { NERVE_NOTE_SHOWN } from '../data/femaleRecords';
 import { RichText } from './RichText';
 import { rootsParts } from '../lib/rootsWording';
 import { SelectionBar } from './SelectionBar';
@@ -823,6 +825,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                 key={`${targetRecord.id}-${fact.extent ?? 'full'}`}
                 className="inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5"
               >
+                {IS_FEMALE && fact.lead && <span className="basis-full text-atlas-muted">{fact.lead}</span>}
                 <button
                   type="button"
                   onClick={() => onSelectStructure(targetRecord.id)}
@@ -849,6 +852,9 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                   <span className="rounded bg-atlas-panelSoft border border-atlas-border px-1.5 py-0.5 text-xs text-atlas-muted">
                     {formatExtentLabel(fact.extent)}
                   </span>
+                )}
+                {IS_FEMALE && NERVE_NOTE_SHOWN.has(rec.id) && fact.note && (
+                  <span className="basis-full text-atlas-muted">{fact.note}.</span>
                 )}
               </span>
             ))}

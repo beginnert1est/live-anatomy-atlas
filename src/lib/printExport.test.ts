@@ -123,4 +123,13 @@ describe('print files', () => {
     expect(getCreditsText([meshes[0]])).not.toContain('Winkler');
     expect(getCreditsText([{ ...meshes[0], name: 'Precentral gyrus.l' }])).toContain('Brain for Blender, Anderson M. Winkler');
   });
+
+  it('credits the sources of the female parts', () => {
+    const credits = (name: string, female = true) => getCreditsText([{ ...meshes[0], name }], female);
+    expect(credits('Uterus')).toContain('Human Reference Atlas');
+    expect(credits('Uterus')).not.toContain('Pilsen');
+    expect(credits('Femur.l')).toContain('BoneHub');
+    expect(credits('Iliococcygeus muscle.l')).toContain('Copyright (c) 2025 University of West Bohemia in Pilsen');
+    expect(credits('Femur.l', false)).not.toMatch(/BoneHub|Female body/);
+  });
 });
