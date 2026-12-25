@@ -1612,6 +1612,10 @@ const CameraRigAndPerf: React.FC<{
       const step = slice.height - aim.getComponent(normal);
       aim.setComponent(normal, slice.height);
       eye.setComponent(normal, eye.getComponent(normal) + step);
+      // The cut also shifts as parts load. That is not the user moving the camera, so the opening view
+      // must still count as untouched, or it would stop being fitted to the growing body.
+      const opened = openingSlice.current.position;
+      if (opened && !desiredPos.current) opened.setComponent(normal, opened.getComponent(normal) + step);
     }
 
     const isMoving = Boolean(desiredPos.current);
