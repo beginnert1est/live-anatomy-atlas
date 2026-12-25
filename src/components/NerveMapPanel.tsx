@@ -228,7 +228,26 @@ const RegionSvgDiagram: React.FC<{
           <path d="M 38 42 L 116 102 L 184 102 M 38 72 L 116 102 M 38 106 L 116 102" stroke={segStroke('b-obt')} strokeWidth={segWidth('b-obt')} />
           {/* Sacral roots L4-S3 -> Sup gluteal & Sciatic */}
           <path d="M 38 106 L 124 138 L 184 138 M 38 140 L 124 138 M 38 172 L 124 138" stroke={segStroke('b-sgl')} strokeWidth={segWidth('b-sgl')} />
-          <path d="M 38 106 L 124 188 L 184 188 M 38 140 L 124 188 M 38 172 L 124 188 M 38 202 L 124 188 M 38 232 L 124 188" stroke={segStroke('t-sci')} strokeWidth={segWidth('t-sci')} />
+          {/* One line per root, so a cut lights only the roots its nerve carries; lit lines go on top */}
+          {[
+            { root: 'l4', y: 106 },
+            { root: 'l5', y: 140 },
+            { root: 's1', y: 172 },
+            { root: 's2', y: 202 },
+            { root: 's3', y: 232 },
+          ]
+            .map(({ root, y }) => ({ root, y, lit: activeSegs.has('t-sci') && activeSegs.has(root) }))
+            .sort((a, b) => Number(a.lit) - Number(b.lit))
+            .map(({ root, y, lit }) => (
+              <path
+                key={root}
+                data-sciatic-root={root}
+                d={`M 38 ${y} L 124 188`}
+                stroke={lit ? '#C98508' : '#C8C0B0'}
+                strokeWidth={lit ? 3.2 : 1.7}
+              />
+            ))}
+          <path d="M 124 188 L 184 188" stroke={segStroke('t-sci')} strokeWidth={segWidth('t-sci')} />
           {/* Sciatic splits -> Tibial & Common Fibular -> Deep / Superficial Fibular */}
           <path d="M 184 188 L 314 162" stroke={segStroke('b-tib')} strokeWidth={segWidth('b-tib')} />
           <path d="M 184 188 L 266 212" stroke={segStroke('b-cfn')} strokeWidth={segWidth('b-cfn')} />
