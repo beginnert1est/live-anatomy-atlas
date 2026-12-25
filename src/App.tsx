@@ -1109,7 +1109,9 @@ export default function App() {
           >
             <LayersPanel {...layersProps} />
             <div className="pt-3 border-t border-atlas-border text-xs text-atlas-muted leading-relaxed">
-              Model: Z-Anatomy (CC BY-SA 4.0) &amp; BodyParts3D.
+              {IS_FEMALE
+                ? 'Model: Z-Anatomy, BodyParts3D, BoneHub, Human Reference Atlas and Pilsen pelvic model (see Credits). CC BY-SA 4.0.'
+                : 'Model: Z-Anatomy (CC BY-SA 4.0) & BodyParts3D.'}
             </div>
           </aside>
         )}

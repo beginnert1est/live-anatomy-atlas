@@ -67,7 +67,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
                 <a href="https://doi.org/10.1038/s41597-022-01905-2" target="_blank" rel="noreferrer" className="underline">
                   Andreassen et al., Scientific Data 2023
                 </a>
-                ), CC BY 4.0, changed. Lumbar vertebrae and some pelvic parts from the{' '}
+                ), CC BY 4.0, changed. Lumbar vertebrae, breasts and some pelvic parts from the{' '}
                 <a href="https://lod.humanatlas.io/ref-organ/united-female/latest" target="_blank" rel="noreferrer" className="underline">
                   Human Reference Atlas
                 </a>

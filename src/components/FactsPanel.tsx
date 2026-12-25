@@ -34,6 +34,7 @@ import {
 import { MRCS_STARTERS } from '../data/mrcsStarters';
 import { IS_FEMALE } from '../data/body';
 import { NERVE_NOTE_SHOWN } from '../data/femaleRecords';
+import femaleSources from '../data/generated/female-sources.json';
 import { RichText } from './RichText';
 import { rootsParts } from '../lib/rootsWording';
 import { SelectionBar } from './SelectionBar';
@@ -340,6 +341,24 @@ const REPLACED_FOR_ATLAS = new Set([
 
 /** Parts that hold several muscles, of which Z-Anatomy has only one on each side. See MODEL_CHANGES.md. */
 const COMPLETED_FOR_ATLAS = new Set(['Palmar interossei muscles', 'Lumbrical muscles of foot']);
+
+const femaleNames = (names: string[]) => new Set(names.map(stripSide));
+const FEMALE_DRAWN = femaleNames(femaleSources.drawn);
+const FEMALE_FROM_ELSEWHERE = femaleNames([...femaleSources.hra, ...femaleSources.pilsen]);
+
+/** On the female body: where parts come from when they are not the male atlas parts reshaped, or null. */
+function femaleOriginNote(meshes: string[]): string | null {
+  if (!IS_FEMALE) return null;
+  const drawn = meshes.filter((m) => FEMALE_DRAWN.has(m));
+  if (drawn.length > 0) {
+    return drawn.length === meshes.length
+      ? 'We drew this structure for the female model, so its shape is simplified.'
+      : 'We drew part of this structure for the female model, so its shape is simplified.';
+  }
+  return meshes.some((m) => FEMALE_FROM_ELSEWHERE.has(m))
+    ? 'This structure does not come from Z-Anatomy. We reshaped it to fit the female model (see Credits).'
+    : null;
+}
 
 /** Says which of a record's parts we built or changed, and that nobody has checked them. */
 function originNote(meshes: string[]): string {
@@ -691,13 +710,15 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         </div>
 
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 text-xs text-atlas-muted leading-relaxed">
-          {BUILT_FOR_ATLAS.has(displayName)
+          {femaleOriginNote([displayName]) ?? (BUILT_FOR_ATLAS.has(displayName)
             ? 'We built this structure for the atlas, because Z-Anatomy does not have it. It is fitted to the parts around it and has not been checked by an anatomist.'
             : MOVED_FOR_ATLAS.has(displayName)
               ? 'We changed this structure, because Z-Anatomy has it in the wrong shape or place. It is fitted to the parts around it and has not been checked by an anatomist.'
               : REPLACED_FOR_ATLAS.has(displayName)
                 ? 'We replaced this structure, because the model in Z-Anatomy may not be used commercially (see Credits). The new one is fitted to the parts around it and has not been checked by an anatomist.'
-                : 'This structure is part of the full Z-Anatomy 3D body model.'}{' '}
+                : IS_FEMALE
+                  ? 'This structure is part of the Z-Anatomy 3D body model, reshaped to fit the female model.'
+                  : 'This structure is part of the full Z-Anatomy 3D body model.')}{' '}
           Detailed surgical revision notes are curated for the{' '}
           <strong className="text-atlas-ink">{STRUCTURE_RECORDS.length}</strong> highest-yield MRCS structures across all 5 body regions.
         </div>
@@ -807,8 +828,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
         <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
         {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
-        {rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || REPLACED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m)) && (
-          <p className="text-xs text-atlas-muted leading-relaxed">{originNote(rec.meshes)}</p>
+        {(femaleOriginNote(rec.meshes) || rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || REPLACED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m))) && (
+          <p className="text-xs text-atlas-muted leading-relaxed">{femaleOriginNote(rec.meshes) ?? originNote(rec.meshes)}</p>
         )}
 
         {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (
